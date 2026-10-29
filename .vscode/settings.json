@@ -1,0 +1,5 @@
+{
+  "files.exclude": { "**/.git": true, "**/node_modules": true, ".data": true, ".tmp": true, "coverage": true },
+  "search.exclude": { "design/assets/**/*.png": true, ".data/**": true },
+  "files.eol": "\n"
+}

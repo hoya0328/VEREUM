@@ -1,0 +1,17 @@
+node_modules/
+.data/
+.tmp/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.zip
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.pem
+*.key

@@ -1,0 +1,262 @@
+{
+  "version": "2026-10-30.ops-draft.3",
+  "status": "draft_not_loaded_by_application",
+  "audience": "adult",
+  "concept": {
+    "id": "light-year",
+    "regionId": "science",
+    "title": "광년은 거리",
+    "learningGoal": "거리 단위인 광년과 빛의 도달 지연을 이해하고 주어진 조건으로 판단한다.",
+    "summary": "광년은 빛이 1년 동안 이동하는 거리의 단위다.",
+    "sources": [
+      {
+        "id": "nasa-definition",
+        "label": "NASA · What is a light-year?",
+        "url": "https://science.nasa.gov/exoplanets/what-is-a-light-year/",
+        "checkedAt": "2026-10-30"
+      },
+      {
+        "id": "nasa-lookback",
+        "label": "NASA Hubble · Time Travel: Observing Cosmic History",
+        "url": "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/time-travel-observing-cosmic-history/",
+        "checkedAt": "2026-10-30"
+      },
+      {
+        "id": "nasa-glossary",
+        "label": "NASA · Universe glossary",
+        "url": "https://science.nasa.gov/universe/glossary/",
+        "checkedAt": "2026-10-30"
+      }
+    ],
+    "misconceptions": [
+      "이름의 '년' 때문에 시간 단위로 오해",
+      "별의 나이나 우주선 이동 시간과 혼동",
+      "멀리 있는 별의 모습을 실시간으로 본다고 생각"
+    ]
+  },
+  "editorialReview": {
+    "status": "founder_review_pending",
+    "measuredDifficulty": null,
+    "gradedAttempts": 0,
+    "note": "형식과 난도를 분리한 편집자 잠정 난도. 실제 이용자의 비보조 최초 응답으로 재검토. 모든 문제 미발행."
+  },
+  "questions": [
+    {
+      "id": "ly-b-01",
+      "difficultyBand": "bronze",
+      "format": "short_answer",
+      "variant": 0,
+      "role": "initial",
+      "sourceId": "nasa-definition",
+      "prompt": "광년은 무엇을 측정하는 단위인가요? 한 단어로 적어주세요.",
+      "answerSpec": {
+        "kind": "enum",
+        "acceptedAnswers": [
+          "거리",
+          "길이"
+        ],
+        "unit": null,
+        "normalization": [
+          "unicode_NFKC",
+          "trim",
+          "collapse_whitespace",
+          "case_fold"
+        ],
+        "semanticAI": false
+      },
+      "explanation": "빛이 1년 동안 이동한 거리를 뜻한다."
+    },
+    {
+      "id": "ly-b-02",
+      "difficultyBand": "bronze",
+      "format": "ox",
+      "variant": 1,
+      "role": "retry",
+      "sourceId": "nasa-definition",
+      "prompt": "광년은 별의 나이를 나타내는 단위다.",
+      "choices": [
+        "O",
+        "X"
+      ],
+      "correct": 1
+    },
+    {
+      "id": "ly-b-03",
+      "difficultyBand": "bronze",
+      "format": "single_choice",
+      "variant": 2,
+      "role": "retry",
+      "sourceId": "nasa-definition",
+      "prompt": "광년과 같은 종류의 양을 나타내는 단위는?",
+      "choices": [
+        "킬로그램 — 질량",
+        "시간 — 시간의 길이",
+        "킬로미터 — 거리",
+        "도 — 각도"
+      ],
+      "correct": 2
+    },
+    {
+      "id": "ly-s-01",
+      "difficultyBand": "silver",
+      "format": "single_choice",
+      "variant": 0,
+      "role": "initial",
+      "sourceId": "nasa-lookback",
+      "prompt": "지구에서 4광년 떨어진 별의 빛을 지금 관측했어요. 이 빛은 대략 언제 출발했을까요?",
+      "assumptions": "지구와 별의 거리 변화·상대 운동을 무시하고 빛의 이동 시간만 비교하는 가상 예시. 사건 시각은 같은 기준에서 비교한다.",
+      "choices": [
+        "지금",
+        "4년 전",
+        "4일 전",
+        "별이 태어난 순간"
+      ],
+      "correct": 1
+    },
+    {
+      "id": "ly-s-02",
+      "difficultyBand": "silver",
+      "format": "short_answer",
+      "variant": 1,
+      "role": "retry",
+      "sourceId": "nasa-lookback",
+      "prompt": "지구에서 6광년 떨어진 별의 빛은 지구까지 오는 데 약 몇 년이 걸리나요? 숫자만 적어주세요.",
+      "assumptions": "지구와 별의 거리 변화·상대 운동을 무시하고 빛의 이동 시간만 비교하는 가상 예시. 사건 시각은 같은 기준에서 비교한다.",
+      "answerSpec": {
+        "kind": "integer",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "unit": "년",
+        "normalization": [
+          "unicode_NFKC",
+          "trim",
+          "collapse_whitespace",
+          "case_fold"
+        ],
+        "semanticAI": false
+      }
+    },
+    {
+      "id": "ly-s-03",
+      "difficultyBand": "silver",
+      "format": "ox",
+      "variant": 2,
+      "role": "retry",
+      "sourceId": "nasa-lookback",
+      "prompt": "4광년 떨어진 별을 지금 본다면 대략 4년 전의 모습을 보고 있는 것이다.",
+      "assumptions": "지구와 별의 거리 변화·상대 운동을 무시하고 빛의 이동 시간만 비교하는 가상 예시. 사건 시각은 같은 기준에서 비교한다.",
+      "choices": [
+        "O",
+        "X"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "ly-g-01",
+      "difficultyBand": "gold",
+      "format": "ox",
+      "variant": 0,
+      "role": "initial",
+      "sourceId": "nasa-lookback",
+      "prompt": "A별은 4광년 떨어져 있고 3년 전에 밝아졌어요. B별은 7광년 떨어져 있고 5년 전에 밝아졌어요. 지구에서는 B별의 변화를 먼저 보게 된다.",
+      "assumptions": "지구와 별의 거리 변화·상대 운동을 무시하고 빛의 이동 시간만 비교하는 가상 예시. 사건 시각은 같은 기준에서 비교한다.",
+      "choices": [
+        "O",
+        "X"
+      ],
+      "correct": 1,
+      "explanation": "A의 변화는 앞으로 1년 뒤, B의 변화는 2년 뒤 도착한다. A가 먼저다.",
+      "calculation": {
+        "arrivalYearsFromNow": {
+          "A": 1,
+          "B": 2
+        },
+        "first": "A"
+      }
+    },
+    {
+      "id": "ly-g-02",
+      "difficultyBand": "gold",
+      "format": "short_answer",
+      "variant": 1,
+      "role": "retry",
+      "sourceId": "nasa-lookback",
+      "prompt": "A별은 6광년 떨어져 있고 4년 전에 밝아졌어요. B별은 9광년 떨어져 있고 8년 전에 밝아졌어요. 지구에서 앞으로 변화를 먼저 보게 될 별은 A/B 중 무엇인가요?",
+      "assumptions": "지구와 별의 거리 변화·상대 운동을 무시하고 빛의 이동 시간만 비교하는 가상 예시. 사건 시각은 같은 기준에서 비교한다.",
+      "answerSpec": {
+        "kind": "enum",
+        "acceptedAnswers": [
+          "B",
+          "B별"
+        ],
+        "unit": null,
+        "normalization": [
+          "unicode_NFKC",
+          "trim",
+          "collapse_whitespace",
+          "case_fold"
+        ],
+        "semanticAI": false
+      },
+      "explanation": "A는 앞으로 2년, B는 1년 뒤 변화가 보인다.",
+      "calculation": {
+        "arrivalYearsFromNow": {
+          "A": 2,
+          "B": 1
+        },
+        "first": "B"
+      }
+    },
+    {
+      "id": "ly-g-03",
+      "difficultyBand": "gold",
+      "format": "single_choice",
+      "variant": 2,
+      "role": "retry",
+      "sourceId": "nasa-lookback",
+      "prompt": "지구에서 3광년 떨어진 A별과 8광년 떨어진 B별의 변화가 지구에 동시에 관측됐어요. 두 변화가 별에서 실제로 일어난 때를 바르게 비교한 것은?",
+      "assumptions": "지구와 별의 거리 변화·상대 운동을 무시하고 빛의 이동 시간만 비교하는 가상 예시. 사건 시각은 같은 기준에서 비교한다.",
+      "choices": [
+        "A별에서 5년 먼저 일어났어요",
+        "B별에서 5년 먼저 일어났어요",
+        "동시에 일어났어요",
+        "A별에서 11년 먼저 일어났어요"
+      ],
+      "correct": 1,
+      "explanation": "B의 빛은 A보다 5년 더 오래 이동하므로 B의 변화가 5년 먼저 일어난 상황이다.",
+      "calculation": {
+        "earlier": "B",
+        "differenceYears": 5
+      }
+    }
+  ],
+  "difficultyBands": {
+    "bronze": {
+      "label": "기초",
+      "rank": 1,
+      "visual": "브론즈 테두리·I"
+    },
+    "silver": {
+      "label": "중급",
+      "rank": 2,
+      "visual": "실버 테두리·II"
+    },
+    "gold": {
+      "label": "고급",
+      "rank": 3,
+      "visual": "골드 테두리·III"
+    }
+  },
+  "allowedFormats": [
+    "ox",
+    "single_choice",
+    "short_answer"
+  ],
+  "cardPolicy": {
+    "unit": "concept",
+    "displayGrade": "highest_passed_question_difficulty",
+    "lowerGradePrerequisite": false,
+    "status": "recommendation_not_implemented"
+  }
+}

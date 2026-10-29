@@ -1,0 +1,35 @@
+{
+  "version": "2026-10-30.ops-draft.1",
+  "status": "draft_not_loaded_by_application",
+  "audience": "adult",
+  "concept": {
+    "id": "light-year",
+    "regionId": "science",
+    "title": "광년은 거리",
+    "learningGoal": "거리 단위인 광년을 시간·나이와 구별하고 빛의 도달 지연을 설명한다.",
+    "summary": "광년은 빛이 1년 동안 이동하는 거리의 단위다.",
+    "sources": [
+      { "id": "nasa-definition", "label": "NASA · What is a light-year?", "url": "https://science.nasa.gov/exoplanets/what-is-a-light-year/", "checkedAt": "2026-10-30" },
+      { "id": "nasa-lookback", "label": "NASA Hubble · Time Travel: Observing Cosmic History", "url": "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/time-travel-observing-cosmic-history/", "checkedAt": "2026-10-30" },
+      { "id": "nasa-glossary", "label": "NASA · Universe glossary", "url": "https://science.nasa.gov/universe/glossary/", "checkedAt": "2026-10-30" }
+    ],
+    "misconceptions": ["이름의 '년' 때문에 시간 단위로 오해", "별의 나이나 우주선 이동 시간과 혼동", "멀리 있는 별의 모습을 실시간으로 본다고 생각"]
+  },
+  "tierContract": {
+    "bronze": { "label": "알아보기", "visual": "브론즈 테두리·I 표시", "requiredPriorTier": null },
+    "silver": { "label": "구별하기", "visual": "실버 테두리·II 표시", "requiredPriorTier": "bronze" },
+    "gold": { "label": "적용하기", "visual": "골드 테두리·III 표시", "requiredPriorTier": "silver" },
+    "diamond": { "label": "설명하기", "visual": "다이아 테두리·IV 표시", "requiredPriorTier": "gold", "release": "deferred_until_grading_validation" }
+  },
+  "editorialReview": { "status": "founder_review_pending", "measuredDifficulty": null, "gradedAttempts": 0, "note": "인지 과제의 제안 단계이며 실제 정답률로 검증된 난도가 아님. 발행 전 유일한 정답·표현·변형 적합성 검수 필요." },
+  "questions": [
+    { "id": "ly-b-01", "tier": "bronze", "format": "ox", "variant": 0, "role": "initial", "sourceId": "nasa-definition", "prompt": "광년은 거리를 나타내는 단위다.", "choices": ["O", "X"], "correct": 0 },
+    { "id": "ly-b-02", "tier": "bronze", "format": "ox", "variant": 1, "role": "retry", "sourceId": "nasa-definition", "prompt": "광년은 별이 태어난 뒤 얼마나 오래됐는지 나타내는 나이의 단위다.", "choices": ["O", "X"], "correct": 1 },
+    { "id": "ly-b-03", "tier": "bronze", "format": "ox", "variant": 2, "role": "retry", "sourceId": "nasa-definition", "prompt": "광년은 빛이 이동한 거리를 기준으로 정한 단위다.", "choices": ["O", "X"], "correct": 0 },
+    { "id": "ly-s-01", "tier": "silver", "format": "single_choice", "variant": 0, "role": "initial", "sourceId": "nasa-definition", "prompt": "1광년을 바르게 설명한 것은?", "choices": ["별이 한 살 더 먹는 기간", "빛이 1년 동안 이동하는 거리", "어떤 우주선이든 1년 동안 가는 거리", "빛 한 줄기의 질량"], "correct": 1 },
+    { "id": "ly-s-02", "tier": "silver", "format": "single_choice", "variant": 1, "role": "retry", "sourceId": "nasa-definition", "prompt": "'이 별까지 5광년이다'라는 문장이 알려주는 것은?", "choices": ["그 별까지의 거리", "그 별이 태어난 뒤의 나이", "우주선으로 가는 데 꼭 걸리는 시간", "그 별의 무게"], "correct": 0 },
+    { "id": "ly-s-03", "tier": "silver", "format": "single_choice", "variant": 2, "role": "retry", "sourceId": "nasa-definition", "prompt": "광년과 같은 종류의 양을 나타내는 단위는?", "choices": ["킬로그램 — 질량", "시간 — 시간의 길이", "킬로미터 — 거리", "도 — 각도"], "correct": 2 },
+    { "id": "ly-g-01", "tier": "gold", "format": "scenario_single_choice", "variant": 0, "role": "initial", "sourceId": "nasa-lookback", "prompt": "지구에서 4광년 떨어진 별의 빛을 지금 관측했어요. 이 빛이 별을 출발한 때는 대략 언제일까요?", "assumptions": "별과 지구의 거리 변화 등을 무시하는 단순화된 예시.", "choices": ["지금", "4년 전", "4일 전", "별이 태어난 순간"], "correct": 1, "explanation": "빛의 이동에도 시간이 걸리므로 약 4년 전 출발한 빛을 보는 상황이다.", "retryVariants": "not_authored_yet" },
+    { "id": "ly-d-01", "tier": "diamond", "format": "short_explanation", "variant": 0, "role": "initial", "sourceId": "nasa-glossary", "prompt": "광년에는 '년'이라는 말이 있는데, 왜 시간 단위가 아닌가요? 한두 문장으로 설명해주세요.", "maxCharacters": 300, "rubric": { "criteria": [{ "id": "distance_definition", "point": 1, "description": "빛이 1년 동안 이동하는 거리를 뜻한다고 설명" }, { "id": "unit_distinction", "point": 1, "description": "시간 자체가 아니라 그동안 이동한 거리의 단위라고 구분" }], "passPoints": 2, "partialHandling": "빠진 개념을 설명하되 채점 불명확/시스템 오류는 판정 보류·토큰 차감 없음", "acceptedExample": "빛이 1년간 가는 거리를 말해요. 1년이라는 시간을 기준으로 정한 거리 단위예요.", "styleRule": "예시 문구와의 일치·문장력·오탈자 자체로 감점하지 않음", "contradictionRule": "시간 단위라는 명백한 모순을 함께 쓰면 통과하지 않음" }, "gradingStatus": "manual_rubric_draft_not_an_ai_grader", "retryVariants": "not_authored_yet" }
+  ]
+}

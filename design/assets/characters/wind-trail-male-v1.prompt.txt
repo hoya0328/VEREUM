@@ -1,0 +1,11 @@
+Generated: 2026-10-30 (Asia/Seoul)
+Mode: built-in image_gen; transparent_background=true
+Reference: wind-trail-explorer-v1.png (approved design)
+
+Use case: stylized-concept. Asset type: two selectable player avatars for a cozy pixel-art knowledge-learning game for general adults.
+Input image 1 is the approved WIND-TRAIL EXPLORER design reference for identity, costume, color palette, pose and overall art direction. Make ONE standalone game avatar derived from that design, not a collage.
+Preserve the warm chestnut hair family, curious dark brown eyes, friendly small smile, sage-green short cape with ivory trim and hood resting behind the neck, rust-orange scarf, ivory collared shirt, brown canvas crossbody satchel, cinnamon trousers, cream socks, leather ankle boots, and folded cream map held beside one hip. Same relaxed southeast three-quarter idle stance, both feet visible, same ground baseline. No hat or additional equipment.
+Improve small-screen readability by redrawing with compact approximately 3.25-head proportions: head roughly 30 percent of full body height, broad readable face, shorter torso and legs, clear hands and feet, simplified folds and fewer tiny details. Do not retain the long 5-head body of the reference. Adult-friendly stylized proportions, not a toddler.
+Style: polished original modern indie pixel-art sprite concept, crisp deliberate square pixel clusters, stepped contours, warm selective outline, 2-3 tone shading, no airbrush, no smooth 3D, no glossy vector. Match the bright grassy coastal island village. A strong silhouette that remains readable displayed about 96px tall.
+Full body centered on a square canvas with transparent margin on every side; keep the entire hair, cape, map and both boots. Genuinely transparent background. No checkerboard, scenery, ground tile, pedestal, text, letters, labels, UI, watermark, sprite sheet or additional view. The image is one single character on transparency.
+Variant: MALE PRESENTATION. Keep the approved explorer recognizable as a friendly young adult man, with short tousled chestnut hair and its distinctive forelock, gently rounded jaw, natural brows and a clear warm smile. Practical outfit exactly as described. Keep the mood curious and approachable rather than heroic or muscular.

@@ -1,0 +1,10 @@
+Tool: built-in image_gen.imagegen
+Date: 2026-10-29 Asia/Seoul
+Purpose: original theme-island art for a village-to-islands interactive design preview.
+Transparent background: true
+
+Prompt:
+Use case: stylized-concept. Asset type: one original transparent-background pixel-art island cutout for a cozy knowledge-adventure mobile game. A complete miniature island seen from a three-quarter top-down 16-bit game perspective, polished crisp visible pixel clusters and small handcrafted details, in the visual family of a warm cozy pixel coastal village. Keep every piece of land and all buildings within the central 82 percent of a square canvas, no cropping. Transparent background outside the island; no opaque rectangle, no surrounding sea painted into the background, no gradient, no UI, no frame, no labels, no text, no numbers, no people. A thin sandy or stone shore rim may outline the land. No modern photorealism or vector illustration. Clear silhouette and readable major landmarks at thumbnail size. It must be a newly invented original location, not a replica of an existing game asset. The island is an irregular three-pronged rugged grassy basalt formation, clearly different from a round or crescent island. One rocky ridge has a small teal-domed observatory and a brass telescope, another prong has a cozy small research cottage, and the third has a little wind turbine. Golden paths and little wooden bridges connect the ridges. Teal roofs, dark purple-gray rock, vivid green grass, cream flowers. The branching silhouette and domed observatory must be immediately obvious. This represents science and technology.
+
+Original: science-island-v1.png, unchanged.
+Web derivative: science-island-v1.webp, 480px wide, nearest-neighbor resize, WebP quality 83 with alpha preserved.

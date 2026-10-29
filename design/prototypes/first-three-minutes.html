@@ -1,0 +1,220 @@
+<style>
+  #knowledge-first-visit { color-scheme: light dark; }
+  #knowledge-first-visit * { box-sizing: border-box; }
+  #knowledge-first-visit .kj-stage { min-height: 970px; display: flex; justify-content: center; align-items: flex-start; padding: 26px 12px 38px; }
+  #knowledge-first-visit .kj-shell { width: min(100%, 390px); }
+  #knowledge-first-visit .kj-caption { margin: 0 0 12px; text-align: center; font: 12px/1.5 "Malgun Gothic", sans-serif; color: light-dark(#525b57,#b5bdb7); }
+  #knowledge-first-visit .kj-app { --kj-paper: light-dark(#f6f1e7,#202b28); --kj-ink: light-dark(#243c32,#f0eadc); --kj-muted: light-dark(#64685e,#b7beb1); --kj-line: light-dark(#c9c0ae,#607168); --kj-accent: light-dark(#805a2d,#dfbd83); --kj-button: light-dark(#294536,#dfdfc8); --kj-on-button: light-dark(#fff9ed,#24372c); --kj-soft: light-dark(#e8e4d5,#34433b); font: 15px/1.7 "Malgun Gothic","Apple SD Gothic Neo",sans-serif; background: var(--kj-paper); color: var(--kj-ink); min-height: 850px; border: 1px solid var(--kj-line); border-radius: 24px; overflow: clip; display: flex; flex-direction: column; box-shadow: 0 16px 45px light-dark(#182b1e12,#00000024); }
+  #knowledge-first-visit .kj-app.magazine { --kj-paper: light-dark(#fcfbf7,#232728); --kj-ink: light-dark(#272c29,#f1ede4); --kj-muted: light-dark(#666961,#b9bbb2); --kj-line: light-dark(#c9cbc1,#686e67); --kj-accent: light-dark(#923b32,#edb6a4); --kj-button: light-dark(#292e2b,#ede9df); --kj-on-button: light-dark(#fffdf6,#282d28); --kj-soft: light-dark(#eeeee7,#373c38); border-radius: 10px; }
+  #knowledge-first-visit .kj-app.playful { --kj-paper: light-dark(#f5f6ed,#25302a); --kj-ink: light-dark(#2b4435,#edf0df); --kj-muted: light-dark(#5f6d5e,#b8c8b4); --kj-line: light-dark(#b7c8b2,#657d68); --kj-accent: light-dark(#456745,#c3d8a4); --kj-button: light-dark(#385e3d,#cbdcac); --kj-on-button: light-dark(#fffef0,#243b29); --kj-soft: light-dark(#e5ecd9,#384d36); border-radius: 32px; }
+  #knowledge-first-visit .kj-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 25px 15px; border-bottom: 1px solid var(--kj-line); }
+  #knowledge-first-visit .kj-wordmark { font: 20px/1.5 "Batang",Georgia,serif; letter-spacing: -.05em; }
+  #knowledge-first-visit .kj-edition { color: var(--kj-muted); font-size: 11px; letter-spacing: .12em; }
+  #knowledge-first-visit .kj-main { flex: 1; padding: 25px; }
+  #knowledge-first-visit .kj-main > :first-child { margin-top: 0; }
+  #knowledge-first-visit .kj-eyebrow { font-size: 11px; letter-spacing: .14em; color: var(--kj-accent); margin: 0 0 17px; font-weight: 500; }
+  #knowledge-first-visit h2 { font: 400 31px/1.45 "Batang",Georgia,serif; letter-spacing: -.07em; word-break: keep-all; margin: 0 0 17px; }
+  #knowledge-first-visit h3 { font-size: 19px; line-height: 1.55; font-weight: 500; margin: 0 0 12px; word-break: keep-all; }
+  #knowledge-first-visit p { margin: 0 0 15px; word-break: keep-all; }
+  #knowledge-first-visit .kj-muted { color: var(--kj-muted); font-size: 13px; }
+  #knowledge-first-visit button { font: inherit; color: inherit; touch-action: manipulation; }
+  #knowledge-first-visit strong { font-weight: 500; }
+  #knowledge-first-visit .kj-cta { width: 100%; min-height: 49px; border: 1px solid var(--kj-button); border-radius: 8px; background: var(--kj-button); color: var(--kj-on-button); padding: 11px 17px; text-align: center; }
+  #knowledge-first-visit .kj-cta.secondary { background: var(--kj-paper); color: var(--kj-ink); border-color: var(--kj-line); margin-top: 10px; }
+  #knowledge-first-visit .kj-cta:active { transform: translateY(1px); }
+  #knowledge-first-visit .kj-center { text-align: center; }
+  #knowledge-first-visit .kj-note { color: var(--kj-muted); font-size: 12px; margin: 10px 0 0; }
+  #knowledge-first-visit .kj-hero { margin: 21px auto 24px; position: relative; }
+  #knowledge-first-visit .kj-symbol-card { width: 206px; height: 242px; border: 1px solid var(--kj-accent); border-radius: 82px 82px 7px 7px; padding: 14px; text-align: center; position: relative; background: var(--kj-paper); color: var(--kj-accent); }
+  #knowledge-first-visit .kj-symbol-card::before { content: ""; position: absolute; inset: 7px; border: 1px solid var(--kj-line); border-radius: 75px 75px 4px 4px; pointer-events: none; }
+  #knowledge-first-visit .kj-card-no { display: block; font: 11px/1.5 Georgia,serif; letter-spacing: .15em; margin-top: 5px; }
+  #knowledge-first-visit .kj-card-title { font: 20px/1.6 "Batang",Georgia,serif; display: block; position: relative; margin-top: 2px; color: var(--kj-ink); }
+  #knowledge-first-visit .kj-card-sub { display: block; color: var(--kj-muted); font-size: 11px; }
+  #knowledge-first-visit .kj-emblem { height: 128px; width: 150px; margin: 0 auto; position: relative; transform: scale(var(--kj-art-scale,1)); }
+  #knowledge-first-visit .kj-orbit { position: absolute; width: 94px; height: 94px; border: 1px solid currentColor; border-radius: 50%; top: 17px; left: 28px; }
+  #knowledge-first-visit .kj-orbit::before { content: ""; width: 130px; height: 42px; border: 1px solid currentColor; border-radius: 50%; position: absolute; top: 25px; left: -19px; transform: rotate(-30deg); }
+  #knowledge-first-visit .kj-orbit::after { content: ""; position: absolute; width: 14px; height: 14px; border-radius: 50%; background: currentColor; top: 36px; left: 38px; }
+  #knowledge-first-visit .kj-star { position: absolute; font: 22px/1 Georgia,serif; top: 10px; right: 7px; }
+  #knowledge-first-visit .kj-star.small { font-size: 13px; top: 92px; left: 11px; right: auto; }
+  #knowledge-first-visit .kj-no-decor .kj-star { visibility: hidden; }
+  #knowledge-first-visit .kj-no-decor .kj-symbol-card::before { display: none; }
+  #knowledge-first-visit .kj-cover { padding: 15px 0 18px; border-top: 3px solid var(--kj-ink); border-bottom: 1px solid var(--kj-ink); }
+  #knowledge-first-visit .kj-cover h2 { font-size: 38px; line-height: 1.5; margin-bottom: 14px; }
+  #knowledge-first-visit .kj-cover-index { display: flex; align-items: baseline; gap: 13px; margin: 0 0 11px; }
+  #knowledge-first-visit .kj-cover-index span:first-child { font: 31px/1.2 Georgia,serif; color: var(--kj-accent); }
+  #knowledge-first-visit .kj-cover-index span:last-child { font-size: 13px; }
+  #knowledge-first-visit .kj-issue-topics { font-size: 12px; padding: 14px 0; display: flex; justify-content: space-between; gap: 7px; color: var(--kj-muted); border-bottom: 1px solid var(--kj-line); margin-bottom: 25px; }
+  #knowledge-first-visit .kj-seed-scene { height: 230px; margin: 12px 0 17px; display: flex; align-items: center; justify-content: center; position: relative; }
+  #knowledge-first-visit .kj-seed { width: 132px; height: 143px; background: light-dark(#e4bf6d,#d8be7c); color: #303f2b; border-radius: 50% 49% 43% 45%; transform: rotate(-7deg); position: relative; box-shadow: 0 14px 0 -7px var(--kj-soft); }
+  #knowledge-first-visit .kj-seed::before { content: ""; width: 38px; height: 23px; background: var(--kj-accent); border-radius: 90% 0 90% 0; position: absolute; top: -17px; left: 65px; transform: rotate(-19deg); }
+  #knowledge-first-visit .kj-face { position: absolute; top: 61px; left: 38px; width: 58px; display: flex; gap: 23px; }
+  #knowledge-first-visit .kj-face span { background: currentColor; width: 6px; height: 9px; border-radius: 50%; }
+  #knowledge-first-visit .kj-smile { position: absolute; top: 81px; left: 62px; width: 17px; height: 10px; border-bottom: 2px solid currentColor; border-radius: 50%; }
+  #knowledge-first-visit .kj-floating { position: absolute; background: var(--kj-soft); padding: 6px 12px; border-radius: 30px; font-size: 12px; }
+  #knowledge-first-visit .kj-floating.a { left: 0; top: 19px; transform: rotate(-8deg); }
+  #knowledge-first-visit .kj-floating.b { right: 0; bottom: 28px; transform: rotate(8deg); }
+  #knowledge-first-visit .playful .kj-cta { border-radius: 24px; }
+  #knowledge-first-visit .playful h2 { font-family: "Malgun Gothic",sans-serif; font-weight: 500; font-size: 29px; letter-spacing: -.06em; }
+  #knowledge-first-visit .kj-progress { display: flex; align-items: center; gap: 7px; margin: 0 0 25px; }
+  #knowledge-first-visit .kj-progress span { width: 29px; height: 3px; background: var(--kj-soft); }
+  #knowledge-first-visit .kj-progress span.done { background: var(--kj-accent); }
+  #knowledge-first-visit .kj-progress small { margin-left: auto; color: var(--kj-muted); font-size: 12px; }
+  #knowledge-first-visit .kj-question-art { height: 112px; display: flex; justify-content: center; align-items: center; border-bottom: 1px solid var(--kj-line); margin-bottom: 22px; }
+  #knowledge-first-visit .kj-glyph { font: 57px/1 Georgia,serif; color: var(--kj-accent); }
+  #knowledge-first-visit .magazine .kj-question-art { height: auto; justify-content: flex-start; padding-bottom: 16px; }
+  #knowledge-first-visit .magazine .kj-glyph { font-size: 43px; }
+  #knowledge-first-visit .kj-options { margin: 24px 0 12px; display: grid; gap: 11px; }
+  #knowledge-first-visit .kj-option { min-height: 55px; display: flex; gap: 12px; align-items: center; padding: 13px 15px; text-align: left; background: var(--kj-paper); border: 1px solid var(--kj-line); border-radius: 7px; }
+  #knowledge-first-visit .kj-option span:first-child { font: 13px/1.4 Georgia,serif; color: var(--kj-accent); }
+  #knowledge-first-visit .kj-option span:last-child { flex: 1; }
+  #knowledge-first-visit .playful .kj-option { background: var(--kj-soft); border-color: var(--kj-soft); border-radius: 18px; }
+  #knowledge-first-visit .kj-answer { padding: 17px 0 8px; }
+  #knowledge-first-visit .kj-status { display: inline-block; border-bottom: 1px solid var(--kj-accent); color: var(--kj-accent); font-size: 12px; margin-bottom: 18px; }
+  #knowledge-first-visit .kj-quote { font: 19px/1.8 "Batang",Georgia,serif; padding: 15px 0 15px 15px; border-left: 2px solid var(--kj-accent); margin: 14px 0; }
+  #knowledge-first-visit .kj-source { font-size: 12px; display: inline-block; color: var(--kj-accent); padding: 8px 0; text-decoration: underline; }
+  #knowledge-first-visit .kj-next { margin-top: 23px; }
+  #knowledge-first-visit .kj-result-number { font: 58px/1.3 Georgia,serif; margin: 15px 0 2px; color: var(--kj-accent); }
+  #knowledge-first-visit .kj-result-number small { font: 15px/1.5 "Malgun Gothic",sans-serif; color: var(--kj-muted); }
+  #knowledge-first-visit .kj-discovery { padding: 14px 0; border-top: 1px solid var(--kj-line); margin-top: 17px; }
+  #knowledge-first-visit .kj-discovery p { margin-bottom: 5px; }
+  #knowledge-first-visit .kj-archive { display: grid; gap: 12px; margin: 20px 0; }
+  #knowledge-first-visit .kj-record { display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--kj-line); padding: 13px 0; }
+  #knowledge-first-visit .kj-mini-art { flex: 0 0 51px; height: 67px; border: 1px solid var(--kj-accent); border-radius: 24px 24px 4px 4px; display: flex; align-items: center; justify-content: center; color: var(--kj-accent); font: 25px/1 Georgia,serif; }
+  #knowledge-first-visit .kj-record-text { min-width: 0; flex: 1; }
+  #knowledge-first-visit .kj-record-title { font-weight: 500; margin: 0; }
+  #knowledge-first-visit .kj-record-meta { display: block; font-size: 11px; color: var(--kj-muted); }
+  #knowledge-first-visit .kj-record-state { color: var(--kj-accent); font-size: 11px; white-space: nowrap; }
+  #knowledge-first-visit .magazine .kj-mini-art { border: 0; width: 30px; flex-basis: 30px; height: 50px; align-items: flex-start; font-size: 28px; }
+  #knowledge-first-visit .playful .kj-mini-art { border: 0; border-radius: 50%; width: 52px; height: 52px; background: var(--kj-soft); font-size: 24px; }
+  #knowledge-first-visit .kj-stage-label { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; margin: 18px 0 8px; }
+  #knowledge-first-visit .kj-meter { height: 5px; border-radius: 4px; background: var(--kj-soft); overflow: hidden; }
+  #knowledge-first-visit .kj-meter span { display: block; height: 100%; width: 0; background: var(--kj-accent); transition: width 220ms ease-out; }
+  #knowledge-first-visit .kj-footer { display: flex; gap: 0; border-top: 1px solid var(--kj-line); padding: 6px 15px; margin-top: 12px; }
+  #knowledge-first-visit .kj-footer[hidden] { display: none; }
+  #knowledge-first-visit .kj-footer button { flex: 1; min-height: 47px; background: var(--kj-paper); border: 0; font-size: 12px; color: var(--kj-muted); }
+  #knowledge-first-visit .kj-footer button[aria-current="page"] { color: var(--kj-accent); text-decoration: underline; text-underline-offset: 7px; }
+  #knowledge-first-visit .kj-main { animation: kj-enter 180ms ease-out; }
+  @keyframes kj-enter { from { opacity: .75; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 380px) { #knowledge-first-visit .kj-stage { padding: 20px 0 35px; min-height: 1060px; } #knowledge-first-visit .kj-main { padding: 21px; } #knowledge-first-visit .kj-top { padding: 18px 21px 13px; } #knowledge-first-visit h2 { font-size: 28px; } #knowledge-first-visit .kj-cover h2 { font-size: 34px; } #knowledge-first-visit .kj-record { gap: 10px; } }
+  @media (prefers-reduced-motion: reduce) { #knowledge-first-visit .kj-main { animation: none; } #knowledge-first-visit .kj-meter span { transition: none; } }
+</style>
+<div id="knowledge-first-visit" class="viz-carousel viz-dotted-background" aria-label="첫 경험의 세 가지 디자인 방향" data-previous-label="이전 디자인" data-next-label="다음 디자인">
+  <section data-variant="상징 도감" aria-label="상징 도감 디자인">
+    <div class="kj-stage"><div class="kj-shell"><p class="kj-caption">상징 도감 · 첫 방문 체험 시안</p><div class="kj-app symbolic" data-design="symbolic" aria-label="상징 도감 화면"><header class="kj-top"><span class="kj-wordmark">아는 즐거움</span><span class="kj-edition">THE DAILY NOTE</span></header><main class="kj-main" aria-label="오늘의 교양"></main><nav class="kj-footer" aria-label="주 메뉴"></nav></div></div></div>
+  </section>
+  <section data-variant="지식 매거진" aria-label="지식 매거진 디자인" hidden>
+    <div class="kj-stage"><div class="kj-shell"><p class="kj-caption">지식 매거진 · 첫 방문 체험 시안</p><div class="kj-app magazine" data-design="magazine" aria-label="지식 매거진 화면"><header class="kj-top"><span class="kj-wordmark">아는 즐거움</span><span class="kj-edition">THE DAILY NOTE</span></header><main class="kj-main" aria-label="오늘의 교양"></main><nav class="kj-footer" aria-label="주 메뉴"></nav></div></div></div>
+  </section>
+  <section data-variant="작은 탐험실" aria-label="작은 탐험실 디자인" hidden>
+    <div class="kj-stage"><div class="kj-shell"><p class="kj-caption">작은 탐험실 · 첫 방문 체험 시안</p><div class="kj-app playful" data-design="playful" aria-label="작은 탐험실 화면"><header class="kj-top"><span class="kj-wordmark">아는 즐거움</span><span class="kj-edition">작은 발견, 매일</span></header><main class="kj-main" aria-label="오늘의 교양"></main><nav class="kj-footer" aria-label="주 메뉴"></nav></div></div></div>
+  </section>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('knowledge-first-visit');
+  const items = [
+    { id: 'exchange', domain: '생활경제', title: '환율의 방향', glyph: '↔', serial: 'I', question: '1달러가 1,300원에서 1,400원이 됐어요. 원화의 가치는?', options: ['달러에 비해 낮아졌다', '달러에 비해 높아졌다'], correct: 0, headline: '같은 1달러에, 더 많은 원화.', why: '1달러를 사는 데 원화가 더 많이 필요해졌어요. 이 경우 달러에 비해 원화의 가치가 낮아졌다고 해요. 숫자는 설명을 위한 예시예요.', sentence: '원·달러 환율이 오르면 달러에 비해 원화 가치는 내려가요.', source: '한국은행 · 환율이란 무엇인가요?', url: 'https://www.bok.or.kr/portal/bbs/B0000273/view.do?menuNo=700805&nttId=10056517' },
+    { id: 'rates', domain: '생활경제', title: '금리의 연결', glyph: '∿', serial: 'II', question: '한국은행 기준금리가 내려가면 내 대출금리도 그날 같은 폭으로 내려갈까요?', options: ['모든 대출금리가 그렇게 움직여요', '상품과 반영 시점에 따라 달라요'], correct: 1, headline: '연결되어도, 같은 속도는 아니에요.', why: '대출상품이 참고하는 금리와 갱신 시점은 서로 다를 수 있어요. 한국은행 기준금리 변화가 내 대출금리에 즉시 같은 폭으로 적용되는 것은 아니에요.', sentence: '기준금리와 내 대출금리는 반영되는 시점과 폭이 다를 수 있어요.', source: '한국은행 · 기준금리는 어떻게 결정될까?', url: 'https://www.bok.or.kr/portal/bbs/B0000521/view.do?depth=201691&menuNo=201691&nttId=10065996' },
+    { id: 'climate', domain: '과학·생활', title: '날씨와 기후', glyph: '◷', serial: 'III', question: '오늘 날씨와 기후를 가르는 가장 중요한 차이는 무엇일까요?', options: ['관찰하는 시간의 길이', '관찰하는 나라의 크기'], correct: 0, headline: '오늘의 하늘, 오랜 시간의 패턴.', why: '날씨는 비·바람·기온처럼 짧은 시간의 상태예요. 기후는 여러 해에 걸쳐 나타나는 날씨의 평균적인 모습과 경향을 말해요.', sentence: '날씨는 짧은 시간의 상태, 기후는 오랜 시간의 경향이에요.', source: 'NASA · Weather and climate', url: 'https://science.nasa.gov/climate-change/faq/whats-the-difference-between-weather-and-climate/' }
+  ];
+  const designNames = { symbolic: '상징 도감', magazine: '지식 매거진', playful: '작은 탐험실' };
+  const defaults = () => ({ view: 'home', index: 0, choices: [], showAnswer: false });
+  let appStates = {};
+  const styleStates = {};
+  function restore(snapshot) {
+    const saved = snapshot && snapshot.privateContent && snapshot.privateContent.firstVisit;
+    if (!saved || saved.version !== 1 || !saved.apps) return;
+    for (const key of Object.keys(designNames)) {
+      const s = saved.apps[key];
+      if (s && ['home','quiz','result','library'].includes(s.view) && Number.isInteger(s.index) && s.index >= 0 && s.index < 3 && Array.isArray(s.choices) && s.choices.length <= 3 && s.choices.every(x => x === 0 || x === 1)) {
+        appStates[key] = { view: s.view, index: s.index, choices: s.choices.slice(), showAnswer: s.view === 'quiz' && s.showAnswer === true && typeof s.choices[s.index] === 'number' };
+      }
+    }
+  }
+  restore(window.openai && window.openai.widgetState);
+  function persist(key) {
+    if (!window.openai || !window.openai.setWidgetState) return;
+    window.openai.setWidgetState({ modelContent: { preview: '첫 3분 경험', exploredDesign: designNames[key], completedQuestions: appStates[key].choices.length }, privateContent: { firstVisit: { version: 1, apps: appStates } } }).catch(() => {});
+  }
+  function emblem(item) { return `<div class="kj-emblem" aria-hidden="true"><span class="kj-orbit"></span><span class="kj-star">✦</span><span class="kj-star small">✧</span></div>`; }
+  function home(key) {
+    const existing=appStates[key];
+    const startLabel=existing.choices.length===3?'오늘의 발견 다시 보기':existing.choices.length?'발견 이어가기':'3분 발견 시작하기';
+    let hero;
+    if (key === 'symbolic') hero = `<p class="kj-eyebrow">오늘, 세 가지 발견</p><h2>세상을 읽는<br>작은 단서를 모아요.</h2><div class="kj-hero kj-symbol-card" aria-label="개념을 상징하는 표지"><span class="kj-card-no">THE FIRST PAGE</span>${emblem(items[0])}<span class="kj-card-title">세상을 읽는 눈</span><span class="kj-card-sub">경제 · 과학 · 일상</span></div><p class="kj-muted kj-center">익숙한 말 속에 숨어 있던 뜻.<br>짧은 질문으로 하나씩 발견해요.</p>`;
+    else if (key === 'magazine') hero = `<p class="kj-eyebrow">DAILY EDITION · 오늘의 교양</p><div class="kj-cover"><div class="kj-cover-index"><span>03</span><span>오늘을 이해하는 세 가지 질문</span></div><h2>뉴스 한 줄,<br>아는 만큼<br>보입니다.</h2><p class="kj-muted">읽기 전에 먼저 생각해보세요.<br>짧은 질문이 이해의 문을 엽니다.</p></div><div class="kj-issue-topics"><span>환율의 방향</span><span>금리의 연결</span><span>날씨와 기후</span></div><p class="kj-muted">세 문제를 풀고 오늘의 발견을<br>나만의 교양 기록에 남겨보세요.</p>`;
+    else hero = `<p class="kj-eyebrow">오늘의 작은 탐험</p><h2>어제보다 조금 더<br>아는 나를 만나요.</h2><div class="kj-seed-scene" aria-hidden="true"><span class="kj-floating a">이런 뜻이었구나!</span><div class="kj-seed"><div class="kj-face"><span></span><span></span></div><span class="kj-smile"></span></div><span class="kj-floating b">발견 하나 추가</span></div><p class="kj-muted kj-center">알쏭달쏭한 말도 괜찮아요.<br>질문 세 개로 지식의 씨앗을 심어요.</p>`;
+    return `${hero}<button type="button" class="kj-cta cursor-interaction" data-action="start">${startLabel} →</button><p class="kj-note kj-center">가입 없이 · 세 문제 · 틀려도 계속</p>`;
+  }
+  function quiz(s, key) {
+    const q = items[s.index];
+    const progress = `<div class="kj-progress" aria-label="세 문제 중 ${s.index+1}번째">${items.map((_,i)=>`<span class="${i<=s.index?'done':''}"></span>`).join('')}<small>${s.index+1} / 3</small></div>`;
+    if (s.showAnswer) {
+      const right = s.choices[s.index] === q.correct;
+      return `${progress}<p class="kj-eyebrow">${q.domain} · ${q.title}</p><div class="kj-answer" aria-live="polite"><span class="kj-status">${right?'맞혔어요 · 이유까지 알아볼까요?':'괜찮아요 · 여기서 새로 알게 돼요'}</span><h2>${q.headline}</h2><p>${q.why}</p><div class="kj-quote">${q.sentence}</div><a class="kj-source" href="${q.url}" target="_blank" rel="noopener noreferrer">${q.source} ↗</a><p class="kj-note">${key==='magazine'?'오늘의 기록에 이 개념이 남아요.':key==='playful'?'새로운 지식의 씨앗을 발견했어요.':'이 개념을 서재에서 다시 볼 수 있어요.'}</p></div><button type="button" class="kj-cta kj-next cursor-interaction" data-action="next">${s.index===2?'오늘의 발견 보기':'다음 질문으로'} →</button>`;
+    }
+    return `${progress}<p class="kj-eyebrow">${q.domain} · ${q.title}</p><div class="kj-question-art" aria-hidden="true"><span class="kj-glyph">${q.glyph}</span></div><h2>${q.question}</h2><div class="kj-options">${q.options.map((option,i)=>`<button type="button" class="kj-option cursor-interaction" data-action="answer" data-choice="${i}"><span>${i===0?'A':'B'}</span><span>${option}</span></button>`).join('')}</div><p class="kj-note">빠르게 맞히기보다, 한 번 생각해보세요.</p>`;
+  }
+  function records(s,key) {
+    const reviewed = styleStates[key].reviewed;
+    return items.slice(0,s.choices.length).map((q,i)=>`<div class="kj-record"><span class="kj-mini-art" aria-hidden="true">${key==='magazine'?q.serial:q.glyph}</span><div class="kj-record-text"><p class="kj-record-title">${q.title}</p><span class="kj-record-meta">${q.domain}</span></div><span class="kj-record-state">${reviewed && i<2?'기억 확인':'발견'}</span></div>`).join('');
+  }
+  function result(s,key) {
+    const correct = s.choices.reduce((count,v,i)=>count+(v===items[i].correct?1:0),0);
+    const reviewed = styleStates[key].reviewed ? Math.min(2,s.choices.length) : 0;
+    return `<p class="kj-eyebrow">${key==='magazine'?'오늘의 한 페이지':key==='playful'?'첫 탐험 완료':'첫 발견을 기록했어요'}</p><h2>${correct===0?'새로운 개념 세 개를<br>만났어요.':'세상을 보는 시선이<br>조금 더 넓어졌어요.'}</h2><div class="kj-result-number">${correct}<small> / 3 · 처음 맞힌 문제</small></div><p class="kj-note">오늘의 세 문항 결과예요.</p><div class="kj-discovery"><p>발견한 개념 <strong>${s.choices.length}개</strong> · 기억 확인 <strong>${reviewed}개</strong></p><p class="kj-muted">${reviewed?'시간이 지난 뒤 다른 문제로 다시 확인한 기록이에요.':'며칠 뒤 다시 떠올려보면 기억에 남은 것을 알 수 있어요.'}</p></div><div class="kj-archive">${records(s,key)}</div><button type="button" class="kj-cta cursor-interaction" data-action="library">${key==='magazine'?'나의 기록 펼치기':key==='playful'?'나의 정원 둘러보기':'내 서재 둘러보기'} →</button><p class="kj-note kj-center">다음에는 이 개념들을 다른 상황에서 만나요.</p>`;
+  }
+  function library(s,key) {
+    const reviewed = styleStates[key].reviewed ? Math.min(2,s.choices.length) : 0;
+    if (!s.choices.length) return `<p class="kj-eyebrow">나의 발견</p><h2>첫 페이지가<br>기다리고 있어요.</h2><p class="kj-muted">질문을 풀고 해설을 읽으면<br>새롭게 접한 개념이 여기에 남아요.</p><button type="button" class="kj-cta kj-next cursor-interaction" data-action="start">첫 발견 시작하기 →</button>`;
+    return `<p class="kj-eyebrow">${key==='magazine'?'PERSONAL INDEX':key==='playful'?'나의 작은 정원':'THE PERSONAL ARCHIVE'}</p><h2>${key==='magazine'?'내가 읽어낸 세계.':key==='playful'?'아는 만큼, 자라나요.':'아는 것이 쌓이는 곳.'}</h2><p class="kj-muted">발견은 배움의 시작.<br>복습은 기억을 확인하는 다음 걸음이에요.</p><div class="kj-stage-label"><span>첫 기록 · 발견</span><span>${s.choices.length}개</span></div><div class="kj-meter" role="progressbar" aria-label="첫 세 개념 발견" aria-valuemin="0" aria-valuemax="3" aria-valuenow="${s.choices.length}"><span style="width:${s.choices.length/3*100}%"></span></div><div class="kj-archive">${records(s,key)}</div><div class="kj-discovery"><p>${reviewed?'다른 문제로 다시 확인한 개념':'다음 걸음 · 기억 확인'} ${reviewed?reviewed+'개':''}</p><p class="kj-muted">${reviewed?'틀렸던 개념도 다시 배우며 기록을 이어가요.':'시간을 두고, 답을 보기 전에 다시 떠올려봐요.'}</p></div><p class="kj-note">${key==='magazine'?'읽은 양과 기억이 확인된 내용을 따로 기록해요.':key==='playful'?'쉬는 날이 있어도 발견한 기록은 사라지지 않아요.':'분야별 기록은 차곡차곡. 첫날에는 급수를 매기지 않아요.'}</p>`;
+  }
+  function render(app) {
+    const key=app.dataset.design;
+    const s=appStates[key];
+    const main=app.querySelector('.kj-main');
+    app.classList.toggle('kj-no-decor',!styleStates[key].ornaments);
+    app.style.setProperty('--kj-art-scale',String(styleStates[key].artScale));
+    main.innerHTML=s.view==='home'?home(key):s.view==='quiz'?quiz(s,key):s.view==='result'?result(s,key):library(s,key);
+    const nav=app.querySelector('.kj-footer');
+    nav.hidden=s.view==='quiz';
+    nav.innerHTML=`<button type="button" class="cursor-interaction" data-action="home"${s.view==='home'?' aria-current="page"':''}>오늘</button><button type="button" class="cursor-interaction" data-action="library"${s.view==='library'?' aria-current="page"':''}>${key==='magazine'?'나의 기록':key==='playful'?'나의 정원':'내 서재'}</button>`;
+    app.closest('.kj-shell').querySelector('.kj-caption').textContent=designNames[key]+' · '+(styleStates[key].reviewed?'복습 이후 모습 예시':'첫 방문 체험 시안');
+  }
+  for (const app of root.querySelectorAll('.kj-app')) {
+    const key=app.dataset.design;
+    appStates[key]=appStates[key]||defaults();
+    styleStates[key]={ornaments:true,artScale:1,reviewed:false};
+    render(app);
+    app.addEventListener('click',e=>{
+      const button=e.target.closest('button[data-action]');
+      if (!button || !app.contains(button)) return;
+      const s=appStates[key];
+      const action=button.dataset.action;
+      if (action==='start') { s.view=s.choices.length===3?'result':'quiz'; }
+      else if (action==='answer' && s.view==='quiz' && !s.showAnswer) { s.choices[s.index]=Number(button.dataset.choice); s.showAnswer=true; }
+      else if (action==='next' && s.view==='quiz' && s.showAnswer) { if(s.index===2) s.view='result'; else {s.index++;s.showAnswer=false;} }
+      else if (action==='library') s.view='library';
+      else if (action==='home') s.view='home';
+      render(app);
+      persist(key);
+      const target=app.querySelector('.kj-main button');
+      if(target) target.focus({preventScroll:true});
+    });
+    if(globalThis.Tweak){
+      const tweak=new Tweak({container:app,onChange:()=>render(app)});
+      if(key==='symbolic'){
+        tweak.addSlider(styleStates[key],'artScale',{label:'상징 그림 크기',min:.8,max:1.15,step:.05,reference:'--kj-art-scale'});
+        tweak.addToggle(styleStates[key],'ornaments',{label:'장식 표시'});
+      }
+      tweak.addToggle(styleStates[key],'reviewed',{label:'복습 이후 기록 예시'});
+    }
+  }
+  window.addEventListener('openai:set_globals',event=>{
+    const snapshot=event.detail&&event.detail.globals&&event.detail.globals.widgetState;
+    if(!snapshot)return;
+    restore(snapshot);
+    for(const app of root.querySelectorAll('.kj-app')) render(app);
+  });
+})();
+</script>

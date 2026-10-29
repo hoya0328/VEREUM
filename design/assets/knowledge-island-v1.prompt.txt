@@ -1,0 +1,11 @@
+Tool: built-in image_gen.imagegen
+Date: 2026-10-29 Asia/Seoul
+Output purpose: original background for an interactive pixel-game design preview; production adoption undecided.
+Transparent background: false
+
+Prompt:
+Use case: stylized-concept. Asset type: original pixel-art background for a cozy knowledge-adventure mobile game UI. Create a single square 1024x1024 raster illustration, with crisp, deliberately visible pixel clusters, no anti-aliased vector look, no blur. Scene: a small charming coastal island village seen from a three-quarter top-down 16-bit game view. There is a warm ochre winding footpath connecting three small distinct destinations: a little bookshop with an unlettered wooden sign at the lower left, a short stone lighthouse near the upper center, and a small observatory with a teal dome on the upper right. Mossy grassy cliffs, tiny cream flowers, a wooden pier at the lower right edge, bright calm turquoise sea around the island, a few warm terracotta roofs, soft sunny atmosphere. Keep the path very clear for a separately rendered player character and route markers. No people, no readable text, no letters, no numbers, no UI or interface panels. Palette: warm green grass, deep teal sea, warm cream and peach, muted amber highlights; polished cozy indie-game aesthetics suitable for adult learners. Composition: the island occupies the central 80 percent, sea frames it, all three landmarks visibly separated. It must be a newly invented original location, not a replica of any existing game's map, character, or asset. Make it feel like a real playable low-resolution pixel game environment rather than a flat icon or a painted poster.
+
+Files:
+knowledge-island-v1.png: selected original, unchanged.
+knowledge-island-v1.webp: technical web derivative, 640px wide, nearest-neighbor resize, WebP quality 88; original retained.

@@ -1,0 +1,11 @@
+{
+  "folders": [
+    {
+      "name": "VEREUM",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "window.title": "VEREUM · ${activeEditorShort}"
+  }
+}
