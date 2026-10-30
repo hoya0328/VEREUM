@@ -68,7 +68,7 @@ test('오답은 노트·기본 성장만, 최초 답/해설/중복 보상 유지
   assert.equal(state.pending.length,3);
   assert.throws(()=>game.start(id,'civic'),{code:'DAILY_LIMIT'});
 });
-test('정답 카드·기본 꾸미기 유지·구입/착용/무료 외형 변경·연습0', t => {
+test('정답 카드·기본 꾸미기 유지·구입/착용/확정 외형 유지·연습0', t => {
   const {game,id}=setup(t);
   assert.throws(()=>game.purchase(id,'ocean-cape'),{code:'INSUFFICIENT_POINTS'});
   assert.throws(()=>game.equip(id,'outfit','ocean-cape'),{code:'NOT_OWNED'});
@@ -76,7 +76,8 @@ test('정답 카드·기본 꾸미기 유지·구입/착용/무료 외형 변경
   assert.equal(game.state(id).cards.length,3); assert.equal(game.state(id).player.points,75);
   game.purchase(id,'ocean-cape'); game.purchase(id,'ocean-cape'); game.equip(id,'outfit','ocean-cape');
   game.purchase(id,'star-badge'); game.equip(id,'accessory','star-badge');
-  game.setAvatar(id,'male');
+  assert.throws(()=>game.setAvatar(id,'male'),{code:'AVATAR_LOCKED'});
+  game.setAvatar(id,'female');
   assert.equal(game.state(id).player.points,5); assert.equal(game.state(id).player.outfit,'ocean-cape');
   assert.equal(game.state(id).player.accessory,'star-badge');
   finish(game,id,game.start(id,'harbor',true));

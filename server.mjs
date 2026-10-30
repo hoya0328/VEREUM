@@ -3,7 +3,8 @@ import { readFile, mkdir } from 'node:fs/promises';
 import { dirname, extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomBytes } from 'node:crypto';
-import { Game, GameError } from './server/game.mjs';
+import { GameError } from './server/game.mjs';
+import { ExplorationGame } from './server/exploration.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const PUBLIC = resolve(ROOT, 'public');
@@ -11,7 +12,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
 
 export async function createApp({ database = resolve(ROOT, '.data/aneun-island.sqlite'), now, logger = console } = {}) {
   if (database !== ':memory:') await mkdir(dirname(database), { recursive: true });
-  const game = new Game(database, now);
+  const game = new ExplorationGame(database, now);
   const server = http.createServer(async (req, res) => {
     const send = (status, value) => { res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(value)); };
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -39,7 +40,22 @@ export async function createApp({ database = resolve(ROOT, '.data/aneun-island.s
         const id = game.identify(token);
         const path = url.pathname;
         let value;
-        if (req.method === 'GET' && path === '/api/state') value = game.state(id);
+        if (req.method === 'GET' && path === '/api/explore/state') value = game.explorationState(id);
+        else if (req.method === 'POST' && path === '/api/explore/settings') value = game.configure(id, body.difficulty);
+        else if (req.method === 'POST' && path === '/api/explore/daily') value = game.openDaily(id);
+        else if (req.method === 'POST' && path === '/api/explore/nodes') value = game.openNode(id, body.regionId, body.difficulty, body.nodeId);
+        else if (req.method === 'POST' && path === '/api/explore/recovery') value = game.reopen(id, body.cardId);
+        else if (req.method === 'GET' && /^\/api\/explore\/cards\/[a-z-]+$/.test(path)) value = game.collectedDetail(id, path.split('/').at(-1));
+        else if (/^\/api\/explore\/encounters\/[a-f0-9-]+(?:\/(?:answer|reveal|finish|leave))?$/.test(path)) {
+          const parts = path.split('/'), eid = parts[4];
+          if (req.method === 'GET' && !parts[5]) value = game.presentEncounter(game.encounter(id,eid));
+          else if (req.method === 'POST' && parts[5] === 'answer') value = game.answerEncounter(id,eid,body.sequence,body.choice);
+          else if (req.method === 'POST' && parts[5] === 'reveal') value = game.revealEncounter(id,eid);
+          else if (req.method === 'POST' && parts[5] === 'finish') value = game.acknowledgeEncounter(id,eid);
+          else if (req.method === 'POST' && parts[5] === 'leave') value = game.abandonEncounter(id,eid);
+          else throw new GameError('NOT_FOUND','주소를 찾을 수 없어요.',404);
+        }
+        else if (req.method === 'GET' && path === '/api/state') value = game.state(id);
         else if (req.method === 'GET' && path === '/api/export') { res.setHeader('Content-Disposition', 'attachment; filename="aneun-island-records.json"'); value = game.export(id); }
         else if (req.method === 'POST' && path === '/api/avatar') value = game.setAvatar(id, body.variant, body.regionId);
         else if (req.method === 'POST' && path === '/api/preference') value = game.setPreference(id, body.regionId);

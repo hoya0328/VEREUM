@@ -12,7 +12,10 @@ Read PROJECT_STATE.md and docs/HANDOFF.md first. Existing planning and generated
 - Do not deploy, create paid resources, send external messages, delete user data, commit or push without user authorization.
 - Keep durable decisions and handoff in repository docs. Never claim a browser mockup or local-only prototype is a production launch.
 
-- Current app contract: docs/PROTOTYPE_PLAN.md v0.2. Grades reflect question difficulty independently of format; correct answers earn/upgrade cards. Preserve legacy cards and schema2 migrations. Runtime questions are server/question-bank.mjs, not the draft JSON.
-- Daily discovery is stable per player/Korea day. Personal quotas, retry reservations/spending/cancellation, and exposure-aware recall are server-owned invariants. Never reset the user database for QA; use an explicit temporary ANEUN_DB.
+- Current app contract: docs/PROTOTYPE_V03.md v0.3.1 / schema3. New collectible questions are server/exploration-bank.mjs; each question is one distinct Bronze/Silver/Gold card with four choices and a hint. Preserve legacy cards, v2 questions, migrations and in-flight sessions.
+- Daily discovery is stable per player/Korea day. Three daily lives; at most one loss per card/Korea day, one immediate protected hint retry, then free reveal and a server-enforced 10-minute recovery cooldown. Zero lives blocks new encounters but not an open hint/reveal. Preserve old quota/token/recall invariants for legacy records. Never reset the user database for QA; use an explicit temporary ANEUN_DB.
 
 - The founder has finalized the permanent service and repository name as VEREUM. Older 아는섬 labels are design history only. Keep the existing internal database/cookie identifiers to preserve user records.
+
+- Explorer appearance is chosen once and confirmed before starting; the server rejects later avatar changes, including direct API requests. Preserve existing players’ current appearance. Clothes/accessories remain changeable. Daily completed (terminal question) and acknowledged (result confirmation) are separate; neither navigation nor replay grants extra rewards.
+- Security findings and the intentionally failing legacy-boundary probe are documented in docs/SECURITY_REVIEW_20261030.md. Do not claim full security clearance from passing regression tests.

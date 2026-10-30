@@ -1,3 +1,14 @@
+# 최신 구현 — v0.3 / schema3
+
+> **현재 v0.3.1:** 완료/해설확인 분리, History 복원, 보기 위 힌트·의상 미리보기 대화상자, 일관된 라이프 안내와 첫 캐릭터 고정을 실제 구현했다. 기존 학습/보상 수치·schema3·기록은 유지한다. 회원가입은 없다. [현재 계약](PROTOTYPE_V03.md)·[보안 미해결2건](SECURITY_REVIEW_20261030.md)이 아래 과거 설명보다 우선한다.
+
+
+브라우저 app.js → /api/explore/* → ExplorationGame(Game 확장) → SQLite. 신규 문항은 exploration-bank.mjs, 렌더/스타일/카드아트는 exploration-ui.js/exploration.css/card-art.js다. explore_settings/lives/losses/cards/encounters/daily를 추가하고 기존 v1/v2 테이블/API와 기록을 유지한다. 고정 문항 스냅샷·1개 활성 문제·정답 비공개·트랜잭션/고유키로 답/라이프/보상을 결정한다. [현재 계약](PROTOTYPE_V03.md)이 아래 이력보다 우선한다.
+
+---
+
+## 이전 문서 이력 — 상충하는 규칙은 위 최신 계약 우선
+
 # 최신 구현 v0.2 / schema2 (2026-10-30)
 
 기존 Node/SQLite 구조 유지. question-bank.mjs 54문항, adventure-ui.js/adventure.css 추가. cards/exposures/daily_discoveries/personal_usage/retry_wallet/question_attempts/activity, 선호분야/콘텐츠버전·세션스냅샷 추가. GET카드상세는메타정보, POST읽기는해설+노출추적. discovery/retries/reviews/preference API를 추가하고 소유권/정답비공개/트랜잭션을 유지한다. [TECH_STACK](TECH_STACK.md)·[PROTOTYPE_PLAN](PROTOTYPE_PLAN.md)이 아래 이력보다 우선한다.

@@ -1,3 +1,16 @@
+# 현재 기술 구성 — v0.3 / schema3
+
+> **현재 v0.3.1:** 완료/해설확인 분리, History 복원, 보기 위 힌트·의상 미리보기 대화상자, 일관된 라이프 안내와 첫 캐릭터 고정을 실제 구현했다. 기존 학습/보상 수치·schema3·기록은 유지한다. 회원가입은 없다. [현재 계약](PROTOTYPE_V03.md)·[보안 미해결2건](SECURITY_REVIEW_20261030.md)이 아래 과거 설명보다 우선한다.
+
+
+기존 Node24/HTTP/SQLite/ES 모듈 구조와 public/ 정적 경계를 유지한다. server/exploration.mjs가 Game을 확장하고 기존 v1/v2 기록을 삭제하지 않은 채 explore_* 테이블을 추가한다. 새 27문항은 server/exploration-bank.mjs, 새 UI는 public/exploration-ui.js·exploration.css·card-art.js, 제어기는 app.js다. 기존 question-bank.mjs는 이전 기록 호환용이다.
+
+날짜·대기 시각·라이프·답·고유 카드/포인트는 서버 소유. 테스트 시계/추첨기 주입, HTTP/이행 검사 포함. 기존 패키지/자산을 유지하고 의존성·키·외부 서비스 추가 없음. [현재 계약](PROTOTYPE_V03.md) 우선.
+
+---
+
+## 이전 문서 이력 — 상충하는 규칙은 위 최신 계약 우선
+
 # 기술 구성 — 앱 v0.2
 
 **확정 서비스명: VEREUM.** 2026-10-30 창업자가 이름을 확정했다. 이전 문서·시안의 ‘아는섬’은 이력이며 현재 표시명과 저장소는 VEREUM을 사용한다. 기존 DB 파일명·쿠키는 기록 보존을 위해 유지한다. GitHub 1차 정리: [GITHUB_CHECKPOINT](GITHUB_CHECKPOINT.md).

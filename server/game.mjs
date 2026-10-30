@@ -11,12 +11,12 @@ const levelFor = xp => xp < 30 ? 1 : xp < 90 ? 2 : xp < 180 ? 3 : 4 + Math.floor
 const targetKey = (concept, grade) => concept + ':' + grade;
 
 export class Game {
-  constructor(path = ':memory:', now = Date.now, draw = randomInt) {
+  constructor(path = ':memory:', now = Date.now, draw = randomInt, { maxVersion = 2 } = {}) {
     this.now = now;
     this.draw = draw;
     this.db = new DatabaseSync(path);
     const version = this.one('PRAGMA user_version').user_version;
-    if (version > 2) { this.db.close(); fail('NEWER_DATABASE', '더 최신 버전의 기록이에요. 이전 앱으로 열 수 없어요.', 409); }
+    if (version > maxVersion) { this.db.close(); fail('NEWER_DATABASE', '더 최신 버전의 기록이에요. 이전 앱으로 열 수 없어요.', 409); }
     this.db.exec('PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;');
     try {
       this.transaction(() => {
@@ -57,7 +57,7 @@ export class Game {
             this.run("UPDATE sessions SET items_json=?,mode=CASE WHEN mode='daily' THEN 'personal' ELSE mode END WHERE id=?", JSON.stringify(items), s.id);
           }
         }
-        this.db.exec('PRAGMA user_version=2');
+        this.db.exec(`PRAGMA user_version=${Math.max(2, version)}`);
       });
     } catch (error) { this.db.close(); throw error; }
   }
@@ -85,8 +85,13 @@ export class Game {
   setAvatar(id, avatar, preferred) {
     if (!['male', 'female'].includes(avatar)) fail('INVALID_AVATAR', '탐험가를 골라주세요.');
     if (preferred !== undefined && !regionById.has(preferred)) fail('INVALID_REGION', '관심 분야를 골라주세요.');
-    this.run('UPDATE players SET avatar=?,preferred_region=COALESCE(?,preferred_region) WHERE id=?', avatar, preferred ?? null, id);
-    return this.state(id);
+    return this.transaction(() => {
+      const player = this.player(id);
+      if (player.avatar && player.avatar !== avatar) fail('AVATAR_LOCKED', '처음 확정한 탐험가는 바꿀 수 없어요. 옷과 소품은 꾸미기에서 바꿀 수 있어요.', 409);
+      // Repeating the initial confirmation is safe; it never changes an existing profile.
+      if (!player.avatar) this.run('UPDATE players SET avatar=?,preferred_region=COALESCE(?,preferred_region) WHERE id=? AND avatar IS NULL', avatar, preferred ?? null, id);
+      return this.state(id);
+    });
   }
   setPreference(id, regionId) {
     if (!regionById.has(regionId)) fail('INVALID_REGION', '관심 분야를 골라주세요.');

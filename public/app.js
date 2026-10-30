@@ -1,11 +1,9 @@
 import * as adventure from './adventure-ui.js';
-
-const app = document.querySelector('#app');
-const dialog = document.querySelector('#detail');
-const detail = document.querySelector('#detail-content');
-const notice = document.querySelector('#notice');
-let state, session, view = 'home', selectedAvatar = 'male', selectedInterest = 'harbor', selectedDifficulty = 'recommended', gradeFilter = 'all', preview = null, filter = 'all', busy = false, noticeTimer;
-const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+import * as explorer from './exploration-ui.js';
+import { retryStatus, parseRoute, koreaDay } from './experience-state.js';
+const app=document.querySelector('#app'),dialog=document.querySelector('#detail'),detail=document.querySelector('#detail-content'),notice=document.querySelector('#notice');
+let state,encounter,session,view='home',selectedAvatar='male',selectedInterest='harbor',selectedDifficulty='bronze',selectedIsland='harbor',gradeFilter='all',filter='all',preview=null,busy=false,noticeTimer,serverOffset=0,restorePending=false,programmaticCloses=0,nextDayCheckAt=0;
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const paths = {
   home: '<path d="m3 11 9-8 9 8M5 10v10h14V10M9 20v-7h6v7"/>',
   islands: '<circle cx="12" cy="12" r="9"/><path d="m16 8-3 5-5 3 3-5z"/>',
@@ -16,168 +14,192 @@ const paths = {
   star: '<path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>',
   check: '<path d="m5 12 4 4L19 6"/>'
 };
-const icon = name => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] ?? paths.star}</svg>`;
-const date = ms => new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(ms);
-const region = id => state.regions.find(r => r.id === id);
-const context = () => ({ state, session, esc, icon, character, date, heading, filter, gradeFilter, selectedDifficulty, selectedAvatar, selectedInterest });
+
+const icon=name=>`<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]??paths.star}</svg>`;
+const date=ms=>new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(ms);
+const context=()=>({state,encounter,session,esc,icon,character,date,heading,filter,gradeFilter,selectedAvatar,selectedInterest,selectedDifficulty,selectedIsland});
+const legacyContext=()=>({...context(),state:state.legacyState});
 function character({ avatar = state?.player.avatar ?? selectedAvatar, outfit = state?.player.outfit ?? 'base', accessory = state?.player.accessory, size = '', decorative = true } = {}) {
   return `<span class="character ${size}"><img src="/assets/${avatar}-${outfit === 'ocean-cape' ? 'ocean' : 'base'}.webp" alt="${decorative ? '' : `${avatar === 'male' ? '남성형' : '여성형'} 바람길 탐험가${outfit === 'ocean-cape' ? ', 바다빛 망토 착용' : ''}`}" draggable="false">${accessory === 'star-badge' ? '<img class="badge" src="/assets/star-badge.svg" alt="별빛 배지 착용">' : ''}</span>`;
 }
-function toast(message, error = false) {
-  clearTimeout(noticeTimer); notice.textContent = message; notice.classList.toggle('error', error); notice.hidden = false;
-  noticeTimer = setTimeout(() => { notice.hidden = true; }, error ? 9000 : 4000);
-}
-async function api(path, body) {
-  const response = await fetch(`/api${path}`, { method: body === undefined ? 'GET' : 'POST', headers: body === undefined ? {} : { 'Content-Type': 'application/json' }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
-  let data;
-  try { data = await response.json(); } catch { throw new Error('응답을 읽을 수 없어요. 연결을 확인하고 다시 시도해주세요.'); }
-  if (!response.ok) throw new Error(data.error?.message ?? '요청을 처리하지 못했어요.');
-  return data;
-}
-async function refresh() { state = await api('/state'); }
-function go(next, focus = true) {
-  clearTimeout(noticeTimer); notice.hidden = true;
-  view = next; preview = null;
-  history.replaceState(null, '', next === 'lesson' && session ? `#lesson/${session.id}` : `#${next}`);
-  render(focus);
-}
+
+function toast(message,error=false){clearTimeout(noticeTimer);notice.textContent=message;notice.classList.toggle('error',error);notice.hidden=false;noticeTimer=setTimeout(()=>notice.hidden=true,error?9000:4000);}
+async function api(path,body){const response=await fetch('/api'+path,{method:body===undefined?'GET':'POST',headers:body===undefined?{}:{'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)})});let data;try{data=await response.json();}catch{throw new Error('응답을 읽을 수 없어요. 서버 연결을 확인해주세요.');}if(!response.ok)throw new Error(data.error?.message??'요청을 마치지 못했어요.');return data;}
+async function refresh(){state=await api('/explore/state');serverOffset=state.serverTime-Date.now();}
 function nav() {
   return `<nav class="nav" aria-label="주 메뉴">${[['home', '내 마을'], ['islands', '항해 지도'], ['cards', '카드 도감'], ['wardrobe', '꾸미기']].map(([id, name]) => `<button data-action="nav" data-view="${id}" class="nav-item ${view === id ? 'active' : ''}" ${view === id ? 'aria-current="page"' : ''}>${icon(id)}<span>${name}</span></button>`).join('')}</nav>`;
 }
 function heading(kicker, title, subtitle = '') { return `<div class="page-heading"><p class="eyebrow">${kicker}</p><h1 tabindex="-1">${title}</h1>${subtitle ? `<p class="muted">${subtitle}</p>` : ''}</div>`; }
 function shell(content) {
-  return `<div class="shell"><aside class="sidebar"><a class="brand" href="#home" data-action="nav" data-view="home">VEREUM<span>✦</span></a><p class="brand-tag">작은 발견이 쌓이는 곳</p>${nav()}<div class="sidebar-note"><span class="prototype-pill">LOCAL PROTOTYPE</span><p>하루의 작은 배움이<br>다음 모험의 힘으로.</p><button class="text-button" data-action="about">내 기록 안내</button></div></aside><div class="workspace"><header class="topbar"><span class="mobile-brand">VEREUM<span>✦</span></span><span class="top-caption">나를 키우는 작은 모험</span><button class="token-wallet" data-action="token-info" aria-label="재도전 토큰 ${state.tokens.available}개"><span aria-hidden="true">↻</span><strong>${state.tokens.available}</strong><span class="token-caption">토큰</span></button><div class="wallet" aria-label="보유 포인트"><span class="point-icon">P</span><strong>${state.player.points.toLocaleString()}</strong><span>포인트</span></div><button class="profile" data-action="nav" data-view="wardrobe" aria-label="내 탐험가 꾸미기">${character({ size: 'tiny' })}<span>Lv.${state.player.level}</span></button></header><main id="main">${content}</main><footer class="footer">VEREUM · 내 속도로 발견하는 즐거움 <button class="text-button" data-action="about">이 기기의 게스트 기록</button></footer></div></div>`;
+  return `<div class="shell"><aside class="sidebar"><a class="brand" href="#home" data-action="nav" data-view="home">VEREUM<span>✦</span></a><p class="brand-tag">작은 발견이 쌓이는 곳</p>${nav()}<div class="sidebar-note"><span class="prototype-pill">LOCAL PROTOTYPE</span><p>하루의 작은 배움이<br>다음 모험의 힘으로.</p><button class="text-button" data-action="about">내 기록 안내</button></div></aside><div class="workspace"><header class="topbar"><span class="mobile-brand">VEREUM<span>✦</span></span><span class="top-caption">나를 키우는 작은 모험</span><button class="token-wallet" data-action="token-info" aria-label="남은 라이프 ${state.lives.available}개"><span aria-hidden="true">♡</span><strong>${state.lives.available}</strong><span class="token-caption">라이프</span></button><div class="wallet" aria-label="보유 포인트"><span class="point-icon">P</span><strong>${state.player.points.toLocaleString()}</strong><span>포인트</span></div><button class="profile" data-action="nav" data-view="wardrobe" aria-label="내 탐험가 꾸미기">${character({ size: 'tiny' })}<span>Lv.${state.player.level}</span></button></header><main id="main">${content}</main><footer class="footer">VEREUM · 내 속도로 발견하는 즐거움 <button class="text-button" data-action="about">이 기기의 게스트 기록</button></footer></div></div>`;
 }
-function onboarding() { return adventure.onboarding(context()); }
-function home() { return adventure.home(context()); }
-function islands() { return adventure.islands(context()); }
-function lesson() { return adventure.lesson(context()); }
-function result() { return adventure.result(context()); }
-function cards() { return adventure.cards(context()); }
 
 function wardrobe() {
   const p = state.player;
   const outfit = preview?.slot === 'outfit' ? preview.id : p.outfit;
   const accessory = preview?.slot === 'accessory' ? preview.id : p.accessory;
-  return `${heading('MAKE IT YOUR OWN', '배움으로, 나다운 탐험가.', '학습으로 모은 포인트를 옷과 소품으로 바꿔보세요. 능력과 학습 보상은 같아요.')}<div class="wardrobe-layout"><section class="dressing-room"><div class="section-top"><span class="label">${preview ? '미리 보는 모습' : '지금의 탐험가'}</span><span class="tag">Lv.${p.level}</span></div><div class="dressing-stage">${character({ outfit, accessory, size: 'dressed', decorative: false })}<span class="stage-shadow"></span></div><h2>바람길 탐험가</h2><p class="muted small">${outfit === 'ocean-cape' ? '바다빛 망토' : '기본 탐험복'}${accessory ? ' · 별빛 배지' : ''}</p>${preview ? '<button class="text-button" data-action="cancel-preview">미리보기 닫기</button>' : '<p class="equipped-note">착용 중인 모습은 마을에도 함께 보여요.</p>'}<div class="avatar-switch" role="group" aria-label="탐험가 외형 변경">${['male', 'female'].map(a => `<button data-action="change-avatar" data-avatar="${a}" class="${a === p.avatar ? 'selected' : ''}" aria-pressed="${a === p.avatar}">${a === 'male' ? '남성형' : '여성형'} ${a === p.avatar ? '✓' : ''}</button>`).join('')}</div><p class="small muted">외형 변경은 무료 · 카드와 소유품은 그대로</p></section><section class="shop"><div class="section-top"><h2>작은 탐험 상점</h2><span class="wallet"><span class="point-icon">P</span><strong>${p.points}</strong></span></div><p class="muted small">미리 입어보고 골라요. 가진 물건은 언제든 무료로 바꿀 수 있어요.</p>${state.catalog.map(item => `<article class="shop-item"><button class="item-preview" data-action="preview" data-item="${item.id}" aria-label="${item.name} 미리보기"><img src="${item.slot === 'outfit' ? `/assets/${p.avatar}-ocean.webp` : item.image}" alt="${item.name}"></button><div class="item-info"><span class="eyebrow">${item.slot === 'outfit' ? 'OUTFIT' : 'ACCESSORY'}</span><h3>${item.name}</h3><p>${item.description}</p><div class="item-actions"><button class="text-button" data-action="preview" data-item="${item.id}">미리보기</button>${item.equipped ? '<span class="owned-label">✓ 착용 중</span>' : item.owned ? `<button class="button secondary small-button" data-action="equip" data-item="${item.id}" data-slot="${item.slot}">착용하기</button>` : `<button class="button primary small-button" data-action="purchase" data-item="${item.id}" ${p.points < item.price ? 'disabled' : ''}>${item.price}P로 구입</button>`}</div>${!item.owned && p.points < item.price ? `<p class="shortfall">${item.price - p.points}P 더 모으면 구입할 수 있어요.</p>` : ''}</div></article>`).join('')}<div class="default-items"><h3>기본 아이템</h3><div><button class="button secondary small-button" data-action="reset-outfit" ${p.outfit === 'base' ? 'disabled' : ''}>기본 탐험복 ${p.outfit === 'base' ? '착용 중' : '입기'}</button><button class="button secondary small-button" data-action="reset-accessory" ${!p.accessory ? 'disabled' : ''}>소품 빼기</button></div><p class="small muted">아이템을 바꿔도 구입한 물건은 사라지지 않아요.</p></div><div class="points-guide"><h3>포인트는 이렇게 모아요</h3><p><span>새 개념 학습·해설 완료</span><strong>20P</strong></p><p><span>첫 난도 통과 보너스</span><strong>+5P</strong></p><p><span>예정 복습 완료</span><strong>10P</strong></p><p><span>예정 복습 성공 보너스</span><strong>+5P</strong></p><small>같은 문제 반복 연습에는 추가 보상이 없어요.</small></div></section></div>`;
-}
-function render(focus = false) {
-  app.innerHTML = state.player.avatar ? shell(({ home, islands, cards, wardrobe, lesson }[view] ?? home)()) : onboarding();
-  document.title = `VEREUM · ${!state.player.avatar ? '모험의 시작' : ({ home: '내 마을', islands: '항해 지도', cards: '카드 도감', wardrobe: '탐험가 꾸미기', lesson: '오늘의 탐험' }[view] ?? '작은 발견')}`;
-  if (focus) { window.scrollTo({ top: 0, behavior: 'instant' }); const heading = app.querySelector('h1') ?? app.querySelector('h2'); heading?.setAttribute('tabindex', '-1'); heading?.focus({ preventScroll: true }); }
-}
-async function run(fn) {
-  if (busy) return;
-  busy = true; app.setAttribute('aria-busy', 'true');
-  const buttons = [...app.querySelectorAll('button:not(:disabled)')]; buttons.forEach(b => { b.disabled = true; });
-  try { await fn(); }
-  catch (error) {
-    toast(error instanceof TypeError ? '연결이 끊겼어요. 서버가 켜져 있는지 확인한 뒤 다시 시도해주세요.' : error.message, true);
-    // A response can be lost after a successful write. Reconcile from server before retrying.
-    try { await refresh(); if (view === 'lesson' && session) session = await api(`/sessions/${session.id}`); render(); } catch { /* retain current screen and explicit error */ }
-  } finally { busy = false; app.removeAttribute('aria-busy'); buttons.forEach(b => { if (b.isConnected) b.disabled = false; }); }
-}
-async function start(regionId, practice = false, voyage = false, options = {}) {
-  const wasActive = Boolean(state.activeSession);
-  session = await api('/sessions', { regionId, practice, ...options }); await refresh();
-  if (voyage && !wasActive) await travel('새로운 발견을 향해', region(session.regionId).name);
-  go('lesson');
-}
-async function sendAnswer(answer) {
-  session = await api('/sessions/' + session.id + '/answer', { step: session.step, answer });
-  render();
-  const heading = document.querySelector('.feedback h2');
-  heading?.setAttribute('tabindex', '-1'); heading?.focus({ preventScroll: true });
+  return `${heading('MAKE IT YOUR OWN', '배움으로, 나다운 탐험가.', '학습으로 모은 포인트를 옷과 소품으로 바꿔보세요. 능력과 학습 보상은 같아요.')}<div class="wardrobe-layout"><section class="dressing-room"><div class="section-top"><span class="label">${preview ? '미리 보는 모습' : '지금의 탐험가'}</span><span class="tag">Lv.${p.level}</span></div><div class="dressing-stage">${character({ outfit, accessory, size: 'dressed', decorative: false })}<span class="stage-shadow"></span></div><h2>바람길 탐험가</h2><p class="muted small">${outfit === 'ocean-cape' ? '바다빛 망토' : '기본 탐험복'}${accessory ? ' · 별빛 배지' : ''}</p>${preview ? '<button class="text-button" data-action="cancel-preview">미리보기 닫기</button>' : '<p class="equipped-note">착용 중인 모습은 마을에도 함께 보여요.</p>'}<p class="avatar-locked-note">${p.avatar==='male'?'남성형':'여성형'} 탐험가로 확정했어요.<br>탐험가 외형은 고정이며 옷과 소품은 바꿀 수 있어요.</p></section><section class="shop"><div class="section-top"><h2>작은 탐험 상점</h2><span class="wallet"><span class="point-icon">P</span><strong>${p.points}</strong></span></div><p class="muted small">미리 입어보고 골라요. 가진 물건은 언제든 무료로 바꿀 수 있어요.</p>${state.catalog.map(item => `<article class="shop-item"><button class="item-preview" data-action="preview" data-item="${item.id}" aria-label="${item.name} 미리보기"><img src="${item.slot === 'outfit' ? `/assets/${p.avatar}-ocean.webp` : item.image}" alt="${item.name}"></button><div class="item-info"><span class="eyebrow">${item.slot === 'outfit' ? 'OUTFIT' : 'ACCESSORY'}</span><h3>${item.name}</h3><p>${item.description}</p><div class="item-actions"><button class="text-button" data-action="preview" data-item="${item.id}">미리보기</button>${item.equipped ? '<span class="owned-label">✓ 착용 중</span>' : item.owned ? `<button class="button secondary small-button" data-action="equip" data-item="${item.id}" data-slot="${item.slot}">착용하기</button>` : `<button class="button primary small-button" data-action="purchase" data-item="${item.id}" ${p.points < item.price ? 'disabled' : ''}>${item.price}P로 구입</button>`}</div>${!item.owned && p.points < item.price ? `<p class="shortfall">${item.price - p.points}P 더 모으면 구입할 수 있어요.</p>` : ''}</div></article>`).join('')}<div class="default-items"><h3>기본 아이템</h3><div><button class="button secondary small-button" data-action="reset-outfit" ${p.outfit === 'base' ? 'disabled' : ''}>기본 탐험복 ${p.outfit === 'base' ? '착용 중' : '입기'}</button><button class="button secondary small-button" data-action="reset-accessory" ${!p.accessory ? 'disabled' : ''}>소품 빼기</button></div><p class="small muted">아이템을 바꿔도 구입한 물건은 사라지지 않아요.</p></div><div class="points-guide"><h3>포인트는 이렇게 모아요</h3><p><span>문제의 배움 완료</span><strong>20P</strong></p><p><span>카드 첫 획득 보너스</span><strong>+5P</strong></p><small>같은 카드 재도전으로 기본 포인트가 중복 지급되지 않아요.</small></div></section></div>`;
 }
 
-async function travel(title, destination) {
-  const overlay = document.createElement('div'); overlay.className = 'voyage'; overlay.setAttribute('role', 'status');
-  overlay.innerHTML = `${icon('boat')}<p class="eyebrow">BON VOYAGE</p><h2>${title}</h2><p>${esc(destination)}</p>`;
-  document.body.append(overlay);
-  await new Promise(resolve => setTimeout(resolve, matchMedia('(prefers-reduced-motion: reduce)').matches ? 50 : 650)); overlay.remove();
+function legacyView(){
+  if(!session)return `${heading('PREVIOUS VOYAGE','이전 탐험을 불러오는 중이에요.')}<button class="button secondary" data-action="reload">다시 연결</button>`;
+  if(session.status!=='active')return `${heading('PREVIOUS VOYAGE','이전 탐험을 마쳤어요.','카드·포인트·소유품은 이전 기록과 함께 보관했어요.')}<button class="button primary" data-action="nav" data-view="home">새로운 발견으로 가기 →</button>`;
+  return `<p class="legacy-label">업데이트 전 문제와 답을 그대로 이어가요. 이 탐험은 이전 보상 규칙을 사용해요.</p>${adventure.lesson(legacyContext())}`;
 }
-function showDetail(html) { detail.innerHTML = html; if (!dialog.open) dialog.showModal(); detail.querySelector('h2')?.setAttribute('tabindex', '-1'); detail.querySelector('h2')?.focus(); }
-document.addEventListener('click', event => {
-  const el = event.target.closest('[data-action]'); if (!el || el.disabled || busy) return;
-  event.preventDefault();
-  const action = el.dataset.action;
-  if (action === 'nav') return go(el.dataset.view);
-  if (action === 'choose-avatar') { selectedAvatar = el.dataset.avatar; return render(); }
-  if (action === 'choose-interest') { selectedInterest = el.dataset.region; return render(); }
-  if (action === 'filter') { filter = el.dataset.filter; return render(); }
-  if (action === 'grade-filter') { gradeFilter = el.dataset.filter; return render(); }
-  if (action === 'difficulty') { selectedDifficulty = el.dataset.difficulty; return render(); }
-  if (action === 'collection-region') { filter = el.dataset.region; gradeFilter = 'missing'; return go('cards'); }
-  if (action === 'preview') { preview = state.catalog.find(i => i.id === el.dataset.item); return render(); }
-  if (action === 'cancel-preview') { preview = null; return render(); }
-  if (action === 'about') return showDetail('<p class="eyebrow">YOUR ADVENTURE JOURNAL</p><h2>이 기기의 게스트 기록</h2><p>학습·카드·포인트·소유품은 이 컴퓨터의 VEREUM 서버에 저장돼요. 같은 주소와 브라우저로 다시 들어오면 이어갈 수 있어요.</p><p>쿠키를 지우거나 다른 브라우저·기기를 쓰면 기존 기록에 접근할 수 없어요. 아직 계정 연결과 복원 기능은 없어요.</p><p>현재 9개 개념·54개 난도별 문항을 제공하는 로컬 프로토타입이에요. 카드 난도는 편집자의 잠정 분류이며 실제 지식 등급 인증은 아니에요. 구독·실제 결제는 포함하지 않았어요.</p><a class="button secondary" href="/api/export" download>내 기록 JSON 내보내기</a>');
-  if (action === 'token-info') return showDetail('<p class="eyebrow">ANOTHER CHANCE TO DISCOVER</p><h2>재도전 토큰</h2><p>매일 한국 시간 0시에 무료 토큰 3개를 받으며, 남은 당일 토큰은 누적되지 않아요.</p><p>같은 날 추가로 도전하면 토큰 1개를 써요. 답을 제출하기 전 취소하면 예약한 토큰은 돌려드려요.</p><p>개념·난도별 추가 도전은 하루 최대 2번이에요. 토큰이 없어도 내일 무료로 회복 도전을 할 수 있어요. 실제 토큰 구입 기능은 아직 없어요.</p>');
-  if (['begin','start','target','practice','resume','discovery','review','retry'].includes(action) && dialog.open) dialog.close();
-  return run(async () => {
-    if (action === 'begin') {
-      state = await api('/avatar', { variant: selectedAvatar, regionId: selectedInterest });
-      session = await api('/discovery', {}); await refresh(); go('lesson');
-    } else if (action === 'discovery') {
-      session = await api('/discovery', {}); await refresh(); go('lesson');
-    } else if (action === 'start' || action === 'practice' || action === 'target') {
-      const difficulty = el.dataset.difficulty === 'recommended' ? undefined : el.dataset.difficulty;
-      await start(el.dataset.region, action === 'practice', el.dataset.voyage === 'true', { conceptId: action === 'target' ? el.dataset.card : undefined, difficulty, source: el.dataset.source });
-    } else if (action === 'review') {
-      session = await api('/reviews', {}); await refresh(); go('lesson');
-    } else if (action === 'retry') {
-      session = await api('/retries', { conceptId: el.dataset.card, difficulty: el.dataset.difficulty }); await refresh(); go('lesson');
-    } else if (action === 'cancel-retry') {
-      state = await api('/sessions/' + session.id + '/cancel', {}); go('home'); toast('예약한 토큰을 돌려드렸어요.');
-    } else if (action === 'preference') {
-      state = await api('/preference', { regionId: el.dataset.region }); render(); toast('관심 분야를 바꿨어요. 오늘의 랜덤 발견은 그대로예요.');
-    } else if (action === 'resume') {
-      await refresh(); session = state.activeSession;
-      if (!session) throw new Error('진행 중인 모험이 없어요. 오늘의 발견을 시작해주세요.');
-      go('lesson');
-    } else if (action === 'answer') await sendAnswer(Number(el.dataset.choice));
-    else if (action === 'ack') {
-      session = await api('/sessions/' + session.id + '/ack', { step: session.step }); await refresh(); render(true);
-    } else if (action === 'return') {
-      await travel('작은 발견을 안고', '바람길 마을로 돌아가요'); go('home');
-    } else if (action === 'card' || action === 'read-note') {
-      const c = await api('/cards/' + el.dataset.card + (action === 'read-note' ? '/read' : ''), action === 'read-note' ? {} : undefined);
-      if (action === 'read-note') { await refresh(); render(); }
-      showDetail(adventure.cardDetail(context(), c, el.dataset.source ?? 'map'));
-    } else if (action === 'change-avatar') {
-      state = await api('/avatar', { variant: el.dataset.avatar }); render(); toast('탐험가의 모습을 바꿨어요.');
-    } else if (action === 'purchase') {
-      state = await api('/purchases', { itemId: el.dataset.item }); preview = state.catalog.find(i => i.id === el.dataset.item); render(); toast('내 소유품에 추가했어요. 착용하기를 눌러 입어보세요.');
-    } else if (action === 'equip' || action === 'reset-outfit' || action === 'reset-accessory') {
-      const slot = action === 'equip' ? el.dataset.slot : action === 'reset-outfit' ? 'outfit' : 'accessory';
-      const itemId = action === 'equip' ? el.dataset.item : slot === 'outfit' ? 'base' : null;
-      state = await api('/equipment', { slot, itemId }); preview = null; render(); toast('꾸미기를 저장했어요. 다음 모험도 이 모습으로!');
-    } else if (action === 'reload') {
-      await refresh(); session = state.activeSession; go(session ? 'lesson' : 'home');
+function render(focus=false){const views={home:()=>explorer.home(context()),islands:()=>explorer.islands(context()),cards:()=>explorer.cards(context()),encounter:()=>explorer.encounter(context()),lesson:legacyView,wardrobe};app.innerHTML=state.player.avatar?shell((views[view]??views.home)()):explorer.onboarding(context());document.title=`VEREUM · ${!state.player.avatar?'모험의 시작':({home:'내 마을',islands:'물음표 탐험',cards:'카드 도감',encounter:'오늘의 발견',lesson:'이전 탐험',wardrobe:'탐험가 꾸미기'}[view]??'작은 발견')}`;if(focus){window.scrollTo({top:0,behavior:'instant'});const h=app.querySelector('h1')??app.querySelector('h2');h?.setAttribute('tabindex','-1');h?.focus({preventScroll:true});}updateCountdowns();}
+function navigationState() {
+  return { vereum:true, view, selectedIsland, filter, gradeFilter, scrollY:window.scrollY };
+}
+function routeUrl() {
+  if(view==='encounter'&&encounter)return '#encounter/'+encounter.id;
+  if(view==='lesson'&&session)return '#lesson/'+session.id;
+  return '#'+view;
+}
+function rememberCurrent() {
+  if(!history.state?.vereum)return;
+  const node=document.activeElement?.closest('[data-action]');
+  const focus=node?Object.fromEntries(['action','card','item','view','filter','difficulty','node','region'].filter(key=>node.dataset[key]!==undefined).map(key=>[key,node.dataset[key]])):history.state.focus??null;
+  history.replaceState({...history.state,scrollY:window.scrollY,focus},'');
+}
+function rememberFilters(){if(history.state?.vereum)history.replaceState({...history.state,filter,gradeFilter},'');}
+function closeDetail() {
+  if(dialog.open){programmaticCloses++;dialog.close();}
+}
+function go(next,focus=true) {
+  if(restorePending)return;
+  const previous=history.state,replace=Boolean(previous?.modal);
+  rememberCurrent();closeDetail();
+  clearTimeout(noticeTimer);notice.hidden=true;view=next;preview=null;
+  const entry=navigationState();
+  const same=previous?.vereum&&!replace&&previous.view===view&&previous.selectedIsland===selectedIsland&&location.hash===routeUrl();
+  history[replace||same?'replaceState':'pushState'](entry,'',routeUrl());
+  render(focus);
+}
+async function loadRoute(entry) {
+  const route=parseRoute(location.hash);
+  const nextEncounter=route.view==='encounter'?await api('/explore/encounters/'+route.id):null;
+  const nextSession=route.view==='lesson'?await api('/sessions/'+route.id):null;
+  view=route.view;encounter=nextEncounter;session=nextSession;preview=null;
+  selectedIsland=nextEncounter?.card.regionId??(state.regions.some(r=>r.id===entry?.selectedIsland)?entry.selectedIsland:state.player.preferredRegion);
+  filter=['all',...state.regions.map(r=>r.id)].includes(entry?.filter)?entry.filter:'all';
+  gradeFilter=['all','owned','missing',...state.difficulties.map(d=>d.id)].includes(entry?.gradeFilter)?entry.gradeFilter:'all';
+}
+function displayDetail(html) {
+  detail.innerHTML=html;if(!dialog.open)dialog.showModal();dialog.scrollTop=0;
+  dialog.querySelector('form button').textContent=detail.querySelector('.avatar-confirmation')?'다시 고르기':'닫기';
+  const h=detail.querySelector('h2');h?.setAttribute('tabindex','-1');h?.focus({preventScroll:true});
+  updateCountdowns();
+}
+function showDetail(html,meta={kind:'info'}) {
+  if(restorePending)return;
+  const replace=Boolean(history.state?.modal);
+  if(!replace)rememberCurrent();
+  history[replace?'replaceState':'pushState']({...navigationState(),modal:{...meta,html}},'',routeUrl());
+  displayDetail(html);
+}
+async function restoreModal(modal) {
+  let html=modal.html;
+  if(modal.kind==='card')html=explorer.cardDetail(context(),await api('/explore/cards/'+modal.cardId));
+  if(modal.kind==='preview')html=outfitPreview(modal.itemId);
+  if(modal.kind==='avatar')html=avatarConfirmation(modal.avatar,modal.difficulty);
+  if(!restorePending)displayDetail(html);
+}
+async function restoreHistory() {
+  restorePending=false;
+  const entry=history.state;
+  closeDetail();await refresh();await loadRoute(entry);
+  if(restorePending)return;
+  render(!entry?.focus);
+  if(entry?.modal)await restoreModal(entry.modal);
+  else {
+    if(entry?.focus){
+      const selector=Object.entries(entry.focus).map(([key,value])=>`[data-${key}="${CSS.escape(value)}"]`).join('');
+      if(selector)document.querySelector(selector)?.focus({preventScroll:true});
     }
-  });
-});
-document.addEventListener('submit', event => {
-  if (event.target.id !== 'short-answer-form') return;
-  event.preventDefault();
-  if (busy) return;
-  const answer = document.querySelector('#short-answer').value;
-  run(() => sendAnswer(answer));
-});
-
-window.addEventListener('online', () => toast('다시 연결됐어요. 멈췄던 곳에서 이어가세요.'));
-window.addEventListener('offline', () => toast('연결이 끊겼어요. 저장이 확인될 때까지 현재 화면에서 기다려주세요.', true));
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && state && !busy) run(async () => { await refresh(); if (view === 'lesson' && session) session = await api(`/sessions/${session.id}`); render(); });
-});
-try {
-  await refresh();
-  const hash = location.hash.slice(1);
-  if (/^lesson\/[a-f0-9-]+$/.test(hash)) { session = await api(`/sessions/${hash.split('/')[1]}`); view = 'lesson'; }
-  else if (['home', 'islands', 'cards', 'wardrobe'].includes(hash)) view = hash;
-  else if (state.activeSession) { session = state.activeSession; view = 'lesson'; }
-  render();
-} catch (error) {
-  app.innerHTML = `<main class="boot"><span class="brand">VEREUM<span>✦</span></span><h1>모험 기록을 불러오지 못했어요.</h1><p>VEREUM 서버가 켜져 있는지 확인해주세요.</p><button class="button primary" id="retry-boot">다시 연결하기</button></main>`;
-  document.querySelector('#retry-boot').addEventListener('click', () => location.reload());
-  toast(error.message, true);
+    window.scrollTo({top:entry?.scrollY??0,behavior:'instant'});
+  }
 }
+async function reconcile(){await refresh();if(view==='encounter'&&encounter)encounter=await api('/explore/encounters/'+encounter.id);if(view==='lesson'&&session)session=await api('/sessions/'+session.id);}
+async function run(fn) {
+  if(busy)return;
+  busy=true;app.setAttribute('aria-busy','true');
+  const buttons=[...document.querySelectorAll('#app button:not(:disabled),#detail button:not(:disabled)')];buttons.forEach(b=>b.disabled=true);
+  try{await fn();}
+  catch(error){
+    try{await reconcile();render();if(history.state?.modal&&!dialog.open)history.back();}catch{/* Keep the current screen until the server is reachable. */}
+    toast(error instanceof TypeError?'다시 연결한 뒤 현재 발견을 이어주세요.':error.message,true);
+  }
+  finally{
+    busy=false;app.removeAttribute('aria-busy');buttons.forEach(b=>{if(b.isConnected)b.disabled=false;});updateCountdowns();
+    if(restorePending)void run(restoreHistory);
+  }
+}
+function outfitPreview(itemId) {
+  const item=state.catalog.find(i=>i.id===itemId);if(!item)return '<h2>소유품을 찾을 수 없어요.</h2>';
+  const p=state.player,outfit=item.slot==='outfit'?item.id:p.outfit,accessory=item.slot==='accessory'?item.id:p.accessory;
+  return `<section class="outfit-preview"><p class="eyebrow">TRY IT ON</p><h2>${esc(item.name)} 미리보기</h2><div class="preview-character">${character({outfit,accessory,size:'dressed',decorative:false})}</div><p>${esc(item.description)}</p><p class="small muted">확정한 탐험가에게 입어본 모습이에요.</p>${item.equipped?'<p class="owned-label">✓ 지금 착용하고 있어요.</p>':item.owned?`<button class="button primary wide" data-action="equip" data-item="${item.id}" data-slot="${item.slot}">착용하기</button>`:`<button class="button primary wide" data-action="purchase" data-item="${item.id}" ${p.points<item.price?'disabled':''}>${item.price}P로 구입</button>${p.points<item.price?`<p class="small muted">${item.price-p.points}P 더 모으면 구입할 수 있어요.</p>`:''}`}</section>`;
+}
+function refreshPreview(){const modal=history.state?.modal;if(dialog.open&&modal?.kind==='preview')showDetail(outfitPreview(modal.itemId),{kind:'preview',itemId:modal.itemId});}
+function avatarConfirmation(avatar,difficulty) {
+  if(state.player.avatar)return '<h2>이미 탐험가를 확정했어요.</h2><p>옷과 소품은 꾸미기에서 바꿀 수 있어요.</p><button class="button primary" data-action="nav" data-view="home">내 마을로</button>';
+  return `<section class="avatar-confirmation"><p class="eyebrow">YOUR EXPLORER</p><h2>이 탐험가와 시작할까요?</h2><div class="preview-character">${character({avatar,outfit:'base',accessory:null,size:'selection',decorative:false})}</div><p><strong>${avatar==='male'?'남성형':'여성형'} 바람길 탐험가</strong></p><p>시작하면 탐험가 외형을 바꿀 수 없어요.<br>옷과 소품은 모험하며 바꿀 수 있어요.</p><button class="button primary wide" data-action="confirm-begin" data-avatar="${avatar}" data-difficulty="${difficulty}">이 탐험가로 확정하고 시작</button></section>`;
+}
+function updateCountdowns() {
+  if(!state)return;
+  const now=Date.now()+serverOffset;
+  const status=retryAt=>retryStatus({retryAt:Number(retryAt),now,lives:state.lives.available,active:Boolean(state.activeEncounter)});
+  document.querySelectorAll('[data-countdown]').forEach(el=>{el.textContent=status(el.dataset.countdown).text;});
+  document.querySelectorAll('[data-ready-at]').forEach(button=>{const info=status(button.dataset.readyAt);button.disabled=info.disabled||busy;button.textContent=info.label;});
+}
+setInterval(()=>{
+  updateCountdowns();
+  const now=Date.now()+serverOffset;
+  if(state&&!document.hidden&&!busy&&koreaDay(now)!==state.lives.day&&now>=nextDayCheckAt){nextDayCheckAt=now+60000;void run(async()=>{await reconcile();render();});}
+},1000);
+
+async function opened(result){encounter=result;selectedIsland=encounter.card.regionId;await refresh();go('encounter');}
+async function answerLegacy(answer){session=await api('/sessions/'+session.id+'/answer',{step:session.step,answer});await refresh();render();}
+document.addEventListener('click',event=>{
+ const el=event.target.closest('[data-action]');if(!el||el.disabled||busy)return;event.preventDefault();rememberCurrent();const action=el.dataset.action;
+ if(action==='nav')return go(el.dataset.view);
+ if(action==='choose-avatar'){selectedAvatar=el.dataset.avatar;return render();}
+ if(action==='initial-difficulty'){selectedDifficulty=el.dataset.difficulty;return render();}
+ if(action==='filter'){filter=el.dataset.filter;rememberFilters();return render();}
+ if(action==='grade-filter'){gradeFilter=el.dataset.filter;rememberFilters();return render();}
+ if(action==='map-region'){selectedIsland=el.dataset.region;return go('islands');}
+ if(action==='preview')return showDetail(outfitPreview(el.dataset.item),{kind:'preview',itemId:el.dataset.item});
+ if(action==='cancel-preview'){preview=null;return render();}
+ if(action==='about')return showDetail('<p class="eyebrow">YOUR ADVENTURE JOURNAL</p><h2>이 기기의 게스트 기록</h2><p>같은 주소·브라우저로 접속하면 이 컴퓨터 서버에 저장된 기록을 이어가요. 쿠키를 지우면 접근할 수 없어 계정 연결과 복구는 후속 과제예요.</p><p>현재 체험용 카드27장과 기존 도감을 함께 보관해요. 난도는 편집자의 초기 분류이며 지식 수준 인증이 아니에요.</p><a class="button secondary" href="/api/export" download>내 기록 JSON 내보내기</a>');
+ if(action==='token-info')return showDetail('<p class="eyebrow">ANOTHER CHANCE TO DISCOVER</p><h2>하루의 작은 용기, 라이프3</h2><p>정답이면 그대로, 첫 오답에는1개를 써요. 힌트 후 한 번은 추가 차감 없이 답할 수 있어요. 같은 카드는 그날 최대1개만 소모해요.</p><p>미획득 카드의 다음 도전은 마친 뒤10분 후 열려요. 그동안 다른 문제를 풀어도 좋아요. 라이프0이면 진행 중 힌트와 해설까지만 마치고 내일 다시 시작해요.</p><p>한국 시간0시에3개로 충전돼요. 추가 라이프·무제한 이용권의 실제 결제는 아직 없어요.</p>');
+ if(action==='begin')return showDetail(avatarConfirmation(selectedAvatar,selectedDifficulty),{kind:'avatar',avatar:selectedAvatar,difficulty:selectedDifficulty});
+ if(['daily','resume','recover','node','confirm-begin'].includes(action))closeDetail();
+ run(async()=>{
+  if(action==='confirm-begin'){await api('/avatar',{variant:el.dataset.avatar,regionId:selectedInterest});await api('/explore/settings',{difficulty:el.dataset.difficulty});await opened(await api('/explore/daily',{}));}
+  else if(action==='difficulty'){state=await api('/explore/settings',{difficulty:el.dataset.difficulty});serverOffset=state.serverTime-Date.now();render();toast(state.daily?'열린 오늘 카드는 그대로예요. 다음 날 카드 난도를 저장했어요.':'오늘 카드의 난도를 골랐어요.');}
+  else if(action==='daily')await opened(await api('/explore/daily',{}));
+  else if(action==='node')await opened(await api('/explore/nodes',{regionId:el.dataset.region,difficulty:el.dataset.difficulty,nodeId:Number(el.dataset.node)}));
+  else if(action==='recover')await opened(await api('/explore/recovery',{cardId:el.dataset.card}));
+  else if(action==='resume'){await refresh();if(!state.activeEncounter)throw new Error('진행 중 발견이 없어요. 오늘의 카드나 물음표를 골라주세요.');await opened(state.activeEncounter);}
+  else if(action==='explore-answer'){encounter=await api('/explore/encounters/'+encounter.id+'/answer',{sequence:encounter.sequence,choice:Number(el.dataset.choice)});await refresh();render(encounter.phase!=='hint');if(encounter.phase==='hint'){const hint=document.querySelector('.thinking-hint');hint?.querySelector('h2')?.focus({preventScroll:true});hint?.scrollIntoView({block:'start',behavior:'instant'});}}
+  else if(action==='reveal'){encounter=await api('/explore/encounters/'+encounter.id+'/reveal',{});await refresh();render(true);}
+  else if(action==='finish'){await api('/explore/encounters/'+encounter.id+'/finish',{});await refresh();selectedIsland=encounter.card.regionId;go(el.dataset.next);}
+  else if(action==='leave'){await api('/explore/encounters/'+encounter.id+'/leave',{});await refresh();go('islands');toast('미완료 카드는 다시 만나볼 카드에 보관했어요.');}
+  else if(action==='explore-card')showDetail(explorer.cardDetail(context(),await api('/explore/cards/'+el.dataset.card)),{kind:'card',cardId:el.dataset.card});
+  else if(action==='legacy-card'){const c=await api('/cards/'+el.dataset.card+'/read',{});showDetail(`<p class="eyebrow">PREVIOUS COLLECTION</p><h2>${esc(c.title)}</h2>${adventure.badge(c.grade)}<p>${esc(c.explanation)}</p><a class="source" href="${esc(c.source.url)}" target="_blank" rel="noopener noreferrer">${esc(c.source.label)} ↗</a><p class="small muted">업데이트 전 도감과 획득 등급을 보존한 카드예요.</p>`);}
+  else if(action==='legacy-resume'){await refresh();session=state.legacyActive;if(!session)throw new Error('이전 탐험을 이미 마쳤어요.');go('lesson');}
+  else if(action==='answer')await answerLegacy(Number(el.dataset.choice));
+  else if(action==='ack'){session=await api('/sessions/'+session.id+'/ack',{step:session.step});await refresh();render(true);}
+  else if(action==='cancel-retry'){await api('/sessions/'+session.id+'/cancel',{});await refresh();go('home');}
+
+  else if(action==='purchase'){await api('/purchases',{itemId:el.dataset.item});await refresh();render();refreshPreview();toast('내 소유품에 추가했어요. 착용하기로 입어보세요.');}
+  else if(['equip','reset-outfit','reset-accessory'].includes(action)){const slot=action==='equip'?el.dataset.slot:action==='reset-outfit'?'outfit':'accessory',itemId=action==='equip'?el.dataset.item:slot==='outfit'?'base':null;await api('/equipment',{slot,itemId});await refresh();preview=null;render();refreshPreview();toast('꾸미기를 저장했어요.');}
+  else if(action==='reload'){await reconcile();render();}
+ });
+});
+document.addEventListener('submit',event=>{if(event.target.id!=='short-answer-form')return;event.preventDefault();if(!busy)run(()=>answerLegacy(document.querySelector('#short-answer').value));});
+window.addEventListener('offline',()=>toast('연결이 끊겼어요. 다시 연결한 뒤 현재 발견을 이어주세요.',true));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state&&!busy)run(async()=>{await reconcile();render();});});
+window.addEventListener('popstate',()=>{restorePending=true;if(!busy)void run(restoreHistory);});
+dialog.addEventListener('close',()=>{if(programmaticCloses){programmaticCloses--;return;}if(history.state?.vereum&&history.state.modal)history.back();});
+try{await refresh();selectedIsland=state.player.preferredRegion;const entry=history.state;await loadRoute(entry);history.replaceState({...navigationState(),...(entry?.modal?{modal:entry.modal}:{})},'',routeUrl());render();if(entry?.modal)await restoreModal(entry.modal);}
+catch(error){app.innerHTML='<main class="boot"><span class="brand">VEREUM ✦</span><h1>모험 기록을 불러오지 못했어요.</h1><p>VEREUM 서버가 켜져 있는지 확인해주세요.</p><button class="button primary" id="retry-boot">다시 연결하기</button></main>';document.querySelector('#retry-boot').addEventListener('click',()=>location.reload());toast(error.message,true);}
