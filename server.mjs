@@ -5,6 +5,9 @@ import { fileURLToPath } from 'node:url';
 import { randomBytes } from 'node:crypto';
 import { GameError } from './server/game.mjs';
 import { ExplorationGame } from './server/exploration.mjs';
+import { requireSupportedNode } from './server/runtime.mjs';
+
+requireSupportedNode();
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const PUBLIC = resolve(ROOT, 'public');
@@ -34,6 +37,11 @@ export async function createApp({ database = resolve(ROOT, '.data/aneun-island.s
           try { body = JSON.parse(text); } catch { throw new GameError('INVALID_JSON', '요청을 읽을 수 없어요.'); }
           if (!body || Array.isArray(body) || typeof body !== 'object') throw new GameError('INVALID_JSON', '요청 형식을 확인해주세요.');
         }
+        // Keep existing records and in-flight legacy sessions readable/finishable,
+        // but never create a second learning economy outside exploration lives.
+        if (req.method === 'POST' && ['/api/sessions','/api/discovery','/api/reviews','/api/retries'].includes(url.pathname)) {
+          throw new GameError('LEGACY_CREATION_DISABLED', '이전 방식의 새 탐험은 종료했어요. 항해 지도의 물음표에서 새 발견을 만나주세요.', 410);
+        }
         const cookie = req.headers.cookie?.split(';').map(s => s.trim()).find(s => s.startsWith('aneun_guest='))?.slice(12);
         const token = cookie && /^[a-f0-9]{64}$/.test(cookie) ? cookie : randomBytes(32).toString('hex');
         if (token !== cookie) res.setHeader('Set-Cookie', `aneun_guest=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=31536000`);
@@ -59,10 +67,6 @@ export async function createApp({ database = resolve(ROOT, '.data/aneun-island.s
         else if (req.method === 'GET' && path === '/api/export') { res.setHeader('Content-Disposition', 'attachment; filename="aneun-island-records.json"'); value = game.export(id); }
         else if (req.method === 'POST' && path === '/api/avatar') value = game.setAvatar(id, body.variant, body.regionId);
         else if (req.method === 'POST' && path === '/api/preference') value = game.setPreference(id, body.regionId);
-        else if (req.method === 'POST' && path === '/api/discovery') value = game.startDiscovery(id);
-        else if (req.method === 'POST' && path === '/api/reviews') value = game.startReview(id);
-        else if (req.method === 'POST' && path === '/api/retries') value = game.retry(id, body.conceptId, body.difficulty);
-        else if (req.method === 'POST' && path === '/api/sessions') value = game.start(id, body.regionId, body.practice ?? false, { conceptId: body.conceptId, difficulty: body.difficulty, source: body.source });
         else if (req.method === 'POST' && path === '/api/purchases') value = game.purchase(id, body.itemId);
         else if (req.method === 'POST' && path === '/api/equipment') value = game.equip(id, body.slot, body.itemId);
         else if (req.method === 'GET' && /^\/api\/cards\/[a-z-]+$/.test(path)) value = game.card(id, path.split('/').at(-1));

@@ -1,6 +1,7 @@
 import { createApp } from '../server.mjs';
+import assert from 'node:assert/strict';
 
-// Reproduces the remaining legacy-economy boundary in disposable memory only.
+// Tests the repaired legacy-economy boundary in disposable memory only.
 const { server, game } = await createApp({ database: ':memory:' });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const base = 'http://127.0.0.1:' + server.address().port;
@@ -20,16 +21,17 @@ try {
     await post('/api/explore/encounters/' + e.id + '/reveal', {});
   }
   const before = game.explorationState(id);
-  const legacy = await post('/api/sessions', { regionId: 'harbor' });
-  if (legacy.status === 200) {
-    const q = JSON.parse(game.session(id, legacy.body.id).items_json)[0].question;
-    await post('/api/sessions/' + legacy.body.id + '/answer', { step: 0, answer: q.format === 'short_answer' ? q.acceptedAnswers[0] : q.correct });
-    await post('/api/sessions/' + legacy.body.id + '/ack', { step: 0 });
+  assert.equal(before.lives.available,0);
+  const routes={};
+  for(const path of ['/api/sessions','/api/discovery','/api/reviews','/api/retries']) {
+    const result=await post(path,{regionId:'harbor',difficulty:'gold',points:999,lives:999,isAdmin:true});
+    routes[path]=result.status;
+    assert.equal(result.status,410,path);assert.equal(result.body.error.code,'LEGACY_CREATION_DISABLED');
   }
   const after = game.explorationState(id);
-  const failed = before.lives.available === 0 && after.player.points > before.player.points;
-  console.log(JSON.stringify({ status: failed ? 'FAIL' : 'PASS', check: 'legacy-new-lesson-at-zero-exploration-lives', environment: 'disposable in-memory HTTP fixture', legacyStartStatus: legacy.status, livesBefore: before.lives.available, livesAfter: after.lives.available, pointsGained: after.player.points - before.player.points }, null, 2));
-  if (failed) process.exitCode = 1;
+  assert.equal(after.player.points,before.player.points);assert.equal(after.lives.available,0);
+  assert.equal(game.one('SELECT count(*) AS n FROM sessions').n,0);
+  console.log(JSON.stringify({ status:'PASS',node:process.version,check:'all-legacy-creation-blocked-at-zero-lives',environment:'disposable in-memory HTTP fixture',routes,livesBefore:before.lives.available,livesAfter:after.lives.available,pointsGained:after.player.points-before.player.points },null,2));
 } finally {
   await new Promise(resolve => { server.close(resolve); server.closeAllConnections(); });
 }

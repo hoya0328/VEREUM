@@ -8,6 +8,7 @@ for (const file of ['server/exploration.mjs','server/exploration-bank.mjs','publ
   const check = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
   assert.equal(check.status, 0, `${file}: ${check.stderr}`);
 }
+for(const file of ['server/runtime.mjs','scripts/run.mjs','public/island-walk.js','tests/runtime.test.mjs','tests/island-walk.test.mjs'])assert.equal(spawnSync(process.execPath,['--check',file],{encoding:'utf8'}).status,0,file);
 assert.equal(explorationCards.length,27);
 for (const c of explorationCards) { assert.equal(c.choices.length,4); assert(c.hint && c.explanation && c.source.url); }
 assert.equal(questions.length,54); assert.equal(groups.length,18);

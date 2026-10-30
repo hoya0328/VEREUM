@@ -245,7 +245,7 @@ test('v1 이행: 기존 오답 카드·잔액/소유품·활성 답 보존, 이�
   } finally {fixture?.close();game?.close();await rm(dir,{recursive:true,force:true});}
 });
 test('HTTP: 새 경로·정답 비공개·격리·Origin/JSON/Host·비공개 파일', async t => {
-  const {server}=await createApp({database:':memory:',now:()=>epoch});
+  const {server,game}=await createApp({database:':memory:',now:()=>epoch});
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   t.after(()=>new Promise(resolve=>{server.close(resolve);server.closeAllConnections();}));
   const base='http://127.0.0.1:'+server.address().port;
@@ -253,7 +253,10 @@ test('HTTP: 새 경로·정답 비공개·격리·Origin/JSON/Host·비공개 �
   assert.match(first.headers.get('set-cookie'),/HttpOnly; SameSite=Lax/);
   const post=(path,body,override={})=>fetch(base+path,{method:'POST',headers:{Cookie:cookie,Origin:base,'Content-Type':'application/json',...override},body:JSON.stringify(body)});
   await post('/api/avatar',{variant:'male',regionId:'harbor'});
-  const response=await post('/api/discovery',{}),s=await response.json();
+  assert.equal((await post('/api/discovery',{})).status,410);
+  // A pre-update session is a trusted fixture; new public creation stays closed.
+  const seeded=game.startDiscovery(game.identify(cookie.split('=')[1]));
+  const response=await fetch(base+'/api/sessions/'+seeded.id,{headers:{Cookie:cookie}}),s=await response.json();
   assert.equal(response.status,200);assert.equal('correct' in s.current,false);assert.equal('acceptedAnswers' in s.current,false);assert.equal('expectedAnswer' in s.current,false);
   assert.equal((await fetch(base+'/api/sessions/'+s.id)).status,404);
   assert.equal((await post('/api/sessions/'+s.id+'/ack',{step:0})).status,409);

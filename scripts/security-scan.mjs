@@ -6,8 +6,8 @@ import { extname, basename, join } from 'node:path';
 // ever existed (unreachable history, deleted remotes and ignored files differ).
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*1024});
 const names=git('ls-files','--cached','--others','--exclude-standard','-z').split('\0').filter(Boolean);
-const textFile=name=>['.md','.js','.mjs','.cjs','.json','.html','.css','.yml','.yaml','.toml','.ini','.txt','.sh','.cmd','.code-workspace','.pem','.key'].includes(extname(name))||['.gitignore','.gitattributes'].includes(basename(name))||basename(name).startsWith('.env');
-const privateFile=name=>/(^|\/)\.(?:data|tmp)\//.test(name)||/(?:\.sqlite(?:-.*)?|\.db(?:-.*)?|\.pem|\.key)$/.test(name)||/(^|\/)\.env(?:\..+)?$/.test(name)&&!name.endsWith('.env.example');
+const textFile=name=>['.md','.js','.mjs','.cjs','.json','.html','.css','.yml','.yaml','.toml','.ini','.txt','.sh','.ps1','.cmd','.code-workspace','.pem','.key'].includes(extname(name))||['.gitignore','.gitattributes','.node-version'].includes(basename(name))||basename(name).startsWith('.env');
+const privateFile=name=>/(^|\/)\.(?:data|tmp|runtime)\//.test(name)||/(?:\.sqlite(?:-.*)?|\.db(?:-.*)?|\.pem|\.key)$/.test(name)||/(^|\/)\.env(?:\..+)?$/.test(name)&&!name.endsWith('.env.example');
 const rules=[
   ['private-key',/-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/g],
   ['aws-access-key',/\b(?:AKIA|ASIA)[A-Z0-9]{16}\b/g],

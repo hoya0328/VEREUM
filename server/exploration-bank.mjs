@@ -1,6 +1,6 @@
 import { conceptById } from './content.mjs';
 
-export const EXPLORE_VERSION = '2026-10-30.3.1';
+export const EXPLORE_VERSION = '2026-10-30.4';
 export const EXPLORE_RULES = Object.freeze({ lives: 3, cooldownMs: 10 * 60_000, learningPoints: 20, cardBonus: 5, xp: 10, targetPerGrade: 100 });
 const titles = {
   exchange: '원화의 항해', 'purchasing-power': '빵 한 조각의 값', 'central-bank': '흐름의 조율자',

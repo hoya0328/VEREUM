@@ -17,6 +17,40 @@ async function fixture(t){
 }
 const right=(game,e)=>JSON.parse(game.one('SELECT question_json FROM explore_encounters WHERE id=?',e.id).question_json).correct;
 
+test('보안: 이전 신규생성 네 경로는 차단하되 기존 세션·첫 답·멱등 보상·소유품은 보존',async t=>{
+  const {game,guest,send}=await fixture(t),a=await guest();
+  const id=game.identify(a.cookie.split('=')[1]);await send('/api/avatar',{cookie:a.cookie,body:{variant:'male'}});
+  // Trusted fixture represents a session created before the API retirement.
+  const old=game.start(id,'harbor'),snapshot=game.session(id,old.id).items_json;
+  async function blocked(){for(const path of ['/api/sessions','/api/discovery','/api/reviews','/api/retries']){
+    const r=await send(path,{cookie:a.cookie,body:{regionId:'harbor',difficulty:'gold',playerId:id,lives:999,points:999}});
+    assert.equal(r.status,410,path);assert.equal(r.body.error.code,'LEGACY_CREATION_DISABLED');
+  }}
+  await blocked();
+  for(let n=0;n<3;n++){
+    const e=(await send('/api/explore/nodes',{cookie:a.cookie,body:{regionId:'science',difficulty:'bronze',nodeId:0}})).body;
+    await send('/api/explore/encounters/'+e.id+'/answer',{cookie:a.cookie,body:{sequence:0,choice:(right(game,e)+1)%4}});
+    await send('/api/explore/encounters/'+e.id+'/reveal',{cookie:a.cookie,body:{}});
+  }
+  assert.equal(game.lives(id).available,0);const points=game.player(id).points;
+  await blocked();assert.equal(game.player(id).points,points);assert.equal(game.one('SELECT count(*) AS n FROM sessions').n,1);
+  for(const [step,item]of JSON.parse(snapshot).entries()){
+    const q=item.question,answer=q.format==='short_answer'?q.acceptedAnswers[0]:q.correct;
+    assert.equal((await send('/api/sessions/'+old.id+'/answer',{cookie:a.cookie,body:{step,answer}})).status,200);
+    const first=JSON.parse(game.session(id,old.id).items_json)[step].answer;
+    await send('/api/sessions/'+old.id+'/answer',{cookie:a.cookie,body:{step,answer:'forged'}});
+    assert.deepEqual(JSON.parse(game.session(id,old.id).items_json)[step].answer,first);
+    assert.equal((await send('/api/sessions/'+old.id+'/ack',{cookie:a.cookie,body:{step}})).status,200);
+    const awarded=game.player(id).points;
+    await send('/api/sessions/'+old.id+'/ack',{cookie:a.cookie,body:{step}});assert.equal(game.player(id).points,awarded);
+  }
+  assert.deepEqual(JSON.parse(game.session(id,old.id).items_json).map(i=>i.question),JSON.parse(snapshot).map(i=>i.question));assert.equal(game.player(id).points,points+75);
+  assert.equal(game.lives(id).available,0);assert.equal(game.state(id).cards.length,3);
+  await send('/api/purchases',{cookie:a.cookie,body:{itemId:'ocean-cape'}});
+  await send('/api/equipment',{cookie:a.cookie,body:{slot:'outfit',itemId:'ocean-cape'}});
+  assert.equal(game.player(id).points,points+35);assert.equal(game.explorationState(id).player.outfit,'ocean-cape');
+});
+
 test('보안: 실제 소유자 기록을 대조하여 익명/다른 게스트의 도전 읽기·답·완료·이탈을 차단',async t=>{
   const {game,guest,send,request}=await fixture(t),a=await guest(),b=await guest();
   await send('/api/avatar',{cookie:a.cookie,body:{variant:'female'}});
@@ -54,9 +88,10 @@ test('보안: 정답/힌트 경계·내보내기·위조 관리자/구매가격�
 });
 
 test('보안: 호환 세션도 실제 소유자만 접근하며 외부 Origin·비공개 파일·본문 경계를 지킨다',async t=>{
-  const {base,guest,send,request,errors}=await fixture(t),a=await guest(),b=await guest();
+  const {game,base,guest,send,request,errors}=await fixture(t),a=await guest(),b=await guest();
   await send('/api/avatar',{cookie:a.cookie,body:{variant:'male'}});
-  const legacy=await send('/api/sessions',{cookie:a.cookie,body:{regionId:'harbor'}});assert.equal(legacy.status,200);
+  const seeded=game.start(game.identify(a.cookie.split('=')[1]),'harbor');
+  const legacy=await send('/api/sessions/'+seeded.id,{cookie:a.cookie});assert.equal(legacy.status,200);
   assert.equal((await request('/api/sessions/'+legacy.body.id,{cookie:a.cookie})).status,200);
   for(const cookie of [undefined,b.cookie]){
     assert.equal((await request('/api/sessions/'+legacy.body.id,{cookie})).status,404);
@@ -64,6 +99,7 @@ test('보안: 호환 세션도 실제 소유자만 접근하며 외부 Origin·�
   }
   const publicPage=await request('/');assert.equal(publicPage.status,200);assert.match(publicPage.headers.get('content-security-policy'),/frame-ancestors 'none'/);assert.equal(publicPage.headers.get('x-content-type-options'),'nosniff');assert.equal(publicPage.headers.get('access-control-allow-origin'),null);
   assert.equal((await request('/assets/science.webp')).status,200);
+  for(const path of ['/.runtime/node-v24.22.2-win-x64/node.exe','/scripts/run.mjs','/scripts/install-node-runtime.ps1','/tests/security.test.mjs'])assert.equal((await request(path)).status,404,path);
   for(const path of ['/server/exploration-bank.mjs','/.data/aneun-island.sqlite','/.tmp/qa-v031-20261030.sqlite','/.git/config','/.env','/design/prototypes/wind-trail-character-select.html','/%2e%2e%2fdesign/prototypes/wind-trail-character-select.html','/design/assets/civic-island-v1.webp','/%252e%252e%252fserver.mjs'])assert.equal((await request(path)).status,404,path);
   assert.equal((await request('/api/explore/settings',{cookie:a.cookie,body:{difficulty:'gold'},headers:{Origin:'http://evil.invalid'}})).status,403);
   assert.equal((await request('/api/explore/settings',{cookie:a.cookie,body:{difficulty:'gold'},headers:{Origin:'null'}})).status,403);
