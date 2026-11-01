@@ -268,6 +268,13 @@ h3 {
 }
 .profile .character .badge {
   display: block;
+  position: absolute;
+  width: 18%;
+  max-width: 6px;
+  height: auto;
+  left: 24%;
+  top: 32%;
+  pointer-events: none;
 }
 .profile > span:last-child {
   font-size: 12px;
@@ -452,6 +459,36 @@ p {
   color: var(--muted);
 }
 /* World geometry is preserved: the square image and normalized walk positions share one box. */
+.island-completion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 18px 20px;
+  margin: 0 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--soft);
+}
+.island-completion h2 {
+  margin-bottom: 5px;
+  font-size: 18px;
+}
+.island-completion p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.island-completion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.walking-map .question-node.collected {
+  opacity: 0.85;
+  filter: none;
+}
 .island-tabs {
   gap: 8px;
   margin-bottom: 20px;
@@ -718,8 +755,64 @@ p {
 .single-result-layout {
   gap: 28px;
   margin-top: 26px;
+  grid-template-areas: 'card toolbar' 'card knowledge';
+  grid-template-rows: auto 1fr;
+  row-gap: 18px;
+}
+.result-card {
+  grid-area: card;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+}
+.result-card > .collectible,
+.result-card .unwon-card {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+.result-toolbar {
+  grid-area: toolbar;
+  width: 100%;
+  min-width: 0;
+  padding: 18px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.result-toolbar .immediate-reward {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+}
+.result-toolbar > .result-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.result-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+.result-actions .button {
+  min-height: 48px;
+  margin: 0;
+  padding: 10px 12px;
+  gap: 7px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.result-actions .icon {
+  width: 17px;
+  height: 17px;
 }
 .knowledge-reveal {
+  grid-area: knowledge;
   background: var(--paper);
   border-radius: 16px;
   padding: 26px;
@@ -1065,6 +1158,9 @@ dialog.question-sheet {
   font-size: 16px;
 }
 .question-sheet .large-card {
+  max-width: 240px;
+}
+.question-sheet .result-card {
   max-width: 240px;
 }
 .question-sheet .single-result-layout {
@@ -1585,6 +1681,19 @@ dialog.daily-draw {
   .island-tabs {
     gap: 6px;
   }
+  .island-completion {
+    padding: 16px;
+    gap: 12px;
+  }
+  .island-completion-actions {
+    width: 100%;
+  }
+  .island-completion-actions .button {
+    flex: 1;
+    min-height: 48px;
+    padding: 10px;
+    font-size: 14px;
+  }
   .island-tabs .filter {
     font-size: 12px;
     padding: 10px 7px;
@@ -1746,6 +1855,13 @@ dialog.daily-draw {
     display: flex;
     flex-direction: column;
     gap: 24px;
+  }
+  .single-result-layout > .result-card {
+    width: 240px;
+    max-width: 100%;
+  }
+  .result-toolbar {
+    padding: 16px;
   }
   .single-result-layout > .collectible,
   .unwon-card {
@@ -1933,6 +2049,9 @@ dialog.daily-draw {
   }
   .question-sheet .single-result-layout > .collectible,
   .question-sheet .unwon-card {
+    width: 220px;
+  }
+  .question-sheet .single-result-layout > .result-card {
     width: 220px;
   }
   .question-sheet .single-result > h1 {

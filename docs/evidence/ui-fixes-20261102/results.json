@@ -1,0 +1,175 @@
+{
+  "status": "PASS",
+  "date": "2026-11-02 Asia/Seoul",
+  "version": "0.5.2",
+  "method": "Isolated local UI flows plus read-only SQLite result assertions, not real customer evidence.",
+  "cases": [
+    {
+      "name": "male-badge",
+      "before": {
+        "points": 30,
+        "cards": 4,
+        "lives": 3
+      },
+      "after": {
+        "points": 30,
+        "xp": 40,
+        "avatar": "male",
+        "outfit": "ocean-cape",
+        "accessory": "star-badge",
+        "cards": 4,
+        "lives": 3
+      },
+      "integrity": "ok"
+    },
+    {
+      "name": "female-badge",
+      "before": {
+        "points": 30,
+        "cards": 4,
+        "lives": 3
+      },
+      "after": {
+        "points": 30,
+        "xp": 40,
+        "avatar": "female",
+        "outfit": "ocean-cape",
+        "accessory": "star-badge",
+        "cards": 4,
+        "lives": 3
+      },
+      "integrity": "ok"
+    },
+    {
+      "name": "last-card",
+      "before": {
+        "points": 200,
+        "cards": 8,
+        "lives": 3
+      },
+      "after": {
+        "points": 225,
+        "xp": 90,
+        "avatar": "male",
+        "outfit": "base",
+        "accessory": null,
+        "cards": 9,
+        "lives": 3
+      },
+      "integrity": "ok"
+    },
+    {
+      "name": "all-collected",
+      "before": {
+        "points": 675,
+        "cards": 27,
+        "lives": 3
+      },
+      "after": {
+        "points": 675,
+        "xp": 270,
+        "avatar": "male",
+        "outfit": "base",
+        "accessory": null,
+        "cards": 27,
+        "lives": 3
+      },
+      "integrity": "ok"
+    },
+    {
+      "name": "seen-not-owned",
+      "before": {
+        "points": 180,
+        "cards": 0,
+        "lives": 3
+      },
+      "after": {
+        "points": 180,
+        "xp": 90,
+        "avatar": "male",
+        "outfit": "base",
+        "accessory": null,
+        "cards": 0,
+        "lives": 3
+      },
+      "integrity": "ok"
+    },
+    {
+      "name": "last-hint",
+      "before": {
+        "points": 40,
+        "cards": 0,
+        "lives": 0
+      },
+      "after": {
+        "points": 60,
+        "xp": 30,
+        "avatar": "female",
+        "outfit": "base",
+        "accessory": null,
+        "cards": 0,
+        "lives": 0
+      },
+      "integrity": "ok"
+    },
+    {
+      "name": "fresh",
+      "before": {
+        "points": 0,
+        "cards": 0,
+        "lives": 3
+      },
+      "after": {
+        "points": 25,
+        "xp": 10,
+        "avatar": "male",
+        "outfit": "base",
+        "accessory": null,
+        "cards": 1,
+        "lives": 2
+      },
+      "integrity": "ok"
+    }
+  ],
+  "browserChecks": {
+    "badgeWidth": 5.390625,
+    "overflow390": {
+      "client": 375,
+      "scroll": 375
+    },
+    "overflow320": {
+      "client": 305,
+      "scroll": 305
+    },
+    "desktop": {
+      "client": 1265,
+      "scroll": 1265
+    },
+    "resultActions": {
+      "daily390": {
+        "height": 48,
+        "bottom": 380.28125,
+        "navTop": 779
+      },
+      "sheet320": {
+        "height": 64,
+        "bottom": 522.375,
+        "viewport": 740
+      },
+      "zeroLife320": {
+        "height": 48,
+        "bottom": 443.875,
+        "navTop": 675
+      }
+    },
+    "consoleWarningsOrErrors": []
+  },
+  "productionRecords": {
+    "checkedAt": "2026-11-01T18:46:38.626Z",
+    "tables": 18,
+    "integrity": "ok",
+    "allRecordsUnchanged": true,
+    "existingRecordsUnchanged": true,
+    "additions": []
+  }
+}

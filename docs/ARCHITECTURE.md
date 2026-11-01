@@ -1,5 +1,7 @@
 # 최신 구현 — v0.3 / schema3
 
+**최신 v0.5.2 UI:** experience-state.islandProgress가 서버가 보고한 보유/총수/새 후보 수로 완료·다음 섬을 선택한다. 탐색/회복 권한은 기존 서버가 계속 결정한다. exploration-ui의 공통 result는 요약/행동→카드→해설 DOM을 쓰고 PC grid/모바일 column으로 표시한다. island-walk는 완료 체크를 보존한다. 서버/API/DB 변경은 없다. [검증](UI_FIXES_20261102.md).
+
 **최신 v0.5.1(2026-11-02):** public/api-client.js는 요청 제한·오류, daily-discovery.js는 서버 배정→상태 반영→연출과 취소 경계, daily-draw.js는 카드 표현만 담당한다. server/http-input.mjs에서 URL 인코딩/NUL·정확한 JSON 미디어 타입·16KiB 바이트 제한·UTF-8 결합을 검증한다. 서버의 신원/권한·답/보상·DB/schema3는 유지한다. npm run verify로 회귀·구문·디자인·비밀정보/이력·이전 API 우회를 확인한다. [최신 검사](SECURITY_REVIEW_20261102.md).
 
 **최신 v0.5.0(2026-11-02):** 실제 앱에 승인된 공통 디자인을 적용했다. public/design-tokens.css는 검토용 design/system/tokens.css와 check로 동기화한다. public/design.css가 이전 호환 CSS 뒤의 최종 표현 레이어이며 daily-draw.js는 서버 배정 후 시각 연출만 담당한다. API/서버/스키마/보상과 보행 좌표는 유지한다. 검토 서버4182와 실제 앱4173은 계속 분리한다. [구현/검증](DESIGN_IMPLEMENTATION_20261102.md). 아래의 ‘시안만 적용’ 설명은 준비 단계 이력이다.

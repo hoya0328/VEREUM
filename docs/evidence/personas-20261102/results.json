@@ -1,0 +1,245 @@
+{
+  "date": "2026-11-02 Asia/Seoul",
+  "sourceCommit": "781d96d2f2a29e773aa8de52c4b12b3a6383db13",
+  "method": "One AI evaluator, ten separate synthetic users, sequential UI scenarios; seeded histories via trusted game methods in temporary databases. Not ten independent humans or a load test.",
+  "personas": [
+    {
+      "code": "p01",
+      "goal": "첫 방문·하루 한 문제",
+      "before": {
+        "points": 0,
+        "cards": 0,
+        "lives": 3
+      },
+      "after": {
+        "points": 25,
+        "xp": 10,
+        "avatar": "female",
+        "outfit": "base",
+        "accessory": null,
+        "cards": 1,
+        "lives": 3,
+        "active": null,
+        "encounters": 1
+      }
+    },
+    {
+      "code": "p02",
+      "goal": "카드 수집가",
+      "before": {
+        "points": 50,
+        "cards": 2,
+        "lives": 3
+      },
+      "after": {
+        "points": 75,
+        "xp": 30,
+        "avatar": "female",
+        "outfit": "base",
+        "accessory": null,
+        "cards": 3,
+        "lives": 3,
+        "active": null,
+        "encounters": 3
+      }
+    },
+    {
+      "code": "p03",
+      "goal": "상식 입문·오답 회복",
+      "before": {
+        "points": 0,
+        "cards": 0,
+        "lives": 3
+      },
+      "after": {
+        "points": 20,
+        "xp": 10,
+        "avatar": "male",
+        "outfit": "base",
+        "accessory": null,
+        "cards": 0,
+        "lives": 2,
+        "active": "question",
+        "encounters": 2
+      }
+    },
+    {
+      "code": "p04",
+      "goal": "중단 후 모바일 복귀",
+      "before": {
+        "points": 0,
+        "cards": 0,
+        "lives": 2
+      },
+      "after": {
+        "points": 25,
+        "xp": 10,
+        "avatar": "female",
+        "outfit": "base",
+        "accessory": null,
+        "cards": 1,
+        "lives": 2,
+        "active": null,
+        "encounters": 1
+      }
+    },
+    {
+      "code": "p05",
+      "goal": "경제 집중 학습",
+      "before": {
+        "points": 0,
+        "cards": 0,
+        "lives": 3
+      },
+      "after": {
+        "points": 25,
+        "xp": 10,
+        "avatar": "male",
+        "outfit": "base",
+        "accessory": null,
+        "cards": 1,
+        "lives": 3,
+        "active": null,
+        "encounters": 1
+      }
+    },
+    {
+      "code": "p06",
+      "goal": "고난도·섬 완주",
+      "before": {
+        "points": 225,
+        "cards": 9,
+        "lives": 3
+      },
+      "after": {
+        "points": 225,
+        "xp": 90,
+        "avatar": "female",
+        "outfit": "base",
+        "accessory": null,
+        "cards": 9,
+        "lives": 3,
+        "active": null,
+        "encounters": 9
+      }
+    },
+    {
+      "code": "p07",
+      "goal": "꾸미기 동기",
+      "before": {
+        "points": 100,
+        "cards": 4,
+        "lives": 3
+      },
+      "after": {
+        "points": 30,
+        "xp": 40,
+        "avatar": "male",
+        "outfit": "ocean-cape",
+        "accessory": "star-badge",
+        "cards": 4,
+        "lives": 3,
+        "active": null,
+        "encounters": 4
+      }
+    },
+    {
+      "code": "p08",
+      "goal": "마지막 라이프 보호",
+      "before": {
+        "points": 40,
+        "cards": 0,
+        "lives": 0
+      },
+      "after": {
+        "points": 65,
+        "xp": 30,
+        "avatar": "female",
+        "outfit": "base",
+        "accessory": null,
+        "cards": 1,
+        "lives": 0,
+        "active": null,
+        "encounters": 3
+      }
+    },
+    {
+      "code": "p09",
+      "goal": "키보드 중심 조작",
+      "before": {
+        "points": 0,
+        "cards": 0,
+        "lives": 3
+      },
+      "after": {
+        "points": 25,
+        "xp": 10,
+        "avatar": "female",
+        "outfit": "base",
+        "accessory": null,
+        "cards": 1,
+        "lives": 3,
+        "active": null,
+        "encounters": 1
+      }
+    },
+    {
+      "code": "p10",
+      "goal": "재방문·기록 신뢰",
+      "before": {
+        "points": 75,
+        "cards": 3,
+        "lives": 3
+      },
+      "after": {
+        "points": 75,
+        "xp": 30,
+        "avatar": "female",
+        "outfit": "base",
+        "accessory": null,
+        "cards": 3,
+        "lives": 3,
+        "active": null,
+        "encounters": 3
+      }
+    }
+  ],
+  "exportCheck": {
+    "code": "p10",
+    "newCards": 3,
+    "encounters": 3,
+    "points": 75,
+    "dailyCompleted": true
+  },
+  "overflowCheck": [
+    {
+      "viewport": 390,
+      "clientWidth": 375,
+      "scrollWidth": 381,
+      "badgeWidth": 51,
+      "equipped": true
+    },
+    {
+      "viewport": 390,
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "equipped": false
+    },
+    {
+      "viewport": 320,
+      "clientWidth": 305,
+      "scrollWidth": 314,
+      "badgeWidth": 51,
+      "equipped": true
+    }
+  ],
+  "consoleWarningsOrErrors": [],
+  "productionRecordCheck": {
+    "checkedAt": "2026-11-01T18:27:34.999Z",
+    "tables": 18,
+    "integrity": "ok",
+    "allRecordsUnchanged": true,
+    "existingRecordsUnchanged": true,
+    "additions": []
+  }
+}
