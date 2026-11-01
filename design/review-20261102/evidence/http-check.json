@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "scope": "isolated static design review server only; not application authorization/security audit",
+  "results": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/review.css",
+      "status": 200
+    },
+    {
+      "path": "/review.js",
+      "status": 200
+    },
+    {
+      "path": "/tokens.css",
+      "status": 200
+    },
+    {
+      "path": "/assets/harbor.webp",
+      "status": 200
+    },
+    {
+      "path": "/api/explore/state",
+      "status": 404
+    },
+    {
+      "path": "/.data/aneun-island.sqlite",
+      "status": 404
+    },
+    {
+      "path": "/server.mjs",
+      "status": 404
+    },
+    {
+      "path": "/design/assets/civic-island-v1.webp",
+      "status": 404
+    },
+    {
+      "path": "/.runtime/node-v24.22.2-win-x64/node.exe",
+      "status": 404
+    }
+  ],
+  "postStatus": 405,
+  "noApiConnections": true
+}

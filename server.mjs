@@ -6,91 +6,168 @@ import { randomBytes } from 'node:crypto';
 import { GameError } from './server/game.mjs';
 import { ExplorationGame } from './server/exploration.mjs';
 import { requireSupportedNode } from './server/runtime.mjs';
+import { parseRequestUrl, readJsonBody } from './server/http-input.mjs';
 
 requireSupportedNode();
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const PUBLIC = resolve(ROOT, 'public');
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.ico': 'image/x-icon' };
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+};
 
-export async function createApp({ database = resolve(ROOT, '.data/aneun-island.sqlite'), now, logger = console } = {}) {
+export async function createApp({
+  database = resolve(ROOT, '.data/aneun-island.sqlite'),
+  now,
+  logger = console,
+} = {}) {
   if (database !== ':memory:') await mkdir(dirname(database), { recursive: true });
   const game = new ExplorationGame(database, now);
   const server = http.createServer(async (req, res) => {
-    const send = (status, value) => { res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(value)); };
+    const send = (status, value) => {
+      res.writeHead(status, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
+      });
+      res.end(JSON.stringify(value));
+    };
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'no-referrer');
-    res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
+    res.setHeader(
+      'Content-Security-Policy',
+      "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    );
     try {
       const port = server.address()?.port;
       const hosts = [`localhost:${port}`, `127.0.0.1:${port}`];
-      if (!hosts.includes(req.headers.host)) throw new GameError('INVALID_HOST', '로컬 주소로 접속해주세요.', 403);
-      const url = new URL(req.url, `http://${req.headers.host}`);
+      if (!hosts.includes(req.headers.host))
+        throw new GameError('INVALID_HOST', '로컬 주소로 접속해주세요.', 403);
+      const url = parseRequestUrl(req.url, `http://${req.headers.host}`);
       if (url.pathname.startsWith('/api/')) {
-        if (!['GET', 'POST'].includes(req.method)) { res.setHeader('Allow', 'GET, POST'); return send(405, { error: { code: 'METHOD', message: '지원하지 않는 요청이에요.' } }); }
+        if (!['GET', 'POST'].includes(req.method)) {
+          res.setHeader('Allow', 'GET, POST');
+          return send(405, { error: { code: 'METHOD', message: '지원하지 않는 요청이에요.' } });
+        }
         let body = {};
         if (req.method === 'POST') {
-          if (req.headers.origin !== `http://${req.headers.host}`) throw new GameError('INVALID_ORIGIN', '앱 화면에서 다시 시도해주세요.', 403);
-          if (!req.headers['content-type']?.startsWith('application/json')) throw new GameError('CONTENT_TYPE', 'JSON 요청만 지원해요.', 415);
-          let text = '';
-          for await (const chunk of req) { text += chunk; if (Buffer.byteLength(text) > 16384) throw new GameError('TOO_LARGE', '요청이 너무 커요.', 413); }
-          try { body = JSON.parse(text); } catch { throw new GameError('INVALID_JSON', '요청을 읽을 수 없어요.'); }
-          if (!body || Array.isArray(body) || typeof body !== 'object') throw new GameError('INVALID_JSON', '요청 형식을 확인해주세요.');
+          if (req.headers.origin !== `http://${req.headers.host}`)
+            throw new GameError('INVALID_ORIGIN', '앱 화면에서 다시 시도해주세요.', 403);
+          body = await readJsonBody(req);
         }
         // Keep existing records and in-flight legacy sessions readable/finishable,
         // but never create a second learning economy outside exploration lives.
-        if (req.method === 'POST' && ['/api/sessions','/api/discovery','/api/reviews','/api/retries'].includes(url.pathname)) {
-          throw new GameError('LEGACY_CREATION_DISABLED', '이전 방식의 새 탐험은 종료했어요. 항해 지도의 물음표에서 새 발견을 만나주세요.', 410);
+        if (
+          req.method === 'POST' &&
+          ['/api/sessions', '/api/discovery', '/api/reviews', '/api/retries'].includes(url.pathname)
+        ) {
+          throw new GameError(
+            'LEGACY_CREATION_DISABLED',
+            '이전 방식의 새 탐험은 종료했어요. 항해 지도의 물음표에서 새 발견을 만나주세요.',
+            410,
+          );
         }
-        const cookie = req.headers.cookie?.split(';').map(s => s.trim()).find(s => s.startsWith('aneun_guest='))?.slice(12);
-        const token = cookie && /^[a-f0-9]{64}$/.test(cookie) ? cookie : randomBytes(32).toString('hex');
-        if (token !== cookie) res.setHeader('Set-Cookie', `aneun_guest=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=31536000`);
+        const cookie = req.headers.cookie
+          ?.split(';')
+          .map((s) => s.trim())
+          .find((s) => s.startsWith('aneun_guest='))
+          ?.slice(12);
+        const token =
+          cookie && /^[a-f0-9]{64}$/.test(cookie) ? cookie : randomBytes(32).toString('hex');
+        if (token !== cookie)
+          res.setHeader(
+            'Set-Cookie',
+            `aneun_guest=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=31536000`,
+          );
         const id = game.identify(token);
         const path = url.pathname;
         let value;
-        if (req.method === 'GET' && path === '/api/explore/state') value = game.explorationState(id);
-        else if (req.method === 'POST' && path === '/api/explore/settings') value = game.configure(id, body.difficulty);
+        if (req.method === 'GET' && path === '/api/explore/state')
+          value = game.explorationState(id);
+        else if (req.method === 'POST' && path === '/api/explore/settings')
+          value = game.configure(id, body.difficulty);
         else if (req.method === 'POST' && path === '/api/explore/daily') value = game.openDaily(id);
-        else if (req.method === 'POST' && path === '/api/explore/nodes') value = game.openNode(id, body.regionId, body.difficulty, body.nodeId);
-        else if (req.method === 'POST' && path === '/api/explore/recovery') value = game.reopen(id, body.cardId);
-        else if (req.method === 'GET' && /^\/api\/explore\/cards\/[a-z-]+$/.test(path)) value = game.collectedDetail(id, path.split('/').at(-1));
-        else if (/^\/api\/explore\/encounters\/[a-f0-9-]+(?:\/(?:answer|reveal|finish|leave))?$/.test(path)) {
-          const parts = path.split('/'), eid = parts[4];
-          if (req.method === 'GET' && !parts[5]) value = game.presentEncounter(game.encounter(id,eid));
-          else if (req.method === 'POST' && parts[5] === 'answer') value = game.answerEncounter(id,eid,body.sequence,body.choice);
-          else if (req.method === 'POST' && parts[5] === 'reveal') value = game.revealEncounter(id,eid);
-          else if (req.method === 'POST' && parts[5] === 'finish') value = game.acknowledgeEncounter(id,eid);
-          else if (req.method === 'POST' && parts[5] === 'leave') value = game.abandonEncounter(id,eid);
-          else throw new GameError('NOT_FOUND','주소를 찾을 수 없어요.',404);
-        }
-        else if (req.method === 'GET' && path === '/api/state') value = game.state(id);
-        else if (req.method === 'GET' && path === '/api/export') { res.setHeader('Content-Disposition', 'attachment; filename="aneun-island-records.json"'); value = game.export(id); }
-        else if (req.method === 'POST' && path === '/api/avatar') value = game.setAvatar(id, body.variant, body.regionId);
-        else if (req.method === 'POST' && path === '/api/preference') value = game.setPreference(id, body.regionId);
-        else if (req.method === 'POST' && path === '/api/purchases') value = game.purchase(id, body.itemId);
-        else if (req.method === 'POST' && path === '/api/equipment') value = game.equip(id, body.slot, body.itemId);
-        else if (req.method === 'GET' && /^\/api\/cards\/[a-z-]+$/.test(path)) value = game.card(id, path.split('/').at(-1));
-        else if (req.method === 'POST' && /^\/api\/cards\/[a-z-]+\/read$/.test(path)) value = game.card(id, path.split('/')[3], true);
+        else if (req.method === 'POST' && path === '/api/explore/nodes')
+          value = game.openNode(id, body.regionId, body.difficulty, body.nodeId);
+        else if (req.method === 'POST' && path === '/api/explore/recovery')
+          value = game.reopen(id, body.cardId);
+        else if (req.method === 'GET' && /^\/api\/explore\/cards\/[a-z-]+$/.test(path))
+          value = game.collectedDetail(id, path.split('/').at(-1));
+        else if (
+          /^\/api\/explore\/encounters\/[a-f0-9-]+(?:\/(?:answer|reveal|finish|leave))?$/.test(path)
+        ) {
+          const parts = path.split('/'),
+            eid = parts[4];
+          if (req.method === 'GET' && !parts[5])
+            value = game.presentEncounter(game.encounter(id, eid));
+          else if (req.method === 'POST' && parts[5] === 'answer')
+            value = game.answerEncounter(id, eid, body.sequence, body.choice);
+          else if (req.method === 'POST' && parts[5] === 'reveal')
+            value = game.revealEncounter(id, eid);
+          else if (req.method === 'POST' && parts[5] === 'finish')
+            value = game.acknowledgeEncounter(id, eid);
+          else if (req.method === 'POST' && parts[5] === 'leave')
+            value = game.abandonEncounter(id, eid);
+          else throw new GameError('NOT_FOUND', '주소를 찾을 수 없어요.', 404);
+        } else if (req.method === 'GET' && path === '/api/state') value = game.state(id);
+        else if (req.method === 'GET' && path === '/api/export') {
+          res.setHeader('Content-Disposition', 'attachment; filename="aneun-island-records.json"');
+          value = game.export(id);
+        } else if (req.method === 'POST' && path === '/api/avatar')
+          value = game.setAvatar(id, body.variant, body.regionId);
+        else if (req.method === 'POST' && path === '/api/preference')
+          value = game.setPreference(id, body.regionId);
+        else if (req.method === 'POST' && path === '/api/purchases')
+          value = game.purchase(id, body.itemId);
+        else if (req.method === 'POST' && path === '/api/equipment')
+          value = game.equip(id, body.slot, body.itemId);
+        else if (req.method === 'GET' && /^\/api\/cards\/[a-z-]+$/.test(path))
+          value = game.card(id, path.split('/').at(-1));
+        else if (req.method === 'POST' && /^\/api\/cards\/[a-z-]+\/read$/.test(path))
+          value = game.card(id, path.split('/')[3], true);
         else if (/^\/api\/sessions\/[a-f0-9-]+(?:\/(?:answer|ack|cancel))?$/.test(path)) {
-          const parts = path.split('/'), sessionId = parts[3];
+          const parts = path.split('/'),
+            sessionId = parts[3];
           if (req.method === 'GET' && !parts[4]) value = game.present(game.session(id, sessionId));
-          else if (req.method === 'POST' && parts[4] === 'answer') value = game.answer(id, sessionId, body.step, body.answer ?? body.choice);
-          else if (req.method === 'POST' && parts[4] === 'ack') value = game.acknowledge(id, sessionId, body.step);
-          else if (req.method === 'POST' && parts[4] === 'cancel') value = game.cancelRetry(id, sessionId);
+          else if (req.method === 'POST' && parts[4] === 'answer')
+            value = game.answer(id, sessionId, body.step, body.answer ?? body.choice);
+          else if (req.method === 'POST' && parts[4] === 'ack')
+            value = game.acknowledge(id, sessionId, body.step);
+          else if (req.method === 'POST' && parts[4] === 'cancel')
+            value = game.cancelRetry(id, sessionId);
           else throw new GameError('NOT_FOUND', '주소를 찾을 수 없어요.', 404);
         } else throw new GameError('NOT_FOUND', '주소를 찾을 수 없어요.', 404);
         return send(200, value);
       }
-      if (!['GET', 'HEAD'].includes(req.method)) return send(405, { error: { message: '지원하지 않는 요청이에요.' } });
+      if (!['GET', 'HEAD'].includes(req.method))
+        return send(405, { error: { message: '지원하지 않는 요청이에요.' } });
       const relative = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname);
       const target = resolve(PUBLIC, `.${relative}`);
-      if (!target.startsWith(PUBLIC + sep) || !MIME[extname(target)] || relative.includes('\\')) return send(404, { error: { message: '페이지를 찾을 수 없어요.' } });
-      const data = await readFile(target).catch(error => { if (['ENOENT', 'EISDIR', 'ENOTDIR'].includes(error.code)) throw new GameError('NOT_FOUND', '페이지를 찾을 수 없어요.', 404); throw error; });
+      if (!target.startsWith(PUBLIC + sep) || !MIME[extname(target)] || relative.includes('\\'))
+        return send(404, { error: { message: '페이지를 찾을 수 없어요.' } });
+      const data = await readFile(target).catch((error) => {
+        if (['ENOENT', 'EISDIR', 'ENOTDIR'].includes(error.code))
+          throw new GameError('NOT_FOUND', '페이지를 찾을 수 없어요.', 404);
+        throw error;
+      });
       res.writeHead(200, { 'Content-Type': MIME[extname(target)], 'Cache-Control': 'no-cache' });
       res.end(req.method === 'HEAD' ? undefined : data);
     } catch (error) {
       if (!(error instanceof GameError)) logger.error(error);
-      if (!res.headersSent) send(error instanceof GameError ? error.status : 500, { error: { code: error.code ?? 'INTERNAL', message: error instanceof GameError ? error.message : '저장 중 문제가 생겼어요. 잠시 뒤 다시 시도해주세요.' } });
+      if (!res.headersSent)
+        send(error instanceof GameError ? error.status : 500, {
+          error: {
+            code: error.code ?? 'INTERNAL',
+            message:
+              error instanceof GameError
+                ? error.message
+                : '저장 중 문제가 생겼어요. 잠시 뒤 다시 시도해주세요.',
+          },
+        });
       else res.end();
     }
   });
@@ -102,8 +179,19 @@ export async function createApp({ database = resolve(ROOT, '.data/aneun-island.s
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT ?? 4173);
-  const { server } = await createApp({ database: process.env.ANEUN_DB ? resolve(process.env.ANEUN_DB) : undefined });
-  server.on('error', error => { console.error(error.code === 'EADDRINUSE' ? `포트 ${port}가 사용 중입니다. PORT 환경변수로 다른 포트를 지정해주세요.` : error.message); process.exitCode = 1; });
-  server.listen(port, '127.0.0.1', () => console.log(`VEREUM · http://localhost:${port}\n이 창을 열어두세요. 종료: Ctrl+C`));
+  const { server } = await createApp({
+    database: process.env.ANEUN_DB ? resolve(process.env.ANEUN_DB) : undefined,
+  });
+  server.on('error', (error) => {
+    console.error(
+      error.code === 'EADDRINUSE'
+        ? `포트 ${port}가 사용 중입니다. PORT 환경변수로 다른 포트를 지정해주세요.`
+        : error.message,
+    );
+    process.exitCode = 1;
+  });
+  server.listen(port, '127.0.0.1', () =>
+    console.log(`VEREUM · http://localhost:${port}\n이 창을 열어두세요. 종료: Ctrl+C`),
+  );
   for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => server.close());
 }

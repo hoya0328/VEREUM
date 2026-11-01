@@ -1,4 +1,47 @@
-# VEREUM 인수인계 — v0.4.0
+# VEREUM 인수인계 — v0.5.1
+
+## 최신: 코드·클린코드·보안 수정과 GitHub 저장 — 2026-11-02
+
+- 사용자 승인: 코드 검증·클린코드·보안 검사, 발견 문제 해결 후 GitHub 업로드. 아래 v0.5.0의 미커밋 디자인/도구/증거도 이번 저장에 포함한다. 공개 배포·과금·계정 정책 변경은 없다.
+- 수정: API 요청별15초 제한/오류 안내, daily-discovery의 지연 응답 후 취소 확인, daily-draw의 close/Escape/실패 정리, HTTP URL/JSON 파싱 경계, 검토 서버 예외/메서드/헤더. 기존 학습·보상·쿠키·DB 식별자/schema3 유지.
+- 코드: api-client.js/daily-discovery.js/server/http-input.mjs 분리, 주요 변경 파일 Prettier3.6.2 정리(임시 도구만, 앱 의존성0), 구문 검사 재귀화, npm run verify 추가. 외부 원문/라이선스/해시·생성 아트 유지.
+- 검증: verify 46/46·check·디자인/8쌍 명암비·비밀정보/도달 가능한 이력 발견0·legacy probe PASS, formatter/diff PASS. 메모리 HTTP의 익명/A/B·위조 관리자/보상·정적 출력 양성 대조 포함. [최신 보고서](SECURITY_REVIEW_20261102.md).
+- 브라우저: 실제 사용자 DB 대신 임시 QA4186/주입 날짜 사용. 2.5초 지연 중 Back→같은 문제 이어가기, 오답3→2/모바일 힌트 복원→정답25P/카드1, 다음 날 연출 Escape/재개,320px 넘침 없음. console warn/error 없음. QA 서버/탭 종료·뷰포트 원복.
+- 기록: 이번 작업 전후 사용자DB18테이블 전체 행 동일/integrity ok. .data/backups/pre-v051-20261102.sqlite 일관 백업. .tmp/security-20261102-record-check.json은 개인 QA 증적으로 무시되며 Git 저장하지 않는다. 이전 v0.5.0의 추가2행 기록과 혼동하지 않는다.
+- 실행: 실제 localhost4173은 현재 코드/기존 DB/Node24.22.2로 재시작. .tmp/interactive-server.json 메타와 npm start/start.cmd 유지. 사용자 체험 전 브라우저를 새로고침한다. 전역24.16.0은 그대로다.
+- Git: 비공개 origin hoya0328/VEREUM, 기존 기본 브랜치 codex/prototype-v0.2 유지. 승인된 작업만 일반 커밋/푸시, 강제 갱신·공개 배포 없음. 실제 원격 해시는 Git/최종 보고에서 확인한다.
+- 한계/다음: 게스트 쿠키 재발급 제한·계정 복구·실결제·공개 TLS/부하/외부 침투 검증 미완료. 창업자 체험 후 콘텐츠/카드 아트 개선. 이번 PASS를 운영 전체의 보안 인증으로 확대하지 않는다.
+
+아래는 v0.5.0 적용 시점 및 이전 작업의 이력이다. 최신 상태는 위를 우선한다.
+
+## 최신: 실제 앱 디자인 적용 — 2026-11-02
+
+- 사용자 승인: 검토본 디자인을 마을→지도→문제/힌트→획득/도감→꾸미기 전체에 적용, 오늘 카드 뽑기 연출. 기록과 학습/보상 유지.
+- 구현: public/design-tokens.css(검토 토큰과 동일), design.css(기존 CSS 뒤 최종 레이어), exploration-ui.js(실제 데이터의 구성/카드 프레임/한국어 안내), daily-draw.js(뒷면→뒤집기→문제), app.js/index.html 연결. 현재 package0.5.0/schema3. 이전 CSS·소스 원화·보행 좌표 유지.
+- 일일 연출은 API에서 배정한 첫 질문에만 적용. 카드 뒤집기는 답/보상/새 추첨이 아니다. 취소/Escape/Back은 같은 문제를 보존하고, 힌트/결과 재열람에는 연출을 생략. replay는 받은 보상/지급 완료 표시. render가 필터/난도 선택의 키보드 초점을 복원한다.
+- 검증: npm test38/38·npm run check·check-design·diff check PASS. 임시 QA DB4183과 일관 복제/미래 날짜4184 사용. 오답3→2/힌트→25P+카드1, 지도 보행→카드2/50P, 망토40P→10P/착용/새로고침, 다음 날/취소/Back/0라이프 힌트 마무리·새문제잠금,320·390px/세 섬 겹침 없음. [전체 보고서/증거](DESIGN_IMPLEMENTATION_20261102.md).
+- 사용자 DB는 읽기 전용 해시 대조: 작업 전 행18테이블 모두 보존/integrity ok. 일반 앱 재접속 때 기존 Game.state의 ensureDiscovery가 당일 이전 배정/활동 각1행 추가. 삭제/초기화/복원하지 않았다. 개인 해시/내용은 .tmp에만 저장.
+- 실행: 실제4173 서버가 꺼져 있어 .tmp/serve-app-design.mjs로 같은 createApp을 전용Node24.22.2/실제DB에서 재실행. 메타 .tmp/interactive-server.json. 일반 시작 명령 npm start/start.cmd 유지. QA4183/4184 서버 종료, 뷰포트 원복.
+- Git/배포: 로컬 변경만, 이번 커밋/푸시/공개 배포 없음. 앞선 도구/검토본의 미커밋 변경도 보존했다.
+- 다음: 창업자 체험 피드백, 대표 카드 아트/문항·힌트 편집. 카드 그림은 기존 섬+주제 문양 조합이며27장 개별 신규 아트 제작 완료가 아니다. 전체 접근성/운영 보안 인증으로 확대해 보고하지 않는다.
+
+아래는 실제 적용 전 검토본 및 v0.4.0 이력이다. 위 최신 항목과 상충하면 위를 우선한다.
+
+## 2026-11-02 디자인 작업 인수인계
+
+- 요청/확정: 외부 MCP/GitHub 디자인 기술과 디자이너 역할 도입, 전체 화면 통일감 우선. 밝은 픽셀 세계/마을+3섬/기존 캐릭터/학습·보상 유지.
+- 설치: `~/.codex/skills/frontend-design`(Anthropic 원문/Apache-2.0, commit41bbe19...), `~/.codex/skills/vereum-designer`(VEREUM 전용 역할). 프로젝트 원본 design/skills/vereum-designer, 외부 사본/라이선스/해시 design/vendor-skills/frontend-design. 다음 턴부터 재사용 가능. 설치본과 검토본 해시 일치 확인.
+- MCP/플러그인: Figma 인증 연결 확인(Starter/View, Code Layers 불가 응답), 실제 파일 쓰기는 안 했다. Product Design은 작업 중 설치됨을 재확인했고 로컬0.1.56의 index/user-context/audit/design-qa 지침을 읽었다. context preflight는 저장 컨텍스트 없음이라 현재 대화/저장소로 계속했다. 실제 이미지 타깃 구현/충실도 검사 전체를 수행했다고 주장하지 않는다. PixelLab/Pro Max는 미설치/미실행 후보. 외부 서비스에 그림/사용자 데이터를 업로드하지 않았다.
+- 문서/검토본: DESIGN_SYSTEM/TOOLCHAIN, design/system/tokens.css, design/review-20261102의5화면. 상단 화면 선택/모바일 폭 전환/문제·힌트·결과/도감 필터/꾸미기 예시. 가상 지갑/카드 상태이며 API/DB와 연결하지 않았다. 개별 카드 아트는 기존 섬 그림을 재사용한 프레임 예시다.
+- 실행: `node scripts/run.mjs scripts/preview-design.mjs` → http://localhost:4182/. 현재 검토 서버는 같은 코드의 .tmp 사본으로 실행 중이다. 프로세스/포트/시작시각 메타는 `.tmp/design-preview-server.json`. 고정 파일 목록만 제공, API·DB·원화·키는 제공하지 않는다. 일반 앱4173을 바꾸거나 사용자 DB를 테스트하지 않았다. 검토 탭을 전달용으로 유지했고 viewport는 원복했다.
+- 검증: `node scripts/run.mjs scripts/check-design.mjs` 기본 스킬 메타데이터/원본해시/JS구문/자산/본문토큰8쌍명암비 PASS(최소5.17:1), npm run check PASS. Python 공식 스킬 validator는 PyYAML 부재로 미실행이며 새 의존성을 설치하지 않았다. 브라우저320/390px/데스크톱 시안·상태/필터/폭 전환 확인, warn/error 로그 없음. [검토 노트](../design/review-20261102/REVIEW_NOTES.md). 실제 앱 회귀 테스트나 전체 접근성 인증으로 확대하지 않는다.
+- 다음: 디자이너 스킬을 사용해 공통 토큰/부품 → 마을/지도/문제/힌트/보상 → 도감/꾸미기·예외 상태 순으로 실제 UI에 적용한다. 학습 로직과 기록을 보존하고 개발 시 임시 ANEUN_DB에서 npm test/check 및 사용자 흐름 검증. 이번 변경은 커밋/푸시/공개 배포하지 않았다.
+
+### Product Design 설치 후 실제 감사 적용
+
+`audit` 워크플로로 현재 검토본을 직접 캡처·저장·재열람하고 [DESIGN_AUDIT_20261102.md](DESIGN_AUDIT_20261102.md)에 5단계 결과와 수정 전/후 증거를 남겼다. review.js/css에서 모바일 난도 안내·수집 수, 한글 제목 줄바꿈, 화면/질문/힌트/결과 초점, 검토 알림의 본문 가림, 의상 미리보기 이동을 보완했다. 320/390px·데스크톱, 오답 C→힌트→정답 B→획득→도감/필터와 망토 미리보기를 확인했다. 힌트에서 Tab→보기 A/3px 초점 테두리, warn/error 없음, 기본 뷰포트 원복/마을 탭 유지. `check-design` PASS. 실제 앱/DB 변경과 전체 회귀 테스트는 없으며 design-qa 충실도 판정과도 구분한다.
+
+아래는 실제 실행 앱 v0.4.0의 기존 인수인계다.
 
 2026-10-30. 사용자 승인: 남은 보안2건 수정·Node 업데이트·기록/보상 재검사·GitHub 반영 + 작은 캐릭터가 섬의 물음표로 걸어가 도착! 뒤 문제 카드 표시. [현재 상태](../PROJECT_STATE.md), [계약](PROTOTYPE_V03.md), [검증](TEST_REPORT.md), [보안](SECURITY_REVIEW_20261030.md).
 

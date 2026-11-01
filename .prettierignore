@@ -1,0 +1,9 @@
+.data/
+.tmp/
+.runtime/
+node_modules/
+design/vendor-skills/
+design/skills/
+design/assets/
+design/review-20261102/
+docs/history/

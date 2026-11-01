@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f5f6ef">
+  <meta name="theme-color" content="#eef3f1">
   <meta name="description" content="작은 탐험으로 세상을 알아가는 지식의 섬. 학습하고, 카드를 모으고, 나만의 탐험가를 꾸며보세요.">
   <title>VEREUM · 작은 발견의 모험</title>
   <link rel="icon" type="image/svg+xml" href="/assets/star-badge.svg">
@@ -11,12 +11,15 @@
   <link rel="stylesheet" href="/adventure.css">
   <link rel="stylesheet" href="/exploration.css">
   <link rel="stylesheet" href="/island-walk.css">
+  <link rel="stylesheet" href="/design-tokens.css">
+  <link rel="stylesheet" href="/design.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body>
   <div id="app"><main class="boot"><span class="brand">VEREUM<span>✦</span></span><p>모험 기록을 불러오고 있어요…</p></main></div>
   <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
   <dialog id="detail"><div id="detail-content"></div><form method="dialog"><button class="button secondary">닫기</button></form></dialog>
+  <dialog id="daily-draw" class="daily-draw" aria-labelledby="draw-title"></dialog>
   <noscript>VEREUM을 이용하려면 브라우저에서 JavaScript를 켜주세요.</noscript>
 </body>
 </html>

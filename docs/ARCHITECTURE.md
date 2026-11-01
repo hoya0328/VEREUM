@@ -1,5 +1,11 @@
 # 최신 구현 — v0.3 / schema3
 
+**최신 v0.5.1(2026-11-02):** public/api-client.js는 요청 제한·오류, daily-discovery.js는 서버 배정→상태 반영→연출과 취소 경계, daily-draw.js는 카드 표현만 담당한다. server/http-input.mjs에서 URL 인코딩/NUL·정확한 JSON 미디어 타입·16KiB 바이트 제한·UTF-8 결합을 검증한다. 서버의 신원/권한·답/보상·DB/schema3는 유지한다. npm run verify로 회귀·구문·디자인·비밀정보/이력·이전 API 우회를 확인한다. [최신 검사](SECURITY_REVIEW_20261102.md).
+
+**최신 v0.5.0(2026-11-02):** 실제 앱에 승인된 공통 디자인을 적용했다. public/design-tokens.css는 검토용 design/system/tokens.css와 check로 동기화한다. public/design.css가 이전 호환 CSS 뒤의 최종 표현 레이어이며 daily-draw.js는 서버 배정 후 시각 연출만 담당한다. API/서버/스키마/보상과 보행 좌표는 유지한다. 검토 서버4182와 실제 앱4173은 계속 분리한다. [구현/검증](DESIGN_IMPLEMENTATION_20261102.md). 아래의 ‘시안만 적용’ 설명은 준비 단계 이력이다.
+
+**2026-11-02 디자인 작업 경계:** 실행 앱은 v0.4.0이며 [PROJECT_STATE](../PROJECT_STATE.md)·[현재 계약](PROTOTYPE_V03.md)·[현재 보안 보고서](SECURITY_REVIEW_20261030.md)를 우선한다. 이번 디자인 세팅은 앱/API/DB를 변경하지 않았다. design/review-20261102의 가상 화면만 design/system/tokens.css를 사용한다. scripts/preview-design.mjs는 loopback4182에서 고정된 시안 파일/실행용 WebP·SVG만 제공하고 API/DB 접근이 없다. `public/` 앱으로 시안 폴더를 연결하거나 원본 파일 전체를 HTTP로 노출하지 않는다. 실제 UI 적용은 [DESIGN_SYSTEM](DESIGN_SYSTEM.md)의 공통 부품부터 진행한다.
+
 > **현재 v0.3.1:** 완료/해설확인 분리, History 복원, 보기 위 힌트·의상 미리보기 대화상자, 일관된 라이프 안내와 첫 캐릭터 고정을 실제 구현했다. 기존 학습/보상 수치·schema3·기록은 유지한다. 회원가입은 없다. [현재 계약](PROTOTYPE_V03.md)·[보안 미해결2건](SECURITY_REVIEW_20261030.md)이 아래 과거 설명보다 우선한다.
 
 

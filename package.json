@@ -1,6 +1,6 @@
 {
   "name": "vereum",
-  "version": "0.4.0",
+  "version": "0.5.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -12,6 +12,7 @@
     "test": "node scripts/run.mjs --test tests/*.test.mjs",
     "check": "node scripts/run.mjs scripts/check.mjs",
     "security:scan": "node scripts/run.mjs scripts/security-scan.mjs",
-    "security:probe": "node scripts/run.mjs scripts/security-boundary-probe.mjs"
+    "security:probe": "node scripts/run.mjs scripts/security-boundary-probe.mjs",
+    "verify": "node scripts/run.mjs scripts/verify.mjs"
   }
 }
