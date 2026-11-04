@@ -1,6 +1,6 @@
 # VEREUM 인수인계 — v0.7.0
 
-2026-11-04. 로컬 구현/검증은 완료했고 GitHub 저장을 진행한다. 이전의1단계만 승인 제한은 사용자의 남은 전체 단계 요청으로 확장됐다. 공개 배포·실결제·새 유료 도구는 미승인이다.
+2026-11-04. 로컬 구현/검증과 코드 `8da755a`의 비공개 GitHub 저장·원격 자동 CI 통과를 확인했다. 최종 인수인계 문서는 후속 일반 커밋으로 저장한다. 이전의1단계만 승인 제한은 사용자의 남은 전체 단계 요청으로 확장됐다. 공개 배포·실결제·새 유료 도구는 미승인이다.
 
 - 현재 계약은 [PROTOTYPE_V07](PROTOTYPE_V07.md). 기존 라이프/보상은 [PROTOTYPE_V03](PROTOTYPE_V03.md)의 동일 규칙을 따른다. 카드별 최초 정답/최종 해설 공개20P·10XP, 첫 카드+5P, 하루3라이프/문제당 하루1차감/보호 힌트/10분 회복이다.
 - `content/editorial/{harbor,civic,science}.json`이 편집 원본이다. 기준90개는 standardSample, 최종 전체900개는 원문 대조·보기·학습가치 AI 편집본이다. `content:build`가 비공개 reviewed/bank.json·제작실·그림을 재생성한다. 최초 worktree 수입용 prepare-editorial은 일상 편집에 다시 실행하지 않는다. 통합 후11개 표현 수정이 덮어써질 수 있다.
@@ -10,8 +10,10 @@
 - 검증: `npm run verify`66/66 및 구문·900원본/체크섬/927SVG·진단·17명암비·이력/비밀정보·이전 API 차단 PASS. `npm run test:9000`10×900 PASS. [브라우저/합성 DB](evidence/content-upgrade-20261104/browser-checks.json), [전수](evidence/content-upgrade-20261104/9000-engine-cases.json), [실제 기록](evidence/content-upgrade-20261104/user-record-preservation.json).
 - 임시 DB5개/탭7개에서 뽑기·취소·힌트복원·검색/Back/Forward·보관·299→300 완주·0라이프·회복5P·망토 구매/착용을 확인했다. 299개는 준비된 fixture이며 실제299회 플레이 주장이 아니다. 시계10분 이동도 QA 주입이다.17장 JPEG와 경고/오류0 로그를 저장했다. QA 서버/탭 종료, 뷰포트 복원.
 - 실제 앱은 localhost4173, 같은 `.data/aneun-island.sqlite`, Node24.22.2로 실행 중이다. `.tmp/interactive-server.json` 참고. 일관 백업은 `.data/backups/pre-v070-20261104-*.sqlite`, 상세 경로는 `.tmp/pre-v070-20261104-records.json`. 실제18테이블 전후 동일/integrity ok, 실제 학습 API QA0회. DB를 초기화하거나 덮어쓰지 않는다.
-- 현재 Git 대상은 비공개 기본 브랜치 `codex/prototype-v0.2`. 일반 커밋/푸시·원격/CI 확인이 남았다. 실제 성공을 확인한 뒤 실행표를 갱신한다. 민감파일·원 PDF·추출 본문·임시 worktree·실행기는 Git에 넣지 않는다.
+- Git: 비공개 기본 브랜치 `codex/prototype-v0.2`, 코드 `8da755a9c1db1010c7bd3020c392e378f88b5905` 원격 해시 일치. [자동 CI](https://github.com/hoya0328/VEREUM/actions/runs/41821148110)의66개/9,000조합 및 보안 스캔 통과. 추가 수동 원격 실행도 통과했다. 훅은 이 clone에서 `.githooks`로 활성화했다. 최종 문서 마감은 후속 커밋이며 실제 최종 HEAD는 Git 로그를 확인한다.
 - 추후: 창업자 체험, 실제 성인의 난도/이해/반복 사용 관찰. 구독/가격·계정/복구·공개 운영 보안은 아직 별도이다. 과거 draft1의 평점을 이 판에 재사용하거나 자동 변경하지 않는다.
+
+**종료 요청:** 창업자가 작업 완료 후 PC 종료를 요청했다. 다음 재개 때는 서버가 계속 실행 중이라고 가정하지 말고 `npm start`/`start.cmd`로 같은 DB와 쿠키를 유지한다. 이 요청은 일반적인 향후 작업마다 PC를 끄라는 영구 설정이 아니다.
 
 ## 이전 기록
 

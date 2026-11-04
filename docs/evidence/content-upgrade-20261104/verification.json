@@ -111,6 +111,10 @@
   "csvColumns": 26,
   "actualLocalApp": "http://localhost:4173/",
   "publicDeployment": false,
-  "gitHubStatus": "pending commit/push/remote CI verification",
-  "limits": "AI editorial and synthetic QA; not actual human interest, difficulty, retention, learning outcomes, production security or commercial launch."
+  "gitHubStatus": "code pushed and remote hash/automatic CI verified; final handoff follows in a documentation commit",
+  "limits": "AI editorial and synthetic QA; not actual human interest, difficulty, retention, learning outcomes, production security or commercial launch.",
+  "verifiedCodeCommit": "8da755a9c1db1010c7bd3020c392e378f88b5905",
+  "remoteVerificationUrl": "https://github.com/hoya0328/VEREUM/actions/runs/41821148110",
+  "pcShutdownRequested": true,
+  "restartAfterPowerOn": "npm start or start.cmd; keep the existing database and browser cookie"
 }

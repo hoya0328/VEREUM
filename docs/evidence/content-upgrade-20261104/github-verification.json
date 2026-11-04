@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-04",
+  "repository": "hoya0328/VEREUM",
+  "private": true,
+  "branch": "codex/prototype-v0.2",
+  "verifiedCodeCommit": "8da755a9c1db1010c7bd3020c392e378f88b5905",
+  "remoteCodeHashMatched": true,
+  "automaticVerification": {
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/hoya0328/VEREUM/actions/runs/41821148110",
+    "node": "24.22.2",
+    "regressionTestsPassed": 66,
+    "syntheticQuestionBehaviorPairs": 9000
+  },
+  "additionalManualVerification": {
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/hoya0328/VEREUM/actions/runs/41821352061"
+  },
+  "localPreCommitHookActivated": true,
+  "publicDeployment": false,
+  "note": "This checkpoint verifies the code commit. The final handoff documentation is saved in a following ordinary commit; see Git history for the final head."
+}

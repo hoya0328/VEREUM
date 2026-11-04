@@ -1,6 +1,6 @@
 # VEREUM v0.7 보안 재검사 — 2026-11-04
 
-**확인한 로컬 범위 PASS.**66개 회귀/실제 HTTP 경계, 새900개/927SVG,17개 텍스트 명암비, 작업 파일·도달 가능한 이력 패턴 검사 및 이전4경로410을 실행했다. [브라우저/합성 DB](evidence/content-upgrade-20261104/browser-checks.json)와 [실제 기록18테이블 동일](evidence/content-upgrade-20261104/user-record-preservation.json)을 확인했다. GitHub 저장 전후의 스캔과 원격 CI는 아래 실행표에서 별도로 관리한다. 전체 운영 보안 인증이나 외부 침투 시험 결과는 아니다.
+**확인한 로컬 범위 PASS.**66개 회귀/실제 HTTP 경계, 새900개/927SVG,17개 텍스트 명암비, 작업 파일·도달 가능한 이력 패턴 검사 및 이전4경로410을 실행했다. [브라우저/합성 DB](evidence/content-upgrade-20261104/browser-checks.json)와 [실제 기록18테이블 동일](evidence/content-upgrade-20261104/user-record-preservation.json)을 확인했다. [저장 전 스캔](evidence/content-upgrade-20261104/security-scan-before-commit.json)·[코드 커밋 후 스캔](evidence/content-upgrade-20261104/security-scan-after-code-commit.json) 발견0, [원격 자동 CI](https://github.com/hoya0328/VEREUM/actions/runs/41821148110) 통과를 확인했다. 최종 문서 마감은 후속 커밋이며 원격 검증은 해당 코드 커밋을 가리킨다. 전체 운영 보안 인증이나 외부 침투 시험 결과는 아니다.
 
 ## 검사 환경과 고친 경로
 
