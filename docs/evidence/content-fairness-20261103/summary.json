@@ -1,0 +1,17 @@
+{
+  "version": "2026-11-03.draft2-fairness",
+  "stage": 1,
+  "date": "2026-11-03",
+  "bronzePresentationProtected": 300,
+  "quizHeadingEqualsAnswer": 0,
+  "directFairnessRevisions": 11,
+  "dependentContentChanges": 9,
+  "stableIdentities": 900,
+  "stableGrades": 900,
+  "preservedDraftArtFiles": 900,
+  "draftApprovalCount": 0,
+  "livePool": 27,
+  "userDatabaseOpened": false,
+  "learningRulesChanged": false,
+  "notice": "Editorial wording/scope fixes; not factual approval of all900, empirical difficulty calibration or semantic proof by tests."
+}

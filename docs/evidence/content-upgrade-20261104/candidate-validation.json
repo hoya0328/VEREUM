@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-04",
+  "mode": "local-prototype-editorial",
+  "questions": 900,
+  "standards": 90,
+  "counts": {
+    "harbor/bronze": 100,
+    "harbor/silver": 100,
+    "harbor/gold": 100,
+    "civic/bronze": 100,
+    "civic/silver": 100,
+    "civic/gold": 100,
+    "science/bronze": 100,
+    "science/silver": 100,
+    "science/gold": 100
+  },
+  "sourceChecked": 900,
+  "primaryUrls": 470,
+  "unresolvedIds": [],
+  "prototypeEnabled": true,
+  "publiclyApproved": 0,
+  "humanParticipants": 0,
+  "empiricallyCalibrated": 0
+}

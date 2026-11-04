@@ -1,0 +1,29 @@
+{
+  "version": "2026-11-04.editorial1",
+  "draftQuestions": 900,
+  "approvedQuestions": 0,
+  "localPrototypeEligible": 900,
+  "configuredPrototypeQuestions": 900,
+  "archivedPrototypeQuestions": 27,
+  "newArtDrafts": 900,
+  "preservedCardArt": 27,
+  "groups": 90,
+  "counts": {
+    "harbor": {
+      "bronze": 100,
+      "silver": 100,
+      "gold": 100
+    },
+    "civic": {
+      "bronze": 100,
+      "silver": 100,
+      "gold": 100
+    },
+    "science": {
+      "bronze": 100,
+      "silver": 100,
+      "gold": 100
+    }
+  },
+  "notice": "900문항 AI 편집·원문 대조를 거친 로컬 프로토타입용. 실사용 난도·학습효과와 공개 출시 승인은 별도이며 모듈형 SVG는 최종 수작업 원화가 아님."
+}

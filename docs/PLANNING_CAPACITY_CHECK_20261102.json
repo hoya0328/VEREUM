@@ -1,0 +1,28 @@
+{
+  "checkedOn": "2026-11-02 Asia/Seoul",
+  "sourceVersion": "0.5.2 / 9d5558a",
+  "environment": "Two separate in-memory synthetic game instances; no real user database or HTTP requests",
+  "inventory": {
+    "questions": 27,
+    "concepts": 9,
+    "byGrade": {
+      "bronze": 9,
+      "silver": 9,
+      "gold": 9
+    }
+  },
+  "dailyOnlyAllCorrect": {
+    "daysCompleted": 9,
+    "tenthDayError": "NO_DISCOVERY",
+    "cards": 9,
+    "points": 225,
+    "lives": 3
+  },
+  "allCorrectOptionalExploration": {
+    "simulatedKoreaDays": 1,
+    "cards": 27,
+    "points": 675,
+    "lives": 3
+  },
+  "note": "Capacity probe, not human pacing, retention, payment or learning-effect evidence. Rules were not changed."
+}

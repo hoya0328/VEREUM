@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-04",
+  "status": "PASS",
+  "sourceSha256": "8ed4b68127b81c6c7bb5a3de718f6dc88e54cd1a8fce128717500c38c1d0fbf9",
+  "environment": "five explicit temporary SQLite databases and seven browser tabs; no real user learning API calls",
+  "humanParticipants": 0,
+  "virtualClockAdvanceMinutes": 10,
+  "completionFixturePreownedCards": 299,
+  "encounterSnapshotsCompared": 11,
+  "legacySnapshotsCompared": 2,
+  "matchingFinalSource": true,
+  "viewports": [
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 320,
+      "height": 740
+    },
+    "default desktop1280"
+  ],
+  "minimumMobileNodeTarget": {
+    "width": 44,
+    "height": 48
+  },
+  "consoleWarnings": 0,
+  "consoleErrors": 0,
+  "results": [
+    {
+      "profile": "fresh",
+      "points": 10,
+      "xp": 20,
+      "avatar": "male",
+      "outfit": "ocean-cape",
+      "cards": 2,
+      "lives": 2,
+      "encounters": 3,
+      "status": "PASS"
+    },
+    {
+      "profile": "archive",
+      "points": 50,
+      "xp": 20,
+      "avatar": "female",
+      "outfit": "base",
+      "cards": 2,
+      "lives": 2,
+      "encounters": 2,
+      "status": "PASS"
+    },
+    {
+      "profile": "completion",
+      "points": 7500,
+      "xp": 3000,
+      "avatar": "male",
+      "outfit": "base",
+      "cards": 300,
+      "lives": 3,
+      "encounters": 1,
+      "status": "PASS"
+    },
+    {
+      "profile": "zero",
+      "points": 65,
+      "xp": 30,
+      "avatar": "male",
+      "outfit": "base",
+      "cards": 1,
+      "lives": 0,
+      "encounters": 3,
+      "status": "PASS"
+    },
+    {
+      "profile": "recovery",
+      "points": 25,
+      "xp": 10,
+      "avatar": "male",
+      "outfit": "base",
+      "cards": 1,
+      "lives": 2,
+      "encounters": 2,
+      "status": "PASS"
+    }
+  ],
+  "cases": [
+    "onboarding confirmation and locked appearance",
+    "daily flip/cancel/same encounter resume",
+    "hint reload/wrong choice disabled",
+    "one card +25P with2 lives",
+    "24-card pagination/search/owned/empty/reset",
+    "Back and Forward restore search and detail",
+    "three region themes and walking/discovery sheet",
+    "opaque unfinished-card recovery",
+    "50P cosmetic preview/purchase/equip ->10P",
+    "preserved old27 card/active hint -> archived2 cards",
+    "299 seeded +one real question ->300/100 pergrade complete",
+    "zero-life hint succeeds while6 new nodes stay disabled",
+    "10min virtual cooldown and same-card wrong answer no extra life",
+    "recovery only awards new card5P; total25P",
+    "studio9 region/grade combinations each100 and direct source locator"
+  ],
+  "notice": "Synthetic deterministic QA is not observed knowledge, interest, retention, learning effectiveness, production security or paid conversion."
+}

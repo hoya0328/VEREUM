@@ -25,9 +25,10 @@ export async function createApp({
   database = resolve(ROOT, '.data/aneun-island.sqlite'),
   now,
   logger = console,
+  explorationCatalog,
 } = {}) {
   if (database !== ':memory:') await mkdir(dirname(database), { recursive: true });
-  const game = new ExplorationGame(database, now);
+  const game = new ExplorationGame(database, now, undefined, explorationCatalog);
   const server = http.createServer(async (req, res) => {
     const send = (status, value) => {
       res.writeHead(status, {
@@ -94,8 +95,11 @@ export async function createApp({
         else if (req.method === 'POST' && path === '/api/explore/nodes')
           value = game.openNode(id, body.regionId, body.difficulty, body.nodeId);
         else if (req.method === 'POST' && path === '/api/explore/recovery')
-          value = game.reopen(id, body.cardId);
-        else if (req.method === 'GET' && /^\/api\/explore\/cards\/[a-z-]+$/.test(path))
+          value =
+            body.encounterId !== undefined
+              ? game.reopenPending(id, body.encounterId)
+              : game.reopen(id, body.cardId);
+        else if (req.method === 'GET' && /^\/api\/explore\/cards\/[a-z][a-z0-9-]{0,79}$/.test(path))
           value = game.collectedDetail(id, path.split('/').at(-1));
         else if (
           /^\/api\/explore\/encounters\/[a-f0-9-]+(?:\/(?:answer|reveal|finish|leave))?$/.test(path)

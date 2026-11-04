@@ -1,0 +1,151 @@
+[
+  {
+    "id": "P01",
+    "name": "상식 입문 탐험가",
+    "assumption": "뉴스를 거의 읽지 않았고 분야 용어는 처음 배우는 성인. 친숙한 생활 상황과 쉬운 설명을 선호한다.",
+    "focus": "이미 아는 이름과 진짜 새로 배운 구별 기준을 나누기",
+    "modelOnly": true,
+    "challengeCounts": {
+      "익숙할 가능성 가정": 78,
+      "새 개념 접근 후보": 420,
+      "추가 안내 필요 가정": 402
+    },
+    "highUsefulnessCandidates": 747,
+    "highCuriosityCandidates": 651,
+    "readingBurdenCandidates": 76
+  },
+  {
+    "id": "P02",
+    "name": "첫 월급을 관리하는 직장인",
+    "assumption": "디지털 서비스는 익숙하지만 급여·금리·보험 계약을 직접 비교한 경험은 적다.",
+    "focus": "급여·결제·계약을 이해하는 데 바로 연결되는지",
+    "modelOnly": true,
+    "challengeCounts": {
+      "익숙할 가능성 가정": 383,
+      "새 개념 접근 후보": 386,
+      "추가 안내 필요 가정": 131
+    },
+    "highUsefulnessCandidates": 783,
+    "highCuriosityCandidates": 707,
+    "readingBurdenCandidates": 0
+  },
+  {
+    "id": "P03",
+    "name": "이사를 준비하는 세입자",
+    "assumption": "일반 뉴스는 이해하지만 임대차 서류·권리 관계의 전문적 해석 경험은 없다.",
+    "focus": "용어 정의만으로 위험한 계약 판단을 하게 만들지 않는지",
+    "modelOnly": true,
+    "challengeCounts": {
+      "익숙할 가능성 가정": 498,
+      "새 개념 접근 후보": 388,
+      "추가 안내 필요 가정": 14
+    },
+    "highUsefulnessCandidates": 757,
+    "highCuriosityCandidates": 662,
+    "readingBurdenCandidates": 0
+  },
+  {
+    "id": "P04",
+    "name": "가게를 운영하는 생활 실무자",
+    "assumption": "매출·비용·정산 등은 익숙하다. 과학과 제도 뉴스는 입문 수준이다.",
+    "focus": "이미 아는 장사 용어를 넘어서는 발견이 있는지",
+    "modelOnly": true,
+    "challengeCounts": {
+      "익숙할 가능성 가정": 331,
+      "새 개념 접근 후보": 289,
+      "추가 안내 필요 가정": 280
+    },
+    "highUsefulnessCandidates": 747,
+    "highCuriosityCandidates": 643,
+    "readingBurdenCandidates": 76
+  },
+  {
+    "id": "P05",
+    "name": "뉴스를 꾸준히 읽는 독자",
+    "assumption": "정치·경제 기사는 자주 읽는다. 법률 전문가가 아니며 세부 과학 원리는 낯설다.",
+    "focus": "기사 해석을 바꾸는 조건·근거를 배우는지",
+    "modelOnly": true,
+    "challengeCounts": {
+      "익숙할 가능성 가정": 592,
+      "새 개념 접근 후보": 182,
+      "추가 안내 필요 가정": 126
+    },
+    "highUsefulnessCandidates": 784,
+    "highCuriosityCandidates": 515,
+    "readingBurdenCandidates": 0
+  },
+  {
+    "id": "P06",
+    "name": "과학 이야기를 좋아하는 탐험가",
+    "assumption": "우주·과학 콘텐츠를 즐겨 기초 과학 용어는 익숙하다. 금융·노동 제도는 초급이다.",
+    "focus": "교과서 명칭 재확인보다 놀라운 원리와 한계를 주는지",
+    "modelOnly": true,
+    "challengeCounts": {
+      "익숙할 가능성 가정": 372,
+      "새 개념 접근 후보": 252,
+      "추가 안내 필요 가정": 276
+    },
+    "highUsefulnessCandidates": 747,
+    "highCuriosityCandidates": 529,
+    "readingBurdenCandidates": 0
+  },
+  {
+    "id": "P07",
+    "name": "가족의 생활·건강을 챙기는 성인",
+    "assumption": "식품과 생활 안전에 관심이 높다. 의료·화학 전문가가 아니며 고급 통계는 낯설다. 키즈 사용자가 아니다.",
+    "focus": "식품·검사 정보의 의미와 적용 한계를 정확히 이해하는지",
+    "modelOnly": true,
+    "challengeCounts": {
+      "익숙할 가능성 가정": 481,
+      "새 개념 접근 후보": 384,
+      "추가 안내 필요 가정": 35
+    },
+    "highUsefulnessCandidates": 748,
+    "highCuriosityCandidates": 613,
+    "readingBurdenCandidates": 0
+  },
+  {
+    "id": "P08",
+    "name": "디지털 보안이 낯선 사용자",
+    "assumption": "일상 계약과 상식은 이해한다. 계정·권한·인증 용어는 처음 접하며 짧은 구체 예시를 원한다.",
+    "focus": "낯선 약어를 몰라 틀리는 부담과 실제 보호에 도움이 되는 설명 구별",
+    "modelOnly": true,
+    "challengeCounts": {
+      "익숙할 가능성 가정": 466,
+      "새 개념 접근 후보": 371,
+      "추가 안내 필요 가정": 63
+    },
+    "highUsefulnessCandidates": 749,
+    "highCuriosityCandidates": 632,
+    "readingBurdenCandidates": 76
+  },
+  {
+    "id": "P09",
+    "name": "배경지식이 넓은 수집가",
+    "assumption": "세 분야의 교양 글을 두루 읽었다. 전문 자격이 있다는 가정은 아니다. 카드 수집도 즐기지만 새 정보가 없으면 지루해한다.",
+    "focus": "쉬운 정답 획득이 새로운 지식 습득으로 오인되지 않는지",
+    "modelOnly": true,
+    "challengeCounts": {
+      "익숙할 가능성 가정": 886,
+      "새 개념 접근 후보": 14
+    },
+    "highUsefulnessCandidates": 747,
+    "highCuriosityCandidates": 437,
+    "readingBurdenCandidates": 0
+  },
+  {
+    "id": "P10",
+    "name": "시험은 싫지만 발견은 원하는 바쁜 사용자",
+    "assumption": "분야별 배경지식은 보통이다. 긴 도입과 용어 암기를 싫어하고 하루 한 장의 실용적 반전이나 호기심을 원한다.",
+    "focus": "답을 고른 뒤 오늘 새로 알게 된 한 문장이 남는지",
+    "modelOnly": true,
+    "challengeCounts": {
+      "익숙할 가능성 가정": 498,
+      "새 개념 접근 후보": 388,
+      "추가 안내 필요 가정": 14
+    },
+    "highUsefulnessCandidates": 748,
+    "highCuriosityCandidates": 638,
+    "readingBurdenCandidates": 76
+  }
+]

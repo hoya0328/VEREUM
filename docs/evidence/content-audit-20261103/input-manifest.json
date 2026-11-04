@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-03",
+  "inputs": {
+    "content/generated/questions.json": "cb6fa2673693b83a312342bcef01d7e3f19e5bbb2824be04c39c56f8823847f3",
+    "content/drafts/harbor.txt": "4c89d2495c4e555150a217da75e653e875e8adc0a8e1a8a5cf9fa8ca2469e749",
+    "content/drafts/civic.txt": "1bfab028516936ad16f4717f8c19bf7c14d7a4c665c613e61b631ff404d5c049",
+    "content/drafts/science.txt": "5ec1727f67f2a2e88434f2a311413ceb18e883ea4858373bb192ce1a380d51f9",
+    "content/everyday-contexts.json": "9095db7ea5f5d1c13e6b57bc637bc6b0584f2b6a510172dbdd78dbf5ae758d94",
+    "content/source-register.json": "a7987c85a66197cb2aee59e0bfca6ec8aa800579df8641e5fbc69eba180cc591",
+    "scripts/content-library.mjs": "9138a0d2a5760f63cafe79dc0f5b91af59a24290bf78d08d029e359f2a0453e7",
+    "public/exploration-ui.js": "141bea277c8412ae6751ad003bc444f77788f2ae69aae966b513aa02e650673e",
+    "design/content-studio/studio.js": "fcd31d5704ecd5f355e1a43a0d763c819051d7b9255ff509babce9e36cc538ca"
+  },
+  "evaluationInputHashes": {
+    "editorial-ratings.json": "18d35176cc04a81988f69c87dbe2de2d340969809344b5af69832b161f18f1f9",
+    "personas.json": "aa920496118b4b3fc4d704c3213a379e50df96d17dbd42d8c19fb69f461206f9",
+    "item-findings.json": "e9131d9f1d693c9c8940d3cdd0bf67d3306980bfb07c47c360c37633576a1ca2"
+  },
+  "sourceAndRenderFilesUnchanged": true,
+  "productionDatabaseOpened": false,
+  "learnerAPICalled": false
+}

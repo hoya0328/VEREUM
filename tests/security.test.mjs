@@ -186,8 +186,9 @@ test('보안: 실제 소유자 기록을 대조하여 익명/다른 게스트의
   const snapshot = (await send('/api/explore/state', { cookie: a.cookie })).body;
   assert.equal(snapshot.player.points, 25);
   assert.equal(snapshot.cards.length, 1);
-  const ownCard = (await send('/api/explore/cards/' + e.card.id, { cookie: a.cookie })).body,
-    otherCard = (await send('/api/explore/cards/' + e.card.id, { cookie: b.cookie })).body;
+  const awardedId = answered.body.card.id;
+  const ownCard = (await send('/api/explore/cards/' + awardedId, { cookie: a.cookie })).body,
+    otherCard = (await send('/api/explore/cards/' + awardedId, { cookie: b.cookie })).body;
   assert(ownCard.explanation);
   assert.equal(otherCard.owned, false);
   assert.equal('explanation' in otherCard, false);

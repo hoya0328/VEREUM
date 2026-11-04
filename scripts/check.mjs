@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { concepts, regions, catalog } from '../server/content.mjs';
 import { questions, groups, difficulties, isCorrect } from '../server/question-bank.mjs';
 import { explorationCards } from '../server/exploration-bank.mjs';
+import { defaultExplorationCatalog } from '../server/exploration-catalog.mjs';
 async function javascriptFiles(directory) {
   const files = [];
   for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -13,7 +14,7 @@ async function javascriptFiles(directory) {
   }
   return files;
 }
-const syntaxFiles = ['server.mjs'];
+const syntaxFiles = ['server.mjs', 'design/content-studio/studio.js'];
 for (const directory of ['server', 'public', 'scripts', 'tests'])
   syntaxFiles.push(...(await javascriptFiles(directory)));
 for (const file of syntaxFiles) {
@@ -86,5 +87,5 @@ assert.equal(catalog.length, 2);
 const publicFiles = await readdir('public');
 assert(!publicFiles.some((f) => f.startsWith('.env') || f.endsWith('.sqlite')));
 console.log(
-  'Syntax, configuration, 27 collectible questions with hints + preserved 54 graded / 27 legacy questions, and runtime assets: OK',
+  `Syntax, configuration, ${defaultExplorationCatalog.active.length} active + ${defaultExplorationCatalog.archived.length} archived collectible questions; preserved 54 graded / 27 legacy questions and runtime assets: OK`,
 );

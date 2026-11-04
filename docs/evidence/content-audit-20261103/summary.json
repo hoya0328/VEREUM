@@ -1,0 +1,91 @@
+{
+  "date": "2026-11-03",
+  "sourceVersion": "2026-11-03.draft1",
+  "sourceSha256": "cb6fa2673693b83a312342bcef01d7e3f19e5bbb2824be04c39c56f8823847f3",
+  "method": "one AI editorial review of 900 item texts + deterministic structural checks + 10 assumed persona projections",
+  "humanParticipants": 0,
+  "independentAIAgents": 0,
+  "actualQuizSubmissions": 0,
+  "editorialItems": 900,
+  "personaViewRows": 9000,
+  "gradeSummary": [
+    {
+      "grade": "bronze",
+      "count": 300,
+      "editorDemandHistogram": {
+        "1": 72,
+        "2": 197,
+        "3": 31
+      },
+      "proposedGradeCounts": {
+        "bronze": 269,
+        "silver": 31
+      },
+      "gradeReconsider": 31
+    },
+    {
+      "grade": "silver",
+      "count": 300,
+      "editorDemandHistogram": {
+        "1": 6,
+        "2": 115,
+        "3": 174,
+        "4": 5
+      },
+      "proposedGradeCounts": {
+        "silver": 174,
+        "bronze": 121,
+        "gold": 5
+      },
+      "gradeReconsider": 126
+    },
+    {
+      "grade": "gold",
+      "count": 300,
+      "editorDemandHistogram": {
+        "2": 108,
+        "3": 183,
+        "4": 9
+      },
+      "proposedGradeCounts": {
+        "bronze": 108,
+        "silver": 183,
+        "gold": 9
+      },
+      "gradeReconsider": 291
+    }
+  ],
+  "observedStructure": {
+    "titleEqualsCorrectChoice": 300,
+    "definitionRecallPrompts": 900,
+    "repeatedFactHintExplanation": 900,
+    "distinctGroupContexts": 90,
+    "unverifiedEvidence": 900
+  },
+  "editorial": {
+    "explicitItemNotes": 41,
+    "priorityP1Items": 11,
+    "choiceOverlapItems": 7,
+    "nearOverlapPairs": 7,
+    "gradeReconsider": 448,
+    "highUsefulnessAndCuriositySeeds": 545
+  },
+  "lexicalProbe": {
+    "notice": "deterministic text overlap only, not human performance or validity proof; ties unresolved",
+    "withoutHint": {
+      "unique": 550,
+      "correctAmongUnique": 514
+    },
+    "withHint": {
+      "unique": 665,
+      "correctAmongUnique": 543
+    }
+  },
+  "limitations": [
+    "not factual approval",
+    "not empirical grade calibration",
+    "no observed usefulness/interest/retention/payment",
+    "no 9000 gameplay trials",
+    "subjective ordinal ratings and assumed profiles; no confidence intervals or probability claims"
+  ]
+}

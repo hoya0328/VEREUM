@@ -1,11 +1,12 @@
 import { badge, gradeLabel } from './adventure-ui.js';
-import { cardArt } from './card-art.js';
+import { cardImage, islandWorlds } from './island-world.js';
+import { questionTitle } from './question-presentation.js';
 import { retryStatus, islandProgress } from './experience-state.js';
+import { knowledgeReveal, sourceLinks } from './knowledge-reveal.js';
+import { renderCollection } from './collection-ui.js';
 const reg = (ctx, id) => ctx.state.regions.find((r) => r.id === id);
-const formatSource = (ctx, s) =>
-  `<a class="source" href="${ctx.esc(s.url)}" target="_blank" rel="noopener noreferrer">출처: ${ctx.esc(s.label)} ↗</a><span class="source-date">확인 ${ctx.esc(s.checkedAt)}</span>`;
 export function collectible(ctx, c, { large = false, missing = false } = {}) {
-  return `<div class="collectible grade-${c.difficulty} ${large ? 'large-card' : ''} ${missing ? 'sealed-card' : ''}"><div class="collectible-top"><span>VEREUM</span><span>No.${String(c.number).padStart(3, '0')}</span></div><div class="collectible-art"><img class="card-landscape" src="${reg(ctx, c.regionId).image}" alt="" loading="lazy"><span class="card-motif">${cardArt(c.theme)}</span></div><div class="collectible-bottom"><span class="eyebrow">${ctx.esc(reg(ctx, c.regionId).domain)}</span><h2>${ctx.esc(c.title)}</h2>${badge(c.difficulty)}<span class="card-status">${missing ? '아직 모으지 않은 카드' : '내 도감의 작은 발견'}</span></div>${missing ? '<span class="card-sealed-mark" aria-hidden="true">✦</span>' : ''}</div>`;
+  return `<div class="collectible grade-${c.difficulty} ${large ? 'large-card' : ''} ${missing ? 'sealed-card' : ''}"><div class="collectible-top"><span>VEREUM</span><span>No.${String(c.number).padStart(3, '0')}</span></div><div class="collectible-art"><img class="unique-card-art" src="${ctx.esc(cardImage(c) ?? reg(ctx, c.regionId).image)}" alt="${ctx.esc(c.title)}의 카드 일러스트" loading="lazy"></div><div class="collectible-bottom"><span class="eyebrow">${ctx.esc(reg(ctx, c.regionId).domain)}</span><h2>${ctx.esc(c.title)}</h2>${badge(c.difficulty)}<span class="card-status">${missing ? '아직 모으지 않은 카드' : '내 도감의 작은 발견'}</span></div>${missing ? '<span class="card-sealed-mark" aria-hidden="true">✦</span>' : ''}</div>`;
 }
 function difficultyPicker(ctx, action, current) {
   return `<div class="filters" role="group" aria-label="오늘의 카드 난도">${ctx.state.difficulties.map((d) => `<button class="filter ${current === d.id ? 'selected' : ''}" aria-pressed="${current === d.id}" data-action="${action}" data-difficulty="${d.id}">${d.label}</button>`).join('')}</div>`;
@@ -16,7 +17,7 @@ export function onboarding(ctx) {
 function recovery(ctx) {
   const items = ctx.state.recovery;
   if (!items.length) return '';
-  return `<section class="recovery-board"><div class="section-top"><h2>다시 만나볼 카드</h2><span class="tag">같은 카드는 그날 최대 1라이프</span></div><p class="muted small">${ctx.state.lives.available ? '오답 카드는 종료 10분 뒤, 라이프가 남아 있으면 다시 도전해요.' : '오늘의 라이프를 모두 썼어요. 새 도전은 내일 라이프 충전 후 열려요.'}</p><div class="recovery-list">${items.map((c) => `<article class="recovery-item">${badge(c.difficulty)}<div><strong>${ctx.esc(c.title)}</strong><span data-countdown="${c.retryAt}">${retryStatus({ retryAt: c.retryAt, now: ctx.state.serverTime, lives: ctx.state.lives.available, active: Boolean(ctx.state.activeEncounter) }).text}</span></div><button class="button secondary small-button" data-action="recover" data-card="${c.id}" data-ready-at="${c.retryAt}" ${!c.ready || !ctx.state.lives.available || ctx.state.activeEncounter ? 'disabled' : ''}>${c.ready ? '다시 도전' : '기다리는 중'}</button></article>`).join('')}</div><p class="small muted">10분 대기는 라이프 충전과 별개예요. 라이프가 0이면 내일 새 라이프로 시작해요.</p></section>`;
+  return `<section class="recovery-board"><div class="section-top"><h2>다시 만나볼 카드</h2><span class="tag">같은 카드는 그날 최대 1라이프</span></div><p class="muted small">${ctx.state.lives.available ? '오답 카드는 종료 10분 뒤, 라이프가 남아 있으면 다시 도전해요.' : '오늘의 라이프를 모두 썼어요. 새 도전은 내일 라이프 충전 후 열려요.'}</p><div class="recovery-list">${items.map((c) => `<article class="recovery-item">${badge(c.difficulty)}<div><strong>${ctx.esc(c.title)}</strong><span data-countdown="${c.retryAt}">${retryStatus({ retryAt: c.retryAt, now: ctx.state.serverTime, lives: ctx.state.lives.available, active: Boolean(ctx.state.activeEncounter) }).text}</span></div><button class="button secondary small-button" data-action="recover" data-card="${c.id}" data-encounter="${c.recoveryEncounterId ?? ''}" data-ready-at="${c.retryAt}" ${!c.ready || !ctx.state.lives.available || ctx.state.activeEncounter ? 'disabled' : ''}>${c.ready ? '다시 도전' : '기다리는 중'}</button></article>`).join('')}</div><p class="small muted">10분 대기는 라이프 충전과 별개예요. 라이프가 0이면 내일 새 라이프로 시작해요.</p></section>`;
 }
 export function home(ctx) {
   const s = ctx.state,
@@ -45,9 +46,10 @@ function emptyLife() {
 function islandCompletion(ctx, region, progress) {
   if (!progress.complete) return '';
   const next = progress.nextRegion;
-  return `<section class="island-completion" aria-label="체험 수집 완료">
-    <div><h2>${progress.allComplete ? '이번 체험의 모든 카드를 모았어요!' : `${ctx.esc(region.name)} 체험 수집 완료`}</h2>
-      <p>${progress.allComplete ? `총 ${ctx.state.collection.length}장의 발견이 도감에 쌓였어요.` : `이 섬의 체험 카드 ${region.total}장을 모두 모았어요.`} 모은 카드는 도감에서 다시 읽을 수 있어요.</p></div>
+  const milestone = region.total >= 300 ? '1차 탐험 클리어' : '체험 수집 완료';
+  return `<section class="island-completion" aria-label="${milestone}">
+    <div><h2>${progress.allComplete ? '이번 탐험의 모든 카드를 모았어요!' : `${ctx.esc(region.name)} ${milestone}`}</h2>
+      <p>${progress.allComplete ? `총 ${ctx.state.collection.length}장의 발견이 도감에 쌓였어요.` : `이 섬의 준비된 카드 ${region.total}장을 모두 모았어요.`} 모은 카드는 도감에서 다시 읽을 수 있어요.</p></div>
     <div class="island-completion-actions">
       ${next ? `<button class="button primary" data-action="map-region" data-region="${next.id}">다음 섬: ${ctx.esc(next.short)}</button>` : ''}
       <button class="button ${next ? 'secondary' : 'primary'}" data-action="nav" data-view="cards">모은 카드 보기</button>
@@ -68,7 +70,7 @@ export function islands(ctx) {
         : !progress.fresh
           ? '새 물음표를 모두 만났어요. 아래의 다시 만나볼 카드를 살펴보세요.'
           : '물음표를 고르면 탐험가가 그곳으로 걸어가요.';
-  return `${ctx.heading('나의 다음 호기심', progress.complete ? '체험 카드 수집을 마쳤어요.' : progress.fresh ? '어느 물음표가 끌리나요?' : '다시 만날 카드를 살펴볼까요?')}
+  return `<div class="world-title"><h1 tabindex="-1">${r.name}</h1><p>${islandWorlds[r.id].subtitle}</p></div>
     <div class="island-tabs" role="group" aria-label="탐험할 섬">${s.regions.map((x) => `<button class="filter ${r.id === x.id ? 'selected' : ''}" aria-pressed="${r.id === x.id}" data-action="map-region" data-region="${x.id}">${x.domain} · ${x.short}</button>`).join('')}</div>
     ${s.activeEncounter ? '<div class="resume-banner"><p>먼저 열어둔 문제를 이어가거나 문제 안에서 마쳐주세요.</p><button class="button secondary" data-action="resume">발견 이어가기</button></div>' : ''}
     ${islandCompletion(ctx, r, progress)}
@@ -114,7 +116,7 @@ function result(ctx) {
       </div>
       <div class="result-card">${won ? collectible(ctx, q, { large: true }) : `<div class="unwon-card">${collectible(ctx, q, { large: true, missing: true })}<span>수집은 다음 도전에</span></div>`}</div>
       <article class="knowledge-reveal"><div class="section-top">${badge(q.difficulty)}<span class="tag">${r.domain}</span></div>
-        <h2>${ctx.esc(e.prompt)}</h2><p class="correct-answer"><span>정답</span> ${ctx.esc(e.choices[e.correct])}</p><p>${ctx.esc(e.explanation)}</p>${formatSource(ctx, e.source)}
+        <h2>${ctx.esc(e.prompt)}</h2><p class="correct-answer"><span>정답</span> ${ctx.esc(e.choices[e.correct])}</p>${knowledgeReveal(ctx, e)}${sourceLinks(ctx, e)}
         ${!won ? `<p class="small muted" data-countdown="${e.retryAt}">${ctx.esc(retryStatus({ retryAt: e.retryAt, now: s.serverTime, lives: s.lives.available, active: Boolean(s.activeEncounter) }).text)}</p><p class="small muted">같은 카드는 그날 라이프를 최대 1개만 써요. 대기와 라이프 충전은 별개예요.</p>` : ''}
       </article>
     </div>
@@ -131,22 +133,13 @@ export function encounter(ctx) {
   const q = e.card,
     r = reg(ctx, q.regionId);
   if (['won', 'lost', 'revealed'].includes(e.phase)) return result(ctx);
-  return `<div class="lesson-top"><button class="text-button" data-action="${e.phase === 'hint' ? 'reveal' : 'leave'}">${e.phase === 'hint' ? '정답 해설을 보고 마치기' : '← 나중에 만나기 · 지도'}</button><span class="tag">${e.mode.startsWith('daily') ? '오늘의 퀴즈' : e.mode === 'recovery' ? '다시 만나는 카드' : '물음표의 발견'} · 한 문제</span></div><section class="lesson-layout discovery-lesson"><aside class="lesson-scene ${r.id}"><img src="${r.image}" alt="${r.name}의 풍경"><div><span class="eyebrow">${r.domain}</span><h2>${r.name}</h2><p>이 발견이 어떤 카드가 될까요?</p></div>${ctx.character({ size: 'lesson-avatar' })}</aside><article class="question-panel"><div class="section-top">${badge(q.difficulty)}<span class="question-count">${e.phase === 'hint' ? '힌트 기회' : '첫 도전'}</span></div><p class="eyebrow question-topic">${ctx.esc(q.title)}</p><h1 tabindex="-1">${ctx.esc(e.prompt)}</h1>${e.phase === 'hint' ? `<section class="thinking-hint" aria-label="다시 생각할 힌트"><span class="eyebrow">다시 생각할 힌트</span><h2 id="feedback-heading" tabindex="-1">다른 관점으로 한 번 더 생각해볼까요?</h2><p>${ctx.esc(e.hint)}</p><span class="hint-protection">추가 라이프 차감 없이 한 번 더 답할 수 있어요.</span></section>` : ''}<div class="choices">${e.choices.map((c, i) => `<button class="choice ${e.answers.includes(i) ? 'incorrect' : ''}" data-action="explore-answer" data-choice="${i}" ${e.answers.includes(i) ? 'disabled' : ''}><span class="choice-letter">${String.fromCharCode(65 + i)}</span><span>${ctx.esc(c)}</span></button>`).join('')}</div>${e.phase === 'hint' ? '<button class="text-button centered" data-action="reveal">정답과 해설을 보고 마칠래요</button>' : ''}${e.phase === 'hint' ? '' : '<p class="question-note">정답이면 즉시 카드 한 장. 첫 오답에는 힌트가 나타나요.<br>같은 카드는 그날 라이프를 최대 1개만 써요.</p>'}</article></section>`;
+  return `<div class="lesson-top"><button class="text-button" data-action="${e.phase === 'hint' ? 'reveal' : 'leave'}">${e.phase === 'hint' ? '정답 해설을 보고 마치기' : '← 나중에 만나기 · 지도'}</button><span class="tag">${e.mode.startsWith('daily') ? '오늘의 퀴즈' : e.mode === 'recovery' ? '다시 만나는 카드' : '물음표의 발견'} · 한 문제</span></div><section class="lesson-layout discovery-lesson"><aside class="lesson-scene ${r.id}"><img src="${r.image}" alt="${r.name}의 풍경"><div><span class="eyebrow">${r.domain}</span><h2>${r.name}</h2><p>이 발견이 어떤 카드가 될까요?</p></div>${ctx.character({ size: 'lesson-avatar' })}</aside><article class="question-panel"><div class="section-top">${badge(q.difficulty)}<span class="question-count">${e.phase === 'hint' ? '힌트 기회' : '첫 도전'}</span></div><p class="eyebrow question-topic">${ctx.esc(questionTitle(q))}</p><h1 tabindex="-1">${ctx.esc(e.prompt)}</h1>${e.phase === 'hint' ? `<section class="thinking-hint" aria-label="다시 생각할 힌트"><span class="eyebrow">다시 생각할 힌트</span><h2 id="feedback-heading" tabindex="-1">다른 관점으로 한 번 더 생각해볼까요?</h2><p>${ctx.esc(e.hint)}</p><span class="hint-protection">추가 라이프 차감 없이 한 번 더 답할 수 있어요.</span></section>` : ''}<div class="choices">${e.choices.map((c, i) => `<button class="choice ${e.answers.includes(i) ? 'incorrect' : ''}" data-action="explore-answer" data-choice="${i}" ${e.answers.includes(i) ? 'disabled' : ''}><span class="choice-letter">${String.fromCharCode(65 + i)}</span><span>${ctx.esc(c)}</span></button>`).join('')}</div>${e.phase === 'hint' ? '<button class="text-button centered" data-action="reveal">정답과 해설을 보고 마칠래요</button>' : ''}${e.phase === 'hint' ? '' : '<p class="question-note">정답이면 즉시 카드 한 장. 첫 오답에는 힌트가 나타나요.<br>같은 카드는 그날 라이프를 최대 1개만 써요.</p>'}</article></section>`;
 }
 export function cards(ctx) {
-  const s = ctx.state,
-    list = s.collection.filter(
-      (c) =>
-        (ctx.filter === 'all' || c.regionId === ctx.filter) &&
-        (ctx.gradeFilter === 'all' ||
-          (ctx.gradeFilter === 'missing' && !c.owned) ||
-          (ctx.gradeFilter === 'owned' && c.owned) ||
-          c.difficulty === ctx.gradeFilter),
-    );
-  return `${ctx.heading('나의 발견 기록', '한 문제, 한 장의 발견.', '정답으로 모은 카드가 차곡차곡 남아요. 카드 뒷면에서 배운 내용을 다시 읽어요.')}<div class="collection-summary"><div><strong>${s.cards.length}<small> / ${s.collection.length}</small></strong><span>이번 체험 카드</span></div><div><strong>${s.legacyCards.length}</strong><span>보존된 이전 카드</span></div><button class="button secondary" data-action="nav" data-view="islands">물음표에서 카드 찾기 →</button></div><div class="filters" role="group" aria-label="카드 분야">${[['all', '모든 분야'], ...s.regions.map((r) => [r.id, r.domain])].map(([id, n]) => `<button class="filter ${ctx.filter === id ? 'selected' : ''}" aria-pressed="${ctx.filter === id}" data-action="filter" data-filter="${id}">${n}</button>`).join('')}</div><div class="filters" role="group" aria-label="카드 난도와 보유">${[['all', '전체'], ['owned', '보유'], ['missing', '미수집'], ...s.difficulties.map((d) => [d.id, d.label])].map(([id, n]) => `<button class="filter ${ctx.gradeFilter === id ? 'selected' : ''}" aria-pressed="${ctx.gradeFilter === id}" data-action="grade-filter" data-filter="${id}">${n}</button>`).join('')}</div><div class="collectible-grid">${list.map((c) => `<button class="card-button" data-action="explore-card" data-card="${c.id}" aria-label="${gradeLabel(c.difficulty)} ${ctx.esc(c.title)} ${c.owned ? '보유 카드' : '미수집 카드'}">${collectible(ctx, c, { missing: !c.owned })}</button>`).join('')}</div>${!list.length ? '<section class="empty"><h2>이 조건의 카드가 아직 없어요</h2><button class="button secondary" data-action="grade-filter" data-filter="all">모든 카드 보기</button></section>' : ''}${s.legacyCards.length ? `<section class="recovery-board"><h2>이전 탐험의 도감도 그대로</h2><p class="small muted">기존 개념 카드·등급·포인트·소유품을 보존했어요. 새 문제별 카드와 별도로 보여드려요.</p><div class="legacy-card-list">${s.legacyCards.map((c) => `<button class="button secondary small-button" data-action="legacy-card" data-card="${c.id}">${ctx.esc(c.title)} · ${gradeLabel(c.grade)}</button>`).join('')}</div></section>` : ''}`;
+  return renderCollection(ctx, collectible);
 }
 export function cardDetail(ctx, c) {
   const pending = ctx.state.recovery.find((x) => x.id === c.id),
     ready = pending?.ready;
-  return `<p class="eyebrow">나의 지식 카드</p><h2>${ctx.esc(c.title)}</h2>${collectible(ctx, c, { missing: !c.owned })}<p class="small muted">${c.owned ? (c.assisted ? '힌트와 함께 얻은 나의 카드예요.' : '정답으로 얻은 나의 카드예요.') : '정답을 맞히면 이 카드를 모을 수 있어요.'}</p>${c.explanation ? `<p>${ctx.esc(c.explanation)}</p>${formatSource(ctx, c.source)}` : '<p class="small muted">문제를 마치면 정답과 해설을 볼 수 있어요.</p>'}${pending ? `<p data-countdown="${pending.retryAt}">${retryStatus({ retryAt: pending.retryAt, now: ctx.state.serverTime, lives: ctx.state.lives.available, active: Boolean(ctx.state.activeEncounter) }).text}</p><button class="button primary wide" data-action="recover" data-card="${c.id}" data-ready-at="${pending.retryAt}" ${!ready || !ctx.state.lives.available || ctx.state.activeEncounter ? 'disabled' : ''}>같은 카드 다시 도전</button>` : !c.owned ? `<button class="button secondary wide" data-action="map-region" data-region="${c.regionId}">이 섬의 물음표로 →</button>` : ''}`;
+  return `<p class="eyebrow">나의 지식 카드</p><h2>${ctx.esc(c.title)}</h2>${collectible(ctx, c, { missing: !c.owned })}<p class="small muted">${c.owned ? (c.assisted ? '힌트와 함께 얻은 나의 카드예요.' : '정답으로 얻은 나의 카드예요.') : '정답을 맞히면 이 카드를 모을 수 있어요.'}</p>${c.explanation ? `${knowledgeReveal(ctx, c)}${sourceLinks(ctx, c)}` : '<p class="small muted">문제를 마치면 정답과 해설을 볼 수 있어요.</p>'}${pending ? `<p data-countdown="${pending.retryAt}">${retryStatus({ retryAt: pending.retryAt, now: ctx.state.serverTime, lives: ctx.state.lives.available, active: Boolean(ctx.state.activeEncounter) }).text}</p><button class="button primary wide" data-action="recover" data-card="${c.id}" data-encounter="${c.recoveryEncounterId ?? ''}" data-ready-at="${pending.retryAt}" ${!ready || !ctx.state.lives.available || ctx.state.activeEncounter ? 'disabled' : ''}>같은 카드 다시 도전</button>` : !c.owned ? `<button class="button secondary wide" data-action="map-region" data-region="${c.regionId}">이 섬의 물음표로 →</button>` : ''}`;
 }

@@ -1,0 +1,86 @@
+[
+  {
+    "first": {
+      "id": "v1-harbor-dbe9bb26c008",
+      "title": "최고금리 조건"
+    },
+    "second": {
+      "id": "v1-harbor-47db9ea08986",
+      "title": "우대금리"
+    },
+    "status": "editorial near-overlap candidate; not proven semantic identity",
+    "action": "각 카드의 새 학습 목표를 구별하거나 합칠지 편집 검토"
+  },
+  {
+    "first": {
+      "id": "v1-science-0bf946fdb10d",
+      "title": "냉동과 살균의 차이"
+    },
+    "second": {
+      "id": "v1-science-c973443c7915",
+      "title": "냉동"
+    },
+    "status": "editorial near-overlap candidate; not proven semantic identity",
+    "action": "각 카드의 새 학습 목표를 구별하거나 합칠지 편집 검토"
+  },
+  {
+    "first": {
+      "id": "v1-science-f929aca43fb8",
+      "title": "풍화와 침식의 차이"
+    },
+    "second": {
+      "id": "v1-science-be9f2a76814e",
+      "title": "풍화"
+    },
+    "status": "editorial near-overlap candidate; not proven semantic identity",
+    "action": "각 카드의 새 학습 목표를 구별하거나 합칠지 편집 검토"
+  },
+  {
+    "first": {
+      "id": "v1-science-f929aca43fb8",
+      "title": "풍화와 침식의 차이"
+    },
+    "second": {
+      "id": "v1-science-75c963ed037d",
+      "title": "침식"
+    },
+    "status": "editorial near-overlap candidate; not proven semantic identity",
+    "action": "각 카드의 새 학습 목표를 구별하거나 합칠지 편집 검토"
+  },
+  {
+    "first": {
+      "id": "v1-civic-215a3143a2cd",
+      "title": "백업과 동기화"
+    },
+    "second": {
+      "id": "v1-civic-8b7ddd9e2838",
+      "title": "백업"
+    },
+    "status": "editorial near-overlap candidate; not proven semantic identity",
+    "action": "각 카드의 새 학습 목표를 구별하거나 합칠지 편집 검토"
+  },
+  {
+    "first": {
+      "id": "v1-science-ee6834d82cf0",
+      "title": "공기청정과 환기의 차이"
+    },
+    "second": {
+      "id": "v1-science-3e3c0630bb1b",
+      "title": "환기"
+    },
+    "status": "editorial near-overlap candidate; not proven semantic identity",
+    "action": "각 카드의 새 학습 목표를 구별하거나 합칠지 편집 검토"
+  },
+  {
+    "first": {
+      "id": "v1-science-e3e6954a42e0",
+      "title": "개봉후 보관조건"
+    },
+    "second": {
+      "id": "v1-science-3c57a7aff909",
+      "title": "소비기한"
+    },
+    "status": "editorial near-overlap candidate; not proven semantic identity",
+    "action": "각 카드의 새 학습 목표를 구별하거나 합칠지 편집 검토"
+  }
+]

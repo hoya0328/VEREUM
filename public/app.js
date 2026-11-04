@@ -5,6 +5,7 @@ import { islandLayout, positionScene, walkExplorer } from './island-walk.js';
 import { drawDailyCard } from './daily-draw.js';
 import { discoverDaily } from './daily-discovery.js';
 import { createApiClient } from './api-client.js';
+import { islandWorlds, travelIsland } from './island-world.js';
 const app = document.querySelector('#app'),
   dialog = document.querySelector('#detail'),
   detail = document.querySelector('#detail-content'),
@@ -19,6 +20,8 @@ let state,
   selectedIsland = 'harbor',
   gradeFilter = 'all',
   filter = 'all',
+  collectionPage = 0,
+  collectionSearch = '',
   preview = null,
   busy = false,
   noticeTimer,
@@ -27,7 +30,8 @@ let state,
   programmaticCloses = 0,
   nextDayCheckAt = 0;
 let journey = null,
-  dailyOpening = null;
+  dailyOpening = null,
+  islandTravel = null;
 const mapPositions = {};
 const esc = (value) =>
   String(value ?? '').replace(
@@ -66,6 +70,8 @@ const context = () => ({
   heading,
   filter,
   gradeFilter,
+  collectionPage,
+  collectionSearch,
   selectedAvatar,
   selectedInterest,
   selectedDifficulty,
@@ -111,7 +117,11 @@ function heading(kicker, title, subtitle = '') {
   return `<div class="page-heading"><p class="eyebrow">${kicker}</p><h1 tabindex="-1">${title}</h1>${subtitle ? `<p class="muted">${subtitle}</p>` : ''}</div>`;
 }
 function shell(content) {
-  return `<div class="shell"><aside class="sidebar"><a class="brand" href="#home" data-action="nav" data-view="home">VEREUM<span>✦</span></a><p class="brand-tag">작은 발견이 쌓이는 곳</p>${nav()}<div class="sidebar-note"><span class="prototype-pill">로컬 프로토타입</span><p>하루의 작은 배움이<br>다음 모험의 힘으로.</p><button class="text-button" data-action="about">내 기록 안내</button></div></aside><div class="workspace"><header class="topbar"><span class="mobile-brand">VEREUM<span>✦</span></span><span class="top-caption">나를 키우는 작은 모험</span><button class="token-wallet" data-action="token-info" aria-label="남은 라이프 ${state.lives.available}개"><span aria-hidden="true">♡</span><strong>${state.lives.available}</strong><span class="token-caption">라이프</span></button><div class="wallet" aria-label="보유 포인트"><span class="point-icon">P</span><strong>${state.player.points.toLocaleString()}</strong><span>포인트</span></div><button class="profile" data-action="nav" data-view="wardrobe" aria-label="내 탐험가 꾸미기">${character({ size: 'tiny' })}<span>Lv.${state.player.level}</span></button></header><main id="main">${content}</main><footer class="footer">VEREUM · 내 속도로 발견하는 즐거움 <button class="text-button" data-action="about">이 기기의 게스트 기록</button></footer></div></div>`;
+  const regionId = view === 'encounter' ? encounter?.card.regionId : selectedIsland;
+  const world = ['islands', 'encounter'].includes(view) && islandWorlds[regionId];
+  if (world)
+    content = `<div class="world-nav"><button class="button secondary" data-action="nav" data-view="home">← 마을로</button><button class="button secondary" data-action="nav" data-view="cards">카드 도감</button><button class="button secondary" data-action="nav" data-view="wardrobe">꾸미기</button><span class="world-caption">${esc(world.subtitle)}</span>${view === 'encounter' ? `<span class="world-location">${esc(state.regions.find((r) => r.id === regionId).name)}에서 만난 발견</span>` : ''}</div>${content}`;
+  return `<div class="shell ${world ? `island-world world-${regionId}` : ''}"><aside class="sidebar"><a class="brand" href="#home" data-action="nav" data-view="home">VEREUM<span>✦</span></a><p class="brand-tag">작은 발견이 쌓이는 곳</p>${nav()}<div class="sidebar-note"><span class="prototype-pill">로컬 프로토타입</span><p>하루의 작은 배움이<br>다음 모험의 힘으로.</p><button class="text-button" data-action="about">내 기록 안내</button></div></aside><div class="workspace"><header class="topbar"><span class="mobile-brand">VEREUM<span>✦</span></span><span class="top-caption">나를 키우는 작은 모험</span><button class="token-wallet" data-action="token-info" aria-label="남은 라이프 ${state.lives.available}개"><span aria-hidden="true">♡</span><strong>${state.lives.available}</strong><span class="token-caption">라이프</span></button><div class="wallet" aria-label="보유 포인트"><span class="point-icon">P</span><strong>${state.player.points.toLocaleString()}</strong><span>포인트</span></div><button class="profile" data-action="nav" data-view="wardrobe" aria-label="내 탐험가 꾸미기">${character({ size: 'tiny' })}<span>Lv.${state.player.level}</span></button></header><main id="main">${content}</main><footer class="footer">VEREUM · 내 속도로 발견하는 즐거움 <button class="text-button" data-action="about">이 기기의 게스트 기록</button></footer></div></div>`;
 }
 
 function wardrobe() {
@@ -172,7 +182,16 @@ function render(focus = false) {
   updateCountdowns();
 }
 function navigationState() {
-  return { vereum: true, view, selectedIsland, filter, gradeFilter, scrollY: window.scrollY };
+  return {
+    vereum: true,
+    view,
+    selectedIsland,
+    filter,
+    gradeFilter,
+    collectionPage,
+    collectionSearch,
+    scrollY: window.scrollY,
+  };
 }
 function routeUrl() {
   if (view === 'encounter' && encounter) return '#encounter/' + encounter.id;
@@ -192,7 +211,11 @@ function rememberCurrent() {
   history.replaceState({ ...history.state, scrollY: window.scrollY, focus }, '');
 }
 function rememberFilters() {
-  if (history.state?.vereum) history.replaceState({ ...history.state, filter, gradeFilter }, '');
+  if (history.state?.vereum)
+    history.replaceState(
+      { ...history.state, filter, gradeFilter, collectionPage, collectionSearch },
+      '',
+    );
 }
 function closeDetail() {
   if (dialog.open) {
@@ -200,7 +223,31 @@ function closeDetail() {
     dialog.close();
   }
 }
-function go(next, focus = true) {
+async function visitIsland(regionId) {
+  if (restorePending || !state.regions.some((r) => r.id === regionId)) return;
+  if (view === 'islands' && selectedIsland === regionId) return;
+  islandTravel?.abort();
+  cancelWalk();
+  closeDetail();
+  const controller = new AbortController();
+  islandTravel = controller;
+  const region = state.regions.find((r) => r.id === regionId);
+  const arrived = await travelIsland({
+    dialog: document.querySelector('#island-transit'),
+    region,
+    esc,
+    signal: controller.signal,
+  });
+  if (islandTravel !== controller) return;
+  islandTravel = null;
+  if (!arrived || restorePending) return;
+  selectedIsland = regionId;
+  go('islands', true, true);
+}
+function go(next, focus = true, arrived = false) {
+  if (next === 'islands' && view !== 'islands' && !arrived) return visitIsland(selectedIsland);
+  islandTravel?.abort();
+  islandTravel = null;
   if (restorePending) return;
   const previous = history.state,
     replace = Boolean(previous?.modal);
@@ -243,6 +290,12 @@ async function loadRoute(entry) {
   )
     ? entry.gradeFilter
     : 'all';
+  collectionPage =
+    Number.isSafeInteger(entry?.collectionPage) && entry.collectionPage >= 0
+      ? entry.collectionPage
+      : 0;
+  collectionSearch =
+    typeof entry?.collectionSearch === 'string' ? entry.collectionSearch.slice(0, 80) : '';
 }
 function displayDetail(html) {
   dialog.classList.toggle('question-sheet', history.state?.modal?.kind === 'question');
@@ -513,17 +566,35 @@ document.addEventListener('click', (event) => {
   }
   if (action === 'filter') {
     filter = el.dataset.filter;
+    collectionPage = 0;
     rememberFilters();
     return render();
   }
   if (action === 'grade-filter') {
     gradeFilter = el.dataset.filter;
+    collectionPage = 0;
+    rememberFilters();
+    return render();
+  }
+  if (action === 'collection-page') {
+    collectionPage = Math.max(0, Number(el.dataset.page) || 0);
+    rememberFilters();
+    render();
+    app.querySelector('#collection-results')?.focus();
+    return;
+  }
+  if (action === 'collection-clear') {
+    collectionPage = 0;
+    collectionSearch = '';
+    if (el.dataset.resetFilters === 'true') {
+      filter = 'all';
+      gradeFilter = 'all';
+    }
     rememberFilters();
     return render();
   }
   if (action === 'map-region') {
-    selectedIsland = el.dataset.region;
-    return go('islands');
+    return visitIsland(el.dataset.region);
   }
   if (action === 'close-question') return dialog.close();
   if (action === 'preview')
@@ -534,7 +605,7 @@ document.addEventListener('click', (event) => {
   }
   if (action === 'about')
     return showDetail(
-      '<p class="eyebrow">모험 기록</p><h2>이 기기의 게스트 기록</h2><p>같은 주소·브라우저로 접속하면 이 컴퓨터 서버에 저장된 기록을 이어가요. 쿠키를 지우면 접근할 수 없어 계정 연결과 복구는 후속 과제예요.</p><p>현재 체험용 카드27장과 기존 도감을 함께 보관해요. 난도는 편집자의 초기 분류이며 지식 수준 인증이 아니에요.</p><a class="button secondary" href="/api/export" download>내 기록 JSON 내보내기</a>',
+      '<p class="eyebrow">모험 기록</p><h2>이 기기의 게스트 기록</h2><p>같은 주소·브라우저로 접속하면 이 컴퓨터 서버에 저장된 기록을 이어가요. 쿠키를 지우면 접근할 수 없어 계정 연결과 복구는 후속 과제예요.</p><p>새 문제은행에서도 이전에 모은 카드와 보유품을 그대로 보관해요. 난도는 편집자의 초기 분류이며 지식 수준 인증이 아니에요.</p><a class="button secondary" href="/api/export" download>내 기록 JSON 내보내기</a>',
     );
   if (action === 'token-info')
     return showDetail(
@@ -571,7 +642,14 @@ document.addEventListener('click', (event) => {
       await refresh();
       startWalk(result, Number(el.dataset.node));
     } else if (action === 'recover')
-      await opened(await api('/explore/recovery', { cardId: el.dataset.card }));
+      await opened(
+        await api(
+          '/explore/recovery',
+          el.dataset.encounter
+            ? { encounterId: el.dataset.encounter }
+            : { cardId: el.dataset.card },
+        ),
+      );
     else if (action === 'resume') {
       await refresh();
       if (!state.activeEncounter)
@@ -677,7 +755,20 @@ document.addEventListener('visibilitychange', () => {
       else render();
     });
 });
+app.addEventListener('submit', (event) => {
+  const form = event.target.closest('[data-collection-search]');
+  if (!form) return;
+  event.preventDefault();
+  collectionSearch = String(new FormData(form).get('query') ?? '')
+    .trim()
+    .slice(0, 80);
+  collectionPage = 0;
+  rememberFilters();
+  render();
+});
 window.addEventListener('popstate', () => {
+  islandTravel?.abort();
+  islandTravel = null;
   cancelWalk();
   dailyOpening?.abort();
   restorePending = true;

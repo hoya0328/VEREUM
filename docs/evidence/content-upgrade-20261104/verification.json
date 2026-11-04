@@ -1,0 +1,116 @@
+{
+  "date": "2026-11-04",
+  "version": "0.7.0",
+  "status": "PASS",
+  "sourceSha256": "8ed4b68127b81c6c7bb5a3de718f6dc88e54cd1a8fce128717500c38c1d0fbf9",
+  "automatedTests": {
+    "passed": 66,
+    "failed": 0,
+    "command": "npm run verify"
+  },
+  "syntheticQuestionBehaviorPairs": 9000,
+  "editoriallySourceMatchedQuestions": 900,
+  "distinctEvidenceUrls": 470,
+  "standardQuestions": 90,
+  "runtimeActiveQuestions": 900,
+  "archivedQuestions": 27,
+  "cardArtFiles": 927,
+  "humanParticipants": 0,
+  "empiricalDifficultyCalibrated": 0,
+  "publiclyApproved": 0,
+  "actualUserTablesUnchanged": 18,
+  "actualUserLearningApiQaCalls": 0,
+  "screenshots": [
+    {
+      "file": "01-daily-hidden.jpg",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "file": "02-hint-mobile.jpg",
+      "width": 375,
+      "height": 812
+    },
+    {
+      "file": "03-reward-mobile.jpg",
+      "width": 375,
+      "height": 812
+    },
+    {
+      "file": "04-empty-320.jpg",
+      "width": 305,
+      "height": 705
+    },
+    {
+      "file": "05-collection-desktop.jpg",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "file": "06-auto-arrival.jpg",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "file": "07-science-map.jpg",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "file": "08-wardrobe-preview.jpg",
+      "width": 375,
+      "height": 812
+    },
+    {
+      "file": "09-legacy-hint.jpg",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "file": "10-archive-collection.jpg",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "file": "11-island-complete.jpg",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "file": "12-zero-life-hint.jpg",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "file": "13-zero-life-map.jpg",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "file": "14-recovery-bonus.jpg",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "file": "15-civic-map.jpg",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "file": "16-complete-map-320.jpg",
+      "width": 305,
+      "height": 705
+    },
+    {
+      "file": "17-studio-evidence.jpg",
+      "width": 1265,
+      "height": 712
+    }
+  ],
+  "csvRows": 900,
+  "csvColumns": 26,
+  "actualLocalApp": "http://localhost:4173/",
+  "publicDeployment": false,
+  "gitHubStatus": "pending commit/push/remote CI verification",
+  "limits": "AI editorial and synthetic QA; not actual human interest, difficulty, retention, learning outcomes, production security or commercial launch."
+}

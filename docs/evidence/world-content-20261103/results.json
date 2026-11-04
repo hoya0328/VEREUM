@@ -1,0 +1,114 @@
+{
+  "checkedAt": "2026-11-03",
+  "evaluator": "one AI using synthetic isolated player; not human feedback",
+  "filters": [
+    {
+      "region": "harbor",
+      "grade": "bronze",
+      "count": 100
+    },
+    {
+      "region": "harbor",
+      "grade": "silver",
+      "count": 100
+    },
+    {
+      "region": "harbor",
+      "grade": "gold",
+      "count": 100
+    },
+    {
+      "region": "civic",
+      "grade": "bronze",
+      "count": 100
+    },
+    {
+      "region": "civic",
+      "grade": "silver",
+      "count": 100
+    },
+    {
+      "region": "civic",
+      "grade": "gold",
+      "count": 100
+    },
+    {
+      "region": "science",
+      "grade": "bronze",
+      "count": 100
+    },
+    {
+      "region": "science",
+      "grade": "silver",
+      "count": 100
+    },
+    {
+      "region": "science",
+      "grade": "gold",
+      "count": 100
+    }
+  ],
+  "viewports": {
+    "desktop": 1265,
+    "mobile320": {
+      "client": 305,
+      "scroll": 305
+    },
+    "mobile390": {
+      "client": 375,
+      "scroll": 375
+    }
+  },
+  "mapTargets": {
+    "width": 44,
+    "height": 48
+  },
+  "travel": [
+    "harbor",
+    "civic",
+    "science",
+    "cancel button",
+    "Escape",
+    "Back"
+  ],
+  "learning": {
+    "initialLives": 3,
+    "afterFirstWrong": 2,
+    "hintReloadPreserved": true,
+    "afterHintCorrect": {
+      "points": 25,
+      "cards": 1,
+      "lives": 2
+    },
+    "afterDailyCorrect": {
+      "points": 50,
+      "cards": 2,
+      "lives": 2
+    },
+    "afterReplay": {
+      "points": 50,
+      "cards": 2,
+      "lives": 2
+    }
+  },
+  "studio": [
+    "all nine filter counts 100",
+    "empty search",
+    "pagination",
+    "hint",
+    "correct explanation",
+    "source candidate link"
+  ],
+  "consoleWarningsOrErrors": [],
+  "unverified": [
+    "900 claim-source evidence",
+    "semantic overlap",
+    "distractor quality",
+    "grade calibration",
+    "individual everyday scenarios",
+    "final unique artwork",
+    "OS reduced-motion/browser error simulation",
+    "real devices"
+  ],
+  "productionDataUsedForQA": false
+}

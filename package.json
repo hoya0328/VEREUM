@@ -1,6 +1,6 @@
 {
   "name": "vereum",
-  "version": "0.5.2",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -11,6 +11,11 @@
     "dev": "node scripts/run.mjs --watch server.mjs",
     "test": "node scripts/run.mjs --test tests/*.test.mjs",
     "check": "node scripts/run.mjs scripts/check.mjs",
+    "content:build": "node scripts/run.mjs scripts/build-content.mjs",
+    "content:check": "node scripts/run.mjs scripts/check-content.mjs",
+    "content:preview": "node scripts/run.mjs scripts/preview-content.mjs",
+    "content:audit": "node scripts/run.mjs scripts/audit-editorial.mjs",
+    "test:9000": "node scripts/run.mjs scripts/run-expanded-qa.mjs",
     "security:scan": "node scripts/run.mjs scripts/security-scan.mjs",
     "security:probe": "node scripts/run.mjs scripts/security-boundary-probe.mjs",
     "verify": "node scripts/run.mjs scripts/verify.mjs"

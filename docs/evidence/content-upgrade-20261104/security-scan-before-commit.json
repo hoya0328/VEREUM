@@ -1,0 +1,9 @@
+{
+  "checkedAt": "2026-11-04T11:25:26.120Z",
+  "runtime": "v24.22.2",
+  "workingTextFiles": 1160,
+  "reachableTextObjects": 1198,
+  "thirdPartyDependencies": 0,
+  "findings": [],
+  "checkpoint": "before-commit"
+}

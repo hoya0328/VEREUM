@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>VEREUM 콘텐츠 제작실 · 900문항 편집</title>
+    <link rel="stylesheet" href="/studio.css" />
+    <script type="module" src="/studio.js"></script>
+  </head>
+  <body>
+    <header><a href="http://localhost:4173/">VEREUM</a><span>콘텐츠 제작실</span></header>
+    <main>
+      <h1>하루의 발견을 만드는 곳</h1>
+      <p>
+        새 문항 <strong>900개</strong> · 카드 아트 시안 <strong>900장</strong> · 로컬 편집 검수
+        <strong id="reviewed-count">확인 중</strong> · 공개 출시 승인 <strong>0개</strong>
+      </p>
+      <aside class="notice">
+        이곳은 창업자 검토 도구이며 실제 앱·보상·사용자 기록과 분리돼 있어요. AI의 원문 대조와
+        실사용자의 난도·흥미·학습효과 측정은 다릅니다. 문항별 근거와 적용 범위를 함께 확인해요.
+        아트는 공통 소품을 조합한 벡터 시안이며 900장 수작업 원화가 아닙니다.
+      </aside>
+      <section class="tools" aria-label="문항 찾기">
+        <label
+          >섬<select id="region">
+            <option value="all">모든 섬</option>
+            <option value="harbor">무역항 · 생활경제</option>
+            <option value="civic">시민의 섬 · 사회제도</option>
+            <option value="science">별빛 연구섬 · 과학기술</option>
+          </select></label
+        ><label
+          >난도<select id="grade">
+            <option value="all">모든 난도</option>
+            <option value="bronze">브론즈</option>
+            <option value="silver">실버</option>
+            <option value="gold">골드</option>
+          </select></label
+        ><label
+          >키워드<input type="search" id="search" placeholder="구독, 개인정보, 환기…"
+        /></label>
+      </section>
+      <p id="count" role="status"></p>
+      <section id="grid" aria-label="카드와 문제 초안"></section>
+      <nav aria-label="문항 페이지">
+        <button id="prev">이전 12개</button><span id="page"></span
+        ><button id="next">다음 12개</button>
+      </nav>
+    </main>
+    <dialog aria-labelledby="detail-title">
+      <div id="detail"></div>
+      <button id="close">닫기</button>
+    </dialog>
+  </body>
+</html>

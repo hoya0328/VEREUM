@@ -1,0 +1,253 @@
+{
+  "date": "2026-11-04",
+  "humanParticipants": 0,
+  "items": [
+    {
+      "id": "v1-harbor-5f6dd12989be",
+      "title": "기회비용",
+      "beforePrompt": "같은 저녁에 무료 강연과 친구 모임 중 강연을 골랐어요. 입장료가 없어도 경제적 선택의 비용이 있을까요?",
+      "afterPrompt": "같은 저녁에 무료 강연과 친구 모임 중 강연을 골랐어요. 입장료가 없어도 경제적 선택의 비용이 있을까요?",
+      "beforeChoices": [
+        "포기한 대안 중 가장 가치 있는 모임의 기회가 비용이 될 수 있다",
+        "무료이므로 어떤 비용도 없다",
+        "두 활동의 모든 가치를 무조건 합한다",
+        "이미 산 교통카드 값만 뜻한다"
+      ],
+      "afterChoices": [
+        "포기한 친구 모임의 가치가 비용이 될 수 있다",
+        "입장료가 없으므로 포기한 모임도 비용이 아니다",
+        "강연과 모임 두 활동의 가치를 합쳐 비용으로 본다",
+        "이미 돌려받지 못할 지난 지출만 이번 비용으로 본다"
+      ],
+      "correct": 0,
+      "rationale": "BOK PDF98쪽 기회비용 본문을 메인이 직접 읽고 대조. 정답 의미는 유지하고 모든 보기의 길이·비용 비교 대상을 맞춤.",
+      "evidence": [
+        {
+          "url": "https://www.bok.or.kr/fileSrc/portal/5cbf35f51f3842dd9ed1fba7cef5199a/1/74ac2f04b15c4debac64fd6931aea9fd.pdf",
+          "label": "한국은행 2026 경제금융용어 800선",
+          "locator": "PDF 98쪽(인쇄 80쪽), 「기회비용」 정의·해당 문단",
+          "checkedAt": "2026-11-04",
+          "claim": "하나를 선택하며 포기한 대안 중 가장 가치 있는 것",
+          "access": "body-read",
+          "verificationMethod": "official-pdf-text-read"
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-634d7ef4925e",
+      "title": "유동성",
+      "beforePrompt": "자산의 평가액은 크지만 급히 팔려면 오래 기다리거나 가격을 크게 낮춰야 해요. 무엇이 부족한 상황일까요?",
+      "afterPrompt": "자산의 평가액은 크지만 급히 팔려면 오래 기다리거나 가격을 크게 낮춰야 해요. 이런 매매의 어려움과 가장 직접 관련 있는 성질은 무엇일까요?",
+      "beforeChoices": [
+        "빠르고 큰 가격 영향 없이 현금화하는 유동성",
+        "보유 자산의 명목 수량만",
+        "영구적인 법정 원금 보장",
+        "매달 월급을 받는 횟수"
+      ],
+      "afterChoices": [
+        "큰 가격 영향 없이 빨리 팔 수 있는 유동성",
+        "원금 손실 가능성이 낮다는 안전성",
+        "투자에서 얻는 이익의 정도인 수익성",
+        "자산 가격이 오르내리는 폭인 변동성"
+      ],
+      "correct": 0,
+      "rationale": "SEC Investor.gov Liquidity or Marketability 본문을 메인이 직접 열어 대조. 무관한 급여/수량 보기 대신 가까운 투자 속성을 비교하고 발문도 가장 직접 관련된 성질로 한정.",
+      "evidence": [
+        {
+          "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/liquidity-or-marketability",
+          "label": "SEC Investor.gov Liquidity or Marketability",
+          "locator": "Liquidity (or Marketability), 매매의 용이성과 큰 가격 영향 없이 매도 가능 여부; liquidity risk",
+          "checkedAt": "2026-11-04",
+          "claim": "자산을 큰 손실 없이 빠르게 현금화하기 쉬운 정도",
+          "access": "body-read",
+          "verificationMethod": "official-html-body-read"
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-1d2082efa2da",
+      "title": "원산지",
+      "beforePrompt": "제품은 A나라에서 배송됐지만 B나라에서 생산됐다고 표시돼 있어요. 상품이 생산되거나 원산지 규정상 가공된 곳을 묻는 말은 무엇일까요?",
+      "afterPrompt": "제품은 A나라에서 배송됐지만 B나라에서 생산됐다고 표시돼 있어요. 배송 경유지와 구별해 상품이 생산되거나 관련 규정상 가공된 곳을 묻는 말은 무엇일까요?",
+      "beforeHint": "생산·가공 기준과 물류 출발지를 나눠요.",
+      "afterHint": "생산·가공 기준과 물류 출발지를 나눠요.",
+      "correct": 2,
+      "rationale": "통합 AI 재검토: 짧은 정답 용어의 직접 노출을 제거. 근거가 뒷받침하는 기존 정의/범위와 선택지·등급·학습 설명은 유지.",
+      "evidence": [
+        {
+          "url": "https://customs.go.kr/kcs/cm/cntnts/cntntsView.do?cntntsId=844&mi=2862",
+          "label": "관세청 원산지 표시",
+          "locator": "원산지 정의 및 완전생산·실질적 변형 기준. 단순 운송·보관과 생산·가공의 구별",
+          "checkedAt": "2026-11-04",
+          "claim": "상품이 생산되거나 충분한 가공을 거친 지역",
+          "access": "body-read",
+          "verificationMethod": "official-html-body-read"
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-f8bd7f965522",
+      "title": "비용",
+      "beforePrompt": "카페가 음료를 팔기 위해 쓴 원재료와 직원 인건비 등을 보고 있어요. 수익을 얻는 과정에서 소비한 자원을 무엇이라 부를까요?",
+      "afterPrompt": "카페가 음료를 팔기 위해 쓴 원재료와 직원 인건비 등을 보고 있어요. 수익을 얻는 과정에서 소비한 자원을 무엇이라 부를까요?",
+      "beforeHint": "가게 밖으로 돈이 나간 것과 회계상 비용은 시점이 다를 수도 있어요.",
+      "afterHint": "벌어들인 금액과 그것을 위해 사용한 자원을 나눠 보세요.",
+      "correct": 1,
+      "rationale": "통합 AI 재검토: 짧은 정답 용어의 직접 노출을 제거. 근거가 뒷받침하는 기존 정의/범위와 선택지·등급·학습 설명은 유지.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/investor/pubs/begfinstmtguide.htm",
+          "label": "SEC Beginners Guide to Financial Statements",
+          "locator": "Income Statements, costs and expenses",
+          "checkedAt": "2026-11-04",
+          "claim": "수익을 얻거나 활동하는 과정에서 소비한 자원",
+          "access": "body-read",
+          "verificationMethod": "official-html-body-read"
+        }
+      ]
+    },
+    {
+      "id": "v1-civic-a47823173f95",
+      "title": "영사",
+      "beforePrompt": "해외에서 자국민 보호나 여권 등 영사 업무를 맡는 직위를 알아봐요. 이 장면에 가장 직접 해당하는 말은 무엇일까요?",
+      "afterPrompt": "해외에서 자국민을 돕고 자국민의 여권·여행증명서 발급 등을 담당하는 공적 직위를 알아봐요. 보기 중 이 업무에 가장 직접 해당하는 명칭은 무엇일까요?",
+      "beforeHint": "국내법을 무시하게 해 주는 권한은 없어요",
+      "afterHint": "국내법을 무시하게 해 주는 권한은 없어요",
+      "correct": 3,
+      "rationale": "통합 AI 재검토: 짧은 정답 용어의 직접 노출을 제거. 근거가 뒷받침하는 기존 정의/범위와 선택지·등급·학습 설명은 유지.",
+      "evidence": [
+        {
+          "url": "https://legal.un.org/ilc/texts/instruments/english/conventions/9_2_1963.pdf",
+          "label": "유엔 법률국 영사관계에 관한 비엔나협약 원문",
+          "locator": "PDF p.2 Article1(1)(d); pp.4–5 Article5(a),(d),(e),(i)",
+          "checkedAt": "2026-11-04",
+          "claim": "외교 공관에서 맡는 업무도 외교 협의와 국민 보호 등으로 나뉠 수 있어요.",
+          "access": "body-read",
+          "verificationMethod": "official-pdf-text-read",
+          "scope": "영사 직위와 보호·여권·도움 기능, 주재국 법의 한계."
+        }
+      ]
+    },
+    {
+      "id": "v1-science-902fc556d1e4",
+      "title": "접지",
+      "beforePrompt": "전기 설비의 노출 금속 부분 등을 정해진 접지 계통과 연결해 고장 때 보호가 작동하도록 돕는 조치는 무엇일까요?",
+      "afterPrompt": "전기 설비의 노출 금속 부분 등을 대지와 이어지는 정해진 보호 계통에 연결해 고장 때 보호가 작동하도록 돕는 조치는 무엇일까요?",
+      "beforeHint": "누전 때 위험을 줄이는 구조를 생각해요",
+      "afterHint": "누전 때 위험을 줄이는 구조를 생각해요",
+      "correct": 0,
+      "rationale": "통합 AI 재검토: 짧은 정답 용어의 직접 노출을 제거. 근거가 뒷받침하는 기존 정의/범위와 선택지·등급·학습 설명은 유지.",
+      "evidence": [
+        {
+          "url": "https://www.osha.gov/etools/construction/electrical-incidents/grounding",
+          "label": "OSHA Grounding",
+          "locator": "Opening definition and Equipment Ground: low-resistance fault-current path",
+          "checkedAt": "2026-11-04",
+          "claim": "전기 설비 등을 대지 등과 연결하는 안전 조치",
+          "access": "body-read"
+        }
+      ]
+    },
+    {
+      "id": "v1-science-c319fa3c3c81",
+      "title": "소음",
+      "beforePrompt": "자신에게는 즐거운 음악이 옆집에서는 수면을 방해할 수 있어요. 원하지 않거나 생활을 방해하는 소리를 무엇이라고 할까요?",
+      "afterPrompt": "자신에게는 즐거운 음악이 옆집에서는 수면을 방해할 수 있어요. 원하지 않거나 생활을 방해하는 소리를 무엇이라고 할까요?",
+      "beforeHint": "단순히 음악이 아니면 모두 소음인 것은 아니에요",
+      "afterHint": "같은 소리도 듣는 사람과 장소에 따라 다르게 받아들여져요.",
+      "correct": 3,
+      "rationale": "통합 AI 재검토: 짧은 정답 용어의 직접 노출을 제거. 근거가 뒷받침하는 기존 정의/범위와 선택지·등급·학습 설명은 유지.",
+      "evidence": [
+        {
+          "url": "https://www.epa.gov/clean-air-act-overview/clean-air-act-title-iv-noise-pollution",
+          "label": "EPA Clean Air Act Noise Pollution",
+          "locator": "What is Noise Pollution: unwanted/disturbing sound; interferes with sleep/conversation/activities. US legal standards not applied to Korea.",
+          "checkedAt": "2026-11-04",
+          "claim": "듣기 원하지 않거나 생활에 방해가 되는 소리",
+          "access": "body-read"
+        }
+      ]
+    },
+    {
+      "id": "v1-science-33d7b9ae7512",
+      "title": "광물",
+      "beforePrompt": "암석을 이루는 알갱이 중 자연적으로 생기고 일정한 결정 구조와 화학 조성을 가진 물질을 살펴봐요. 이 구성 단위는 무엇일까요?",
+      "afterPrompt": "암석을 이루는 알갱이 중 자연적으로 생기고 일정한 결정 구조와 화학 조성을 가진 물질을 살펴봐요. 이 구성 단위는 무엇일까요?",
+      "beforeHint": "여러 광물이 모인 암석과 구별해요",
+      "afterHint": "여러 종류의 알갱이가 모인 암석과 각각의 구성 물질을 구별해요.",
+      "correct": 2,
+      "rationale": "통합 AI 재검토: 짧은 정답 용어의 직접 노출을 제거. 근거가 뒷받침하는 기존 정의/범위와 선택지·등급·학습 설명은 유지.",
+      "evidence": [
+        {
+          "url": "https://www.bgs.ac.uk/discovering-geology/rocks-and-minerals/",
+          "label": "British Geological Survey Rocks and minerals",
+          "locator": "What is a rock; Sedimentary rocks/strata; Igneous rocks/magma and lava; What are minerals",
+          "checkedAt": "2026-11-04",
+          "claim": "자연적으로 생성된 일정한 성질의 고체 물질",
+          "access": "body-read"
+        }
+      ]
+    },
+    {
+      "id": "v1-science-4cf10bf00724",
+      "title": "재활용",
+      "beforePrompt": "폐기물을 다시 쓰거나 원료로 이용하는 활동 등을 포괄하는 개념을 배워요. 이 문제는 폐기물관리법 제2조의 범위를 따라요. 무엇일까요?",
+      "afterPrompt": "폐기물을 다시 쓰거나 원료로 이용하는 활동 등을 포괄하는 개념을 배워요. 이 문제는 폐기물관리법 제2조의 범위를 따라요. 무엇일까요?",
+      "beforeHint": "재사용을 재활용과 무조건 서로 배타적인 말로 나누지 않아요",
+      "afterHint": "다시 그대로 쓰는 활동도 이 넓은 범위에 포함될 수 있어요.",
+      "correct": 0,
+      "rationale": "통합 AI 재검토: 짧은 정답 용어의 직접 노출을 제거. 근거가 뒷받침하는 기존 정의/범위와 선택지·등급·학습 설명은 유지.",
+      "evidence": [
+        {
+          "url": "https://www.epa.gov/recycle/recycling-basics-and-benefits",
+          "label": "EPA Recycling Basics and Benefits",
+          "locator": "Opening definition; US Recycling System Overview; recyclable versus recycled-content products",
+          "checkedAt": "2026-11-04",
+          "claim": "폐기물의 재사용과 재생이용 등을 포함하는 개념으로 이 카드는 폐기물관리법 제2조의 범위를 따름",
+          "access": "body-read"
+        }
+      ]
+    },
+    {
+      "id": "v1-science-257a93163835",
+      "title": "별자리",
+      "beforePrompt": "지구에서 보이는 별들의 겉보기 배치를 바탕으로 이름 붙인 하늘의 구역과 모양을 무엇이라고 할까요?",
+      "afterPrompt": "지구에서 보이는 별들의 겉보기 배치를 바탕으로 이름 붙인 하늘의 구역과 모양을 무엇이라고 할까요?",
+      "beforeHint": "같은 별자리 별들이 실제 가까운 것은 아니에요",
+      "afterHint": "지구에서 보이는 배치와 별들 사이의 실제 거리는 달라요.",
+      "correct": 3,
+      "rationale": "통합 AI 재검토: 짧은 정답 용어의 직접 노출을 제거. 근거가 뒷받침하는 기존 정의/범위와 선택지·등급·학습 설명은 유지.",
+      "evidence": [
+        {
+          "url": "https://spaceplace.nasa.gov/glossary/en/",
+          "label": "NASA Space Place Glossary",
+          "locator": "Constellation; GPS; Galaxy; Infrared; Meteor; Meteorite; Orbit; Ozone layer; Star; Ultraviolet definitions",
+          "checkedAt": "2026-11-04",
+          "claim": "하늘의 별들을 연결해 구분한 모양이나 영역",
+          "access": "body-read"
+        }
+      ]
+    },
+    {
+      "id": "v1-science-b759f0b98307",
+      "title": "외래종",
+      "beforePrompt": "사람의 활동 등으로 원래 분포 범위 밖에 유입된 생물을 설명해요. 반드시 큰 피해가 확인된 종만을 뜻하지 않는 말은 무엇일까요?",
+      "afterPrompt": "사람의 활동 등으로 원래 분포 범위 밖에 유입된 생물을 설명해요. 반드시 큰 피해가 확인된 종만을 뜻하지 않는 말은 무엇일까요?",
+      "beforeHint": "모든 외래종이 같은 피해를 주는 것은 아니에요",
+      "afterHint": "원래 살던 범위 밖으로 유입됐는지와 피해가 확인됐는지는 별개예요.",
+      "correct": 0,
+      "rationale": "통합 AI 재검토: 짧은 정답 용어의 직접 노출을 제거. 근거가 뒷받침하는 기존 정의/범위와 선택지·등급·학습 설명은 유지.",
+      "evidence": [
+        {
+          "url": "https://www.nps.gov/subjects/invasive/what-are-invasive-species.htm",
+          "label": "US National Park Service Invasive versus Non-Native",
+          "locator": "Non-Native Species and Invasive Species definitions: origin versus demonstrated harm; not interchangeable",
+          "checkedAt": "2026-11-04",
+          "claim": "원래 살던 범위 밖으로 유입된 생물",
+          "access": "body-read"
+        }
+      ]
+    }
+  ],
+  "itemsCount": 11
+}

@@ -34,6 +34,25 @@ const contrastResults = pairs.map(([fg, bg]) => {
   assert(ratio >= 4.5, fg + '/' + bg + ' ' + ratio);
   return { pair: fg + '/' + bg, ratio: Number(ratio.toFixed(2)) };
 });
+const worldText = await readFile('public/island-world.css', 'utf8');
+for (const match of worldText.matchAll(/\.world-(harbor|civic|science)\s*\{([^}]+)\}/g)) {
+  const colors = Object.fromEntries(
+    [...match[2].matchAll(/--world-(sky|water|ink|accent):\s*(#[0-9a-f]{6})/g)].map((m) => [
+      m[1],
+      m[2],
+    ]),
+  );
+  if (!colors.ink) continue;
+  for (const [fg, bg, label] of [
+    [colors.ink, colors.sky, 'ink/sky'],
+    [colors.ink, colors.water, 'ink/water'],
+    ['#ffffff', colors.accent, 'white/accent'],
+  ]) {
+    const ratio = contrast(fg, bg);
+    assert(ratio >= 4.5, match[1] + '/' + label + ' ' + ratio);
+    contrastResults.push({ pair: match[1] + '/' + label, ratio: Number(ratio.toFixed(2)) });
+  }
+}
 for (const path of [
   'design/skills/vereum-designer/SKILL.md',
   'design/vendor-skills/frontend-design/SKILL.md',
@@ -80,7 +99,7 @@ console.log(
     {
       status: 'PASS',
       scope:
-        'design fixtures, basic skill metadata, syntax, referenced assets and eight text-token contrast pairs; not full accessibility certification',
+        'design fixtures, basic skill metadata, syntax, referenced assets and 17 shared/world text contrast pairs; not full accessibility certification',
       contrast: contrastResults,
     },
     null,

@@ -2212,3 +2212,54 @@ dialog.daily-draw {
     transform: rotateY(180deg);
   }
 }
+
+.collection-tools {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block: 20px 12px;
+}
+.collection-tools label {
+  display: grid;
+  gap: 7px;
+  flex: 1 1 220px;
+  min-width: 0;
+  font-size: 0.85rem;
+  color: var(--vrm-muted);
+}
+.collection-tools input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--vrm-line);
+  border-radius: 12px;
+  background: var(--vrm-paper);
+  color: var(--vrm-ink);
+  font: inherit;
+}
+.collection-pages {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-block: 24px;
+}
+.learning-parts section + section {
+  margin-block-start: 20px;
+}
+.learning-parts h3 {
+  font-size: 0.9rem;
+  margin-block: 0 7px;
+  color: var(--vrm-muted);
+}
+.learning-parts p {
+  margin-block: 0;
+  line-height: 1.8;
+}
+.knowledge-source + .knowledge-source {
+  margin-block-start: 12px;
+}
+.knowledge-source .source-date {
+  display: block;
+}

@@ -12,10 +12,13 @@ Read PROJECT_STATE.md and docs/HANDOFF.md first. Existing planning and generated
 - Do not deploy, create paid resources, send external messages, delete user data, commit or push without user authorization.
 - Keep durable decisions and handoff in repository docs. Never claim a browser mockup or local-only prototype is a production launch.
 
-- Current app contract: docs/PROTOTYPE_V03.md v0.3.1 / schema3. New collectible questions are server/exploration-bank.mjs; each question is one distinct Bronze/Silver/Gold card with four choices and a hint. Preserve legacy cards, v2 questions, migrations and in-flight sessions.
+- Current app contract: docs/PROTOTYPE_V07.md v0.7 / schema3 (life/reward rules preserved from PROTOTYPE_V03). Active900 source-checked editorial questions compile from content/editorial/ to private content/reviewed/bank.json and load through server/exploration-catalog.mjs. The original27 in server/exploration-bank.mjs are archived compatibility content; each question is one distinct Bronze/Silver/Gold card with four choices and a hint. Preserve legacy cards, v2 questions, migrations and in-flight sessions.
 - Daily discovery is stable per player/Korea day. Three daily lives; at most one loss per card/Korea day, one immediate protected hint retry, then free reveal and a server-enforced 10-minute recovery cooldown. Zero lives blocks new encounters but not an open hint/reveal. Preserve old quota/token/recall invariants for legacy records. Never reset the user database for QA; use an explicit temporary ANEUN_DB.
 
 - The founder has finalized the permanent service and repository name as VEREUM. Older 아는섬 labels are design history only. Keep the existing internal database/cookie identifiers to preserve user records.
 
 - Explorer appearance is chosen once and confirmed before starting; the server rejects later avatar changes, including direct API requests. Preserve existing players’ current appearance. Clothes/accessories remain changeable. Daily completed (terminal question) and acknowledged (result confirmation) are separate; neither navigation nor replay grants extra rewards.
 - Security findings and the intentionally failing legacy-boundary probe are documented in docs/SECURITY_REVIEW_20261030.md. Do not claim full security clearance from passing regression tests.
+
+- New900 questions remain editorial-provisional, gradeCalibrated:false and unpublished; local prototype eligibility is not public release approval. Edit canonical editorial JSON, then npm run content:build/content:check/content:audit/verify and npm run test:9000. Do not rerun worktree-only prepare-editorial over final main integration edits. Keep pending card identity hidden across state, recovery, seen and export.
+- Latest bounded security review: docs/SECURITY_REVIEW_20261104.md. Guest/account-recovery and production security limitations remain. Historical findings are preserved; passing tests is not full security clearance.

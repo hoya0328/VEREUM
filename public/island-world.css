@@ -1,0 +1,323 @@
+/* Keep the original square map coordinates while making each destination a world. */
+.world-harbor {
+  --world-sky: #d6eee8;
+  --world-water: #a8d5d3;
+  --world-ink: #194449;
+  --world-accent: #276d73;
+}
+.world-civic {
+  --world-sky: #f0eed7;
+  --world-water: #d4ddb0;
+  --world-ink: #354a32;
+  --world-accent: #526c3e;
+}
+.world-science {
+  --world-sky: #dce5f5;
+  --world-water: #b5cae7;
+  --world-ink: #2b405c;
+  --world-accent: #48668e;
+}
+.shell.island-world {
+  max-width: none;
+  min-height: 100dvh;
+  background: var(--world-sky);
+  background-image: radial-gradient(ellipse at 14% 90%, var(--world-water), transparent 58%);
+}
+.shell.world-science {
+  background-image:
+    radial-gradient(circle at 16% 22%, #fff8e6 0 2px, transparent 3px),
+    radial-gradient(circle at 83% 42%, #fff8e6 0 2px, transparent 3px),
+    radial-gradient(ellipse at 12% 90%, var(--world-water), transparent 60%);
+  background-size:
+    190px 170px,
+    260px 240px,
+    100% 100%;
+}
+.island-world .sidebar {
+  display: none;
+}
+.island-world .workspace {
+  margin: 0;
+  width: 100%;
+}
+.island-world .topbar {
+  padding: 0 28px;
+  height: 64px;
+  background: #fcfdf9e8;
+  border-bottom: 1px solid #17343d26;
+}
+.island-world .mobile-brand {
+  display: block;
+  margin-right: auto;
+}
+.island-world .top-caption {
+  display: none;
+}
+.island-world #main {
+  max-width: 1440px;
+  padding: 20px 32px 32px;
+  margin: auto;
+}
+.world-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.world-nav .world-caption {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--world-ink);
+}
+.world-location {
+  width: 100%;
+  font-size: 13px;
+  color: var(--world-ink);
+  padding-top: 4px;
+}
+.world-nav .button {
+  background: #fcfdf9e8;
+  color: var(--world-ink);
+  min-height: 44px;
+}
+.world-title {
+  margin: 0 0 16px;
+  color: var(--world-ink);
+}
+.world-title h1 {
+  font-size: clamp(23px, 3vw, 34px);
+  margin: 0 0 4px;
+}
+.world-title p {
+  display: none;
+}
+.island-world .exploration-layout {
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 24px;
+}
+.island-world .walking-map {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 8px 12px;
+  min-width: 0;
+  box-shadow: none;
+}
+.island-world .island-playfield {
+  width: min(100%, 650px, calc(100dvh - 320px));
+  min-width: 270px;
+  margin: 0 auto;
+}
+.island-world .map-heading {
+  display: none;
+}
+.island-world .walk-status {
+  margin: 0 0 8px;
+  color: var(--world-ink);
+}
+.island-world .walk-instruction {
+  color: var(--world-ink);
+}
+.island-world .exploration-journal {
+  background: #fcfdf9eb;
+  border-radius: 16px;
+  padding: 20px;
+}
+.island-world .island-tabs {
+  margin-bottom: 20px;
+}
+.island-world .island-tabs .filter {
+  background: #fcfdf9d9;
+  color: var(--world-ink);
+  border-color: #17343d40;
+}
+.island-world .island-tabs .selected {
+  background: var(--world-accent);
+  color: #fff;
+  border-color: var(--world-accent);
+}
+.island-world .footer {
+  padding: 12px 24px;
+  color: var(--world-ink);
+  background: transparent;
+}
+.island-world .lesson-scene {
+  background: var(--world-water);
+}
+.island-world .single-result {
+  max-width: 1050px;
+  margin: auto;
+}
+.island-world .recovery-board {
+  background: #fcfdf9e8;
+}
+.island-transit {
+  max-width: none;
+  max-height: none;
+  width: 100vw;
+  height: 100dvh;
+  inset: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 24px;
+  background: var(--world-sky);
+  color: var(--world-ink);
+}
+.island-transit::backdrop {
+  background: #17343df0;
+}
+.transit-window {
+  min-height: calc(100dvh - 48px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  max-width: 640px;
+  margin: auto;
+}
+.transit-route {
+  font-size: 14px;
+  margin: 0 0 16px;
+}
+.transit-window h2 {
+  font-size: clamp(23px, 4vw, 32px);
+  margin: 24px 0 8px;
+  word-break: keep-all;
+}
+.transit-window > p {
+  line-height: 1.65;
+}
+.transit-portal {
+  width: min(62vw, 310px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.transit-portal:before,
+.transit-portal:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--world-accent);
+  border-radius: 50%;
+  opacity: 0.5;
+}
+.transit-portal:after {
+  inset: 15px;
+  border-style: dashed;
+  animation: portal-orbit 12s linear infinite;
+}
+.transit-portal span {
+  position: absolute;
+  inset: 30px;
+  border-radius: 50%;
+  background: var(--world-water);
+  box-shadow: 0 0 0 12px #fcfdf96b;
+}
+.transit-portal img {
+  width: 88%;
+  position: relative;
+  animation: portal-arrive 1.1s ease-out both;
+}
+.transit-status {
+  min-height: 48px;
+  max-width: 32em;
+  font-size: 14px;
+}
+.transit-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(100%, 280px);
+}
+.collectible-art .unique-card-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  padding: 0;
+}
+.collectible-art:has(.unique-card-art) {
+  border-radius: 8px;
+}
+.draw-front > img.unique-card-art {
+  object-fit: cover;
+  width: 100%;
+  border-radius: 6px;
+}
+@keyframes portal-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes portal-arrive {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@media (max-width: 760px) {
+  .island-world .topbar {
+    padding: 0 14px;
+    gap: 12px;
+    height: 60px;
+  }
+  .island-world #main {
+    padding: 16px 12px 24px;
+  }
+  .island-world .exploration-layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .island-world .island-playfield {
+    width: min(100%, 540px);
+    min-width: 0;
+  }
+  .island-world .walking-map {
+    padding: 16px 10px;
+    border-radius: 16px;
+  }
+  .island-world .exploration-journal {
+    padding: 16px;
+  }
+  .world-nav {
+    gap: 6px;
+  }
+  .world-nav .button {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .world-nav .world-caption {
+    display: none;
+  }
+  .island-world .island-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .island-world .island-tabs .filter {
+    flex: 1;
+    font-size: 12px;
+    padding: 8px 5px;
+    white-space: normal;
+  }
+  .island-world .sidebar .nav {
+    display: none;
+  }
+  .island-transit {
+    padding: 24px 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .transit-portal:after,
+  .transit-portal img {
+    animation: none;
+  }
+}

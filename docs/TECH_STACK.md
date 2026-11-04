@@ -1,11 +1,12 @@
 # 현재 기술 구성 — v0.3 / schema3
 
+> 2026-11-04 v0.7 추가: 검수900 출제·이전27 보관·새 도감/해설/식별 경계는 [v0.7 계약](PROTOTYPE_V07.md)과 [현재 상태](../PROJECT_STATE.md)를 우선한다. 라이프/보상/schema3·기존 기록은 유지한다. 아래 수치는 이전 구현 이력이다.
+
 > **현재 v0.4.0:** Node24.22.2(최소24.22.1의24.x), `.node-version`/scripts/run.mjs/전용 `.runtime` 설치. PC 전역24.16.0은 관리자 설치가 별도 필요하다. 이전 신규학습POST4개410, 기존 진행 완료/기록/보상 유지. public/island-walk.js/css의 길·다리 경유 보행/도착!/문제 시트 추가. schema3/서버 권한/콘텐츠/보상 수치는 동일하다. [현재 보안 재검사](SECURITY_REVIEW_20261030.md)가 아래 이전 상태보다 우선한다.
 
 > **현재 v0.3.1:** 완료/해설확인 분리, History 복원, 보기 위 힌트·의상 미리보기 대화상자, 일관된 라이프 안내와 첫 캐릭터 고정을 실제 구현했다. 기존 학습/보상 수치·schema3·기록은 유지한다. 회원가입은 없다. [현재 계약](PROTOTYPE_V03.md)·[보안 미해결2건](SECURITY_REVIEW_20261030.md)이 아래 과거 설명보다 우선한다.
 
-
-기존 Node24/HTTP/SQLite/ES 모듈 구조와 public/ 정적 경계를 유지한다. server/exploration.mjs가 Game을 확장하고 기존 v1/v2 기록을 삭제하지 않은 채 explore_* 테이블을 추가한다. 새 27문항은 server/exploration-bank.mjs, 새 UI는 public/exploration-ui.js·exploration.css·card-art.js, 제어기는 app.js다. 기존 question-bank.mjs는 이전 기록 호환용이다.
+기존 Node24/HTTP/SQLite/ES 모듈 구조와 public/ 정적 경계를 유지한다. server/exploration.mjs가 Game을 확장하고 기존 v1/v2 기록을 삭제하지 않은 채 explore\_\* 테이블을 추가한다. 새 27문항은 server/exploration-bank.mjs, 새 UI는 public/exploration-ui.js·exploration.css·card-art.js, 제어기는 app.js다. 기존 question-bank.mjs는 이전 기록 호환용이다.
 
 날짜·대기 시각·라이프·답·고유 카드/포인트는 서버 소유. 테스트 시계/추첨기 주입, HTTP/이행 검사 포함. 기존 패키지/자산을 유지하고 의존성·키·외부 서비스 추가 없음. [현재 계약](PROTOTYPE_V03.md) 우선.
 

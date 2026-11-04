@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-04",
+  "environment": "actual local database; read-only logical-table comparison",
+  "tablesCompared": 18,
+  "allRecordsUnchanged": true,
+  "integrity": "ok",
+  "backupCreated": true,
+  "actualUserLearningApiRequests": 0
+}

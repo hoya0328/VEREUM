@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-11-04",
+  "version": "2026-11-04.editorial1",
+  "questions": 900,
+  "perRegionPerGrade": 100,
+  "distinctIds": 900,
+  "distinctTitles": 900,
+  "distinctFacts": 900,
+  "artFiles": 927,
+  "unreviewedLiveImports": 0,
+  "approved": 0,
+  "localPrototypeEligible": 900,
+  "configuredPrototypeQuestions": 900,
+  "archivedQuestions": 27,
+  "checks": "structure, counts, exact duplicates, SVG boundaries, edition/checksum and explicit review gate; does not itself prove facts or human difficulty"
+}

@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-03",
+  "stage": 1,
+  "npmTest": {
+    "passed": 56,
+    "failed": 0
+  },
+  "npmCheck": "PASS",
+  "contentStructure": "PASS",
+  "identityAndArtComparison": "PASS",
+  "formatting": "PASS",
+  "diffWhitespace": "PASS",
+  "beforeAfterCsv": {
+    "rows": 11,
+    "columns": 11,
+    "status": "PASS"
+  },
+  "localDocumentLinks": 13,
+  "browser": {
+    "humanParticipants": 0,
+    "syntheticActualAppAccounts": 1,
+    "livePoolInQA": 27,
+    "newQuestionRenderFixtureCases": 1,
+    "lives": [
+      3,
+      2,
+      2
+    ],
+    "earnedCards": 1,
+    "points": 25,
+    "pointsAfterReopen": 25,
+    "consoleWarningsAndErrors": 0,
+    "screenshots": 7,
+    "temporaryDatabaseOnly": true,
+    "qaServerStopped": true
+  },
+  "productionDatabaseOpened": false,
+  "productionLearnerAPICalled": false,
+  "commitOrPush": false,
+  "publication": false,
+  "hashes": {
+    "content/generated/questions.json": "a111baeec6f74aa6394fa9e9f922551e123cbe659327f93bdd7e3c6203488e37",
+    "content/history/2026-11-03.draft1/questions.json": "cb6fa2673693b83a312342bcef01d7e3f19e5bbb2824be04c39c56f8823847f3",
+    "content/fairness-revisions.json": "67400b5d992d4b83f35c26429dca27c7b8820bd08d90cee5cfd5474f85a9191e",
+    "public/question-presentation.js": "a862b06e887cda2d9004b8d0f986f05521caf0141a2efcd15f95b2b7740b7b3f",
+    "public/exploration-ui.js": "8ea8bcaf718ce4dfd0162ba295a69dce014ac53d428f380954fbd60be0c6a066",
+    "public/daily-draw.js": "fa07bea69ac9f8e0c1c5539fca261430a15ac64198688b7a1ac5550638b8f95e",
+    "server/exploration-bank.mjs": "14b17c6d3c178c8a7b6205155c4618cc071f8ee6a245a7630d34930d890a623c"
+  }
+}

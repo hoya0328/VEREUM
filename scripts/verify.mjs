@@ -7,6 +7,8 @@ const tests = (await readdir('tests'))
 const steps = [
   ['Regression tests', ['--test', ...tests]],
   ['Syntax, content and runtime assets', ['scripts/check.mjs']],
+  ['900 content drafts and individual card assets', ['scripts/check-content.mjs']],
+  ['900-question editorial diagnostics', ['scripts/audit-editorial.mjs']],
   ['Design sources and text contrast', ['scripts/check-design.mjs']],
   ['Redacted secret and Git-history scan', ['scripts/security-scan.mjs']],
   ['Legacy learning boundary', ['scripts/security-boundary-probe.mjs']],
