@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import { readFile, writeFile, access } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { loadContentDrafts, readyForPublication, readyForPrototype } from './content-library.mjs';
-import { defaultExplorationCatalog } from '../server/exploration-catalog.mjs';
+import { defaultExplorationCatalog, reviewedExplorationCatalog } from '../server/exploration-catalog.mjs';
 import { checkCatalogChoiceFairness } from './catalog-choice-fairness.mjs';
+import { buildDiscoveryBank } from './compile-discovery.mjs';
 const { questions, groups, register, version } = await loadContentDrafts();
 const localEditorial = questions.every(readyForPrototype);
 const generated = JSON.parse(await readFile('content/generated/questions.json', 'utf8'));
@@ -144,14 +145,20 @@ const summary = {
     'structure, counts, exact duplicates, SVG boundaries, edition/checksum and explicit review gate; does not itself prove facts or human difficulty',
 };
 if (localEditorial) {
-  assert.equal(defaultExplorationCatalog.active.length, 900);
-  assert.equal(defaultExplorationCatalog.archived.length, 27);
+  assert.equal(reviewedExplorationCatalog.active.length, 900);
+  assert.equal(reviewedExplorationCatalog.archived.length, 27);
   assert.deepEqual(
-    defaultExplorationCatalog.active.map((q) => q.id),
+    reviewedExplorationCatalog.active.map((q) => q.id),
     questions.map((q) => q.id),
   );
   const bank = JSON.parse(await readFile('content/reviewed/bank.json', 'utf8'));
   assert.deepEqual(bank.questions, questions, 'Bank must match the editorial source exactly');
+  assert.equal(defaultExplorationCatalog.active.length, 90);
+  assert.equal(defaultExplorationCatalog.archived.length, 849);
+  assert.equal(checkCatalogChoiceFairness(defaultExplorationCatalog.active).nameQuestions, 90);
+  const discovery = JSON.parse(await readFile('content/reviewed/discovery.json', 'utf8'));
+  const rebuiltDiscovery = await buildDiscoveryBank(new URL('../', import.meta.url), questions);
+  assert.deepEqual(discovery, rebuiltDiscovery.bank, 'Rebuild discovery content after editing source');
   assert.equal(questions.filter((q) => q.standardSample).length, 90);
   const standards = JSON.parse(await readFile('content/generated/standards.json', 'utf8'));
   assert.equal(standards.version, version);

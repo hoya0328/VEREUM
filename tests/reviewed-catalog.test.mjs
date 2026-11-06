@@ -6,17 +6,17 @@ import {
   readyForPrototype,
   readyForPublication,
 } from '../scripts/content-library.mjs';
-import { defaultExplorationCatalog } from '../server/exploration-catalog.mjs';
+import { reviewedExplorationCatalog } from '../server/exploration-catalog.mjs';
 import { illustrateCard } from '../scripts/card-illustration.mjs';
 
-test('출제900개는 원문 대조 편집본과 일치하고 이전 카드·그림·실사용 난도 상태를 보존한다', async () => {
+test('보관 원본900개는 원문 대조 편집본과 일치하고 이전 카드·그림·실사용 난도 상태를 보존한다', async () => {
   const { questions, version } = await loadContentDrafts();
   const base = (await loadContentDrafts(undefined, { includeEditorial: false })).questions;
   const bank = JSON.parse(await readFile('content/reviewed/bank.json', 'utf8'));
   assert.equal(version, bank.version);
   assert.equal(questions.length, 900);
-  assert.equal(defaultExplorationCatalog.active.length, 900);
-  assert.equal(defaultExplorationCatalog.archived.length, 27);
+  assert.equal(reviewedExplorationCatalog.active.length, 900);
+  assert.equal(reviewedExplorationCatalog.archived.length, 27);
   assert(questions.every(readyForPrototype));
   assert(
     questions.every(

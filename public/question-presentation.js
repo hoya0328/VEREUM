@@ -1,6 +1,7 @@
 // A collectible's name/art can reveal a recognition answer. Keep them for results.
 // Older immutable snapshots do not have quizTitle and use the same safe fallback.
 export function questionTitle(card) {
+  if (card?.quizTitle === '이 장면의 이름') return card.quizTitle;
   if (card?.difficulty === 'bronze') return '생활 속 개념 찾기';
   return (
     card?.quizTitle ||

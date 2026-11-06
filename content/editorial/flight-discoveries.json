@@ -1,0 +1,215 @@
+{
+  "reviewedAt": "2026-11-06",
+  "sources": {
+    "forces": [
+      "NASA Glenn · Four Forces on an Airplane",
+      "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/four-forces-on-an-airplane/",
+      "Four Forces; Lift; Drag; Thrust"
+    ],
+    "airport": [
+      "FAA · Airport Marking Aids and Signs",
+      "https://www.faa.gov/air_traffic/publications/aim_html/chap2_section_3.html",
+      "2-3-2 Airport Pavement Markings; 2-3-3 Runway Markings; 2-3-4 Taxiway Markings"
+    ],
+    "flaps": [
+      "NASA Glenn · Airplane Parts and Function",
+      "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/airplane-parts-function/",
+      "Flaps and slats"
+    ],
+    "stall": [
+      "NASA Glenn · Inclination Effects on Drag",
+      "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/inclination-effects-on-drag/",
+      "Angle of attack; Separation; Stall"
+    ],
+    "around": [
+      "FAA · Go-Arounds Explained",
+      "https://www.faa.gov/newsroom/go-arounds-explained",
+      "Definition of a go-around"
+    ],
+    "wake": [
+      "FAA · Aircraft Wake Turbulence",
+      "https://www.faa.gov/about/office_org/headquarters_offices/avs/offices/afx/afs400/afs410/aircraft-wake-turbulence",
+      "Wake Vortex Encounter – Mitigation"
+    ],
+    "cat": [
+      "FAA · Pilot/Controller Glossary",
+      "https://www.faa.gov/air_traffic/publications/atpubs/pcg_html/glossary-c.html",
+      "Clear Air Turbulence (CAT)"
+    ],
+    "shear": [
+      "FAA · Pilot’s Handbook of Aeronautical Knowledge",
+      "https://www.faa.gov/sites/faa.gov/files/21_phak_glossary.pdf",
+      "Glossary, Wind shear"
+    ]
+  },
+  "entries": [
+    {
+      "slug": "lift",
+      "title": "양력",
+      "difficulty": "bronze",
+      "number": 928,
+      "learning": {
+        "oneLine": "날개가 공기 흐름에서 받는 힘 중 흐름에 수직인 성분",
+        "why": "비행기가 거의 수평으로 날 때 이 성분이 위쪽으로 작용해 무게를 떠받쳐요.",
+        "example": "창밖으로 날개를 보면 날개가 공기와 계속 힘을 주고받는다는 걸 떠올릴 수 있어요.",
+        "limit": "항공기가 기울거나 상승할 때 양력 방향이 지면에 대해 항상 수직인 것은 아니에요."
+      },
+      "sourceKey": "forces",
+      "motif": "wing"
+    },
+    {
+      "slug": "drag",
+      "title": "항력",
+      "difficulty": "bronze",
+      "number": 929,
+      "learning": {
+        "oneLine": "공기 속에서 움직이는 기체의 상대 운동을 방해하는 공기 힘",
+        "why": "기체 표면과 공기가 상호작용하면 공기 흐름에 나란한 저항이 생겨요.",
+        "example": "바람을 향해 자전거를 타면 몸이 공기에 밀리는 느낌이 비슷해요.",
+        "limit": "엔진이 기체를 앞으로 미는 힘과 방향이 달라요."
+      },
+      "sourceKey": "forces",
+      "motif": "wing"
+    },
+    {
+      "slug": "thrust",
+      "title": "추력",
+      "difficulty": "bronze",
+      "number": 930,
+      "learning": {
+        "oneLine": "엔진이나 프로펠러가 기체를 밀어 주는 힘",
+        "why": "엔진이 공기를 뒤쪽으로 가속하면 반작용으로 기체가 추진력을 얻어요.",
+        "example": "여객기가 이륙할 때 엔진이 공기 저항을 이기며 기체를 가속해요.",
+        "limit": "엔진이나 노즐의 배치에 따라 힘이 향하는 방향은 달라질 수 있어요."
+      },
+      "sourceKey": "forces",
+      "motif": "wing"
+    },
+    {
+      "slug": "runway",
+      "title": "활주로",
+      "difficulty": "bronze",
+      "number": 931,
+      "learning": {
+        "oneLine": "항공기의 이륙과 착륙을 위해 정해 둔 지상 구역",
+        "why": "이륙하거나 착륙할 때 사용할 수 있도록 구역과 표지를 따로 마련해요.",
+        "example": "기체가 탑승구에서 이동해 이륙을 위해 진입하는 길고 곧은 구역이에요.",
+        "limit": "활주로의 모든 구간이 언제나 사용 가능한 것은 아니에요."
+      },
+      "sourceKey": "airport",
+      "motif": "compass"
+    },
+    {
+      "slug": "flaps",
+      "title": "플랩",
+      "difficulty": "silver",
+      "number": 932,
+      "learning": {
+        "oneLine": "펼치면 날개의 공기역학적 특성이 달라지는 가동 장치",
+        "why": "날개 뒤쪽의 플랩을 펼치면 날개의 형태가 달라져 낮은 속도에서 더 큰 양력을 얻는 데 도움이 돼요.",
+        "example": "이륙이나 착륙을 준비할 때 창밖에서 펼쳐지는 모습을 볼 수 있어요.",
+        "limit": "플랩은 보통 항력도 증가시켜요. 사용 상태는 기체와 비행 단계에 따라 달라요."
+      },
+      "sourceKey": "flaps",
+      "motif": "wing"
+    },
+    {
+      "slug": "angle",
+      "title": "받음각",
+      "difficulty": "silver",
+      "number": 933,
+      "learning": {
+        "oneLine": "날개 단면의 기준선과 날개 쪽으로 들어오는 상대 바람이 이루는 각도",
+        "why": "기체의 자세가 같아도 상대 바람의 방향이 바뀌면 이 각도는 달라져요.",
+        "example": "기체가 올라가는 모습만 보고 받음각을 단정할 수 없어요.",
+        "limit": "날개 기준선과 지평선이 이루는 각도와 구별해요."
+      },
+      "sourceKey": "stall",
+      "motif": "compass"
+    },
+    {
+      "slug": "taxiway",
+      "title": "유도로",
+      "difficulty": "silver",
+      "number": 934,
+      "learning": {
+        "oneLine": "공항 안에서 항공기가 지상 이동을 할 때 쓰는 연결 길",
+        "why": "항공기는 이 길을 따라 주기장과 활주로 사이를 이동해요.",
+        "example": "기내에서 밀려 나와 속도를 내기 전까지 이동하는 길을 볼 수 있어요.",
+        "limit": "지상 이동에 쓰는 길과 이착륙 구역의 역할을 구분해요."
+      },
+      "sourceKey": "airport",
+      "motif": "compass"
+    },
+    {
+      "slug": "go-around",
+      "title": "복행",
+      "difficulty": "silver",
+      "number": 935,
+      "learning": {
+        "oneLine": "착륙 접근을 중단하고 다시 상승하는 기동",
+        "why": "현재 조건에서 착륙을 계속하기 어려울 때 다음 판단을 할 수 있도록 다시 상승해요.",
+        "example": "도착 직전에 기체가 다시 올라가는 모습을 경험할 수 있어요.",
+        "limit": "다시 접근할지 다른 공항으로 갈지는 별도의 판단이에요."
+      },
+      "sourceKey": "around",
+      "motif": "wing"
+    },
+    {
+      "slug": "stall",
+      "title": "실속",
+      "difficulty": "gold",
+      "number": 936,
+      "learning": {
+        "oneLine": "날개의 받음각이 임계값을 넘으면서 양력이 줄어드는 현상",
+        "why": "각도가 너무 커지면 공기 흐름이 날개 표면에서 크게 분리돼 공기역학적 성능이 달라져요.",
+        "example": "같은 속도라도 받음각이 달라지면 날개의 공기 흐름이 달라질 수 있어요.",
+        "limit": "엔진이 멈춘 상태를 뜻하는 말이 아니며 하나의 고정 속도로 정의하지 않아요."
+      },
+      "sourceKey": "stall",
+      "motif": "wing"
+    },
+    {
+      "slug": "wake",
+      "title": "후류 난기류",
+      "difficulty": "gold",
+      "number": 937,
+      "learning": {
+        "oneLine": "항공기가 양력을 만들 때 남긴 소용돌이 때문에 생기는 난기류",
+        "why": "날개 끝 주변을 돌아 흐르는 공기가 기체 뒤에 서로 반대 방향으로 도는 소용돌이를 만들 수 있어요.",
+        "example": "공항에서 비행기 사이의 간격을 두는 이유를 설명할 때 이 용어가 나와요.",
+        "limit": "구름이 있는지와 무관하게 앞서 지나간 항공기의 영향에 초점을 둔 말이에요."
+      },
+      "sourceKey": "wake",
+      "motif": "cloud"
+    },
+    {
+      "slug": "clear-air",
+      "title": "청천난기류",
+      "difficulty": "gold",
+      "number": 938,
+      "learning": {
+        "oneLine": "눈에 보이는 구름이 없는 공기에서 만나는 난기류",
+        "why": "상층에서 바람이 위치에 따라 빠르게 달라지는 구역은 겉으로 맑아 보여도 공기 흐름이 고르지 않을 수 있어요.",
+        "example": "하늘이 맑은데 순항 중 기체가 흔들렸다는 이야기에서 듣는 말이에요.",
+        "limit": "구름 없는 곳의 모든 흔들림을 하나의 원인으로 판단할 수는 없어요."
+      },
+      "sourceKey": "cat",
+      "motif": "cloud"
+    },
+    {
+      "slug": "shear",
+      "title": "윈드시어",
+      "difficulty": "gold",
+      "number": 939,
+      "learning": {
+        "oneLine": "가까운 위치 사이에서 바람의 속도나 방향이 빠르게 달라지는 현상",
+        "why": "기체가 짧은 거리에서 서로 다른 바람을 만나면 기체가 받는 상대 공기 흐름이 변해요.",
+        "example": "공항 근처 항공 기상 경보에서 이 용어를 접할 수 있어요.",
+        "limit": "한 곳에서 바람이 세다는 사실만으로 판단하지 않아요."
+      },
+      "sourceKey": "shear",
+      "motif": "cloud"
+    }
+  ]
+}

@@ -527,7 +527,7 @@ async function openDaily() {
 }
 function questionSheet() {
   const r = state.regions.find((r) => r.id === encounter.card.regionId);
-  return `<div class="sheet-location"><span>${esc(r.name)}에서 만난 발견</span><button class="sheet-close" data-action="close-question" aria-label="문제 카드 닫고 지도 보기"><span aria-hidden="true">×</span></button></div>${explorer.encounter(context(), { inSheet: true })}`;
+  return `<div class="sheet-location"><span>${encounter.archived ? '이전 탐험에서 보관한 문제' : `${esc(r.name)}에서 만난 발견`}</span><button class="sheet-close" data-action="close-question" aria-label="문제 카드 닫고 지도 보기"><span aria-hidden="true">×</span></button></div>${explorer.encounter(context(), { inSheet: true })}`;
 }
 function showMapQuestion(node) {
   if (!history.state?.modal)

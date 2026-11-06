@@ -5,6 +5,7 @@ const xml = (value) =>
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c],
   );
 const motifs = {
+  wing: '<path d="M88 18Q90 8 98 18L104 66L161 105L160 118L104 97L102 127L121 141V149L93 141L66 149V141L84 127L82 97L26 118V105L82 66Z" fill="var(--paper)"/><path d="M94 26V125M37 108L80 84M112 84L150 108" stroke="var(--accent)"/>',
   coin: '<circle cx="90" cy="80" r="66" fill="var(--gold)"/><circle cx="90" cy="80" r="51"/><path d="M55 63L68 99L90 55L112 99L125 63M54 78H125"/>',
   calendar:
     '<rect x="24" y="29" width="135" height="118" rx="8" fill="var(--paper)"/><path d="M24 64H159M54 13V45M130 13V45"/><path d="M49 87H63M83 87H97M117 87H131M49 112H63M83 112H97M117 112H131" stroke="var(--accent)" stroke-width="10"/>',

@@ -1,5 +1,7 @@
 # VEREUM 인수인계 — v0.7.0
 
+**2026-11-06 테마 발견판.** [발견의 섬](DISCOVERY_WORLDS_20261106.md). 현재 로컬 은행은 `content/reviewed/discovery.json`의 90문항이다. `content/reviewed/bank.json`은 이전 편집본과 소유자 기록 호환용으로 유지한다. 새 문항 원본 두 파일을 편집한 뒤 `npm run content:build`, `npm run verify`, `npm run test:discoveries`를 실행한다. 다음은 창업자가 세 섬에서 용어의 흥미와 체감 난도를 확인하는 단계다.
+
 **2026-11-06 GitHub 반영 검증.** 모바일 UI·보안 수정·출제 공정성 편집을 함께 재검사했다. 자동 71개·9,000개 합성 조합·320/390px와 데스크톱 Chromium의 주요 경로를 통과했다. [범위와 결과](VERIFICATION_20261106.md).
 
 **2026-11-06 출제 공정성 수정.** [편집·재검사 기록](CONTENT_FAIRNESS_20261106.md). 편집본 `2026-11-06.editorial2`에서는 용어형 보기 4개 모두 같은 섬·난도의 도감 이름이고, 설명형은 정확히 일치하는 이름이 없다. `scripts/catalog-choice-fairness.mjs`를 빌드와 검사에서 사용한다. 새 출제에 적용하며 이미 배정된 문제는 저장한 보기와 응답을 이어간다.

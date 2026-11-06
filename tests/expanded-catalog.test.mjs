@@ -7,7 +7,7 @@ import { ExplorationGame } from '../server/exploration.mjs';
 import { loadContentDrafts } from '../scripts/content-library.mjs';
 import {
   createExplorationCatalog,
-  defaultExplorationCatalog,
+  reviewedExplorationCatalog,
   legacyExplorationCatalog,
 } from '../server/exploration-catalog.mjs';
 import { explorationCards } from '../server/exploration-bank.mjs';
@@ -36,7 +36,7 @@ const correct = (game, id, e) => JSON.parse(game.encounter(id, e.id).question_js
 test('새 도전은 같은 섬·난도의 도감 이름 네 개를 쓰고 이미 받은 힌트는 원래 보기로 채점한다', (t) => {
   const game = new ExplorationGame(':memory:', () => epoch, () => 0);
   t.after(() => game.close());
-  const current = defaultExplorationCatalog.active.find((q) => q.title === '가계부');
+  const current = reviewedExplorationCatalog.active.find((q) => q.title === '가계부');
   const previous = { ...current, choices: ['가계부', '예산', '대출약정서', '신용점수'], correct: 0 };
   game.explorationCatalog = createExplorationCatalog([previous], explorationCards);
 
@@ -48,7 +48,7 @@ test('새 도전은 같은 섬·난도의 도감 이름 네 개를 쓰고 이미
   game.answerEncounter(returning, opened.id, 0, wrong);
 
   // Keep the same persisted encounter while switching to the new question bank.
-  game.explorationCatalog = defaultExplorationCatalog;
+  game.explorationCatalog = reviewedExplorationCatalog;
   const state = game.explorationState(returning);
   assert.equal(state.activeEncounter.phase, 'hint');
   assert.deepEqual(state.activeEncounter.choices, opened.choices);

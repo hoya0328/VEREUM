@@ -12,6 +12,7 @@ const steps = [
   ['Design sources and text contrast', ['scripts/check-design.mjs']],
   ['Redacted secret and Git-history scan', ['scripts/security-scan.mjs']],
   ['Legacy learning boundary', ['scripts/security-boundary-probe.mjs']],
+  ['Ten synthetic behaviors across all 90 active discoveries', ['scripts/run-expanded-qa.mjs', '--discovery']],
 ];
 for (const [label, args] of steps) {
   console.log('\n' + label);

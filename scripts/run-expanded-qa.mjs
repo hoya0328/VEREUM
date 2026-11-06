@@ -6,6 +6,7 @@ import { performance } from 'node:perf_hooks';
 import { ExplorationGame } from '../server/exploration.mjs';
 import {
   defaultExplorationCatalog,
+  reviewedExplorationCatalog,
   createExplorationCatalog,
 } from '../server/exploration-catalog.mjs';
 import { explorationCards, EXPLORE_RULES } from '../server/exploration-bank.mjs';
@@ -13,7 +14,9 @@ import { DAY } from '../server/content.mjs';
 import { loadContentDrafts } from './content-library.mjs';
 
 const draftFixture = process.argv.includes('--draft-fixture');
-let catalog = defaultExplorationCatalog;
+const discovery = process.argv.includes('--discovery');
+assert(!(draftFixture && discovery));
+let catalog = discovery ? defaultExplorationCatalog : reviewedExplorationCatalog;
 if (draftFixture) {
   const { questions } = await loadContentDrafts(undefined, { includeEditorial: false });
   catalog = createExplorationCatalog(
@@ -29,7 +32,9 @@ if (draftFixture) {
     explorationCards,
   );
 }
-assert.equal(catalog.active.length, 900, 'Compile the source-checked local bank before final QA');
+const perGrade = discovery ? 10 : 100;
+const total = perGrade * 9;
+assert.equal(catalog.active.length, total, 'Compile the source-checked bank before final QA');
 const patterns = [
   ['QA01', '첫 정답', 'correct'],
   ['QA02', '첫 오답 후 보호 힌트 정답', 'hint'],
@@ -103,7 +108,7 @@ for (const [index, [profile, name, pattern]] of patterns.entries()) {
     }
     for (const region of ['harbor', 'civic', 'science'])
       for (const difficulty of ['bronze', 'silver', 'gold'])
-        for (let slot = 0; slot < 100; slot++) {
+        for (let slot = 0; slot < perGrade; slot++) {
           openLife();
           const node = { bronze: 0, silver: 2, gold: 4 }[difficulty];
           let e =
@@ -174,17 +179,17 @@ for (const [index, [profile, name, pattern]] of patterns.entries()) {
           game.acknowledgeEncounter(id, e.id);
         }
     const state = game.explorationState(id);
-    assert.equal(seen.size, 900);
-    assert.equal(state.cards.length, 900);
+    assert.equal(seen.size, total);
+    assert.equal(state.cards.length, total);
     assert.equal(state.archiveCards.length, 0);
-    assert.equal(state.player.points, 22500);
-    assert.equal(state.player.xp, 9000);
+    assert.equal(state.player.points, (EXPLORE_RULES.learningPoints + EXPLORE_RULES.cardBonus) * total);
+    assert.equal(state.player.xp, EXPLORE_RULES.xp * total);
     assert(
       state.regions.every(
         (region) =>
-          region.total === 300 &&
-          region.owned === 300 &&
-          region.grades.every((grade) => grade.total === 100 && grade.owned === 100),
+          region.total === perGrade * 3 &&
+          region.owned === region.total &&
+          region.grades.every((grade) => grade.total === perGrade && grade.owned === perGrade),
       ),
     );
     if (!game.lives(id).available) nextDay();
@@ -212,7 +217,7 @@ for (const [index, [profile, name, pattern]] of patterns.entries()) {
 const sourceSha256 = draftFixture
   ? null
   : createHash('sha256')
-      .update(await readFile('content/reviewed/bank.json'))
+      .update(await readFile(discovery ? 'content/reviewed/discovery.json' : 'content/reviewed/bank.json'))
       .digest('hex');
 const report = {
   ...(draftFixture ? {} : { contentEdition: catalog.edition }),
@@ -225,18 +230,19 @@ const report = {
   productionDatabaseOpened: false,
   bankMode: draftFixture ? 'unreviewed-draft-test-fixture' : 'local-prototype-editorial',
   sourceSha256,
-  uniqueQuestionProfilePairs: 9000,
+  uniqueQuestionProfilePairs: total * patterns.length,
   elapsedMs: Math.round(performance.now() - started),
   results,
 };
-const folder = draftFixture ? '.tmp/expanded-qa-draft' : '.tmp/expanded-qa-editorial';
+const folder = draftFixture ? '.tmp/expanded-qa-draft' : discovery ? '.tmp/expanded-qa-discovery' : '.tmp/expanded-qa-editorial';
+const output = `${folder}/${report.uniqueQuestionProfilePairs}-engine-cases.json`;
 await mkdir(folder, { recursive: true });
-await writeFile(folder + '/9000-engine-cases.json', JSON.stringify(report, null, 2) + '\n');
+await writeFile(output, JSON.stringify(report, null, 2) + '\n');
 console.log(
   JSON.stringify({
     status: 'PASS',
-    pairs: 9000,
+    pairs: report.uniqueQuestionProfilePairs,
     elapsedMs: report.elapsedMs,
-    output: folder + '/9000-engine-cases.json',
+    output,
   }),
 );

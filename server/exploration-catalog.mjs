@@ -4,24 +4,47 @@ import { createHash } from 'node:crypto';
 import { explorationCards } from './exploration-bank.mjs';
 import { readyForPrototype } from './content-policy.mjs';
 
-export function createExplorationCatalog(active = explorationCards, archived = []) {
+export function createExplorationCatalog(active = explorationCards, archived = [], edition) {
   assert(active.length, 'An active question catalog is required');
   const byId = new Map([...archived, ...active].map((question) => [question.id, question]));
   assert.equal(byId.size, active.length + archived.length, 'Catalog IDs must be unique');
   return {
     active,
+    activeIds: new Set(active.map((q) => q.id)),
     archived,
     byId,
-    edition:
+    edition: edition ?? (
       active === explorationCards
         ? 'prototype-27'
         : active.length === 900
           ? 'everyday-900'
-          : 'custom',
+          : 'custom'
+    ),
   };
 }
 
 export const legacyExplorationCatalog = createExplorationCatalog();
+
+const checksum = (questions) => createHash('sha256').update(JSON.stringify(questions)).digest('hex');
+
+function reviewedQuestion(question) {
+  assert(readyForPrototype(question), 'Unreviewed prototype question: ' + question.id);
+  assert.equal(question.choices.length, 4);
+  assert.equal(new Set(question.choices).size, 4);
+  assert(Number.isInteger(question.correct) && question.correct >= 0 && question.correct < 4);
+  assert(question.prompt && question.hint && question.explanation && question.quizTitle);
+  assert(!question.choices.includes(question.quizTitle), 'A quiz heading cannot reveal an answer');
+  assert(/^v1-(harbor|civic|science)-[a-f0-9]{12}$/.test(question.id));
+  return {
+    ...question,
+    summary: question.learning.oneLine,
+    source: {
+      label: question.evidence[0].label,
+      url: question.evidence[0].url,
+      checkedAt: question.evidence[0].checkedAt,
+    },
+  };
+}
 
 export function loadReviewedCatalog() {
   let bank;
@@ -36,7 +59,7 @@ export function loadReviewedCatalog() {
   assert.equal(bank.mode, 'local-prototype-editorial');
   assert.equal(
     bank.sha256,
-    createHash('sha256').update(JSON.stringify(bank.questions)).digest('hex'),
+    checksum(bank.questions),
     'Reviewed bank checksum mismatch',
   );
   assert.equal(bank.questions.length, 900);
@@ -46,28 +69,27 @@ export function loadReviewedCatalog() {
         bank.questions.filter((q) => q.regionId === region && q.difficulty === difficulty).length,
         100,
       );
-  const active = bank.questions.map((question) => {
-    assert(readyForPrototype(question), 'Unreviewed prototype question: ' + question.id);
-    assert.equal(question.choices.length, 4);
-    assert.equal(new Set(question.choices).size, 4);
-    assert(Number.isInteger(question.correct) && question.correct >= 0 && question.correct < 4);
-    assert(question.prompt && question.hint && question.explanation && question.quizTitle);
-    assert(
-      !question.choices.includes(question.quizTitle),
-      'A quiz heading cannot reveal an answer',
-    );
-    assert(/^v1-(harbor|civic|science)-[a-f0-9]{12}$/.test(question.id));
-    return {
-      ...question,
-      summary: question.learning.oneLine,
-      source: {
-        label: question.evidence[0].label,
-        url: question.evidence[0].url,
-        checkedAt: question.evidence[0].checkedAt,
-      },
-    };
-  });
-  return createExplorationCatalog(active, explorationCards);
+  return {
+    ...createExplorationCatalog(bank.questions.map(reviewedQuestion), explorationCards),
+    sourceSha256: bank.sha256,
+  };
 }
 
-export const defaultExplorationCatalog = loadReviewedCatalog();
+export const reviewedExplorationCatalog = loadReviewedCatalog();
+
+function loadDiscoveryCatalog(original) {
+  if (!original.sourceSha256) return original;
+  const bank = JSON.parse(
+    readFileSync(new URL('../content/reviewed/discovery.json', import.meta.url), 'utf8'),
+  );
+  assert.equal(bank.published, false);
+  assert.equal(bank.baseSha256, original.sourceSha256, 'Rebuild discovery questions after base edits');
+  assert.equal(bank.sha256, checksum(bank.questions), 'Discovery bank checksum mismatch');
+  assert.equal(bank.questions.length, 90);
+  const active = bank.questions.map(reviewedQuestion);
+  const currentIds = new Set(active.map((q) => q.id));
+  const archived = original.archived.concat(original.active.filter((q) => !currentIds.has(q.id)));
+  return createExplorationCatalog(active, archived, bank.version);
+}
+
+export const defaultExplorationCatalog = loadDiscoveryCatalog(reviewedExplorationCatalog);

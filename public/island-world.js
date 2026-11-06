@@ -1,13 +1,19 @@
 // Presentation only: travelling never starts a question or spends a life.
 export const islandWorlds = Object.freeze({
-  harbor: { subtitle: '바람과 거래가 오가는 푸른 항구', route: '물결 너머, 새로운 발견으로' },
+  harbor: {
+    subtitle: '가격표와 돈의 흐름을 읽는 섬',
+    route: '등대의 불빛을 따라 무역항으로',
+    landmarks: ['교역시장', '화물 부두', '항구 등대'],
+  },
   civic: {
-    subtitle: '함께 사는 규칙을 발견하는 햇살 광장',
-    route: '빛의 문을 지나, 시민의 광장으로',
+    subtitle: '동네의 규칙과 뉴스가 만들어지는 섬',
+    route: '돌다리를 건너 시민 광장으로',
+    landmarks: ['시민 의회', '신문 인쇄소', '기록 보관소'],
   },
   science: {
-    subtitle: '작은 질문이 우주로 이어지는 연구 정원',
-    route: '별의 항로를 따라, 연구섬으로',
+    subtitle: '별을 관측하고 비행의 원리를 발견하는 섬',
+    route: '별의 항로를 따라 천문대로',
+    landmarks: ['별빛 천문대', '전파 관측소', '로켓 발사장'],
   },
 });
 export function cardImage(card) {

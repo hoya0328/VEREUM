@@ -1,21 +1,27 @@
-/* Keep the original square map coordinates while making each destination a world. */
+/* The walking coordinates use the same square as the themed map art. */
 .world-harbor {
   --world-sky: #d6eee8;
   --world-water: #a8d5d3;
   --world-ink: #194449;
   --world-accent: #276d73;
+  --world-stage: #8cc4c1;
+  --world-horizon: #e6f3dc;
 }
 .world-civic {
   --world-sky: #f0eed7;
   --world-water: #d4ddb0;
   --world-ink: #354a32;
   --world-accent: #526c3e;
+  --world-stage: #c1cc99;
+  --world-horizon: #fff1cd;
 }
 .world-science {
   --world-sky: #dce5f5;
   --world-water: #b5cae7;
   --world-ink: #2b405c;
   --world-accent: #48668e;
+  --world-stage: #667fae;
+  --world-horizon: #dce8ff;
 }
 .shell.island-world {
   max-width: none;
@@ -32,6 +38,24 @@
     190px 170px,
     260px 240px,
     100% 100%;
+}
+.world-harbor .walking-map {
+  background-image:
+    repeating-radial-gradient(ellipse at 72% 112%, #f8ffef28 0 1px, transparent 2px 22px),
+    radial-gradient(ellipse at 35% 0%, var(--world-horizon), var(--world-stage) 84%);
+}
+.world-civic .walking-map {
+  background-image:
+    radial-gradient(ellipse at 55% 4%, var(--world-horizon), transparent 60%),
+    linear-gradient(145deg, #e0e7bb, var(--world-stage));
+}
+.world-science .walking-map {
+  background-image:
+    radial-gradient(circle at 12% 22%, #fff7d9 0 1px, transparent 2px),
+    radial-gradient(circle at 76% 12%, #fff7d9 0 1px, transparent 2px),
+    radial-gradient(circle at 84% 52%, #e6f5ff 0 1px, transparent 2px),
+    radial-gradient(ellipse at 40% 0%, var(--world-horizon), #9eafd2 45%, var(--world-stage));
+  background-size: 109px 103px, 163px 151px, 211px 173px, 100% 100%;
 }
 .island-world .sidebar {
   display: none;
@@ -76,7 +100,11 @@
   min-height: 44px;
 }
 .world-title {
-  margin: 0 0 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: end;
+  margin: 0 0 18px;
   color: var(--world-ink);
 }
 .world-title h1 {
@@ -84,34 +112,75 @@
   margin: 0 0 4px;
 }
 .world-title p {
-  display: none;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.world-domain {
+  color: var(--world-accent);
+  font-size: 12px;
+  font-weight: 750;
+}
+.world-progress {
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 750;
+  border-bottom: 2px solid var(--world-accent);
+  padding-bottom: 4px;
 }
 .island-world .exploration-layout {
   grid-template-columns: minmax(0, 1fr) 240px;
   gap: 24px;
 }
 .island-world .walking-map {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  padding: 8px 12px;
+  border: 1px solid #27425233;
+  border-radius: 22px;
+  background-color: var(--world-water);
+  padding: 14px 16px;
   min-width: 0;
-  box-shadow: none;
+  box-shadow: 0 14px 30px #20394f19, inset 0 1px 0 #fff8;
 }
 .island-world .island-playfield {
-  width: min(100%, 650px, calc(100dvh - 320px));
+  width: min(100%, 700px, max(380px, calc(100dvh - 282px)));
   min-width: 270px;
   margin: 0 auto;
+}
+.island-world .map-island-art {
+  filter: drop-shadow(0 12px 12px #1d3b4933);
 }
 .island-world .map-heading {
   display: none;
 }
 .island-world .walk-status {
+  width: fit-content;
+  max-width: 100%;
   margin: 0 0 8px;
+  padding: 5px 10px;
+  background: #fcfdf9e8;
+  border-radius: 6px;
   color: var(--world-ink);
 }
 .island-world .walk-instruction {
   color: var(--world-ink);
+  background: #fcfdf9e8;
+  padding: 5px 10px;
+  border-radius: 6px;
+  width: fit-content;
+  margin: 7px auto 0;
+}
+.world-landmarks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.world-landmarks span {
+  background: #fcfdf9ee;
+  color: var(--world-ink);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
 }
 .island-world .exploration-journal {
   background: #fcfdf9eb;
@@ -290,6 +359,12 @@
   }
   .world-nav .world-caption {
     display: none;
+  }
+  .world-title {
+    align-items: start;
+  }
+  .world-title p {
+    font-size: 12px;
   }
   .island-world .island-tabs {
     display: flex;

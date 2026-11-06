@@ -3,9 +3,9 @@ export const DAY = 86_400_000;
 export const RULES = Object.freeze({ newPerDay: 3, questionsPerDay: 5, retryTokens: 3, retriesPerTarget: 2, newPoints: 20, newXp: 10, correctBonus: 5, reviewPoints: 10, reviewXp: 5, reviewBonus: 5, firstReviewDelay: 2 * DAY });
 
 export const regions = [
-  { id: 'harbor', name: '무역항의 섬', short: '무역항', domain: '생활경제', description: '돈과 뉴스의 흐름을 알아보는 작은 항구', image: '/assets/harbor.webp' },
-  { id: 'civic', name: '시민의 섬', short: '시민의 섬', domain: '사회제도', description: '함께 살아가는 사회의 기본 규칙을 발견하는 광장', image: '/assets/civic.webp' },
-  { id: 'science', name: '별빛 연구섬', short: '별빛 연구섬', domain: '과학기술', description: '일상에서 우주까지 궁금한 것을 들여다보는 관측소', image: '/assets/science.webp' }
+  { id: 'harbor', name: '무역항의 섬', short: '무역항', domain: '생활경제', description: '장보기, 거래와 경제 뉴스에서 만나는 말', image: '/assets/harbor-world-v2.webp' },
+  { id: 'civic', name: '시민의 섬', short: '시민의 섬', domain: '사회·미디어', description: '동네의 규칙부터 뉴스와 온라인에서 만나는 말', image: '/assets/civic-world-v2.webp' },
+  { id: 'science', name: '별빛 연구섬', short: '별빛 연구섬', domain: '우주·항공', description: '별과 행성, 우주 탐사, 비행기의 말', image: '/assets/science-world-v2.webp' }
 ];
 
 export const catalog = [

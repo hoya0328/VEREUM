@@ -17,7 +17,7 @@ export function onboarding(ctx) {
 function recovery(ctx) {
   const items = ctx.state.recovery;
   if (!items.length) return '';
-  return `<section class="recovery-board"><div class="section-top"><h2>다시 만나볼 카드</h2><span class="tag">같은 카드는 그날 최대 1라이프</span></div><p class="muted small">${ctx.state.lives.available ? '오답 카드는 종료 10분 뒤, 라이프가 남아 있으면 다시 도전해요.' : '오늘의 라이프를 모두 썼어요. 새 도전은 내일 라이프 충전 후 열려요.'}</p><div class="recovery-list">${items.map((c) => `<article class="recovery-item">${badge(c.difficulty)}<div><strong>${ctx.esc(c.title)}</strong><span data-countdown="${c.retryAt}">${retryStatus({ retryAt: c.retryAt, now: ctx.state.serverTime, lives: ctx.state.lives.available, active: Boolean(ctx.state.activeEncounter) }).text}</span></div><button class="button secondary small-button" data-action="recover" data-card="${c.id}" data-encounter="${c.recoveryEncounterId ?? ''}" data-ready-at="${c.retryAt}" ${!c.ready || !ctx.state.lives.available || ctx.state.activeEncounter ? 'disabled' : ''}>${c.ready ? '다시 도전' : '기다리는 중'}</button></article>`).join('')}</div><p class="small muted">10분 대기는 라이프 충전과 별개예요. 라이프가 0이면 내일 새 라이프로 시작해요.</p></section>`;
+  return `<section class="recovery-board"><div class="section-top"><h2>다시 만나볼 카드</h2><span class="tag">같은 카드는 그날 최대 1라이프</span></div><p class="muted small">${ctx.state.lives.available ? '오답 카드는 종료 10분 뒤, 라이프가 남아 있으면 다시 도전해요.' : '오늘의 라이프를 모두 썼어요. 새 도전은 내일 라이프 충전 후 열려요.'}</p><div class="recovery-list">${items.map((c) => `<article class="recovery-item">${badge(c.difficulty)}<div><strong>${c.archived ? '이전 탐험 · ' : ''}${ctx.esc(c.title)}</strong><span data-countdown="${c.retryAt}">${retryStatus({ retryAt: c.retryAt, now: ctx.state.serverTime, lives: ctx.state.lives.available, active: Boolean(ctx.state.activeEncounter) }).text}</span></div><button class="button secondary small-button" data-action="recover" data-card="${c.id}" data-encounter="${c.recoveryEncounterId ?? ''}" data-ready-at="${c.retryAt}" ${!c.ready || !ctx.state.lives.available || ctx.state.activeEncounter ? 'disabled' : ''}>${c.ready ? '다시 도전' : '기다리는 중'}</button></article>`).join('')}</div><p class="small muted">10분 대기는 라이프 충전과 별개예요. 라이프가 0이면 내일 새 라이프로 시작해요.</p></section>`;
 }
 export function home(ctx) {
   const s = ctx.state,
@@ -57,7 +57,7 @@ function emptyLife() {
 function islandCompletion(ctx, region, progress) {
   if (!progress.complete) return '';
   const next = progress.nextRegion;
-  const milestone = region.total >= 300 ? '1차 탐험 클리어' : '체험 수집 완료';
+  const milestone = region.total >= 30 ? '1차 탐험 클리어' : '체험 수집 완료';
   return `<section class="island-completion" aria-label="${milestone}">
     <div><h2>${progress.allComplete ? '이번 탐험의 모든 카드를 모았어요!' : `${ctx.esc(region.name)} ${milestone}`}</h2>
       <p>${progress.allComplete ? `총 ${ctx.state.collection.length}장의 발견이 도감에 쌓였어요.` : `이 섬의 준비된 카드 ${region.total}장을 모두 모았어요.`} 모은 카드는 도감에서 다시 읽을 수 있어요.</p></div>
@@ -70,6 +70,7 @@ function islandCompletion(ctx, region, progress) {
 export function islands(ctx) {
   const s = ctx.state,
     r = reg(ctx, ctx.selectedIsland),
+    world = islandWorlds[r.id],
     progress = islandProgress(r, s.regions),
     positions = s.difficulties.flatMap((d, i) => [i * 2, i * 2 + 1].map((node) => ({ d, node })));
   const status = s.activeEncounter
@@ -81,14 +82,14 @@ export function islands(ctx) {
         : !progress.fresh
           ? '새 물음표를 모두 만났어요. 아래의 다시 만나볼 카드를 살펴보세요.'
           : '물음표를 고르면 탐험가가 그곳으로 걸어가요.';
-  return `<div class="world-title"><h1 tabindex="-1">${r.name}</h1><p>${islandWorlds[r.id].subtitle}</p></div>
-    <div class="island-tabs" role="group" aria-label="탐험할 섬">${s.regions.map((x) => `<button class="filter ${r.id === x.id ? 'selected' : ''}" aria-pressed="${r.id === x.id}" data-action="map-region" data-region="${x.id}">${x.domain} · ${x.short}</button>`).join('')}</div>
+  return `<div class="world-title"><div><span class="world-domain">${r.domain}</span><h1 tabindex="-1">${r.name}</h1><p>${world.subtitle}</p></div><span class="world-progress">${r.owned} / ${r.total} 발견</span></div>
+    <div class="island-tabs" role="group" aria-label="탐험할 섬">${s.regions.map((x) => `<button class="filter ${r.id === x.id ? 'selected' : ''}" aria-label="${x.name}, ${x.domain}" aria-pressed="${r.id === x.id}" data-action="map-region" data-region="${x.id}">${x.short}</button>`).join('')}</div>
     ${s.activeEncounter ? '<div class="resume-banner"><p>먼저 열어둔 문제를 이어가거나 문제 안에서 마쳐주세요.</p><button class="button secondary" data-action="resume">발견 이어가기</button></div>' : ''}
     ${islandCompletion(ctx, r, progress)}
     <div class="exploration-layout"><section class="explore-map walking-map ${r.id}" aria-label="${r.name} 탐험">
       <div class="map-heading"><div><span class="eyebrow">${r.domain}</span><h2>${r.name}</h2></div><p>체험 카드 ${r.owned}/${r.total}${progress.complete ? '<br><span class="small">수집 완료</span>' : ''}</p></div>
       <p class="walk-status" data-walk-status role="status">${status}</p>
-      <div class="island-playfield"><img class="map-island-art" src="${r.image}" alt="길과 부두로 이어진 ${r.name}">
+      <div class="island-playfield"><img class="map-island-art" src="${r.image}" alt="${world.landmarks.join(', ')}이 있는 ${r.name}" width="900" height="900">
         <div class="map-explorer" aria-hidden="true">${ctx.character({ size: 'map-avatar' })}<span class="walking-shadow"></span></div>
         ${positions
           .map(({ d, node }) => {
@@ -98,7 +99,7 @@ export function islands(ctx) {
             return `<button class="question-node node-${node} grade-${d.id}${collected ? ' collected' : ''}" data-action="node" data-region="${r.id}" data-difficulty="${d.id}" data-node="${node}" aria-label="${d.label} 물음표 ${(node % 2) + 1} · ${collected ? '수집 완료' : `${g.fresh}개의 새 문제`}" ${blocked ? 'disabled' : ''}><strong aria-hidden="true">${collected ? '✓' : '?'}</strong><span>${d.label}${collected ? '' : ` ${(node % 2) + 1}`}</span></button>`;
           })
           .join('')}
-      </div><div class="walk-instruction">${progress.complete ? '모은 카드는 도감에서 다시 읽을 수 있어요.' : !progress.fresh ? '미수집 카드는 아래의 다시 만나볼 카드에서 확인해요.' : '<span aria-hidden="true">✧</span> 물음표 선택 → 걸어서 발견 → 문제 카드 열기'}</div>
+      </div><div class="world-landmarks" aria-label="섬의 명소">${world.landmarks.map((place) => `<span>${place}</span>`).join('')}</div><div class="walk-instruction">${progress.complete ? '모은 카드는 도감에서 다시 읽을 수 있어요.' : !progress.fresh ? '미수집 카드는 아래의 다시 만나볼 카드에서 확인해요.' : '<span aria-hidden="true">✧</span> 물음표를 고르면 그곳에서 발견을 만나요.'}</div>
     </section>
     <aside class="exploration-journal"><h2>탐험 수첩</h2><p class="small muted">${progress.complete ? '이 섬의 체험 카드를 모두 모았어요.' : progress.fresh ? '색은 문제의 난도예요.<br>어느 물음표가 궁금한가요?' : '새 물음표를 모두 만났어요.<br>미수집 카드는 다시 만나볼 카드에서 확인해요.'}</p>
       <div class="map-legend">${r.grades.map((g) => `<div>${badge(g.id)}<span>${g.total > 0 && g.owned >= g.total ? '수집 완료' : `새 발견 ${g.fresh}개`}</span><small>수집 ${g.owned}/${g.total}</small></div>`).join('')}</div>
@@ -148,7 +149,7 @@ export function encounter(ctx, { inSheet = false } = {}) {
   const hint = e.phase === 'hint';
   const header = inSheet ? '' : `<div class="encounter-header">
     <button class="text-button" data-action="nav" data-view="${daily ? 'home' : 'islands'}">${ctx.icon('back')} ${daily ? '마을로' : '지도로'}</button>
-    <span>${daily ? '오늘의 퀴즈' : ctx.esc(r.name)}</span>
+    <span>${e.archived ? '이전 탐험에서 보관한 문제' : daily ? '오늘의 퀴즈' : ctx.esc(r.name)}</span>
   </div>`;
   if (['won', 'lost', 'revealed'].includes(e.phase)) return header + result(ctx);
   return `${header}<section class="lesson-layout discovery-lesson"><article class="question-panel">

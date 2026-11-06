@@ -4,9 +4,14 @@ import { loadContentDrafts, readyForPrototype } from './content-library.mjs';
 import { illustrateCard } from './card-illustration.mjs';
 import { explorationCards } from '../server/exploration-bank.mjs';
 import { compileReviewedBank } from './compile-reviewed.mjs';
+import { compileDiscoveryBank } from './compile-discovery.mjs';
 const { questions, groups, register, version } = await loadContentDrafts();
-if (questions.every(readyForPrototype))
-  await compileReviewedBank(new URL('../', import.meta.url), { questions, version });
+const root = new URL('../', import.meta.url);
+let discovery;
+if (questions.every(readyForPrototype)) {
+  await compileReviewedBank(root, { questions, version });
+  discovery = await compileDiscoveryBank(root, questions);
+}
 await mkdir('content/generated', { recursive: true });
 await mkdir('public/assets/cards', { recursive: true });
 await mkdir('design/content-studio', { recursive: true });
@@ -69,10 +74,12 @@ const summary = {
   draftQuestions: questions.length,
   approvedQuestions: 0,
   localPrototypeEligible: questions.filter(readyForPrototype).length,
-  configuredPrototypeQuestions: questions.every(readyForPrototype)
-    ? questions.length
-    : explorationCards.length,
-  archivedPrototypeQuestions: questions.every(readyForPrototype) ? explorationCards.length : 0,
+  configuredPrototypeQuestions: discovery?.active ?? explorationCards.length,
+  archivedPrototypeQuestions: discovery
+    ? questions.length + explorationCards.length + discovery.newCardArt - discovery.active
+    : 0,
+  discoveryEdition: discovery?.version,
+  newFlightCards: discovery?.newCardArt,
   newArtDrafts: questions.length,
   preservedCardArt: explorationCards.length,
   groups: groups.length,

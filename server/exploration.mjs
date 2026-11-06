@@ -150,6 +150,7 @@ export class ExplorationGame extends Game {
             retryAt: last.retry_at ?? 0,
             ready: !last.retry_at || last.retry_at <= this.now(),
             reason: last.phase === 'abandoned' ? 'unfinished' : 'missed',
+            ...(this.explorationCatalog.activeIds.has(last.card_id) ? {} : { archived: true }),
           },
         ];
       })
@@ -197,15 +198,17 @@ export class ExplorationGame extends Game {
         ...r,
         total: collection.filter((c) => c.regionId === r.id).length,
         owned: collection.filter((c) => c.regionId === r.id && c.owned).length,
-        grades: difficulties.map((g) => ({
-          id: g.id,
-          label: g.label,
-          total: collection.filter((c) => c.regionId === r.id && c.difficulty === g.id).length,
-          owned: collection.filter((c) => c.regionId === r.id && c.difficulty === g.id && c.owned)
-            .length,
-          fresh: this.freshPool(id, r.id, g.id, known).length,
-          target: RULES.targetPerGrade,
-        })),
+        grades: difficulties.map((g) => {
+          const cards = collection.filter((c) => c.regionId === r.id && c.difficulty === g.id);
+          return {
+            id: g.id,
+            label: g.label,
+            total: cards.length,
+            owned: cards.filter((c) => c.owned).length,
+            fresh: this.freshPool(id, r.id, g.id, known).length,
+            target: cards.length,
+          };
+        }),
       })),
       activeEncounter: current ? this.presentEncounter(current) : null,
       daily: dayEncounter
@@ -228,6 +231,7 @@ export class ExplorationGame extends Game {
     return {
       id: e.id,
       card: encounterCard(q, e),
+      ...(this.explorationCatalog.activeIds.has(e.card_id) ? {} : { archived: true }),
       mode: e.mode,
       phase: e.phase,
       day: e.day,
@@ -321,7 +325,7 @@ export class ExplorationGame extends Game {
       // If every original was seen, offer an explicitly labelled recovery, never a fake new card.
       if (!pool.length)
         pool = this.recoveryList(id)
-          .filter((c) => c.ready && c.difficulty === difficulty)
+          .filter((c) => !c.archived && c.ready && c.difficulty === difficulty)
           .map((c) =>
             c.recoveryEncounterId
               ? JSON.parse(this.encounter(id, c.recoveryEncounterId).question_json)
