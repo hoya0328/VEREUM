@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { loadContentDrafts, readyForPrototype } from './content-library.mjs';
+import { checkCatalogChoiceFairness } from './catalog-choice-fairness.mjs';
 
 export async function compileReviewedBank(root = new URL('../', import.meta.url), edition) {
   const { questions, version } = edition ?? (await loadContentDrafts(root));
@@ -34,6 +35,7 @@ export async function compileReviewedBank(root = new URL('../', import.meta.url)
     assert.equal(question.review.gradeCalibrated, false);
     assert.equal(question.published, false);
   }
+  checkCatalogChoiceFairness(questions);
   const sha256 = createHash('sha256').update(JSON.stringify(questions)).digest('hex');
   const bank = { version, mode: 'local-prototype-editorial', published: false, sha256, questions };
   await mkdir(new URL('content/reviewed/', root), { recursive: true });

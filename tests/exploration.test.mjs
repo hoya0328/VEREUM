@@ -6,18 +6,18 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { Game } from '../server/game.mjs';
 import { ExplorationGame } from '../server/exploration.mjs';
-import { legacyExplorationCatalog } from '../server/exploration-catalog.mjs';
+import { createExplorationCatalog, legacyExplorationCatalog } from '../server/exploration-catalog.mjs';
 import { explorationCards, EXPLORE_RULES } from '../server/exploration-bank.mjs';
 import { DAY } from '../server/content.mjs';
 import { createApp } from '../server.mjs';
 const epoch = Date.parse('2026-10-30T03:00:00Z');
-function setup(t, path = ':memory:') {
+function setup(t, path = ':memory:', catalog = legacyExplorationCatalog) {
   let time = epoch;
   const game = new ExplorationGame(
     path,
     () => time,
     () => 0,
-    legacyExplorationCatalog,
+    catalog,
   );
   t.after(() => game.close());
   const id = game.identify('c'.repeat(64));
@@ -194,6 +194,21 @@ test('오늘 카드는 관심 섬도 포함·난도변경/새로고침에 고정
   assert.equal(next.card.difficulty, 'gold');
   assert.notEqual(next.id, e.id);
   assert.equal(game.lives(id).available, 3);
+});
+test('어제 결과를 다시 확인해도 오늘의 같은 카드 도전을 완료 처리하지 않는다', (t) => {
+  const { game, id, advance } = setup(t, ':memory:', createExplorationCatalog([explorationCards[0]]));
+  const yesterday = lose(game, id, game.openDaily(id));
+  game.acknowledgeEncounter(id, yesterday.id);
+  advance(DAY);
+  const today = game.openDaily(id);
+  assert.equal(today.card.id, yesterday.card.id);
+  assert.notEqual(today.id, yesterday.id);
+  assert.equal(today.mode, 'daily-recovery');
+  game.acknowledgeEncounter(id, yesterday.id);
+  const state = game.explorationState(id);
+  assert.equal(state.daily.id, today.id);
+  assert.equal(state.daily.completed, false);
+  assert.equal(state.activeEncounter.id, today.id);
 });
 test('오늘 문제에서 미제출 이탈해도 같은 카드로 돌아오며 회복 완료를 일일 기록에 반영', (t) => {
   const { game, id } = setup(t);

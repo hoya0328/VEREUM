@@ -7,6 +7,7 @@ import { ExplorationGame } from '../server/exploration.mjs';
 import { loadContentDrafts } from '../scripts/content-library.mjs';
 import {
   createExplorationCatalog,
+  defaultExplorationCatalog,
   legacyExplorationCatalog,
 } from '../server/exploration-catalog.mjs';
 import { explorationCards } from '../server/exploration-bank.mjs';
@@ -31,6 +32,42 @@ async function fixtureCatalog() {
   return createExplorationCatalog(active, explorationCards);
 }
 const correct = (game, id, e) => JSON.parse(game.encounter(id, e.id).question_json).correct;
+
+test('새 도전은 같은 섬·난도의 도감 이름 네 개를 쓰고 이미 받은 힌트는 원래 보기로 채점한다', (t) => {
+  const game = new ExplorationGame(':memory:', () => epoch, () => 0);
+  t.after(() => game.close());
+  const current = defaultExplorationCatalog.active.find((q) => q.title === '가계부');
+  const previous = { ...current, choices: ['가계부', '예산', '대출약정서', '신용점수'], correct: 0 };
+  game.explorationCatalog = createExplorationCatalog([previous], explorationCards);
+
+  const returning = game.identify('fairness-returning-guest');
+  game.setAvatar(returning, 'male');
+  const opened = game.openNode(returning, 'harbor', 'bronze', 0);
+  const answer = opened.choices.indexOf(current.title);
+  const wrong = opened.choices.indexOf('대출약정서');
+  game.answerEncounter(returning, opened.id, 0, wrong);
+
+  // Keep the same persisted encounter while switching to the new question bank.
+  game.explorationCatalog = defaultExplorationCatalog;
+  const state = game.explorationState(returning);
+  assert.equal(state.activeEncounter.phase, 'hint');
+  assert.deepEqual(state.activeEncounter.choices, opened.choices);
+  assert.deepEqual(state.activeEncounter.answers, [wrong]);
+  assert.equal(game.answerEncounter(returning, opened.id, 1, answer).reward.points, 25);
+  assert.equal(game.explorationState(returning).cards[0].id, current.id);
+  assert.equal(game.lives(returning).available, 2);
+
+  const newcomer = game.identify('fairness-new-guest');
+  game.setAvatar(newcomer, 'male');
+  const fresh = game.openNode(newcomer, 'harbor', 'bronze', 0);
+  const titles = new Set(game.explorationState(newcomer).collection
+    .filter((card) => card.regionId === 'harbor' && card.difficulty === 'bronze')
+    .map((card) => card.title));
+  assert.deepEqual([...fresh.choices].sort(), [...current.choices].sort());
+  assert(fresh.choices.every((choice) => titles.has(choice)));
+  assert.equal(fresh.correct, undefined);
+  assert.match(fresh.card.id, /^pending-/);
+});
 
 test('900개 카탈로그 확장에도 기존 보유 카드·힌트 스냅샷·일일 배정·보상이 보존된다', async (t) => {
   const dir = await mkdtemp(join(tmpdir(), 'vereum-catalog-'));

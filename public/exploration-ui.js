@@ -31,10 +31,21 @@ export function home(ctx) {
         : '오늘의 배움 마무리'
       : '오늘의 카드 열기';
   const blocked = !d && !s.lives.available && !active;
-  return `${ctx.heading('오늘의 작은 모험', d?.completed ? '오늘의 배움을 마쳤어요.' : '오늘은 어떤 발견이 기다릴까요?')}
-  ${active ? `<div class="resume-banner"><div><strong>${active.phase === 'hint' ? '힌트와 함께 한 번 더 생각해볼까요?' : '열어둔 발견이 있어요.'}</strong><p>문제와 선택한 답은 그대로 보관했어요.</p></div><button class="button secondary" data-action="resume">발견 이어가기</button></div>` : ''}
+  const title = active ? '열어둔 발견이 있어요' : d?.completed ? '오늘의 배움을 마쳤어요' : '오늘의 발견';
+  const description = active
+    ? active.phase === 'hint'
+      ? '보관한 힌트를 보고 한 번 더 답해요.'
+      : '풀던 문제와 선택한 답을 이어서 볼 수 있어요.'
+    : d?.completed
+      ? '배운 내용을 다시 읽거나 새 섬을 탐험해요.'
+      : '한 문제를 풀고 나만의 지식 카드를 모아요.';
+  return `<section class="village-hero">
+    <div class="hero-copy"><h1 tabindex="-1">${title}</h1><p>${description}</p>
+      <button class="button primary" data-action="${active ? 'resume' : 'daily'}" ${blocked ? 'disabled' : ''}>${label} ${ctx.icon(d?.completed && !active ? 'check' : 'arrow')}</button>
+    </div>
+    <div class="village-art"><img src="/assets/village.webp" alt="책방과 부두가 있는 바람길 마을">${ctx.character({ size: 'village-explorer' })}<button class="dock-pin" data-action="nav" data-view="islands">${ctx.icon('boat')} 섬 탐험</button></div>
+  </section>
   ${s.legacyActive ? '<div class="resume-banner legacy-notice"><div><strong>업데이트 전 탐험도 보관했어요.</strong><p>기존 문제와 답, 보유 카드는 사라지지 않아요.</p></div><button class="button secondary small-button" data-action="legacy-resume">이전 탐험 이어가기</button></div>' : ''}
-  <section class="village-hero"><div class="hero-copy"><span class="tag">${d?.completed ? '오늘의 발견 완료' : '하루 하나의 상식'}</span><h2>${d?.completed ? '오늘의 작은 배움이<br>내 세계에 남았어요.' : '새로운 세상을<br>한 장씩 모아요.'}</h2><p>${d?.completed ? '다음 호기심은 어느 섬에 있을까요?' : '가볍게 한 문제.<br>오늘의 호기심이 다음 섬으로 이어져요.'}</p><button class="button primary" data-action="${active ? 'resume' : 'daily'}" ${blocked ? 'disabled' : ''}>${label} ${ctx.icon(d?.completed ? 'check' : 'arrow')}</button><p class="hero-note">${d ? '오늘 열린 카드는 그대로 이어져요.' : '카드를 열어 문제를 만나고, 정답으로 수집해요.'}</p></div><div class="village-art"><img src="/assets/village.webp" alt="책방과 부두가 있는 바람길 마을">${ctx.character({ size: 'village-explorer' })}<button class="dock-pin" data-action="nav" data-view="islands">${ctx.icon('boat')} 섬 탐험</button></div></section>
   <section class="daily-preferences" aria-label="오늘의 카드 난도"><div><h2>나의 탐험 속도</h2><p>${d ? '오늘 카드는 유지돼요. 변경은 다음 날부터 적용해요.' : '세 섬 중 한 곳의 랜덤 카드를 이 난도로 만나요.'}</p></div>${difficultyPicker(ctx, 'difficulty', s.settings.difficulty)}</section>
   ${!s.lives.available ? emptyLife(ctx) : ''}
   <div class="section-top section-space"><div><h2>더 궁금한 날에는</h2><p class="small muted">세 섬에서 나만의 발견을 이어가요.</p></div><button class="text-button" data-action="nav" data-view="islands">모든 섬 보기</button></div><div class="mini-islands">${s.regions.map((r) => `<button class="mini-island ${r.id}" data-action="map-region" data-region="${r.id}"><img src="${r.image}" alt=""><div><span class="eyebrow">${r.domain}</span><h3>${r.name}</h3><p>모은 카드 ${r.owned} / ${r.total}</p></div></button>`).join('')}</div>
@@ -102,38 +113,52 @@ function result(ctx) {
     r = reg(ctx, q.regionId),
     won = e.phase === 'won';
   return `<section class="single-result">
-    <p class="eyebrow">${won ? '나만의 새로운 발견' : '오늘의 배움'}</p>
-    <h1 tabindex="-1">${won ? '카드 한 장을 모았어요!' : '오늘 하나, 새롭게 알아갔어요.'}</h1>
-    <p class="muted">${won ? (e.sequence > 1 ? '힌트와 함께 찾은 답도 같은 빛깔로 남아요.' : '정답 하나가 내 도감의 한 장이 됐어요.') : '카드는 다시 도전할 수 있어요. 지금은 정답과 이유를 함께 알아가요.'}</p>
+    <h1 tabindex="-1">${won ? '카드 한 장을 모았어요!' : '새로운 배움이 남았어요'}</h1>
     <div class="single-result-layout">
+      <div class="result-card">${won ? collectible(ctx, q, { large: true }) : `<div class="unwon-card">${collectible(ctx, q, { large: true, missing: true })}<span>수집은 다음 도전에</span></div>`}</div>
+      <article class="knowledge-reveal">
+        <p class="correct-answer"><span>정답</span> ${ctx.esc(e.choices[e.correct])}</p>
+        ${e.learning?.oneLine ? `<div class="result-takeaway"><h2>오늘 배운 한 줄</h2><p>${ctx.esc(e.learning.oneLine)}</p></div>` : ''}
+        <details class="result-details"><summary>해설과 출처</summary><div class="result-details-body">
+          <div class="section-top">${badge(q.difficulty)}<span class="tag">${r.domain}</span></div>
+          <h2>${ctx.esc(e.prompt)}</h2>${knowledgeReveal(ctx, e, { includeOneLine: false })}${sourceLinks(ctx, e)}
+        </div></details>
+        ${!won ? `<p class="small muted" data-countdown="${e.retryAt}">${ctx.esc(retryStatus({ retryAt: e.retryAt, now: s.serverTime, lives: s.lives.available, active: Boolean(s.activeEncounter) }).text)}</p><p class="small muted">같은 카드는 그날 라이프를 최대 1개만 써요. 대기와 라이프 충전은 별개예요.</p>` : ''}
+      </article>
       <div class="result-toolbar">
         <div class="immediate-reward"><strong>${e.acknowledged ? '받은 보상 ' : ''}+${e.reward.points ?? 0}P</strong><span>${e.acknowledged ? '지급 완료' : e.reward.card ? '새 카드 1장' : '학습 기록 저장'} · ${s.lives.available}/3 라이프</span></div>
-        <p class="result-note">정답과 해설은 아래에서 읽어보세요.</p>
         <div class="result-actions" role="group" aria-label="배움 마무리">
           <button class="button primary" data-action="finish" data-next="islands">${s.lives.available ? '섬 탐험 계속' : '섬 지도 보기'} ${ctx.icon('arrow')}</button>
           <button class="button secondary" data-action="finish" data-next="home">마을로</button>
         </div>
       </div>
-      <div class="result-card">${won ? collectible(ctx, q, { large: true }) : `<div class="unwon-card">${collectible(ctx, q, { large: true, missing: true })}<span>수집은 다음 도전에</span></div>`}</div>
-      <article class="knowledge-reveal"><div class="section-top">${badge(q.difficulty)}<span class="tag">${r.domain}</span></div>
-        <h2>${ctx.esc(e.prompt)}</h2><p class="correct-answer"><span>정답</span> ${ctx.esc(e.choices[e.correct])}</p>${knowledgeReveal(ctx, e)}${sourceLinks(ctx, e)}
-        ${!won ? `<p class="small muted" data-countdown="${e.retryAt}">${ctx.esc(retryStatus({ retryAt: e.retryAt, now: s.serverTime, lives: s.lives.available, active: Boolean(s.activeEncounter) }).text)}</p><p class="small muted">같은 카드는 그날 라이프를 최대 1개만 써요. 대기와 라이프 충전은 별개예요.</p>` : ''}
-      </article>
     </div>
   </section>`;
 }
 
-export function encounter(ctx) {
-  const e = ctx.encounter,
-    s = ctx.state;
+export function encounter(ctx, { inSheet = false } = {}) {
+  const e = ctx.encounter;
   if (!e)
     return `${ctx.heading('새로운 발견', '발견을 불러오고 있어요.')}<button class="button secondary" data-action="reload">다시 연결하기</button>`;
   if (e.phase === 'abandoned')
     return `${ctx.heading('잠시 쉬어가는 발견', '다음에 다시 만나도 좋아요.', '미완료 카드는 다시 만나볼 카드에 남아 있어요.')}<button class="button primary" data-action="nav" data-view="islands">물음표로 돌아가기</button>`;
   const q = e.card,
     r = reg(ctx, q.regionId);
-  if (['won', 'lost', 'revealed'].includes(e.phase)) return result(ctx);
-  return `<div class="lesson-top"><button class="text-button" data-action="${e.phase === 'hint' ? 'reveal' : 'leave'}">${e.phase === 'hint' ? '정답 해설을 보고 마치기' : '← 나중에 만나기 · 지도'}</button><span class="tag">${e.mode.startsWith('daily') ? '오늘의 퀴즈' : e.mode === 'recovery' ? '다시 만나는 카드' : '물음표의 발견'} · 한 문제</span></div><section class="lesson-layout discovery-lesson"><aside class="lesson-scene ${r.id}"><img src="${r.image}" alt="${r.name}의 풍경"><div><span class="eyebrow">${r.domain}</span><h2>${r.name}</h2><p>이 발견이 어떤 카드가 될까요?</p></div>${ctx.character({ size: 'lesson-avatar' })}</aside><article class="question-panel"><div class="section-top">${badge(q.difficulty)}<span class="question-count">${e.phase === 'hint' ? '힌트 기회' : '첫 도전'}</span></div><p class="eyebrow question-topic">${ctx.esc(questionTitle(q))}</p><h1 tabindex="-1">${ctx.esc(e.prompt)}</h1>${e.phase === 'hint' ? `<section class="thinking-hint" aria-label="다시 생각할 힌트"><span class="eyebrow">다시 생각할 힌트</span><h2 id="feedback-heading" tabindex="-1">다른 관점으로 한 번 더 생각해볼까요?</h2><p>${ctx.esc(e.hint)}</p><span class="hint-protection">추가 라이프 차감 없이 한 번 더 답할 수 있어요.</span></section>` : ''}<div class="choices">${e.choices.map((c, i) => `<button class="choice ${e.answers.includes(i) ? 'incorrect' : ''}" data-action="explore-answer" data-choice="${i}" ${e.answers.includes(i) ? 'disabled' : ''}><span class="choice-letter">${String.fromCharCode(65 + i)}</span><span>${ctx.esc(c)}</span></button>`).join('')}</div>${e.phase === 'hint' ? '<button class="text-button centered" data-action="reveal">정답과 해설을 보고 마칠래요</button>' : ''}${e.phase === 'hint' ? '' : '<p class="question-note">정답이면 즉시 카드 한 장. 첫 오답에는 힌트가 나타나요.<br>같은 카드는 그날 라이프를 최대 1개만 써요.</p>'}</article></section>`;
+  const daily = e.mode.startsWith('daily');
+  const hint = e.phase === 'hint';
+  const header = inSheet ? '' : `<div class="encounter-header">
+    <button class="text-button" data-action="nav" data-view="${daily ? 'home' : 'islands'}">${ctx.icon('back')} ${daily ? '마을로' : '지도로'}</button>
+    <span>${daily ? '오늘의 퀴즈' : ctx.esc(r.name)}</span>
+  </div>`;
+  if (['won', 'lost', 'revealed'].includes(e.phase)) return header + result(ctx);
+  return `${header}<section class="lesson-layout discovery-lesson"><article class="question-panel">
+    <div class="section-top">${badge(q.difficulty)}<span class="question-count question-topic">${ctx.esc(questionTitle(q))}</span></div>
+    <h1 tabindex="-1">${ctx.esc(e.prompt)}</h1>
+    ${hint ? `<section class="thinking-hint" aria-labelledby="feedback-heading"><h2 id="feedback-heading" tabindex="-1">다시 생각할 힌트</h2><p>${ctx.esc(e.hint)}</p><span class="hint-protection">라이프를 더 쓰지 않고 한 번 더 답할 수 있어요.</span></section>` : ''}
+    <div class="choices">${e.choices.map((c, i) => `<button class="choice ${e.answers.includes(i) ? 'incorrect' : ''}" data-action="explore-answer" data-choice="${i}" ${e.answers.includes(i) ? 'disabled' : ''}><span class="choice-letter">${String.fromCharCode(65 + i)}</span><span>${ctx.esc(c)}</span></button>`).join('')}</div>
+    ${hint ? '<button class="text-button centered" data-action="reveal">정답과 해설을 보고 마치기</button>' : `<p class="question-note">첫 오답에는 힌트를 받아요. 같은 카드는 하루에 라이프를 최대 1개 써요.</p>
+    <button class="text-button centered" data-action="leave">미완료로 남기고 지도 보기</button>`}
+  </article></section>`;
 }
 export function cards(ctx) {
   return renderCollection(ctx, collectible);

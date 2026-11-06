@@ -73,11 +73,14 @@ export class Game {
     catch (error) { this.db.exec('ROLLBACK'); throw error; }
     finally { this.inTransaction = false; }
   }
-  identify(token) {
+  identify(token, { create = true } = {}) {
     const hash = createHash('sha256').update(token).digest('hex');
-    let p = this.one('SELECT id FROM players WHERE token_hash=?', hash);
-    if (!p) { p = { id: randomUUID() }; this.run('INSERT INTO players(id,token_hash,created_at) VALUES(?,?,?)', p.id, hash, this.now()); }
-    return p.id;
+    const player = this.one('SELECT id FROM players WHERE token_hash=?', hash);
+    if (player) return player.id;
+    if (!create) return null;
+    const id = randomUUID();
+    this.run('INSERT INTO players(id,token_hash,created_at) VALUES(?,?,?)', id, hash, this.now());
+    return id;
   }
   player(id) { return this.one('SELECT * FROM players WHERE id=?', id) ?? fail('NOT_FOUND', '기록을 찾을 수 없어요.', 404); }
   active(id) { return this.one("SELECT * FROM sessions WHERE player_id=? AND status='active'", id); }

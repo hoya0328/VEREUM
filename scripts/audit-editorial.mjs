@@ -4,6 +4,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { loadContentDrafts, readyForPrototype } from './content-library.mjs';
 import { questionTitle } from '../public/question-presentation.js';
+import { checkCatalogChoiceFairness } from './catalog-choice-fairness.mjs';
 
 const { questions, version } = await loadContentDrafts();
 assert.equal(questions.length, 900);
@@ -50,8 +51,9 @@ const rows = questions.map((question) => {
 });
 assert(rows.every((row) => !row.headingEqualsAnswer && row.fourLearningParts));
 const summary = {
-  date: '2026-11-04',
+  date: version.split('.')[0],
   version,
+  catalogChoiceFairness: checkCatalogChoiceFairness(questions),
   sourceSha256: createHash('sha256')
     .update(await readFile('content/reviewed/bank.json'))
     .digest('hex'),
@@ -83,7 +85,7 @@ const summary = {
   warning:
     'An exact-answer hint can be intentional support; long choices/absolute words require context review, not automatic deletion. Editorial approval is not real-user difficulty calibration.',
 };
-const folder = 'docs/evidence/content-upgrade-20261104';
+const folder = '.tmp/editorial-audit';
 await mkdir(folder, { recursive: true });
 await writeFile(folder + '/content-diagnostics.json', JSON.stringify(summary, null, 2) + '\n');
 const keys = Object.keys(rows[0]),
@@ -103,6 +105,7 @@ console.log(
     standards: summary.standards,
     headingAnswerLeaks: summary.headingAnswerLeaks,
     sourceChecked: summary.factCheckedByAiEditor,
+    catalogChoiceFairness: summary.catalogChoiceFairness,
     flagCounts: Object.fromEntries(
       Object.entries(summary.flags).map(([key, ids]) => [key, ids.length]),
     ),

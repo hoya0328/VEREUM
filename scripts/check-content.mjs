@@ -3,6 +3,7 @@ import { readFile, writeFile, access } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { loadContentDrafts, readyForPublication, readyForPrototype } from './content-library.mjs';
 import { defaultExplorationCatalog } from '../server/exploration-catalog.mjs';
+import { checkCatalogChoiceFairness } from './catalog-choice-fairness.mjs';
 const { questions, groups, register, version } = await loadContentDrafts();
 const localEditorial = questions.every(readyForPrototype);
 const generated = JSON.parse(await readFile('content/generated/questions.json', 'utf8'));
@@ -125,7 +126,7 @@ for (const q of questions)
   );
 await writeFile('content/generated/questions-review.csv', '\ufeff' + lines.join('\r\n'));
 const summary = {
-  checkedAt: localEditorial ? '2026-11-04' : '2026-11-03',
+  checkedAt: version.split('.')[0],
   version,
   questions: 900,
   perRegionPerGrade: 100,
@@ -138,6 +139,7 @@ const summary = {
   localPrototypeEligible: questions.filter(readyForPrototype).length,
   configuredPrototypeQuestions: defaultExplorationCatalog.active.length,
   archivedQuestions: defaultExplorationCatalog.archived.length,
+  ...(localEditorial ? { catalogChoiceFairness: checkCatalogChoiceFairness(questions) } : {}),
   checks:
     'structure, counts, exact duplicates, SVG boundaries, edition/checksum and explicit review gate; does not itself prove facts or human difficulty',
 };

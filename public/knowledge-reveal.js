@@ -1,4 +1,4 @@
-export function knowledgeReveal(ctx, content) {
+export function knowledgeReveal(ctx, content, { includeOneLine = true } = {}) {
   if (!content.learning) return `<p>${ctx.esc(content.explanation ?? '')}</p>`;
   return `<div class="learning-parts">${[
     ['oneLine', '오늘 배운 한 줄'],
@@ -6,7 +6,7 @@ export function knowledgeReveal(ctx, content) {
     ['example', '생활에서 만나면'],
     ['limit', '기억할 범위'],
   ]
-    .filter(([key]) => content.learning[key])
+    .filter(([key]) => (includeOneLine || key !== 'oneLine') && content.learning[key])
     .map(
       ([key, title]) =>
         `<section><h3>${title}</h3><p>${ctx.esc(content.learning[key])}</p></section>`,

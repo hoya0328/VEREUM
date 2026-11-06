@@ -18,7 +18,9 @@ const cards = Array.from({ length: 900 }, (_, index) => ({
 }));
 
 test('900장 도감은24장씩 표시하고 섬·등급·보유·검색을 함께 적용한다', () => {
-  assert.equal(collectionPage(cards).items.length, 24);
+  const first = collectionPage(cards).items;
+  assert.equal(first.length, 24);
+  assert.deepEqual(first, cards.filter((card) => card.owned).slice(0, 24));
   assert.equal(collectionPage(cards).pages, 38);
   assert.equal(collectionPage(cards, { collectionPage: 37 }).items.length, 12);
   assert.equal(collectionPage(cards, { collectionPage: 99999 }).page, 37);

@@ -215,7 +215,7 @@ const sourceSha256 = draftFixture
       .update(await readFile('content/reviewed/bank.json'))
       .digest('hex');
 const report = {
-  date: '2026-11-04',
+  ...(draftFixture ? {} : { contentEdition: catalog.edition }),
   method:
     'deterministic trusted server-engine QA with 10 isolated synthetic in-memory players; no independent knowledge responses',
   humanParticipants: 0,
@@ -229,7 +229,7 @@ const report = {
   elapsedMs: Math.round(performance.now() - started),
   results,
 };
-const folder = draftFixture ? '.tmp/expanded-qa-draft' : 'docs/evidence/content-upgrade-20261104';
+const folder = draftFixture ? '.tmp/expanded-qa-draft' : '.tmp/expanded-qa-editorial';
 await mkdir(folder, { recursive: true });
 await writeFile(folder + '/9000-engine-cases.json', JSON.stringify(report, null, 2) + '\n');
 console.log(

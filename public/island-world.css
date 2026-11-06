@@ -70,12 +70,6 @@
   font-size: 13px;
   color: var(--world-ink);
 }
-.world-location {
-  width: 100%;
-  font-size: 13px;
-  color: var(--world-ink);
-  padding-top: 4px;
-}
 .world-nav .button {
   background: #fcfdf9e8;
   color: var(--world-ink);

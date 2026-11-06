@@ -508,18 +508,6 @@ export class ExplorationGame extends Game {
         this.run('UPDATE explore_encounters SET acknowledged_at=? WHERE id=?', this.now(), eid);
         this.event(id, 'explore_learning_completed', e.region_id);
       }
-      const daily = this.one(
-        'SELECT d.encounter_id,e.card_id FROM explore_daily d JOIN explore_encounters e ON e.id=d.encounter_id WHERE d.player_id=? AND d.day=?',
-        id,
-        serviceDay(this.now()),
-      );
-      if (daily && daily.card_id === e.card_id && daily.encounter_id !== eid)
-        this.run(
-          'UPDATE explore_daily SET encounter_id=? WHERE player_id=? AND day=?',
-          eid,
-          id,
-          serviceDay(this.now()),
-        );
       return this.presentEncounter(this.encounter(id, eid));
     });
   }

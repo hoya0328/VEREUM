@@ -31,6 +31,11 @@ input:focus-visible {
   outline: 3px solid var(--vrm-focus);
   outline-offset: 4px;
 }
+.collection-filters summary:focus-visible,
+.result-details summary:focus-visible {
+  outline: 3px solid var(--vrm-focus);
+  outline-offset: 4px;
+}
 h1,
 h2,
 h3 {
@@ -328,7 +333,7 @@ p {
   padding: 34px 18px 34px 34px;
   align-self: center;
 }
-.hero-copy h2 {
+.hero-copy h1 {
   font-size: 36px;
   line-height: 1.4;
   letter-spacing: -1.5px;
@@ -341,10 +346,6 @@ p {
 }
 .hero-copy > .button {
   margin-top: 24px;
-}
-.hero-copy > .hero-note {
-  font-size: 12px;
-  margin-top: 14px;
 }
 .village-art {
   position: relative;
@@ -643,6 +644,24 @@ p {
   max-width: 760px;
   margin: 0 auto 16px;
 }
+.encounter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 760px;
+  margin: 0 auto 12px;
+  color: var(--world-ink, var(--vrm-ink));
+  font-size: 14px;
+}
+.encounter-header .text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  color: inherit;
+  font-size: inherit;
+}
 .discovery-lesson {
   display: block;
   max-width: 760px;
@@ -662,11 +681,6 @@ p {
   font-size: 25px;
   line-height: 1.65;
   letter-spacing: -0.7px;
-}
-.question-panel .question-topic {
-  font-size: 12px;
-  margin: 22px 0 10px;
-  color: var(--muted);
 }
 .question-count {
   font-size: 12px;
@@ -716,7 +730,7 @@ p {
 .thinking-hint {
   padding: 20px;
   border-color: #d3bd6a;
-  border-left: 3px solid #a6872e;
+  border-left-width: 1px;
   background: #fff8df;
   border-radius: 10px;
   scroll-margin-top: 18px;
@@ -724,7 +738,7 @@ p {
 .thinking-hint h2 {
   font-size: 18px;
   line-height: 1.6;
-  margin: 8px 0 12px;
+  margin: 0 0 8px;
 }
 .thinking-hint p {
   font-size: 16px;
@@ -755,7 +769,7 @@ p {
 .single-result-layout {
   gap: 28px;
   margin-top: 26px;
-  grid-template-areas: 'card toolbar' 'card knowledge';
+  grid-template-areas: 'card knowledge' 'card toolbar';
   grid-template-rows: auto 1fr;
   row-gap: 18px;
 }
@@ -786,12 +800,6 @@ p {
   border: 0;
   flex-wrap: wrap;
   gap: 5px 12px;
-}
-.result-toolbar > .result-note {
-  margin: 10px 0 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
 }
 .result-actions {
   display: grid;
@@ -826,12 +834,36 @@ p {
   font-size: 16px;
   line-height: 1.9;
 }
+.result-takeaway {
+  margin-block: 14px 8px;
+}
+.result-takeaway h2 {
+  font-size: 15px;
+  margin: 0 0 4px;
+}
+.result-takeaway p {
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 0;
+}
+.result-details {
+  margin-top: 8px;
+  border-top: 1px solid var(--vrm-line);
+}
+.result-details-body {
+  padding-bottom: 12px;
+  overflow-wrap: anywhere;
+}
 .correct-answer {
   color: var(--ink);
   background: var(--soft);
   font-size: 16px;
+  margin: 0;
+  padding: 8px 12px;
 }
 .correct-answer > span {
+  display: inline-block;
+  margin: 0 6px 0 0;
   font-size: 12px;
   letter-spacing: 0;
   color: var(--muted);
@@ -1382,7 +1414,7 @@ dialog.daily-draw {
   .hero-copy {
     padding: 28px 14px 28px 28px;
   }
-  .hero-copy h2 {
+  .hero-copy h1 {
     font-size: 30px;
   }
   .exploration-layout {
@@ -1502,7 +1534,7 @@ dialog.daily-draw {
   .hero-copy {
     padding: 28px;
   }
-  .hero-copy h2 {
+  .hero-copy h1 {
     font-size: 30px;
   }
   .village-art {
@@ -1578,7 +1610,7 @@ dialog.daily-draw {
     flex-direction: column-reverse;
   }
   .village-art {
-    height: 240px;
+    height: clamp(164px, 52vw, 240px);
     min-height: 0;
     width: 100%;
   }
@@ -1594,20 +1626,21 @@ dialog.daily-draw {
     width: 26px;
   }
   .hero-copy {
-    padding: 24px;
+    padding: 18px;
     width: 100%;
   }
-  .hero-copy h2 {
-    font-size: 29px;
-    letter-spacing: -1px;
-    margin: 14px 0;
+  .hero-copy h1 {
+    font-size: clamp(22px, 6.4vw, 28px);
+    letter-spacing: -0.025em;
+    margin: 0 0 6px;
   }
   .hero-copy > .button {
     width: 100%;
-    margin-top: 20px;
+    margin-top: 14px;
   }
   .hero-copy > p {
     font-size: 14px;
+    margin: 0;
   }
   .daily-preferences {
     flex-direction: column;
@@ -1822,11 +1855,11 @@ dialog.daily-draw {
     font-size: 12px;
   }
   .question-panel {
-    padding: 24px 20px;
+    padding: 16px;
   }
   .question-panel h1 {
-    font-size: 22px;
-    line-height: 1.65;
+    font-size: clamp(19px, 5.6vw, 22px);
+    line-height: 1.55;
   }
   .choice {
     font-size: 16px;
@@ -1850,15 +1883,37 @@ dialog.daily-draw {
   }
   .single-result > h1 {
     font-size: 26px;
+    margin-top: 0;
   }
   .single-result-layout {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    margin-top: 14px;
+    gap: 14px;
   }
   .single-result-layout > .result-card {
-    width: 240px;
+    width: min(184px, 64%);
     max-width: 100%;
+  }
+  .result-card .collectible-top {
+    padding-bottom: 6px;
+  }
+  .result-card .collectible-art .unique-card-art {
+    position: absolute;
+    inset: 0;
+    object-fit: contain;
+  }
+  .result-card .collectible-bottom {
+    min-height: 0;
+    padding: 8px 2px 4px;
+  }
+  .result-card .collectible-bottom h2 {
+    font-size: 17px;
+    line-height: 1.35;
+    margin-block: 4px 6px;
+  }
+  .result-card .card-status {
+    display: none;
   }
   .result-toolbar {
     padding: 16px;
@@ -1870,7 +1925,7 @@ dialog.daily-draw {
   }
   .knowledge-reveal {
     width: 100%;
-    padding: 22px 20px;
+    padding: 16px;
   }
   .knowledge-reveal h2 {
     font-size: 20px;
@@ -2052,7 +2107,7 @@ dialog.daily-draw {
     width: 220px;
   }
   .question-sheet .single-result-layout > .result-card {
-    width: 220px;
+    width: min(184px, 68%);
   }
   .question-sheet .single-result > h1 {
     font-size: 25px;
@@ -2101,12 +2156,6 @@ dialog.daily-draw {
   }
   .collectible-bottom h2 {
     font-size: 18px;
-  }
-  .village-art {
-    height: 205px;
-  }
-  .hero-copy {
-    padding: 22px;
   }
   .topbar {
     gap: 9px;
@@ -2213,23 +2262,37 @@ dialog.daily-draw {
   }
 }
 
-.collection-tools {
+.collection-heading,
+.collection-result-line {
   display: flex;
-  align-items: end;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-block: 20px 12px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
 }
-.collection-tools label {
-  display: grid;
-  gap: 7px;
-  flex: 1 1 220px;
-  min-width: 0;
-  font-size: 0.85rem;
+.collection-heading h1,
+.collection-heading p,
+.collection-result-line p {
+  margin: 0;
+}
+.collection-heading p {
   color: var(--vrm-muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.collection-heading strong {
+  color: var(--vrm-brand-dark);
+}
+.collection-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  margin-block: 12px 8px;
+  max-width: 640px;
 }
 .collection-tools input {
   width: 100%;
+  min-width: 0;
   min-height: 46px;
   padding: 10px 14px;
   border: 1px solid var(--vrm-line);
@@ -2237,6 +2300,58 @@ dialog.daily-draw {
   background: var(--vrm-paper);
   color: var(--vrm-ink);
   font: inherit;
+  font-size: 16px;
+}
+.collection-tools input::placeholder {
+  color: var(--vrm-muted);
+  opacity: 1;
+}
+.collection-filters {
+  max-width: 640px;
+  border-bottom: 1px solid var(--vrm-line);
+}
+.collection-filters summary,
+.result-details summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--vrm-brand-dark);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+}
+.collection-filters summary::after,
+.result-details summary::after {
+  content: '';
+  flex: 0 0 8px;
+  height: 8px;
+  margin-inline-start: auto;
+  margin-inline-end: 5px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.collection-filters[open] summary::after,
+.result-details[open] summary::after {
+  transform: rotate(225deg);
+}
+.collection-filters summary span {
+  color: var(--vrm-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.collection-filters .filters {
+  margin-block: 6px 10px;
+}
+.collection-result-line {
+  min-height: 38px;
+  margin-bottom: 4px;
+}
+.topbar .profile,
+.topbar .token-wallet {
+  min-width: 44px;
+  min-height: 44px;
 }
 .collection-pages {
   display: flex;

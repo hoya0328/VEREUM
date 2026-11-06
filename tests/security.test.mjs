@@ -1,16 +1,20 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
+import { mkdir, mkdtemp, rm, rmdir, symlink, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { createApp } from '../server.mjs';
 
 const epoch = Date.parse('2026-10-30T03:00:00Z');
-async function fixture(t) {
+async function fixture(t, options = {}) {
   let now = epoch;
   const errors = [];
   const { server, game } = await createApp({
     database: ':memory:',
     now: () => now,
     logger: { error: (e) => errors.push(e.code ?? e.name) },
+    ...options,
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   t.after(async () => {
@@ -48,6 +52,77 @@ const right = (game, e) =>
   JSON.parse(
     game.one('SELECT question_json FROM explore_encounters WHERE id=?', e.id).question_json,
   ).correct;
+
+test('보안: 거부된 API 요청은 게스트를 만들거나 쿠키를 발급하지 않는다', async (t) => {
+  const { game, request } = await fixture(t);
+  const unknownCookie = 'aneun_guest=' + 'a'.repeat(64);
+  const attempts = [
+    ['/api/no-such-route', {}, 404],
+    ['/api/no-such-route', { cookie: unknownCookie }, 404],
+    ['/api/export', {}, 404],
+    ['/api/avatar', { cookie: unknownCookie, body: { variant: 'male' } }, 404],
+    ['/api/explore/state', { headers: { Origin: 'http://other.invalid' } }, 403],
+    ['/api/explore/state', { headers: { 'Sec-Fetch-Site': 'same-site' } }, 403],
+  ];
+  const observed = [];
+  for (const [path, options] of attempts) {
+    const response = await request(path, options);
+    await response.arrayBuffer();
+    observed.push({ status: response.status, issuedCookie: response.headers.has('set-cookie') });
+  }
+  assert.deepEqual(
+    { observed, players: game.one('SELECT COUNT(*) AS n FROM players').n },
+    { observed: attempts.map(([, , status]) => ({ status, issuedCookie: false })), players: 0 },
+  );
+});
+
+test('보안: 정상 시작은 서버 발급 토큰을 사용하며 외부 출처의 기록 접근을 막는다', async (t) => {
+  const { game, request, send } = await fixture(t);
+  const supplied = 'aneun_guest=' + 'a'.repeat(64);
+  const boot = await request('/api/explore/state', { cookie: supplied });
+  assert.equal(boot.status, 200);
+  const issued = boot.headers.get('set-cookie');
+  assert.match(issued ?? '', /^aneun_guest=[a-f0-9]{64}; HttpOnly; SameSite=Lax;/);
+  const cookie = issued.split(';')[0];
+  assert.notEqual(cookie, supplied);
+  await boot.arrayBuffer();
+  assert.equal((await send('/api/avatar', { cookie, body: { variant: 'male' } })).status, 200);
+  for (const headers of [{ Origin: 'null' }, { 'Sec-Fetch-Site': 'cross-site' }]) {
+    assert.equal((await send('/api/export', { cookie, headers })).status, 403);
+  }
+  const own = await send('/api/export', { cookie, headers: { 'Sec-Fetch-Site': 'same-origin' } });
+  assert.equal(own.status, 200);
+  assert.equal(own.body.player.avatar, 'male');
+  assert.equal(game.one('SELECT COUNT(*) AS n FROM players').n, 1);
+});
+
+test('보안: 공개 경로의 디렉터리 링크를 통해 외부 파일을 제공하지 않는다', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'vereum-static-'));
+  const publicDirectory = join(root, 'public');
+  const privateDirectory = join(root, 'private');
+  const outsideLink = join(publicDirectory, 'linked');
+  const publicAsset = join(publicDirectory, 'allowed.js');
+  const privateAsset = join(privateDirectory, 'marker.js');
+  t.after(async () => {
+    for (const file of [outsideLink, publicAsset, privateAsset]) await rm(file, { force: true });
+    for (const directory of [publicDirectory, privateDirectory, root]) await rmdir(directory);
+  });
+  await mkdir(publicDirectory);
+  await mkdir(privateDirectory);
+  await writeFile(publicAsset, 'public marker');
+  await writeFile(privateAsset, 'private fixture marker');
+  await symlink(privateDirectory, outsideLink, process.platform === 'win32' ? 'junction' : 'dir');
+
+  const { request } = await fixture(t, { publicDirectory });
+  const good = await request('/allowed.js');
+  assert.equal(good.status, 200);
+  assert.equal(await good.text(), 'public marker');
+  for (const method of ['GET', 'HEAD']) {
+    const denied = await request('/linked/marker.js', { method });
+    assert.equal(denied.status, 404);
+    assert(!((await denied.text()).includes('private fixture marker')));
+  }
+});
 
 test('보안: 잘못된 URL/미디어 타입은 4xx로 거부하고 서버 예외나 기록 생성을 남기지 않는다', async (t) => {
   const { send, request, errors, game } = await fixture(t);

@@ -1,6 +1,6 @@
 import http from 'node:http';
-import { readFile, mkdir } from 'node:fs/promises';
-import { dirname, extname, resolve, sep } from 'node:path';
+import { readFile, mkdir, realpath } from 'node:fs/promises';
+import { basename, dirname, extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomBytes } from 'node:crypto';
 import { GameError } from './server/game.mjs';
@@ -26,7 +26,11 @@ export async function createApp({
   now,
   logger = console,
   explorationCatalog,
+  publicDirectory = PUBLIC,
 } = {}) {
+  const publicRoot = resolve(await realpath(dirname(publicDirectory)), basename(publicDirectory));
+  if ((await realpath(publicDirectory)) !== publicRoot)
+    throw new Error('The public directory must not redirect to another location');
   if (database !== ':memory:') await mkdir(dirname(database), { recursive: true });
   const game = new ExplorationGame(database, now, undefined, explorationCatalog);
   const server = http.createServer(async (req, res) => {
@@ -48,18 +52,21 @@ export async function createApp({
       const hosts = [`localhost:${port}`, `127.0.0.1:${port}`];
       if (!hosts.includes(req.headers.host))
         throw new GameError('INVALID_HOST', '로컬 주소로 접속해주세요.', 403);
-      const url = parseRequestUrl(req.url, `http://${req.headers.host}`);
+      const origin = `http://${req.headers.host}`;
+      const url = parseRequestUrl(req.url, origin);
       if (url.pathname.startsWith('/api/')) {
         if (!['GET', 'POST'].includes(req.method)) {
           res.setHeader('Allow', 'GET, POST');
           return send(405, { error: { code: 'METHOD', message: '지원하지 않는 요청이에요.' } });
         }
-        let body = {};
-        if (req.method === 'POST') {
-          if (req.headers.origin !== `http://${req.headers.host}`)
-            throw new GameError('INVALID_ORIGIN', '앱 화면에서 다시 시도해주세요.', 403);
-          body = await readJsonBody(req);
-        }
+        const suppliedOrigin = req.headers.origin;
+        const site = req.headers['sec-fetch-site'];
+        if (
+          ((req.method === 'POST' || suppliedOrigin !== undefined) && suppliedOrigin !== origin) ||
+          (site !== undefined && !['same-origin', 'none'].includes(site))
+        )
+          throw new GameError('INVALID_ORIGIN', '앱 화면에서 다시 시도해주세요.', 403);
+        const body = req.method === 'POST' ? await readJsonBody(req) : {};
         // Keep existing records and in-flight legacy sessions readable/finishable,
         // but never create a second learning economy outside exploration lives.
         if (
@@ -77,15 +84,20 @@ export async function createApp({
           .map((s) => s.trim())
           .find((s) => s.startsWith('aneun_guest='))
           ?.slice(12);
-        const token =
-          cookie && /^[a-f0-9]{64}$/.test(cookie) ? cookie : randomBytes(32).toString('hex');
-        if (token !== cookie)
+        const path = url.pathname;
+        const bootstrap = req.method === 'GET' && ['/api/state', '/api/explore/state'].includes(path);
+        let id = cookie && /^[a-f0-9]{64}$/.test(cookie)
+          ? game.identify(cookie, { create: false })
+          : null;
+        if (!id && bootstrap) {
+          const token = randomBytes(32).toString('hex');
+          id = game.identify(token);
           res.setHeader(
             'Set-Cookie',
             `aneun_guest=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=31536000`,
           );
-        const id = game.identify(token);
-        const path = url.pathname;
+        }
+        if (!id) throw new GameError('NOT_FOUND', '이 기록을 찾을 수 없어요.', 404);
         let value;
         if (req.method === 'GET' && path === '/api/explore/state')
           value = game.explorationState(id);
@@ -150,14 +162,20 @@ export async function createApp({
       if (!['GET', 'HEAD'].includes(req.method))
         return send(405, { error: { message: '지원하지 않는 요청이에요.' } });
       const relative = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname);
-      const target = resolve(PUBLIC, `.${relative}`);
-      if (!target.startsWith(PUBLIC + sep) || !MIME[extname(target)] || relative.includes('\\'))
+      const target = resolve(publicRoot, `.${relative}`);
+      if (!target.startsWith(publicRoot + sep) || !MIME[extname(target)] || relative.includes('\\'))
         return send(404, { error: { message: '페이지를 찾을 수 없어요.' } });
-      const data = await readFile(target).catch((error) => {
-        if (['ENOENT', 'EISDIR', 'ENOTDIR'].includes(error.code))
+      let data;
+      try {
+        const resolved = await realpath(target);
+        if (!resolved.startsWith(publicRoot + sep))
+          throw new GameError('NOT_FOUND', '페이지를 찾을 수 없어요.', 404);
+        data = await readFile(resolved);
+      } catch (error) {
+        if (['ENOENT', 'EISDIR', 'ENOTDIR', 'ELOOP'].includes(error.code))
           throw new GameError('NOT_FOUND', '페이지를 찾을 수 없어요.', 404);
         throw error;
-      });
+      }
       res.writeHead(200, { 'Content-Type': MIME[extname(target)], 'Cache-Control': 'no-cache' });
       res.end(req.method === 'HEAD' ? undefined : data);
     } catch (error) {

@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-11-04",
-  "version": "2026-11-04.editorial1",
+  "checkedAt": "2026-11-06",
+  "version": "2026-11-06.editorial2",
   "questions": 900,
   "perRegionPerGrade": 100,
   "distinctIds": 900,
@@ -12,5 +12,9 @@
   "localPrototypeEligible": 900,
   "configuredPrototypeQuestions": 900,
   "archivedQuestions": 27,
+  "catalogChoiceFairness": {
+    "nameQuestions": 500,
+    "descriptiveQuestions": 400
+  },
   "checks": "structure, counts, exact duplicates, SVG boundaries, edition/checksum and explicit review gate; does not itself prove facts or human difficulty"
 }
