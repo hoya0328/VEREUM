@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-11-25T09:28:39Z",
+  "repository": "hoya0328/VEREUM",
+  "visibility": "private",
+  "branch": "codex/prototype-v0.2",
+  "verifiedCommit": "46262648d55e3dd6b1e4a5edb3851aa147047b6d",
+  "ci": {
+    "id": 45585452954,
+    "conclusion": "success",
+    "url": "https://github.com/hoya0328/VEREUM/actions/runs/45585452954"
+  },
+  "local": {
+    "url": "http://localhost:4173",
+    "version": "0.9.0",
+    "publicAssets": "HTTP 200, fonts font/woff2",
+    "privatePaths": "/server.mjs and /.data/aneun-island.sqlite HTTP 404"
+  },
+  "notVerified": [
+    "physical mobile devices",
+    "native application build",
+    "production authentication/recovery/payment",
+    "human desire to use or learning efficacy"
+  ]
+}

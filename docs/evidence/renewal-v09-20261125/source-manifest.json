@@ -4,7 +4,7 @@
   "files": [
     {
       "path": "design/ASSETS_V09.json",
-      "sha256": "37b325298891929b20b41d753e3e7f80162bff23c811b26cd929d5861d4ca0ad"
+      "sha256": "5f619df95d79730ecfa43b2245846ea1dadb627af4d90994f4040877b77334ec"
     },
     {
       "path": "public/adventure-ui.js",
@@ -78,5 +78,6 @@
       "path": "public/wardrobe-ui.js",
       "sha256": "2e4d048a2bed6b831d3f9c244c3fe7a180863520f6ee1b4365c9fc61d13daba4"
     }
-  ]
+  ],
+  "hashScope": "Exact Git blob bytes at uiSourceCommit (canonical LF for text), portable across checkouts."
 }
