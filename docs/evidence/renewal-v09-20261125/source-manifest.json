@@ -1,0 +1,82 @@
+{
+  "uiSourceCommit": "e64436951b0956409947af0f79af27e14c534078",
+  "note": "UI source is unchanged after this commit; QA capture-list/report and evidence organization are follow-up changes.",
+  "files": [
+    {
+      "path": "design/ASSETS_V09.json",
+      "sha256": "37b325298891929b20b41d753e3e7f80162bff23c811b26cd929d5861d4ca0ad"
+    },
+    {
+      "path": "public/adventure-ui.js",
+      "sha256": "545e85b7def1bb135f18372181558578785a1aefa4da1dce24771a9e5fefcd22"
+    },
+    {
+      "path": "public/api-client.js",
+      "sha256": "942225c086b69fd3b9fe4267030dd35dc0218c06b824d6b52ca214cd547578f5"
+    },
+    {
+      "path": "public/app.js",
+      "sha256": "5dd41e8ff13cfac612c8b72077e4c90c8196db2f560ed68a27503e5a9b87eb9f"
+    },
+    {
+      "path": "public/card-art.js",
+      "sha256": "e0a67f42e3785098e4f17b4341033c45ddb3cbdcd160ca80741009d907437a95"
+    },
+    {
+      "path": "public/collection-ui.js",
+      "sha256": "aa76a57966f553b2eb6e67e333ae4560b42456be961bc6be3ed36673bc391ec7"
+    },
+    {
+      "path": "public/daily-discovery.js",
+      "sha256": "e19f96ad67e2bc5dc6fff336534b11a38a0d5063c4dfdbf3372cc48db20f674c"
+    },
+    {
+      "path": "public/daily-draw.js",
+      "sha256": "6dc32453137f2b58e707ca1f26907968122e2fdce153a3588de87a318cdb81b4"
+    },
+    {
+      "path": "public/experience-state.js",
+      "sha256": "eb10a99db6fc7eea2f68261a59576652791837869157c262920a4898edadece4"
+    },
+    {
+      "path": "public/exploration-ui.js",
+      "sha256": "a7cbb19c687b7eb69db38483e598569db0cc30bb8af86f75dd5fc9ae938f2f7e"
+    },
+    {
+      "path": "public/index.html",
+      "sha256": "4f61b5886056a860bdde24ae50c26bd33d73f280c9c35f0665cf6d2fadeb7538"
+    },
+    {
+      "path": "public/island-walk.js",
+      "sha256": "b1420840811f51b4fe768d5beca682b6d9f15087535c04f3f5e587a32ec61e98"
+    },
+    {
+      "path": "public/island-world.js",
+      "sha256": "36ef7af6ca7717dbad7f85db4a7006de58781ddd5e37c5a81d65e59e1443ef1d"
+    },
+    {
+      "path": "public/knowledge-reveal.js",
+      "sha256": "42e25d7d6ac53bd882915fb694f6db4e41d90146eabb141a9a61f33cbfe58d3e"
+    },
+    {
+      "path": "public/learning-screen.js",
+      "sha256": "32540f9703d312d8f1a4efe6697bdd15e5ff58d971bc51c9e7fbc5e319d36550"
+    },
+    {
+      "path": "public/mobile-home.js",
+      "sha256": "d49866198b2ae1d80fd438dfb510b685a844a367d80ed00f515e2cc33ab024e7"
+    },
+    {
+      "path": "public/question-presentation.js",
+      "sha256": "979734c7601c877380122ae18b137cbfe4ea38fb81d0a0a912892bab5bb1e555"
+    },
+    {
+      "path": "public/renewal.css",
+      "sha256": "e36e54c89be4f35cba9fb91273a42af372a44eaf2b672841833bf4ab141f5d22"
+    },
+    {
+      "path": "public/wardrobe-ui.js",
+      "sha256": "2e4d048a2bed6b831d3f9c244c3fe7a180863520f6ee1b4365c9fc61d13daba4"
+    }
+  ]
+}

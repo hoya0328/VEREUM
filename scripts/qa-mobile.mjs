@@ -60,6 +60,7 @@ const report = {
   jsErrors: [],
   unexpectedRequests: [],
   failedAssets: [],
+  screenshots: [],
 };
 let browserError;
 browser.on('error', (error) => {
@@ -166,6 +167,7 @@ async function shot(name) {
   }
   const { data } = await command('Page.captureScreenshot', { format: 'jpeg', quality: 78 });
   await writeFile(join(out, name + '.jpg'), Buffer.from(data, 'base64'));
+  report.screenshots.push(name + '.jpg');
 }
 async function geometry(width, height, label, selector, { minHeight = 44, fit = true } = {}) {
   const metrics = await evaluate(`(() => {

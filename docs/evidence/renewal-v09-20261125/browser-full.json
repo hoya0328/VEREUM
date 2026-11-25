@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-11-25T09:19:13.960Z",
+  "startedAt": "2026-11-25T09:24:02.157Z",
   "environment": "isolated Chromium profile / in-memory SQLite",
   "runtime": "v24.22.2",
   "motion": "no-preference",
@@ -57,6 +57,37 @@
   "jsErrors": [],
   "unexpectedRequests": [],
   "failedAssets": [],
+  "screenshots": [
+    "00-onboarding-1280.jpg",
+    "00-onboarding-320.jpg",
+    "01-onboarding-390.jpg",
+    "02-home-390.jpg",
+    "03-draw-390.jpg",
+    "04-question-390.jpg",
+    "05-hint-390.jpg",
+    "06-result-390.jpg",
+    "07-owned-album-390.jpg",
+    "07-collection-390.jpg",
+    "08-wardrobe-390.jpg",
+    "09-map-390.jpg",
+    "18-learning-offline-390.jpg",
+    "19-learning-slow-390.jpg",
+    "13-mobile-hint.jpg",
+    "map-science-390.jpg",
+    "map-civic-390.jpg",
+    "map-harbor-390.jpg",
+    "10-map-320.jpg",
+    "11-map-1280.jpg",
+    "12-home-1280.jpg",
+    "15-slow-connection-390.jpg",
+    "23-purchase-reconciled-390.jpg",
+    "17-landscape-result.jpg",
+    "14-zero-lives-320.jpg",
+    "16-text-200-390.jpg",
+    "20-difficulty-complete-390.jpg",
+    "21-recovery-wait-390.jpg",
+    "22-recovery-ready-390.jpg"
+  ],
   "fonts": {
     "title": true,
     "body": true
@@ -125,5 +156,5 @@
     "outside": []
   },
   "status": "PASS",
-  "finishedAt": "2026-11-25T09:19:52.670Z"
+  "finishedAt": "2026-11-25T09:24:40.888Z"
 }
