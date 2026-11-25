@@ -58,8 +58,11 @@ test('브론즈 300개는 첫 문제·힌트 제목에서 정답 이름을 숨�
   for (const card of bronze) {
     for (const phase of ['question', 'hint']) {
       const html = encounter(context(card, phase));
-      const heading = html.match(/class="question-count question-topic">([^<]+)</)?.[1];
-      assert(heading && heading !== card.title && heading !== card.choices[card.correct], card.id);
+      const heading = html.match(/class="learning-meta">([\s\S]*?)<\/div>/)?.[1];
+      assert(
+        heading && !heading.includes(card.title) && !heading.includes(card.choices[card.correct]),
+        card.id,
+      );
       assert(!html.includes(`/assets/cards/${card.id}.svg`), card.id);
     }
     assert(collectible(context(card), card).includes(escape(card.title)));

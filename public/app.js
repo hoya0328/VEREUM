@@ -7,6 +7,8 @@ import { discoverDaily } from './daily-discovery.js';
 import { createApiClient } from './api-client.js';
 import { islandWorlds, travelIsland } from './island-world.js';
 import { renderWardrobe } from './wardrobe-ui.js';
+import { mobileHome, preferences } from './mobile-home.js';
+import { learningScreen } from './learning-screen.js';
 const app = document.querySelector('#app'),
   dialog = document.querySelector('#detail'),
   detail = document.querySelector('#detail-content'),
@@ -38,8 +40,19 @@ let journey = null,
   islandTravel = null;
 const mapPositions = {};
 const navigationObserver = new ResizeObserver(([entry]) => {
-  document.documentElement.style.setProperty('--navigation-height', `${entry.target.getBoundingClientRect().height}px`);
+  document.documentElement.style.setProperty(
+    '--navigation-height',
+    `${entry.target.getBoundingClientRect().height}px`,
+  );
 });
+const overlayObserver = new MutationObserver(() => {
+  document.documentElement.classList.toggle(
+    'sheet-open',
+    [...document.querySelectorAll('dialog')].some((item) => item.open),
+  );
+});
+for (const overlay of document.querySelectorAll('dialog'))
+  overlayObserver.observe(overlay, { attributes: true, attributeFilter: ['open'] });
 const esc = (value) =>
   String(value ?? '').replace(
     /[&<>"']/g,
@@ -55,7 +68,8 @@ const paths = {
   boat: '<path d="M3 16h18l-4 5H7zm9-14v12H5L12 2Zm2 2 5 10h-5"/>',
   star: '<path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>',
   check: '<path d="m5 12 4 4L19 6"/>',
-  heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',
+  heart:
+    '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',
 };
 
 const icon = (name) =>
@@ -133,7 +147,7 @@ function nav() {
     ['home', '마을'],
     ['islands', '섬 탐험'],
     ['cards', '카드 도감'],
-    ['wardrobe', '꾸미기'],
+    ['wardrobe', '내 탐험가'],
   ]
     .map(
       ([id, name]) =>
@@ -146,10 +160,13 @@ function heading(kicker, title, subtitle = '') {
 }
 function shell(content) {
   const regionId = view === 'encounter' ? encounter?.card.regionId : selectedIsland;
-  const world = ['islands', 'encounter'].includes(view) && islandWorlds[regionId];
-  if (view === 'islands' && world)
-    content = `<div class="world-nav"><button class="button secondary" data-action="nav" data-view="home">← 마을로</button><button class="button secondary" data-action="nav" data-view="cards">카드 도감</button><button class="button secondary" data-action="nav" data-view="wardrobe">꾸미기</button><span class="world-caption">${esc(world.subtitle)}</span></div>${content}`;
-  return `<div class="shell ${world ? `island-world world-${regionId}` : ''}"><aside class="sidebar"><a class="brand" href="#home" data-action="nav" data-view="home">VEREUM<span>✦</span></a><p class="brand-tag">작은 발견이 쌓이는 곳</p>${nav()}<div class="sidebar-note"><span class="prototype-pill">로컬 프로토타입</span><p>하루의 작은 배움이<br>다음 모험의 힘으로.</p><button class="text-button" data-action="about">내 기록 안내</button></div></aside><div class="workspace"><header class="topbar"><span class="mobile-brand">VEREUM<span>✦</span></span><span class="top-caption">나를 키우는 작은 모험</span><button class="token-wallet" data-action="token-info" aria-label="남은 라이프 ${state.lives.available}개">${icon('heart')}<strong>${state.lives.available}</strong><span class="token-caption">라이프</span></button><div class="wallet" aria-label="보유 포인트"><span class="point-icon">P</span><strong>${state.player.points.toLocaleString()}</strong><span>포인트</span></div><button class="profile" data-action="nav" data-view="wardrobe" aria-label="내 탐험가 꾸미기">${character({ size: 'tiny' })}<span>Lv.${state.player.level}</span></button></header><main id="main">${content}</main><footer class="footer">VEREUM · 내 속도로 발견하는 즐거움 <button class="text-button" data-action="about">이 기기의 게스트 기록</button></footer></div></div>`;
+  const learning = ['encounter', 'lesson'].includes(view);
+  const region = state.regions.find((item) => item.id === regionId);
+  const daily = encounter?.mode.startsWith('daily');
+  const header = learning
+    ? `<button class="app-back" data-action="learning-back" aria-label="${daily ? '마을로' : '지도로'}">${icon('back')}</button><div class="app-location"><strong>${daily ? '오늘의 발견' : esc(region?.short ?? '이전 탐험')}</strong><span>${encounter?.archived ? '보관한 발견' : esc(region?.domain ?? '')}</span></div>`
+    : '<a class="mobile-brand" href="#home" data-action="nav" data-view="home">VEREUM<span>✦</span></a>';
+  return `<div class="mobile-app app-view-${view} ${['islands', 'encounter'].includes(view) ? `world-${regionId}` : ''}"><header class="topbar app-topbar">${header}<button class="token-wallet" data-action="token-info" aria-label="남은 라이프 ${state.lives.available}개">${icon('heart')}<strong>${state.lives.available}</strong></button>${learning ? '' : `<div class="wallet" aria-label="보유 포인트"><span class="point-icon">P</span><strong>${state.player.points.toLocaleString()}</strong></div><button class="profile" data-action="nav" data-view="wardrobe" aria-label="내 탐험가 꾸미기">${character({ size: 'tiny' })}</button>`}</header><main id="main">${content}</main>${learning ? '' : `<aside class="sidebar app-tabbar">${nav()}</aside>`}</div>`;
 }
 
 function wardrobe() {
@@ -172,33 +189,49 @@ function cancelWalk() {
 function render(focus = false) {
   const filtersOpen = app.querySelector('.collection-filters')?.open;
   const searchInput = document.activeElement?.matches('[data-collection-search] input')
-    ? document.activeElement : null;
-  const searchSelection = searchInput ? [searchInput.selectionStart, searchInput.selectionEnd] : null;
+    ? document.activeElement
+    : null;
+  const searchSelection = searchInput
+    ? [searchInput.selectionStart, searchInput.selectionEnd]
+    : null;
   const active = document.activeElement?.closest('[data-action]');
   const focusData = active
     ? Object.fromEntries(
-        ['action', 'filter', 'difficulty', 'avatar', 'item', 'card', 'page', 'view', 'region', 'node']
+        [
+          'action',
+          'filter',
+          'difficulty',
+          'avatar',
+          'item',
+          'card',
+          'page',
+          'view',
+          'region',
+          'node',
+        ]
           .filter((k) => active.dataset[k] !== undefined)
           .map((k) => [k, active.dataset[k]]),
       )
     : null;
   cancelWalk();
   const views = {
-    home: () => explorer.home(context()),
+    home: () => mobileHome(context(), explorer.recovery),
     islands: () => explorer.islands(context()),
     cards: () => explorer.cards(context()),
-    encounter: () => explorer.encounter(context()),
+    encounter: () => learningScreen(context(), explorer.collectible),
     lesson: legacyView,
     wardrobe,
   };
   app.innerHTML = state.player.avatar
     ? shell((views[view] ?? views.home)())
-    : explorer.onboarding(context());
+    : `<div class="mobile-app app-view-onboarding">${explorer.onboarding(context())}</div>`;
+  if (focus) app.firstElementChild?.classList.add('screen-enter');
   navigationObserver.disconnect();
   const navigation = app.querySelector('.sidebar');
   if (navigation) navigationObserver.observe(navigation);
   else document.documentElement.style.setProperty('--navigation-height', '0px');
-  if (view === 'cards' && !focus && filtersOpen) app.querySelector('.collection-filters').open = true;
+  if (view === 'cards' && !focus && filtersOpen)
+    app.querySelector('.collection-filters').open = true;
   if (view === 'islands') positionScene(app, selectedIsland, mapPositions[selectedIsland]);
   document.title = `VEREUM · ${!state.player.avatar ? '모험의 시작' : ({ home: '내 마을', islands: '물음표 탐험', cards: '카드 도감', encounter: '오늘의 발견', lesson: '이전 탐험', wardrobe: '탐험가 꾸미기' }[view] ?? '작은 발견')}`;
   if (focus) {
@@ -224,6 +257,8 @@ function navigationState() {
     vereum: true,
     view,
     selectedIsland,
+    mapPoint: mapPositions[selectedIsland]?.point ?? null,
+    mapNode: mapPositions[selectedIsland]?.node ?? null,
     filter,
     gradeFilter,
     ownershipFilter,
@@ -253,7 +288,15 @@ function rememberCurrent() {
 function rememberFilters() {
   if (history.state?.vereum)
     history.replaceState(
-      { ...history.state, filter, gradeFilter, ownershipFilter, collectionScope, collectionPage, collectionSearch },
+      {
+        ...history.state,
+        filter,
+        gradeFilter,
+        ownershipFilter,
+        collectionScope,
+        collectionPage,
+        collectionSearch,
+      },
       '',
     );
 }
@@ -320,15 +363,26 @@ async function loadRoute(entry) {
     (state.regions.some((r) => r.id === entry?.selectedIsland)
       ? entry.selectedIsland
       : state.player.preferredRegion);
+  const layout = islandLayout(selectedIsland);
+  if (typeof entry?.mapPoint === 'string' && Object.hasOwn(layout.points, entry.mapPoint))
+    mapPositions[selectedIsland] = {
+      ...mapPositions[selectedIsland],
+      point: entry.mapPoint,
+      node:
+        Number.isInteger(entry.mapNode) && entry.mapNode >= 0 && entry.mapNode < 6
+          ? entry.mapNode
+          : null,
+    };
   filter = ['all', ...state.regions.map((r) => r.id)].includes(entry?.filter)
     ? entry.filter
     : 'all';
   ownershipFilter = ['all', 'owned', 'missing'].includes(entry?.ownershipFilter)
-    ? entry.ownershipFilter : ['owned', 'missing'].includes(entry?.gradeFilter) ? entry.gradeFilter : 'all';
+    ? entry.ownershipFilter
+    : ['owned', 'missing'].includes(entry?.gradeFilter)
+      ? entry.gradeFilter
+      : 'all';
   collectionScope = entry?.collectionScope === 'archive' ? 'archive' : 'current';
-  gradeFilter = ['all', ...state.difficulties.map((d) => d.id)].includes(
-    entry?.gradeFilter,
-  )
+  gradeFilter = ['all', ...state.difficulties.map((d) => d.id)].includes(entry?.gradeFilter)
     ? entry.gradeFilter
     : 'all';
   collectionPage =
@@ -357,8 +411,10 @@ function displayDetail(html) {
   updateCountdowns();
 }
 const detailInfo = {
-  about: '<p class="eyebrow">모험 기록</p><h2>이 기기의 게스트 기록</h2><p>같은 주소·브라우저로 접속하면 이 컴퓨터 서버에 저장된 기록을 이어가요. 쿠키를 지우면 접근할 수 없어 계정 연결과 복구는 후속 과제예요.</p><p>새 문제은행에서도 이전에 모은 카드와 보유품을 그대로 보관해요. 난도는 편집자의 초기 분류이며 지식 수준 인증이 아니에요.</p><p>내보내기는 열람·보관용이며 로그인이나 기록 복구 수단은 아니에요.</p><a class="button secondary" href="/api/export" download>내 기록 JSON 내보내기</a>',
-  'token-info': '<p class="eyebrow">하루의 탐험</p><h2>하루의 작은 용기, 라이프3</h2><p>정답이면 그대로, 첫 오답에는1개를 써요. 힌트 후 한 번은 추가 차감 없이 답할 수 있어요. 같은 카드는 그날 최대1개만 소모해요.</p><p>미획득 카드의 다음 도전은 마친 뒤10분 후 열려요. 그동안 다른 문제를 풀어도 좋아요. 라이프0이면 진행 중 힌트와 해설까지만 마치고 내일 다시 시작해요.</p><p>한국 시간0시에3개로 충전돼요. 추가 라이프·무제한 이용권의 실제 결제는 아직 없어요.</p>',
+  about:
+    '<p class="eyebrow">모험 기록</p><h2>이 기기의 게스트 기록</h2><p>같은 주소·브라우저로 접속하면 연결된 서버에 저장된 기록을 이어가요. 쿠키를 지우면 접근할 수 없어 계정 연결과 복구는 후속 과제예요.</p><p>새 문제은행에서도 이전에 모은 카드와 보유품을 그대로 보관해요. 난도는 편집자의 초기 분류이며 지식 수준 인증이 아니에요.</p><p>내보내기는 열람·보관용이며 로그인이나 기록 복구 수단은 아니에요.</p><a class="button secondary" href="/api/export" download>내 기록 JSON 내보내기</a>',
+  'token-info':
+    '<p class="eyebrow">하루의 탐험</p><h2>하루의 작은 용기, 라이프3</h2><p>정답이면 그대로, 첫 오답에는1개를 써요. 힌트 후 한 번은 추가 차감 없이 답할 수 있어요. 같은 카드는 그날 최대1개만 소모해요.</p><p>미획득 카드의 다음 도전은 마친 뒤10분 후 열려요. 그동안 다른 문제를 풀어도 좋아요. 라이프0이면 진행 중 힌트와 해설까지만 마치고 내일 다시 시작해요.</p><p>한국 시간0시에3개로 충전돼요. 추가 라이프·무제한 이용권의 실제 결제는 아직 없어요.</p>',
 };
 function currentNavigationEntry() {
   const entry = history.state;
@@ -385,6 +441,7 @@ async function restoreModal(modal) {
   if (modal.kind === 'card')
     html = explorer.cardDetail(context(), await api('/explore/cards/' + modal.cardId));
   if (modal.kind === 'preview') html = outfitPreview(modal.itemId);
+  if (modal.kind === 'preferences') html = preferences(context());
   if (
     modal.kind === 'avatar' &&
     ['male', 'female'].includes(modal.avatar) &&
@@ -394,15 +451,19 @@ async function restoreModal(modal) {
   if (modal.kind === 'question') {
     encounter = await api('/explore/encounters/' + modal.encounterId);
     selectedIsland = encounter.card.regionId;
-    const node = Number(modal.node);
+    if (restorePending) return;
+    const value = Number(modal.node),
+      node = Number.isInteger(value) && value >= 0 && value < 6 ? value : 0;
     mapPositions[selectedIsland] = {
       point: islandLayout(selectedIsland).nodes[node],
       node,
       targetNode: node,
       encounterId: encounter.id,
     };
-    render();
-    html = questionSheet();
+    view = 'encounter';
+    history.replaceState(navigationState(), '', routeUrl());
+    render(true);
+    return;
   }
   if (restorePending) return;
   if (html) displayDetail(html);
@@ -450,7 +511,10 @@ async function run(fn) {
   notice.hidden = true;
   clearRequestStatus(true);
   const waiting = setTimeout(() => {
-    if (!document.querySelector('#daily-draw').open && !document.querySelector('#island-transit').open)
+    if (
+      !document.querySelector('#daily-draw').open &&
+      !document.querySelector('#island-transit').open
+    )
       requestMessage('서버에 모험 기록을 확인하고 있어요…');
   }, 800);
   const buttons = [
@@ -462,11 +526,13 @@ async function run(fn) {
   } catch (error) {
     failed = true;
     clearTimeout(waiting);
-    const message = error instanceof TypeError ? '다시 연결한 뒤 현재 발견을 이어주세요.' : error.message;
-    requestMessage(message + ' 저장된 기록을 확인하고 있어요…', true);
+    const message =
+      error instanceof TypeError ? '다시 연결한 뒤 현재 발견을 이어주세요.' : error.message;
+    requestMessage(message + ' 저장된 기록을 확인하고 있어요…', true, 'feedback');
     try {
       await reconcile();
-      if (history.state?.modal?.kind === 'question' && encounterRevision(encounter) !== previous) updateQuestion();
+      if (history.state?.modal?.kind === 'question' && encounterRevision(encounter) !== previous)
+        updateQuestion();
       else render();
       refreshPreview();
       if (history.state?.modal && !dialog.open) history.back();
@@ -562,8 +628,14 @@ setInterval(() => {
       await reconcile();
       render();
     });
-  } else if (state && view === 'home' && !document.hidden && !busy && now >= nextRecoveryCheckAt &&
-    state.recovery.some((card) => !card.archived && !card.ready && card.retryAt <= now)) {
+  } else if (
+    state &&
+    view === 'home' &&
+    !document.hidden &&
+    !busy &&
+    now >= nextRecoveryCheckAt &&
+    state.recovery.some((card) => !card.archived && !card.ready && card.retryAt <= now)
+  ) {
     nextRecoveryCheckAt = now + 60000;
     void run(async () => {
       await reconcile();
@@ -608,19 +680,10 @@ async function openDaily() {
     if (dailyOpening === controller) dailyOpening = null;
   }
 }
-function questionSheet() {
-  const r = state.regions.find((r) => r.id === encounter.card.regionId);
-  return `<div class="sheet-location"><span>${encounter.archived ? '이전 탐험에서 보관한 문제' : `${esc(r.name)}에서 만난 발견`}</span><button class="sheet-close" data-action="close-question" aria-label="문제 카드 닫고 지도 보기"><span aria-hidden="true">×</span></button></div>${explorer.encounter(context(), { inSheet: true })}`;
-}
-function showMapQuestion(node) {
-  if (!history.state?.modal)
-    history.replaceState({ ...history.state, ...navigationState() }, '', routeUrl());
-  showDetail(questionSheet(), { kind: 'question', encounterId: encounter.id, node });
-}
 function updateQuestion() {
   const modal = history.state?.modal;
   render(modal?.kind !== 'question' && encounter.phase !== 'hint');
-  if (modal?.kind === 'question') showMapQuestion(modal.node);
+  if (modal?.kind === 'question') go('encounter');
 }
 function startWalk(result, node) {
   encounter = result;
@@ -644,7 +707,7 @@ function startWalk(result, node) {
       if (!point || controller.signal.aborted || journey !== controller) return;
       mapPositions[region] = { point, node, targetNode: node, encounterId: encounter.id };
       journey = null;
-      showMapQuestion(node);
+      go('encounter');
     } catch (error) {
       if (error.name !== 'AbortError') {
         journey = null;
@@ -665,6 +728,13 @@ document.addEventListener('click', (event) => {
   event.preventDefault();
   rememberCurrent();
   const action = el.dataset.action;
+  if (action === 'learning-back')
+    return go(
+      view === 'lesson' || encounter?.mode.startsWith('daily') ? 'home' : 'islands',
+      true,
+      true,
+    );
+  if (action === 'preferences') return showDetail(preferences(context()), { kind: 'preferences' });
   if (action === 'node' && journey) return;
   if (action === 'nav') return go(el.dataset.view);
   if (action === 'choose-avatar') {
@@ -736,6 +806,8 @@ document.addEventListener('click', (event) => {
       state = await api('/explore/settings', { difficulty: el.dataset.difficulty });
       serverOffset = state.serverTime - Date.now();
       render();
+      if (dialog.open && history.state?.modal?.kind === 'preferences')
+        showDetail(preferences(context()), { kind: 'preferences' });
       toast(
         state.daily
           ? '열린 오늘 카드는 그대로예요. 다음 날 카드 난도를 저장했어요.'
@@ -771,7 +843,7 @@ document.addEventListener('click', (event) => {
         pos.node = pos.targetNode;
         pos.point = islandLayout(selectedIsland).nodes[pos.node];
         render();
-        showMapQuestion(pos.node);
+        go('encounter');
       } else await opened(e);
     } else if (action === 'explore-answer') {
       encounter = await api('/explore/encounters/' + encounter.id + '/answer', {
@@ -795,7 +867,9 @@ document.addEventListener('click', (event) => {
       selectedIsland = encounter.card.regionId;
       if (mapPositions[selectedIsland]) mapPositions[selectedIsland].node = null;
       if (el.dataset.next === 'cards') {
-        collectionScope = state.archiveCards.some((c) => c.id === encounter.card.id) ? 'archive' : 'current';
+        collectionScope = state.archiveCards.some((c) => c.id === encounter.card.id)
+          ? 'archive'
+          : 'current';
         ownershipFilter = 'owned';
         gradeFilter = 'all';
         filter = 'all';
@@ -805,11 +879,11 @@ document.addEventListener('click', (event) => {
       }
       if (history.state?.modal?.kind === 'question' && el.dataset.next === 'islands')
         history.back();
-      else go(el.dataset.next);
+      else go(el.dataset.next, true, el.dataset.next === 'islands');
     } else if (action === 'leave') {
       await api('/explore/encounters/' + encounter.id + '/leave', {});
       await refresh();
-      go('islands');
+      go('islands', true, true);
       toast('미완료 카드는 다시 만나볼 카드에 보관했어요.');
     } else if (action === 'explore-card')
       showDetail(explorer.cardDetail(context(), await api('/explore/cards/' + el.dataset.card)), {
@@ -869,21 +943,32 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden && state && !busy) {
     const position = detailPosition();
     const active = document.activeElement;
-    const appPosition = app.contains(active) && active?.dataset.action
-      ? { view, focus: Object.entries(active.dataset), scroll: window.scrollY } : null;
+    const appPosition =
+      app.contains(active) && active?.dataset.action
+        ? { view, focus: Object.entries(active.dataset), scroll: window.scrollY }
+        : null;
     const previous = encounterRevision(encounter);
     void run(async () => {
       await reconcile();
-      if (history.state?.modal?.kind === 'question' && encounterRevision(encounter) !== previous) updateQuestion();
+      if (history.state?.modal?.kind === 'question' && encounterRevision(encounter) !== previous)
+        updateQuestion();
       else render();
       refreshPreview();
       const modal = history.state?.modal;
       if (dialog.open && modal?.kind === 'card')
-        showDetail(explorer.cardDetail(context(), await api('/explore/cards/' + modal.cardId)), modal);
+        showDetail(
+          explorer.cardDetail(context(), await api('/explore/cards/' + modal.cardId)),
+          modal,
+        );
     }).then(() => {
       if (history.state?.modal?.kind !== 'question' || encounterRevision(encounter) === previous)
         restoreDetailPosition(position);
-      if (!dialog.open && !busy && appPosition?.view === view && encounterRevision(encounter) === previous) {
+      if (
+        !dialog.open &&
+        !busy &&
+        appPosition?.view === view &&
+        encounterRevision(encounter) === previous
+      ) {
         restoreControl(app, appPosition.focus);
         window.scrollTo({ top: appPosition.scroll, behavior: 'instant' });
       }

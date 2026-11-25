@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-11-25T06:36:01.779607+00:00",
+  "runtime": "v24.22.2",
+  "regressionTests": 80,
+  "textContrastPairs": 25,
+  "activeQuestionProfilePairs": 900,
+  "originalQuestionProfilePairs": 9000,
+  "browserScenarioGroups": 15,
+  "secretScan": {
+    "checkedAt": "2026-11-25T06:31:03.899Z",
+    "runtime": "v24.22.2",
+    "workingTextFiles": 1207,
+    "reachableTextObjects": 1401,
+    "thirdPartyDependencies": 0,
+    "findings": []
+  },
+  "records": {
+    "tables": 19,
+    "rows": 126,
+    "unchangedAcrossRestart": true,
+    "integrity": "ok",
+    "consistentBackupCreated": true
+  },
+  "humanParticipants": 0,
+  "physicalDevicesTested": 0,
+  "nativeBuildCreated": false,
+  "publicDeployment": false
+}

@@ -53,6 +53,29 @@ for (const match of worldText.matchAll(/\.world-(harbor|civic|science)\s*\{([^}]
     contrastResults.push({ pair: match[1] + '/' + label, ratio: Number(ratio.toFixed(2)) });
   }
 }
+const mobileCss = await readFile('public/mobile-app.css', 'utf8');
+const appMuted = mobileCss.match(/--app-muted:\s*(#[0-9a-f]{6})/i)?.[1];
+assert(appMuted, 'mobile app muted text token');
+for (const background of [
+  '#f7f6ed',
+  '#fffdf7',
+  '#e4eee4',
+  '#fdfbf1',
+  '#eaf0e6',
+  '#f0f6ef',
+  '#e8efdc',
+]) {
+  const ratio = contrast(appMuted, background);
+  assert(ratio >= 4.5, 'app-muted/' + background + ' ' + ratio);
+  contrastResults.push({ pair: 'app-muted/' + background, ratio: Number(ratio.toFixed(2)) });
+}
+const primaryRule = mobileCss.match(/\.mobile-app \.button\.primary\s*\{([^}]+)\}/)?.[1];
+const primaryText = primaryRule?.match(/(?:^|;)\s*color:\s*(#[0-9a-f]{6})/)?.[1];
+const primaryBackground = primaryRule?.match(/background:\s*(#[0-9a-f]{6})/)?.[1];
+assert(primaryText && primaryBackground, 'mobile primary button text and background');
+const primaryRatio = contrast(primaryText, primaryBackground);
+assert(primaryRatio >= 4.5, 'mobile primary button contrast');
+contrastResults.push({ pair: 'app/primary-button', ratio: Number(primaryRatio.toFixed(2)) });
 for (const path of [
   'design/skills/vereum-designer/SKILL.md',
   'design/vendor-skills/frontend-design/SKILL.md',
@@ -98,8 +121,7 @@ console.log(
   JSON.stringify(
     {
       status: 'PASS',
-      scope:
-        'design fixtures, basic skill metadata, syntax, referenced assets and 17 shared/world text contrast pairs; not full accessibility certification',
+      scope: `design fixtures, basic skill metadata, syntax, referenced assets and ${contrastResults.length} shared/world/app text contrast pairs; not full accessibility certification`,
       contrast: contrastResults,
     },
     null,

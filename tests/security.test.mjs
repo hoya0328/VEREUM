@@ -53,20 +53,54 @@ const right = (game, e) =>
     game.one('SELECT question_json FROM explore_encounters WHERE id=?', e.id).question_json,
   ).correct;
 
+test('앱 설치 메타데이터와 아이콘은 공개 정적 자산이며 게스트 생성이나 사적 경로 공개를 하지 않는다', async (t) => {
+  const { request, game } = await fixture(t);
+  const before = game.one('SELECT COUNT(*) AS n FROM players').n;
+  const manifest = await request('/app.webmanifest');
+  assert.equal(manifest.status, 200);
+  assert.match(manifest.headers.get('content-type'), /^application\/manifest\+json/);
+  assert.equal(manifest.headers.get('set-cookie'), null);
+  const data = await manifest.json();
+  assert.equal(data.display, 'standalone');
+  assert.equal(data.start_url, '/#home');
+  for (const icon of data.icons) {
+    const response = await request(icon.src);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('content-type'), 'image/png');
+    assert.equal(response.headers.get('set-cookie'), null);
+    const bytes = Buffer.from(await response.arrayBuffer());
+    assert.equal(bytes.subarray(1, 4).toString(), 'PNG');
+    const size = Number(icon.sizes.split('x')[0]);
+    assert.equal(bytes.readUInt32BE(16), size);
+    assert.equal(bytes.readUInt32BE(20), size);
+  }
+  for (const path of [
+    '/server/app.webmanifest',
+    '/.data/app-icon.png',
+    '/design/build-app-icons.py',
+  ])
+    assert.equal((await request(path)).status, 404);
+  assert.equal(game.one('SELECT COUNT(*) AS n FROM players').n, before);
+});
+
 test('보안: 오늘의 배움과 혼동 설명은 종료 후 소유자에게만 공개하고 재열람 보상은 없다', async (t) => {
   const { game, guest, send, request } = await fixture(t);
   game.draw = () => 0;
-  const a = await guest(), b = await guest();
+  const a = await guest(),
+    b = await guest();
   await send('/api/avatar', { cookie: a.cookie, body: { variant: 'female' } });
   let { body: e } = await send('/api/explore/daily', { cookie: a.cookie, body: {} });
-  const q = JSON.parse(game.one('SELECT question_json FROM explore_encounters WHERE id=?', e.id).question_json);
+  const q = JSON.parse(
+    game.one('SELECT question_json FROM explore_encounters WHERE id=?', e.id).question_json,
+  );
   const firstWrong = (q.correct + 1) % q.choices.length;
   assert(q.learning.oneLine && q.distractorNotes.length);
   const state = async (cookie) => (await send('/api/explore/state', { cookie })).body;
   assert.equal('takeaway' in (await state(a.cookie)).daily, false);
   assert.equal('confusion' in e, false);
   ({ body: e } = await send(`/api/explore/encounters/${e.id}/answer`, {
-    cookie: a.cookie, body: { sequence: 0, choice: firstWrong },
+    cookie: a.cookie,
+    body: { sequence: 0, choice: firstWrong },
   }));
   assert.equal(e.phase, 'hint');
   assert.equal('confusion' in e, false);
@@ -74,18 +108,29 @@ test('보안: 오늘의 배움과 혼동 설명은 종료 후 소유자에게만
   const pendingExport = await (await request('/api/export', { cookie: a.cookie })).text();
   assert(!pendingExport.includes(q.learning.oneLine));
   ({ body: e } = await send(`/api/explore/encounters/${e.id}/answer`, {
-    cookie: a.cookie, body: { sequence: 1, choice: q.correct },
+    cookie: a.cookie,
+    body: { sequence: 1, choice: q.correct },
   }));
   assert.equal(e.phase, 'won');
-  assert.equal(e.confusion, q.distractorNotes.find((note) => note.choice === q.choices[firstWrong]).reason);
+  assert.equal(
+    e.confusion,
+    q.distractorNotes.find((note) => note.choice === q.choices[firstWrong]).reason,
+  );
   const completed = await state(a.cookie);
   assert.equal(completed.daily.takeaway, q.learning.oneLine);
   assert.equal(completed.player.points, 25);
   assert.equal((await send(`/api/explore/encounters/${e.id}`, { cookie: b.cookie })).status, 404);
   assert.equal((await state(b.cookie)).daily, null);
-  assert(!(await (await request('/api/export', { cookie: b.cookie })).text()).includes(q.learning.oneLine));
+  assert(
+    !(await (await request('/api/export', { cookie: b.cookie })).text()).includes(
+      q.learning.oneLine,
+    ),
+  );
   for (let repeat = 0; repeat < 3; repeat++) {
-    assert.equal((await send(`/api/explore/encounters/${e.id}`, { cookie: a.cookie })).body.phase, 'won');
+    assert.equal(
+      (await send(`/api/explore/encounters/${e.id}`, { cookie: a.cookie })).body.phase,
+      'won',
+    );
     await send(`/api/explore/encounters/${e.id}/finish`, { cookie: a.cookie, body: {} });
   }
   const revisited = await state(a.cookie);
@@ -161,7 +206,7 @@ test('보안: 공개 경로의 디렉터리 링크를 통해 외부 파일을 �
   for (const method of ['GET', 'HEAD']) {
     const denied = await request('/linked/marker.js', { method });
     assert.equal(denied.status, 404);
-    assert(!((await denied.text()).includes('private fixture marker')));
+    assert(!(await denied.text()).includes('private fixture marker'));
   }
 });
 

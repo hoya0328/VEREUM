@@ -1,0 +1,58 @@
+{
+  "checkedAt": "2026-11-25T06:36:01.782207+00:00",
+  "baseCommit": "51e16b16d83ee4f064ce0a6c13625fed963cc5f6",
+  "files": [
+    {
+      "path": "public/app.js",
+      "sha256": "343080c76d071bbfd08673c3a095ab2d6c4fba57ee27bbfbb3595cc1f3f3d984"
+    },
+    {
+      "path": "public/mobile-home.js",
+      "sha256": "15445a554e7ff09c21c9d46e717190824220410d6c4b864e20fbdcd57ca86c37"
+    },
+    {
+      "path": "public/learning-screen.js",
+      "sha256": "db96b67d32c018a70d083259108f7b823a880972a4cb6b6a7ecc9d622c16f1db"
+    },
+    {
+      "path": "public/mobile-app.css",
+      "sha256": "2eca986d662342c75f37b3775330d1f1340387a3e02d0f8e6850122eb990b44d"
+    },
+    {
+      "path": "public/exploration-ui.js",
+      "sha256": "e2610dd3509d7441d575f12bc127de902b09431beb02fc35c7e758317df4e6fb"
+    },
+    {
+      "path": "public/wardrobe-ui.js",
+      "sha256": "0cee65b7c7509f7f3db38a4a8283dae3233203a0a4496dbfd02853f460e60294"
+    },
+    {
+      "path": "public/index.html",
+      "sha256": "783a619d222680941d55e2b5f8ab6ece948dd190f5485a49392ab07ca4d69b29"
+    },
+    {
+      "path": "public/app.webmanifest",
+      "sha256": "0869f78f9c634ad08256ffc1a3a1f5f1352683476da726a2e2183eccc2ba6aea"
+    },
+    {
+      "path": "server.mjs",
+      "sha256": "74a76ed427fc341dd56060fd4b7457556d8e249813596ee8f2f8efdbeeb221f0"
+    },
+    {
+      "path": "scripts/qa-mobile.mjs",
+      "sha256": "652018a46bed14db7210abfa5b6593740bf53a0632b4c82f9f4c319b0328c8a9"
+    },
+    {
+      "path": "scripts/check-design.mjs",
+      "sha256": "40ba3c89cbf7af9e70027831a2df44ff5dc46e5c66a63ebd0e940a8838bac357"
+    },
+    {
+      "path": "tests/content-fairness.test.mjs",
+      "sha256": "058dfcace5c443cb1e573383ab268b38643c1e26cb68dad14d98513267e28377"
+    },
+    {
+      "path": "tests/security.test.mjs",
+      "sha256": "d8d13e46fc68e11179f7e641ad626368192ef6ef6f2ffd2fc7d53ab4323f2e16"
+    }
+  ]
+}

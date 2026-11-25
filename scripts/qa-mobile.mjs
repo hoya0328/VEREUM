@@ -21,36 +21,73 @@ const users = ['female', 'male'].map((avatar) => {
 const [a, b] = users;
 const legacy = game.start(a.player, 'harbor');
 const first = JSON.parse(game.session(a.player, legacy.id).items_json)[0].question;
-game.answer(a.player, legacy.id, 0, first.format === 'short_answer' ? first.acceptedAnswers[0] : first.correct);
+game.answer(
+  a.player,
+  legacy.id,
+  0,
+  first.format === 'short_answer' ? first.acceptedAnswers[0] : first.correct,
+);
 game.acknowledge(a.player, legacy.id, 0);
 game.run("UPDATE sessions SET status='cancelled' WHERE id=?", legacy.id);
 const initialPoints = game.player(a.player).points;
 
 await new Promise((done) => server.listen(0, '127.0.0.1', done));
 const base = 'http://127.0.0.1:' + server.address().port;
-const browser = spawn(process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe', [
-  '--headless=new', '--remote-debugging-port=0', '--remote-debugging-address=127.0.0.1', '--no-first-run',
-  '--disable-background-networking', '--disable-component-update',
-  '--disable-sync', '--no-default-browser-check',
-  '--user-data-dir=' + profile, 'about:blank',
-], { windowsHide: true, stdio: 'ignore' });
+const browser = spawn(
+  process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  [
+    '--headless=new',
+    '--remote-debugging-port=0',
+    '--remote-debugging-address=127.0.0.1',
+    '--no-first-run',
+    '--disable-background-networking',
+    '--disable-component-update',
+    '--disable-sync',
+    '--no-default-browser-check',
+    '--user-data-dir=' + profile,
+    'about:blank',
+  ],
+  { windowsHide: true, stdio: 'ignore' },
+);
 
-const report = { startedAt: new Date().toISOString(), environment: 'isolated Chromium profile / in-memory SQLite', runtime: process.version, motion, widths: {}, completed: [], jsErrors: [], unexpectedRequests: [] };
+const report = {
+  startedAt: new Date().toISOString(),
+  environment: 'isolated Chromium profile / in-memory SQLite',
+  runtime: process.version,
+  motion,
+  widths: {},
+  completed: [],
+  jsErrors: [],
+  unexpectedRequests: [],
+};
 let browserError;
-browser.on('error', error => { browserError = error; });
+browser.on('error', (error) => {
+  browserError = error;
+});
 let slowRequests = false;
 let dropResponse = false;
 const commands = new Map();
-let ws, messageId = 0, sessionId;
+let ws,
+  messageId = 0,
+  sessionId;
 function command(method, params = {}, scoped = true) {
   const id = ++messageId;
   return new Promise((done, fail) => {
-    const timer = setTimeout(() => { commands.delete(id); fail(new Error(method + ' timed out')); }, 3500);
+    const timer = setTimeout(() => {
+      commands.delete(id);
+      fail(new Error(method + ' timed out'));
+    }, 3500);
     commands.set(id, {
-      done: (value) => { clearTimeout(timer); done(value); },
-      fail: (error) => { clearTimeout(timer); fail(error); },
+      done: (value) => {
+        clearTimeout(timer);
+        done(value);
+      },
+      fail: (error) => {
+        clearTimeout(timer);
+        fail(error);
+      },
     });
-    ws.send(JSON.stringify({ id, method, params, ...(scoped && sessionId ? {sessionId} : {}) }));
+    ws.send(JSON.stringify({ id, method, params, ...(scoped && sessionId ? { sessionId } : {}) }));
   });
 }
 async function until(check, label) {
@@ -62,35 +99,72 @@ async function until(check, label) {
   throw new Error('Not reached: ' + label);
 }
 async function evaluate(expression) {
-  const result = await command('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
-  if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description ?? result.exceptionDetails.text);
+  const result = await command('Runtime.evaluate', {
+    expression,
+    awaitPromise: true,
+    returnByValue: true,
+  });
+  if (result.exceptionDetails)
+    throw new Error(result.exceptionDetails.exception?.description ?? result.exceptionDetails.text);
   return result.result.value;
 }
-const exists = (selector) => until(() => evaluate('!!document.querySelector(' + JSON.stringify(selector) + ')'), selector);
+const exists = (selector) =>
+  until(() => evaluate('!!document.querySelector(' + JSON.stringify(selector) + ')'), selector);
 async function tap(selector, touch = true) {
   const s = JSON.stringify(selector);
-  const point = await until(() => evaluate(`(() => {
+  const point = await until(
+    () =>
+      evaluate(`(() => {
     const element = document.querySelector(${s});
     if (!element || element.disabled) return null;
     element.scrollIntoView({ block: 'center', inline: 'nearest' });
     const rect = element.getBoundingClientRect();
     const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
     return element.contains(document.elementFromPoint(x,y)) ? { x,y } : null;
-  })()`), 'visible hit ' + selector);
+  })()`),
+    'visible hit ' + selector,
+  );
   if (touch) {
-    await command('Input.dispatchTouchEvent', { type:'touchStart', touchPoints:[point] });
-    await command('Input.dispatchTouchEvent', { type:'touchEnd', touchPoints:[] });
+    await command('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] });
+    await command('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   } else {
-    await command('Input.dispatchMouseEvent', {type:'mousePressed',...point,button:'left',clickCount:1});
-    await command('Input.dispatchMouseEvent', {type:'mouseReleased',...point,button:'left',clickCount:1});
+    await command('Input.dispatchMouseEvent', {
+      type: 'mousePressed',
+      ...point,
+      button: 'left',
+      clickCount: 1,
+    });
+    await command('Input.dispatchMouseEvent', {
+      type: 'mouseReleased',
+      ...point,
+      button: 'left',
+      clickCount: 1,
+    });
   }
 }
-const screen = (width,height,mobile) => command('Emulation.setDeviceMetricsOverride', {
-  width,height,deviceScaleFactor:1,mobile,screenWidth:width,screenHeight:height,
-});
+const screen = (width, height, mobile) =>
+  command('Emulation.setDeviceMetricsOverride', {
+    width,
+    height,
+    deviceScaleFactor: 1,
+    mobile,
+    screenWidth: width,
+    screenHeight: height,
+  });
 async function shot(name) {
-  const { data } = await command('Page.captureScreenshot', { format:'jpeg',quality:78 });
-  await writeFile(join(out, name + '.jpg'), Buffer.from(data,'base64'));
+  const bounds = await evaluate(
+    '({viewport:innerWidth,document:document.documentElement.scrollWidth,app:document.querySelector(".mobile-app")?.getBoundingClientRect().width})',
+  );
+  assert(bounds.document <= bounds.viewport, name + ' horizontal overflow');
+  assert(bounds.app <= 480, name + ' app exceeds phone width');
+  await delay(700);
+  if (name.startsWith('map-')) {
+    (report.mapCharacters ??= {})[name] = await evaluate(
+      `(()=>{const p=document.querySelector('.map-explorer'),i=p.querySelector('img'),r=i.getBoundingClientRect(),c=getComputedStyle(i);return {player:p.outerHTML,rect:{x:r.x,y:r.y,width:r.width,height:r.height},display:c.display,opacity:c.opacity,loaded:i.complete,natural:i.naturalWidth,cover:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.className}})()`,
+    );
+  }
+  const { data } = await command('Page.captureScreenshot', { format: 'jpeg', quality: 78 });
+  await writeFile(join(out, name + '.jpg'), Buffer.from(data, 'base64'));
 }
 async function geometry(width, height, label, selector, { minHeight = 44, fit = true } = {}) {
   const metrics = await evaluate(`(() => {
@@ -98,10 +172,14 @@ async function geometry(width, height, label, selector, { minHeight = 44, fit = 
     return { viewport: innerWidth, document: document.documentElement.scrollWidth,
       bottom: Math.round(r.bottom), top: Math.round(r.top), height: Math.round(r.height) };
   })()`);
-  assert.equal(metrics.viewport,width, label);
+  assert.equal(metrics.viewport, width, label);
   assert(metrics.document <= width, label + ' horizontal overflow');
   assert(metrics.height >= minHeight, label + ' touch target');
-  if (fit) assert(metrics.top >= 0 && metrics.bottom <= height, label + ' button outside first viewport: ' + JSON.stringify(metrics));
+  if (fit)
+    assert(
+      metrics.top >= 0 && metrics.bottom <= height,
+      label + ' button outside first viewport: ' + JSON.stringify(metrics),
+    );
   (report.widths[width] ??= {})[label] = metrics;
 }
 
@@ -110,14 +188,22 @@ try {
   const endpoint = await until(async () => {
     if (browserError) throw new Error('Cannot start isolated Chrome: ' + browserError.message);
     try {
-      const [port, path] = (await readFile(join(profile,'DevToolsActivePort'),'utf8')).trim().split(/\r?\n/);
+      const [port, path] = (await readFile(join(profile, 'DevToolsActivePort'), 'utf8'))
+        .trim()
+        .split(/\r?\n/);
       return /^\d+$/.test(port) && /^\/devtools\/browser\/[a-f0-9-]+$/.test(path)
-        ? `ws://127.0.0.1:${port}${path}` : null;
-    } catch { return null; }
+        ? `ws://127.0.0.1:${port}${path}`
+        : null;
+    } catch {
+      return null;
+    }
   }, 'isolated Chrome endpoint');
   ws = new WebSocket(endpoint);
-  await new Promise((done, fail) => { ws.addEventListener('open', done, { once:true }); ws.addEventListener('error',fail,{once:true}); });
-  ws.addEventListener('message', ({data}) => {
+  await new Promise((done, fail) => {
+    ws.addEventListener('open', done, { once: true });
+    ws.addEventListener('error', fail, { once: true });
+  });
+  ws.addEventListener('message', ({ data }) => {
     const item = JSON.parse(data);
     if (item.id) {
       const handler = commands.get(item.id);
@@ -125,52 +211,94 @@ try {
       if (item.error) handler?.fail(new Error(item.error.message));
       else handler?.done(item.result);
     } else if (item.method === 'Runtime.exceptionThrown') {
-      report.jsErrors.push(item.params.exceptionDetails.exception?.description ?? item.params.exceptionDetails.text);
-    } else if (item.method === 'Network.requestWillBeSent' && !item.params.request.url.startsWith(base + '/')) {
+      report.jsErrors.push(
+        item.params.exceptionDetails.exception?.description ?? item.params.exceptionDetails.text,
+      );
+    } else if (
+      item.method === 'Network.requestWillBeSent' &&
+      !item.params.request.url.startsWith(base + '/')
+    ) {
       report.unexpectedRequests.push(new URL(item.params.request.url).origin);
     } else if (item.method === 'Fetch.requestPaused') {
       void (async () => {
         if (dropResponse && item.params.responseStatusCode) {
-          dropResponse=false;
-          await command('Fetch.failRequest',{requestId:item.params.requestId,errorReason:'ConnectionClosed'});
+          dropResponse = false;
+          await command('Fetch.failRequest', {
+            requestId: item.params.requestId,
+            errorReason: 'ConnectionClosed',
+          });
           return;
         }
         if (slowRequests) await delay(1400);
-        await command('Fetch.continueRequest',{requestId:item.params.requestId});
-      })().catch(error=>report.jsErrors.push(error.message));
+        await command('Fetch.continueRequest', { requestId: item.params.requestId });
+      })().catch((error) => report.jsErrors.push(error.message));
     }
   });
-  const {targetInfos} = await command('Target.getTargets', {}, false);
-  const target = targetInfos.find((entry) => entry.type === 'page');
-  assert(target);
-  ({sessionId} = await command('Target.attachToTarget',{targetId:target.targetId,flatten:true},false));
+  // Own the target explicitly; Chrome may replace its startup about:blank target.
+  const { targetId } = await command('Target.createTarget', { url: 'about:blank' }, false);
+  ({ sessionId } = await command('Target.attachToTarget', { targetId, flatten: true }, false));
   await command('Page.enable');
   await command('Runtime.enable');
   await command('Network.enable');
-  const switchUser = async (user) => assert.equal((await command('Network.setCookie', { url:base, name:'aneun_guest',value:user.token,httpOnly:true,sameSite:'Lax' })).success,true);
+  const switchUser = async (user) =>
+    assert.equal(
+      (
+        await command('Network.setCookie', {
+          url: base,
+          name: 'aneun_guest',
+          value: user.token,
+          httpOnly: true,
+          sameSite: 'Lax',
+        })
+      ).success,
+      true,
+    );
 
-  await command('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:motion}]});
-  await screen(390,844,true);
-  await command('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
-  await command('Page.navigate',{url:base + '/#home'});
+  await command('Emulation.setEmulatedMedia', {
+    features: [{ name: 'prefers-reduced-motion', value: motion }],
+  });
+  await screen(390, 844, true);
+  await command('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+  await command('Page.navigate', { url: base + '/#home' });
   await exists('.avatar-options');
+  const manifest = await command('Page.getAppManifest');
+  assert.equal(manifest.errors.length, 0, 'browser manifest errors');
+  const metadata = JSON.parse(manifest.data);
+  assert.equal(metadata.display, 'standalone');
+  report.manifest = {
+    status: 'parsed',
+    display: metadata.display,
+    icons: metadata.icons.map((i) => i.sizes),
+    installed: false,
+  };
   await shot('01-onboarding-390');
-  await geometry(390,844,'onboarding start','[data-action=begin]');
+  await geometry(390, 844, 'onboarding start', '[data-action=begin]');
   await tap('[data-action=choose-avatar][data-avatar=female]');
   await tap('[data-action=initial-difficulty][data-difficulty=silver]');
-  assert((await evaluate('document.querySelector(".difficulty-guide").textContent')).includes('실버'));
+  assert(
+    (await evaluate('document.querySelector(".difficulty-guide").textContent')).includes('실버'),
+  );
   await tap('[data-action=begin]');
   await exists('.avatar-confirmation');
-  assert((await evaluate('document.querySelector(".avatar-confirmation").textContent')).includes('바꿀 수 없어요'));
+  assert(
+    (await evaluate('document.querySelector(".avatar-confirmation").textContent')).includes(
+      '바꿀 수 없어요',
+    ),
+  );
   await tap('[data-action=confirm-begin]');
   await exists('#daily-draw[open] .draw-card');
   await tap('.draw-card');
   await tap('[data-draw-next]');
   await exists('.question-panel');
-  await tap('.encounter-header [data-view=home]');
+  await tap('.app-back[data-action=learning-back]');
   await exists('.village-hero');
-  await until(()=>evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),'first visit settled');
-  report.completed.push('first visit: visible CTA, difficulty meaning, female appearance confirmed once');
+  await until(
+    () => evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),
+    'first visit settled',
+  );
+  report.completed.push(
+    'first visit: visible CTA, difficulty meaning, female appearance confirmed once',
+  );
   await switchUser(a);
   await command('Page.reload');
   await exists('.village-hero');
@@ -182,270 +310,556 @@ try {
   await tap('[data-draw-next]');
   await exists('.question-panel .choice');
   await shot('04-question-390');
-  const e=game.currentEncounter(a.player), q=JSON.parse(e.question_json);
-  await tap('.choice[data-choice="'+(q.correct+1)%4+'"]');
+  const e = game.currentEncounter(a.player),
+    q = JSON.parse(e.question_json);
+  await tap('.choice[data-choice="' + ((q.correct + 1) % 4) + '"]');
   await exists('#feedback-heading');
-  assert.equal(game.lives(a.player).available,2);
-  assert((await evaluate('document.querySelector(".thinking-hint").textContent')).includes('번은 정답이 아니에요'));
-  assert((await evaluate('document.querySelector(".choice.incorrect").textContent')).includes('선택한 오답'));
+  assert.equal(game.lives(a.player).available, 2);
+  assert(
+    (await evaluate('document.querySelector(".thinking-hint").textContent')).includes(
+      '번은 정답이 아니에요',
+    ),
+  );
+  assert(
+    (await evaluate('document.querySelector(".choice.incorrect").textContent')).includes(
+      '선택한 오답',
+    ),
+  );
   await shot('05-hint-390');
-  await tap('.choice[data-choice="'+q.correct+'"]');
+  await tap('.choice[data-choice="' + q.correct + '"]');
   await exists('.single-result');
-  assert.equal(game.player(a.player).points,initialPoints+25);
-  assert.equal(game.lives(a.player).available,2);
+  assert.equal(game.player(a.player).points, initialPoints + 25);
+  assert.equal(game.lives(a.player).available, 2);
   assert(await evaluate('!!document.querySelector(".result-example")'));
-  await geometry(390,844,'result collection action','[data-next=cards]');
+  await geometry(390, 844, 'result collection action', '[data-next=cards]');
   await shot('06-result-390');
   await tap('[data-action=finish][data-next=cards]');
   await exists('.collection-heading');
-  assert.equal(await evaluate('document.querySelectorAll(".card-button").length'),1);
-  assert.equal(await evaluate('document.querySelector(".card-button").dataset.card'),q.id);
+  assert.equal(await evaluate('document.querySelectorAll(".card-button").length'), 1);
+  assert.equal(await evaluate('document.querySelector(".card-button").dataset.card'), q.id);
+  assert(
+    await evaluate('document.querySelector(".card-button").getBoundingClientRect().width<=190'),
+    'a single card keeps album scale',
+  );
+  await shot('07-owned-album-390');
   await tap('.card-button');
   await exists('#detail[open] .learning-parts');
-  await until(()=>evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),'card detail ready');
-  await command('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
-  await command('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
-  await until(()=>evaluate('!history.state?.modal && !document.querySelector("#detail").open && !document.querySelector("#app").hasAttribute("aria-busy")'),'card detail history restored');
-  assert.equal(await evaluate('document.querySelector(".collection-ownership [aria-pressed=true]").dataset.filter'),'owned');
-  assert.equal(game.player(a.player).points,initialPoints+25);
-  report.completed.push('daily wrong → protected hint → card; direct collection, Back and repeated reads preserve reward');
-  if(!await evaluate('document.querySelector(".collection-filters").open')) await tap('.collection-filters summary');
+  await until(
+    () => evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),
+    'card detail ready',
+  );
+  await command('Input.dispatchKeyEvent', {
+    type: 'keyDown',
+    key: 'Escape',
+    code: 'Escape',
+    windowsVirtualKeyCode: 27,
+    nativeVirtualKeyCode: 27,
+  });
+  await command('Input.dispatchKeyEvent', {
+    type: 'keyUp',
+    key: 'Escape',
+    code: 'Escape',
+    windowsVirtualKeyCode: 27,
+    nativeVirtualKeyCode: 27,
+  });
+  await until(
+    () =>
+      evaluate(
+        '!history.state?.modal && !document.querySelector("#detail").open && !document.querySelector("#app").hasAttribute("aria-busy")',
+      ),
+    'card detail history restored',
+  );
+  assert.equal(
+    await evaluate(
+      'document.querySelector(".collection-ownership [aria-pressed=true]").dataset.filter',
+    ),
+    'owned',
+  );
+  assert.equal(game.player(a.player).points, initialPoints + 25);
+  report.completed.push(
+    'daily wrong → protected hint → card; direct collection, Back and repeated reads preserve reward',
+  );
+  if (!(await evaluate('document.querySelector(".collection-filters").open')))
+    await tap('.collection-filters summary');
   await tap('[data-action=collection-clear][data-reset-filters=true]');
   await tap('[data-action=ownership-filter][data-filter=missing]');
   await evaluate('document.querySelector(".collection-filters").open=true');
   await tap('[data-action=grade-filter][data-filter=gold]');
   await tap('[data-action=filter][data-filter=science]');
-  assert.equal(await evaluate('document.querySelectorAll(".card-button").length'),10);
-  assert.equal(await evaluate('document.querySelector(".collection-ownership [aria-pressed=true]").dataset.filter'),'missing');
-  await evaluate(`(() => { const input=document.querySelector('[data-collection-search] input'); input.focus(); input.value='아직 제출하지 않은 검색'; input.dispatchEvent(new Event('input',{bubbles:true})); input.setSelectionRange(2,5); document.dispatchEvent(new Event('visibilitychange')); })()`);
-  await until(()=>evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),'passive search refresh');
-  assert.equal(await evaluate('document.activeElement.value'),'아직 제출하지 않은 검색');
-  assert.equal(await evaluate('document.activeElement.selectionStart'),2);
-  assert.equal(await evaluate('document.querySelectorAll(".card-button").length'),10);
+  assert.equal(await evaluate('document.querySelectorAll(".card-button").length'), 10);
+  assert.equal(
+    await evaluate(
+      'document.querySelector(".collection-ownership [aria-pressed=true]").dataset.filter',
+    ),
+    'missing',
+  );
+  await evaluate(
+    `(() => { const input=document.querySelector('[data-collection-search] input'); input.focus(); input.value='아직 제출하지 않은 검색'; input.dispatchEvent(new Event('input',{bubbles:true})); input.setSelectionRange(2,5); document.dispatchEvent(new Event('visibilitychange')); })()`,
+  );
+  await until(
+    () => evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),
+    'passive search refresh',
+  );
+  assert.equal(await evaluate('document.activeElement.value'), '아직 제출하지 않은 검색');
+  assert.equal(await evaluate('document.activeElement.selectionStart'), 2);
+  assert.equal(await evaluate('document.querySelectorAll(".card-button").length'), 10);
   report.completed.push('compound filters and unsubmitted search/selection survive app return');
   await tap('[data-action=collection-clear][data-reset-filters=true]');
-  await evaluate(`document.querySelectorAll('.card-button')[1].focus(); document.dispatchEvent(new Event('visibilitychange'));`);
+  await evaluate(
+    `document.querySelectorAll('.card-button')[1].focus(); document.dispatchEvent(new Event('visibilitychange'));`,
+  );
   const secondCard = await evaluate('document.querySelectorAll(".card-button")[1].dataset.card');
-  await until(()=>evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),'passive card focus');
-  assert.equal(await evaluate('document.activeElement.dataset.card'),secondCard);
+  await until(
+    () => evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),
+    'passive card focus',
+  );
+  assert.equal(await evaluate('document.activeElement.dataset.card'), secondCard);
   await shot('07-collection-390');
   await tap('.sidebar .nav-item[data-view=wardrobe]');
   await exists('.wardrobe-layout');
-  await geometry(390,844,'first shop price','[data-action=purchase][data-item=ocean-cape]');
+  await geometry(390, 844, 'first shop price', '[data-action=purchase][data-item=ocean-cape]', {
+    fit: false,
+  });
   await shot('08-wardrobe-390');
   await tap('[data-action=preview][data-item=ocean-cape]');
   await exists('#detail[open] .outfit-preview');
-  game.purchase(a.player,'ocean-cape');
+  game.purchase(a.player, 'ocean-cape');
   await evaluate('document.dispatchEvent(new Event("visibilitychange"))');
-  await until(()=>evaluate('!!document.querySelector("#detail [data-action=equip]")'),'preview after other tab purchase');
+  await until(
+    () => evaluate('!!document.querySelector("#detail [data-action=equip]")'),
+    'preview after other tab purchase',
+  );
   await tap('#detail [data-action=equip]');
   await exists('#detail .owned-label');
-  assert.equal(game.player(a.player).outfit,'ocean-cape');
-  assert.equal(game.player(a.player).points,initialPoints+25-40);
-  await command('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
-  await command('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
-  await until(()=>evaluate('!history.state?.modal && !document.querySelector("#detail").open && !document.querySelector("#app").hasAttribute("aria-busy")'),'preview closed');
-  report.completed.push('wardrobe first item visible; other-tab purchase refreshes preview without duplicate cost');
+  assert.equal(game.player(a.player).outfit, 'ocean-cape');
+  assert.equal(game.player(a.player).points, initialPoints + 25 - 40);
+  await command('Input.dispatchKeyEvent', {
+    type: 'keyDown',
+    key: 'Escape',
+    code: 'Escape',
+    windowsVirtualKeyCode: 27,
+    nativeVirtualKeyCode: 27,
+  });
+  await command('Input.dispatchKeyEvent', {
+    type: 'keyUp',
+    key: 'Escape',
+    code: 'Escape',
+    windowsVirtualKeyCode: 27,
+    nativeVirtualKeyCode: 27,
+  });
+  await until(
+    () =>
+      evaluate(
+        '!history.state?.modal && !document.querySelector("#detail").open && !document.querySelector("#app").hasAttribute("aria-busy")',
+      ),
+    'preview closed',
+  );
+  report.completed.push(
+    'wardrobe inventory preview; other-tab purchase refreshes without duplicate cost',
+  );
   await tap('.sidebar .nav-item[data-view=islands]');
   await exists('.walking-map');
   await shot('09-map-390');
   await tap('[data-action=node][data-node="0"]');
-  await exists('#detail[open] .question-panel');
-  const mapE=game.currentEncounter(a.player), mapQ=JSON.parse(mapE.question_json);
-  const livesBeforeModal=game.lives(a.player).available;
-  await command('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
-  await tap('#detail .choice[data-choice="'+mapQ.correct+'"]');
-  await until(()=>evaluate('!document.querySelector("#app").hasAttribute("aria-busy") && !document.querySelector("#detail-status").hidden'),'modal failure visible');
-  assert.equal(game.currentEncounter(a.player).answers_json,'[]');
-  assert.equal(game.lives(a.player).available,livesBeforeModal);
-  await geometry(390,844,'modal error area','#detail-status',{minHeight:30});
-  await shot('18-modal-offline-390');
-  await command('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
+  await exists('.learning-screen .question-panel');
+  const mapE = game.currentEncounter(a.player),
+    mapQ = JSON.parse(mapE.question_json);
+  const { currentIndex, entries } = await command('Page.getNavigationHistory');
+  await command('Page.navigateToHistoryEntry', { entryId: entries[currentIndex - 1].id });
+  await exists('.walking-map');
+  const arrivedPoint = await evaluate(
+    'document.querySelector(".map-explorer").style.left+":"+document.querySelector(".map-explorer").style.top',
+  );
+  assert.equal(game.currentEncounter(a.player).id, mapE.id);
+  assert.equal(
+    await evaluate('document.querySelectorAll(".question-node:not(:disabled)").length'),
+    0,
+  );
+  await tap('[data-action=resume]');
+  await exists('.learning-screen');
+  assert.equal(game.currentEncounter(a.player).id, mapE.id);
+  report.completed.push(
+    'browser Back restores map, blocks another draw and resumes the exact same question',
+  );
+
+  const livesBeforeModal = game.lives(a.player).available;
+  await command('Network.emulateNetworkConditions', {
+    offline: true,
+    latency: 0,
+    downloadThroughput: 0,
+    uploadThroughput: 0,
+  });
+  await tap('.learning-screen .choice[data-choice="' + mapQ.correct + '"]');
+  await until(
+    () =>
+      evaluate(
+        '!document.querySelector("#app").hasAttribute("aria-busy") && !document.querySelector("#connection-status").hidden',
+      ),
+    'learning failure visible',
+  );
+  assert.equal(game.currentEncounter(a.player).answers_json, '[]');
+  assert.equal(game.lives(a.player).available, livesBeforeModal);
+  await shot('18-learning-offline-390');
+  await command('Network.emulateNetworkConditions', {
+    offline: false,
+    latency: 0,
+    downloadThroughput: -1,
+    uploadThroughput: -1,
+  });
   await evaluate('document.dispatchEvent(new Event("visibilitychange"))');
-  await until(()=>evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),'modal reconnected');
-  slowRequests=true;
-  await command('Fetch.enable',{patterns:[{urlPattern:base+'/api/explore/encounters/*/answer',requestStage:'Request'}]});
-  await tap('#detail .choice[data-choice="'+(mapQ.correct+1)%4+'"]');
-  await until(()=>evaluate('!document.querySelector("#detail-status").hidden'),'modal slow response visible');
-  const modalStatusVisible=await evaluate('(() => {const e=document.querySelector("#detail-status"),r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))})()');
-  assert(modalStatusVisible,'modal status is not covered by native dialog');
-  await shot('19-modal-slow-390');
-  await exists('#detail #feedback-heading');
-  slowRequests=false;
+  await until(
+    () => evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),
+    'learning reconnected',
+  );
+  slowRequests = true;
+  await command('Fetch.enable', {
+    patterns: [{ urlPattern: base + '/api/explore/encounters/*/answer', requestStage: 'Request' }],
+  });
+  await tap('.learning-screen .choice[data-choice="' + ((mapQ.correct + 1) % 4) + '"]');
+  await until(
+    () => evaluate('!document.querySelector("#connection-status").hidden'),
+    'learning slow response visible',
+  );
+  await shot('19-learning-slow-390');
+  await exists('.learning-screen #feedback-heading');
+  slowRequests = false;
   await command('Fetch.disable');
-  const mapChoice='#detail .choice[data-choice="'+mapQ.correct+'"]';
-  await evaluate(`document.querySelector(${JSON.stringify(mapChoice)}).focus(); document.querySelector('#detail').scrollTop=130`);
-  const beforeScroll=await evaluate('document.querySelector("#detail").scrollTop');
+  const mapChoice = '.learning-screen .choice[data-choice="' + mapQ.correct + '"]';
+  await evaluate(
+    `document.querySelector(${JSON.stringify(mapChoice)}).focus(); window.scrollTo(0,130)`,
+  );
+  const beforeScroll = await evaluate('window.scrollY');
   await evaluate('document.dispatchEvent(new Event("visibilitychange"))');
-  await until(()=>evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),'passive hint refresh');
-  assert.equal(await evaluate('document.querySelector("#detail").scrollTop'),beforeScroll);
-  assert.equal(await evaluate('document.activeElement.dataset.choice'),String(mapQ.correct));
-  const closeBox=await evaluate('document.querySelector(".sheet-close").getBoundingClientRect().top');
-  assert(closeBox>=0 && closeBox<844,'sticky close visible');
+  await until(
+    () => evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),
+    'passive hint refresh',
+  );
+  assert.equal(await evaluate('window.scrollY'), beforeScroll);
+  assert.equal(await evaluate('document.activeElement.dataset.choice'), String(mapQ.correct));
+  assert.equal(await evaluate('document.querySelector("#detail").open'), false);
   await shot('13-mobile-hint');
-  await tap('#detail [data-action=reveal]');
-  await exists('#detail .single-result');
-  await tap('#detail [data-action=finish][data-next=islands]');
-  await until(()=>evaluate('!document.querySelector("#detail").open && !document.querySelector("#app").hasAttribute("aria-busy")'),'map result acknowledged');
-  report.completed.push('walking map → modal hint, passive return preserves exact focus/scroll, sticky close, free reveal');
-  report.completed.push('modal offline and delayed answers show internal feedback without consuming extra lives or hiding behind top layer');
-  await screen(320,740,true);
+  await tap('.learning-screen [data-action=reveal]');
+  await exists('.outcome-screen');
+  await tap('.outcome-screen [data-action=finish][data-next=islands]');
+  await exists('.walking-map');
+  assert.equal(await evaluate('document.querySelectorAll(".app-tabbar .nav-item").length'), 4);
+  assert.equal(
+    await evaluate(
+      'document.querySelector(".map-explorer").style.left+":"+document.querySelector(".map-explorer").style.top',
+    ),
+    arrivedPoint,
+  );
+  for (const region of ['science', 'civic', 'harbor']) {
+    await tap('[data-action=map-region][data-region=' + region + ']');
+    await exists('.walking-map.' + region);
+    await shot('map-' + region + '-390');
+  }
+
+  report.completed.push(
+    'walking map → full-screen hint, passive return preserves focus/scroll, free reveal → original map with tab bar',
+  );
+  report.completed.push(
+    'learning offline and delayed answers show feedback without consuming extra lives',
+  );
+  await screen(320, 740, true);
   await shot('10-map-320');
-  await screen(1280,800,false);
+  await screen(1280, 800, false);
   await shot('11-map-1280');
-  await tap('.world-nav [data-view=home]',false);
+  await tap('.sidebar .nav-item[data-view=home]', false);
   await exists('.village-hero');
   await shot('12-home-1280');
-  assert(await evaluate('!!document.querySelector(".daily-memory")'));
-  await screen(390,844,true);
-  await command('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
-  const beforeOffline=game.player(a.player).points;
+  assert(await evaluate('!!document.querySelector(".today-memory")'));
+  await screen(390, 844, true);
+  await command('Network.emulateNetworkConditions', {
+    offline: true,
+    latency: 0,
+    downloadThroughput: 0,
+    uploadThroughput: 0,
+  });
+  await tap('[data-action=preferences]');
+  await exists('#detail[open] .preferences-sheet');
+  const beforeOffline = game.player(a.player).points;
   await tap('[data-action=difficulty][data-difficulty=silver]');
-  await until(()=>evaluate('!document.querySelector("#notice").hidden'),'offline feedback');
-  await until(()=>evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),'offline request released');
-  assert.equal(game.settings(a.player).difficulty,'bronze');
-  assert.equal(game.player(a.player).points,beforeOffline);
-  await command('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
+  await until(
+    () => evaluate('!document.querySelector("#detail-status").hidden'),
+    'offline feedback',
+  );
+  await until(
+    () => evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),
+    'offline request released',
+  );
+  assert.equal(game.settings(a.player).difficulty, 'bronze');
+  assert.equal(game.player(a.player).points, beforeOffline);
+  await command('Network.emulateNetworkConditions', {
+    offline: false,
+    latency: 0,
+    downloadThroughput: -1,
+    uploadThroughput: -1,
+  });
   await evaluate('document.dispatchEvent(new Event("visibilitychange"))');
-  await until(()=>evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),'online reconciliation');
-  slowRequests=true;
-  await command('Fetch.enable',{patterns:[{urlPattern:base+'/api/explore/settings',requestStage:'Request'}]});
+  await until(
+    () => evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),
+    'online reconciliation',
+  );
+  slowRequests = true;
+  await command('Fetch.enable', {
+    patterns: [{ urlPattern: base + '/api/explore/settings', requestStage: 'Request' }],
+  });
   await tap('[data-action=difficulty][data-difficulty=silver]');
-  await until(()=>evaluate('!document.querySelector("#connection-status").hidden'),'visible slow connection status');
+  await until(
+    () => evaluate('!document.querySelector("#detail-status").hidden'),
+    'visible slow connection status',
+  );
   await shot('15-slow-connection-390');
-  await until(()=>evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),'slow request finished');
-  assert.equal(game.settings(a.player).difficulty,'silver');
-  assert.equal(game.player(a.player).points,beforeOffline);
-  slowRequests=false;
+  await until(
+    () => evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),
+    'slow request finished',
+  );
+  assert.equal(game.settings(a.player).difficulty, 'silver');
+  assert.equal(game.player(a.player).points, beforeOffline);
+  slowRequests = false;
   await command('Fetch.disable');
-  report.completed.push('offline failure releases controls; slow request shows status; reconnect uses server state without extra reward');
+  report.completed.push(
+    'offline failure releases controls; slow request shows status; reconnect uses server state without extra reward',
+  );
+  await command('Input.dispatchKeyEvent', {
+    type: 'keyDown',
+    key: 'Escape',
+    code: 'Escape',
+    windowsVirtualKeyCode: 27,
+  });
+  await command('Input.dispatchKeyEvent', {
+    type: 'keyUp',
+    key: 'Escape',
+    code: 'Escape',
+    windowsVirtualKeyCode: 27,
+  });
+  await until(
+    () =>
+      evaluate(
+        '!document.querySelector("#detail").open && !history.state?.modal && !document.querySelector("#app").hasAttribute("aria-busy")',
+      ),
+    'settings closed',
+  );
   await tap('.sidebar .nav-item[data-view=wardrobe]');
   await exists('.wardrobe-layout');
   await tap('[data-action=preview][data-item=star-badge]');
   await exists('#detail [data-action=purchase]');
-  const purchaseBalance=game.player(a.player).points;
-  dropResponse=true;
-  await command('Fetch.enable',{patterns:[{urlPattern:base+'/api/purchases',requestStage:'Response'}]});
+  const purchaseBalance = game.player(a.player).points;
+  dropResponse = true;
+  await command('Fetch.enable', {
+    patterns: [{ urlPattern: base + '/api/purchases', requestStage: 'Response' }],
+  });
   await tap('#detail [data-action=purchase]');
-  await until(()=>evaluate('!!document.querySelector("#detail [data-action=equip]") && !document.querySelector("#app").hasAttribute("aria-busy")'),'committed purchase after lost response');
-  assert.equal(game.player(a.player).points,purchaseBalance-30);
-  assert.equal(game.all("SELECT * FROM ledger WHERE player_id=? AND event_key='purchase:star-badge'",a.player).length,1);
+  await until(
+    () =>
+      evaluate(
+        '!!document.querySelector("#detail [data-action=equip]") && !document.querySelector("#app").hasAttribute("aria-busy")',
+      ),
+    'committed purchase after lost response',
+  );
+  assert.equal(game.player(a.player).points, purchaseBalance - 30);
+  assert.equal(
+    game.all("SELECT * FROM ledger WHERE player_id=? AND event_key='purchase:star-badge'", a.player)
+      .length,
+    1,
+  );
   await shot('23-purchase-reconciled-390');
   await command('Fetch.disable');
   await tap('#detail [data-action=equip]');
   await exists('#detail .owned-label');
-  assert.equal(game.player(a.player).accessory,'star-badge');
-  assert.equal(game.player(a.player).points,purchaseBalance-30);
-  await command('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
-  await command('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
-  await until(()=>evaluate('!history.state?.modal && !document.querySelector("#detail").open && !document.querySelector("#app").hasAttribute("aria-busy")'),'reconciled preview closed');
+  assert.equal(game.player(a.player).accessory, 'star-badge');
+  assert.equal(game.player(a.player).points, purchaseBalance - 30);
+  await command('Input.dispatchKeyEvent', {
+    type: 'keyDown',
+    key: 'Escape',
+    code: 'Escape',
+    windowsVirtualKeyCode: 27,
+    nativeVirtualKeyCode: 27,
+  });
+  await command('Input.dispatchKeyEvent', {
+    type: 'keyUp',
+    key: 'Escape',
+    code: 'Escape',
+    windowsVirtualKeyCode: 27,
+    nativeVirtualKeyCode: 27,
+  });
+  await until(
+    () =>
+      evaluate(
+        '!history.state?.modal && !document.querySelector("#detail").open && !document.querySelector("#app").hasAttribute("aria-busy")',
+      ),
+    'reconciled preview closed',
+  );
   await tap('.sidebar .nav-item[data-view=home]');
   await exists('.village-hero');
-  report.completed.push('lost purchase response reconciles committed inventory and permits equip without duplicate point debit');
-  await screen(1280,800,false);
-  for(const card of game.explorationCatalog.archived.slice(0,240))
-    game.run('INSERT OR IGNORE INTO explore_cards(player_id,card_id,acquired_at,assisted) VALUES(?,?,?,0)',a.player,card.id,Date.now()-card.number);
+  report.completed.push(
+    'lost purchase response reconciles committed inventory and permits equip without duplicate point debit',
+  );
+  await screen(1280, 800, false);
+  for (const card of game.explorationCatalog.archived.slice(0, 240))
+    game.run(
+      'INSERT OR IGNORE INTO explore_cards(player_id,card_id,acquired_at,assisted) VALUES(?,?,?,0)',
+      a.player,
+      card.id,
+      Date.now() - card.number,
+    );
   await command('Page.reload');
   await exists('.village-hero');
-  assert((await evaluate('document.querySelector(".collection-trail p").textContent')).includes('이전 탐험 240장 보관'));
-  await tap('.sidebar .nav-item[data-view=cards]',false);
+  assert.equal(game.all('SELECT * FROM explore_cards WHERE player_id=?', a.player).length, 241);
+  await tap('.sidebar .nav-item[data-view=cards]', false);
   await exists('.collection-heading');
-  await tap('[data-action=collection-scope][data-filter=archive]',false);
-  assert.equal(await evaluate('document.querySelectorAll(".card-button").length'),24);
-  await tap('[data-action=collection-page][data-page="1"]',false);
-  assert((await evaluate('document.querySelector("#collection-results").textContent')).includes('25~48'));
+  await tap('[data-action=collection-scope][data-filter=archive]', false);
+  assert.equal(await evaluate('document.querySelectorAll(".card-button").length'), 24);
+  await tap('[data-action=collection-page][data-page="1"]', false);
+  assert(
+    (await evaluate('document.querySelector("#collection-results").textContent')).includes('25~48'),
+  );
   report.completed.push('240 archived owned cards remain separate and paginated at 24 per page');
-  const abandonedDaily=game.openDaily(b.player);
-  game.abandonEncounter(b.player,abandonedDaily.id);
-  for(let i=0;i<3;i++) {
-    let failure=game.openNode(b.player,'harbor','bronze',0);
-    const failureQ=JSON.parse(game.encounter(b.player,failure.id).question_json);
-    failure=game.answerEncounter(b.player,failure.id,0,(failureQ.correct+1)%4);
-    if(i<2) game.revealEncounter(b.player,failure.id);
+  const abandonedDaily = game.openDaily(b.player);
+  game.abandonEncounter(b.player, abandonedDaily.id);
+  for (let i = 0; i < 3; i++) {
+    let failure = game.openNode(b.player, 'harbor', 'bronze', 0);
+    const failureQ = JSON.parse(game.encounter(b.player, failure.id).question_json);
+    failure = game.answerEncounter(b.player, failure.id, 0, (failureQ.correct + 1) % 4);
+    if (i < 2) game.revealEncounter(b.player, failure.id);
   }
-  assert.equal(game.lives(b.player).available,0);
+  assert.equal(game.lives(b.player).available, 0);
   await switchUser(b);
-  await screen(320,740,true);
-  await command('Page.navigate',{url:base+'/#home'});
+  await screen(320, 740, true);
+  await command('Page.navigate', { url: base + '/#home' });
   await exists('.village-hero [data-action=resume]');
   await tap('[data-action=resume]');
   await exists('#feedback-heading');
-  const zeroE=game.currentEncounter(b.player), zeroQ=JSON.parse(zeroE.question_json);
-  await tap('.choice[data-choice="'+zeroQ.correct+'"]');
+  const zeroE = game.currentEncounter(b.player),
+    zeroQ = JSON.parse(zeroE.question_json);
+  await tap('.choice[data-choice="' + zeroQ.correct + '"]');
   await exists('.single-result');
-  assert.equal(game.lives(b.player).available,0);
-  await screen(844,390,true);
+  assert.equal(game.lives(b.player).available, 0);
+  await screen(844, 390, true);
   await shot('17-landscape-result');
-  assert.equal(await evaluate('document.documentElement.scrollWidth'),844);
-  report.completed.push('844×390 landscape result stays scrollable without a sticky action panel covering the viewport');
-  await screen(320,740,true);
+  assert.equal(await evaluate('document.documentElement.scrollWidth'), 844);
+  report.completed.push(
+    '844×390 landscape result stays scrollable without a sticky action panel covering the viewport',
+  );
+  await screen(320, 740, true);
   await tap('[data-action=finish][data-next=islands]');
   await exists('.walking-map');
-  assert.equal(await evaluate('document.querySelectorAll(".question-node:not(:disabled)").length'),0);
+  assert.equal(
+    await evaluate('document.querySelectorAll(".question-node:not(:disabled)").length'),
+    0,
+  );
   await shot('14-zero-lives-320');
-  report.completed.push('zero lives still permits protected hint/card and blocks all new map encounters');
-  await tap('.world-nav [data-view=home]');
+  report.completed.push(
+    'zero lives still permits protected hint/card and blocks all new map encounters',
+  );
+  await tap('.sidebar .nav-item[data-view=home]');
   await exists('.village-hero');
-  assert.equal(await evaluate('document.querySelector(".village-hero [data-action=daily]").disabled'),true);
+  assert.equal(
+    await evaluate('document.querySelector(".village-hero [data-action=daily]").disabled'),
+    true,
+  );
   await tap('.sidebar .nav-item[data-view=cards]');
   await exists('.collection-heading');
-  await screen(390,844,true);
+  await screen(390, 844, true);
   await evaluate(`(() => {
     const sizes=[...document.querySelectorAll('#app *')].map(element=>({element,size:parseFloat(getComputedStyle(element).fontSize),line:parseFloat(getComputedStyle(element).lineHeight)}));
     for(const {element,size,line} of sizes){element.style.fontSize=(size*2)+'px';if(Number.isFinite(line))element.style.lineHeight=(line*2)+'px';}
   })()`);
   await shot('16-text-200-390');
-  report.largeText=await evaluate('({width:innerWidth,document:document.documentElement.scrollWidth,clipped:[...document.querySelectorAll(".button,.nav-item,.filter,.topbar,.collectible-top,.card-button")].filter(e=>e.getClientRects().length&&e.scrollWidth>e.clientWidth+2).map(e=>({class:e.className,text:e.textContent.trim().slice(0,40),overflow:e.scrollWidth-e.clientWidth})),outside:[...document.querySelectorAll(".topbar > *")].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.left<0||r.right>innerWidth)}).map(e=>e.className)})');
-  assert(report.largeText.document<=390,'large text horizontal overflow: '+JSON.stringify(report.largeText));
-  assert.equal(report.largeText.clipped.length,0,'large text clipping');
-  assert.equal(report.largeText.outside.length,0,'large text header bounds');
+  report.largeText = await evaluate(
+    '({width:innerWidth,document:document.documentElement.scrollWidth,clipped:[...document.querySelectorAll(".button,.nav-item,.filter,.topbar,.collectible-top,.card-button")].filter(e=>e.getClientRects().length&&e.scrollWidth>e.clientWidth+2).map(e=>({class:e.className,text:e.textContent.trim().slice(0,40),overflow:e.scrollWidth-e.clientWidth})),outside:[...document.querySelectorAll(".topbar > *")].filter(e=>{const r=e.getBoundingClientRect();return r.width&&(r.left<0||r.right>innerWidth)}).map(e=>e.className)})',
+  );
+  assert(
+    report.largeText.document <= 390,
+    'large text horizontal overflow: ' + JSON.stringify(report.largeText),
+  );
+  assert.equal(report.largeText.clipped.length, 0, 'large text clipping');
+  assert.equal(report.largeText.outside.length, 0, 'large text header bounds');
   report.completed.push('200% text simulation: reflowed header/menu/cards, no horizontal clipping');
-  const completeToken=randomBytes(32).toString('hex'), completePlayer=game.identify(completeToken);
-  game.setAvatar(completePlayer,'male','harbor');
-  const bronze=game.explorationCatalog.active.filter(card=>card.difficulty==='bronze');
-  for(const card of bronze)
-    game.run('INSERT INTO explore_cards(player_id,card_id,acquired_at,assisted) VALUES(?,?,?,0)',completePlayer,card.id,Date.now());
-  await switchUser({token:completeToken});
-  await screen(390,844,true);
-  await command('Page.navigate',{url:base+'/?qa=complete#home'});
-  await until(()=>evaluate('document.querySelector(".village-hero h1")?.textContent.includes("모두 모았어요")'),'difficulty completed home');
-  assert.equal(await evaluate('document.querySelector(".village-hero button").dataset.view'),'cards');
+  const completeToken = randomBytes(32).toString('hex'),
+    completePlayer = game.identify(completeToken);
+  game.setAvatar(completePlayer, 'male', 'harbor');
+  const bronze = game.explorationCatalog.active.filter((card) => card.difficulty === 'bronze');
+  for (const card of bronze)
+    game.run(
+      'INSERT INTO explore_cards(player_id,card_id,acquired_at,assisted) VALUES(?,?,?,0)',
+      completePlayer,
+      card.id,
+      Date.now(),
+    );
+  await switchUser({ token: completeToken });
+  await screen(390, 844, true);
+  await command('Page.navigate', { url: base + '/?qa=complete#home' });
+  await until(
+    () =>
+      evaluate('document.querySelector(".today-panel h2")?.textContent.includes("모두 모았어요")'),
+    'difficulty completed home',
+  );
+  assert.equal(await evaluate('document.querySelector(".today-primary").dataset.view'), 'cards');
   await shot('20-difficulty-complete-390');
+  await tap('[data-action=preferences]');
   await tap('[data-action=difficulty][data-difficulty=silver]');
-  await until(()=>evaluate('!!document.querySelector(".village-hero [data-action=daily]:not(:disabled)")'),'other difficulty still available');
-  assert.equal(game.settings(completePlayer).difficulty,'silver');
-  report.completed.push('completed difficulty gives a truthful home CTA and keeps other grades selectable');
-  const recoverToken=randomBytes(32).toString('hex'), recoverPlayer=game.identify(recoverToken);
-  game.setAvatar(recoverPlayer,'female','harbor');
-  for(const card of bronze.slice(1))
-    game.run('INSERT INTO explore_cards(player_id,card_id,acquired_at,assisted) VALUES(?,?,?,0)',recoverPlayer,card.id,Date.now());
-  let pending=game.openNode(recoverPlayer,'harbor','bronze',0);
-  const pendingQ=JSON.parse(game.encounter(recoverPlayer,pending.id).question_json);
-  pending=game.answerEncounter(recoverPlayer,pending.id,0,(pendingQ.correct+1)%4);
-  game.revealEncounter(recoverPlayer,pending.id);
+  await until(
+    () => evaluate('!!document.querySelector(".village-hero [data-action=daily]:not(:disabled)")'),
+    'other difficulty still available',
+  );
+  assert.equal(game.settings(completePlayer).difficulty, 'silver');
+  report.completed.push(
+    'completed difficulty gives a truthful home CTA and keeps other grades selectable',
+  );
+  const recoverToken = randomBytes(32).toString('hex'),
+    recoverPlayer = game.identify(recoverToken);
+  game.setAvatar(recoverPlayer, 'female', 'harbor');
+  for (const card of bronze.slice(1))
+    game.run(
+      'INSERT INTO explore_cards(player_id,card_id,acquired_at,assisted) VALUES(?,?,?,0)',
+      recoverPlayer,
+      card.id,
+      Date.now(),
+    );
+  let pending = game.openNode(recoverPlayer, 'harbor', 'bronze', 0);
+  const pendingQ = JSON.parse(game.encounter(recoverPlayer, pending.id).question_json);
+  pending = game.answerEncounter(recoverPlayer, pending.id, 0, (pendingQ.correct + 1) % 4);
+  game.revealEncounter(recoverPlayer, pending.id);
   // Only this in-memory UI fixture shortens the timestamp; core tests enforce the full 10 minutes.
-  game.run('UPDATE explore_encounters SET retry_at=? WHERE id=?',Date.now()+3500,pending.id);
-  await switchUser({token:recoverToken});
-  await command('Page.navigate',{url:base+'/?qa=recovery#home'});
-  await until(()=>evaluate('document.querySelector(".village-hero h1")?.textContent.includes("기다려요")'),'recovery waiting home');
+  game.run('UPDATE explore_encounters SET retry_at=? WHERE id=?', Date.now() + 3500, pending.id);
+  await switchUser({ token: recoverToken });
+  await command('Page.navigate', { url: base + '/?qa=recovery#home' });
+  await until(
+    () => evaluate('document.querySelector(".today-panel h2")?.textContent.includes("기다리는")'),
+    'recovery waiting home',
+  );
   await shot('21-recovery-wait-390');
-  await until(()=>evaluate('!!document.querySelector(".village-hero [data-action=daily]:not(:disabled)")'),'recovery boundary refresh');
+  await until(
+    () => evaluate('!!document.querySelector(".village-hero [data-action=daily]:not(:disabled)")'),
+    'recovery boundary refresh',
+  );
   await shot('22-recovery-ready-390');
-  report.completed.push('home re-reads server state once recovery becomes ready; complete and waiting states stay distinct');
-  assert.equal(report.jsErrors.length,0);
-  assert.equal(report.unexpectedRequests.length,0);
-  report.status='PASS';
+  report.completed.push(
+    'home re-reads server state once recovery becomes ready; complete and waiting states stay distinct',
+  );
+  assert.equal(report.jsErrors.length, 0);
+  assert.equal(report.unexpectedRequests.length, 0);
+  report.status = 'PASS';
   console.log(JSON.stringify(report));
-} catch(error) {
-  report.status='FAIL'; report.error=error.message;
+} catch (error) {
+  report.status = 'FAIL';
+  report.error = error.message;
   try {
-    report.failureState=await evaluate('({hash:location.hash,modal:history.state?.modal,active:document.activeElement?.outerHTML?.slice(0,300),dialogOpen:document.querySelector("#detail").open})');
+    report.failureState = await evaluate(
+      '({hash:location.hash,modal:history.state?.modal,active:document.activeElement?.outerHTML?.slice(0,300),dialogOpen:document.querySelector("#detail").open})',
+    );
     await shot('failure');
   } catch {}
   throw error;
 } finally {
   report.finishedAt = new Date().toISOString();
-  await writeFile(join(out,'browser-result.json'),JSON.stringify(report,null,2)+'\n');
-  ws?.close();browser.kill();
-  await new Promise(done=>{server.close(done);server.closeAllConnections();});
+  await writeFile(join(out, 'browser-result.json'), JSON.stringify(report, null, 2) + '\n');
+  ws?.close();
+  browser.kill();
+  await new Promise((done) => {
+    server.close(done);
+    server.closeAllConnections();
+  });
 }

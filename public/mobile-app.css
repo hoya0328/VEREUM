@@ -1,0 +1,1476 @@
+/* Phone-first application surfaces. The existing world art and game rules remain shared. */
+:root {
+  --app-width: 480px;
+  --app-muted: #526b5b;
+  --app-paper: #fffdf7;
+  --app-water: #cde9e2;
+  --app-shadow: 0 12px 32px #163e3610;
+}
+body {
+  background: #dce7e1;
+}
+.sheet-open,
+.sheet-open body {
+  overflow: hidden;
+}
+.mobile-app {
+  max-width: var(--app-width);
+  min-height: 100dvh;
+  margin-inline: auto;
+  background: #f4f5ee;
+  color: var(--vrm-ink);
+  font-family: var(--vrm-font-ui);
+}
+.mobile-app #main {
+  width: 100%;
+  max-width: none;
+  padding: 0 18px calc(var(--navigation-height, 76px) + 24px);
+  margin: 0;
+}
+.mobile-app .app-topbar {
+  position: sticky;
+  z-index: 25;
+  top: 0;
+  min-height: 68px;
+  height: auto;
+  padding: calc(8px + env(safe-area-inset-top)) 18px 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  background: #fdfdf8f5;
+  border-bottom: 1px solid #264c4310;
+  backdrop-filter: blur(12px);
+}
+.mobile-app .mobile-brand {
+  display: block;
+  margin-right: auto;
+  color: #204e49;
+  font:
+    700 23px Georgia,
+    serif;
+  letter-spacing: -1px;
+  text-decoration: none;
+}
+.mobile-app .mobile-brand > span {
+  font-size: 16px;
+  color: #997324;
+  margin-left: 5px;
+}
+.mobile-app .token-wallet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid #d4e0d8;
+  border-radius: 22px;
+  background: #f0f6ef;
+  min-height: 44px;
+  min-width: 52px;
+  padding: 6px 9px;
+}
+.mobile-app .token-wallet strong {
+  font-size: 15px;
+}
+.mobile-app .token-wallet .icon {
+  width: 19px;
+  height: 19px;
+}
+.mobile-app .wallet {
+  gap: 5px;
+  font-size: 13px;
+}
+.mobile-app .wallet strong {
+  font-size: 15px;
+}
+.mobile-app .point-icon {
+  width: 21px;
+  height: 21px;
+  font-size: 11px;
+}
+.mobile-app .profile {
+  display: inline-flex;
+  width: 38px;
+  min-width: 38px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  justify-content: center;
+}
+.mobile-app .profile > .character {
+  display: block;
+  width: 34px;
+  height: 36px;
+  background: none;
+}
+.mobile-app > .app-tabbar {
+  display: block;
+  position: fixed;
+  top: auto;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, var(--app-width));
+  height: auto;
+  padding: 5px 10px calc(5px + env(safe-area-inset-bottom));
+  border: 0;
+  border-top: 1px solid #d9e3da;
+  background: #fffdf7f5;
+  backdrop-filter: blur(12px);
+  z-index: 30;
+}
+.mobile-app .nav {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: 100%;
+  min-height: 58px;
+  height: auto;
+  gap: 5px;
+  margin: 0;
+}
+.mobile-app .nav-item {
+  flex: 1;
+  min-width: 0;
+  min-height: 58px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 2px;
+  border-radius: 15px;
+  font-size: 11px;
+  white-space: normal;
+  color: var(--app-muted);
+}
+.mobile-app .nav-item .icon {
+  width: 22px;
+  height: 22px;
+}
+.mobile-app .nav-item span {
+  display: block;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.mobile-app .nav-item.active {
+  background: #e3eee4;
+  color: #174f49;
+  box-shadow: none;
+}
+.mobile-app .button {
+  border-radius: 15px;
+  min-height: 52px;
+  font-size: 15px;
+  box-shadow: none;
+}
+.mobile-app .button.primary {
+  background: #21645b;
+  color: #fffdf5;
+  border-color: #21645b;
+  box-shadow: 0 3px 0 #164d44;
+}
+.mobile-app .button.primary:hover:not(:disabled) {
+  background: #1c574f;
+}
+.mobile-app .button.secondary {
+  background: #fffdf7;
+  border-color: #bccfc3;
+  color: #24554b;
+}
+.mobile-app .text-button {
+  min-height: 44px;
+  font-size: 14px;
+}
+.mobile-app button:focus-visible,
+.mobile-app a:focus-visible {
+  outline: 3px solid var(--vrm-focus);
+  outline-offset: 3px;
+}
+.mobile-app .grade-badge {
+  font-size: 11px;
+  border-radius: 7px;
+  padding: 4px 8px;
+  letter-spacing: 0;
+}
+.mobile-app .small {
+  font-size: 12px;
+}
+.mobile-app .page-heading {
+  margin: 0;
+  padding: 20px 0 18px;
+}
+.mobile-app .page-heading h1 {
+  font-size: 25px;
+}
+.mobile-app .page-heading .eyebrow {
+  display: none;
+}
+.mobile-app .onboarding {
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-height: 100dvh;
+  margin: 0;
+}
+.mobile-app .welcome-art {
+  min-height: 0;
+  height: 188px;
+  border-radius: 0;
+}
+.mobile-app .welcome-form {
+  padding: 22px;
+  background: #f4f5ee;
+}
+.mobile-app .welcome-form .selection {
+  height: 112px;
+}
+.mobile-app .welcome-form .avatar-option {
+  border-radius: 16px;
+  background: #fffdf7;
+}
+.mobile-app .welcome-form .avatar-option.selected {
+  border-color: #377665;
+  background: #e6eedf;
+}
+.mobile-app .welcome-form .filter.selected {
+  background: #21645b;
+  border-color: #21645b;
+}
+.screen-enter > #main {
+  animation: screen-arrive 0.2s ease-out;
+}
+@keyframes screen-arrive {
+  from {
+    opacity: 0.6;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Village: the world is the opening view; today's discovery is its primary action. */
+.app-view-home #main {
+  padding-inline: 0;
+}
+.mobile-app .home-hub {
+  display: block;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+}
+.village-scene {
+  position: relative;
+  height: 290px;
+  overflow: hidden;
+  background: #b8dcd0;
+}
+.village-scene > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 56%;
+}
+.scene-label {
+  position: absolute;
+  left: 20px;
+  top: 17px;
+  color: #244e3f;
+  padding: 10px 14px;
+  background: #fffcf0e8;
+  border: 1px solid #fff9df;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px #16442b14;
+}
+.scene-label > span {
+  display: block;
+  font-size: 10px;
+  color: #54735a;
+  margin-bottom: 2px;
+}
+.scene-label h1 {
+  font-size: 20px;
+  line-height: 1.4;
+  letter-spacing: -0.6px;
+}
+.village-scene > .hub-explorer {
+  position: absolute;
+  left: 49%;
+  top: 60%;
+  width: 36px;
+  height: 47px;
+  filter: drop-shadow(0 3px 2px #17392c36);
+}
+.village-scene .dock-pin {
+  right: 20px;
+  bottom: 45px;
+  min-height: 44px;
+  font-size: 12px;
+  background: #fffdf3f0;
+  border-radius: 12px;
+  border-color: #d2debd;
+  padding: 8px 12px;
+}
+.mobile-app .today-panel {
+  position: relative;
+  z-index: 2;
+  margin: -24px 14px 0;
+  padding: 16px 18px 18px;
+  border-radius: 23px;
+  border: 1px solid #dfe5d8;
+  background: var(--app-paper);
+  box-shadow: var(--app-shadow);
+}
+.today-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.today-heading > .label {
+  font-size: 11px;
+  letter-spacing: 0.3px;
+  color: var(--app-muted);
+}
+.difficulty-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.today-panel > h2 {
+  font-size: 21px;
+  letter-spacing: -0.7px;
+  line-height: 1.4;
+}
+.today-panel > p {
+  margin-top: 7px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--app-muted);
+}
+.today-panel .today-primary {
+  display: flex;
+  width: 100%;
+  margin-top: 15px;
+  justify-content: space-between;
+  padding-inline: 19px;
+}
+.today-memory {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  width: 100%;
+  border: 0;
+  border-top: 1px solid #e2e8da;
+  background: none;
+  margin-top: 17px;
+  padding: 16px 0 0;
+}
+.today-memory > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.today-memory small,
+.today-memory strong,
+.today-memory > span:nth-child(2) > span {
+  display: block;
+}
+.today-memory small {
+  font-size: 11px;
+  color: var(--app-muted);
+  margin-bottom: 3px;
+}
+.today-memory strong {
+  font-size: 17px;
+}
+.today-memory > span:nth-child(2) > span {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--app-muted);
+  margin-top: 4px;
+}
+.today-memory .icon {
+  width: 18px;
+}
+.memory-symbol {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 44px;
+  border-radius: 10px;
+  background: #e7efdf;
+  color: #3d6c4b;
+}
+.home-islands {
+  margin: 25px 18px 0;
+}
+.home-islands .section-top {
+  margin-bottom: 12px;
+}
+.home-islands h2 {
+  font-size: 18px;
+}
+.island-destinations {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.island-destination {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 6px 4px 11px;
+  border: 1px solid #dbe5d8;
+  border-radius: 17px;
+  background: #e4eee4;
+}
+.island-destination.civic {
+  background: #eff0db;
+}
+.island-destination.science {
+  background: #e3eaf6;
+}
+.island-destination img {
+  width: 100%;
+  aspect-ratio: 1.25;
+  object-fit: contain;
+}
+.island-destination strong {
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 3px;
+}
+.island-destination > span {
+  color: var(--app-muted);
+  font-size: 11px;
+  margin-top: 3px;
+}
+.home-growth {
+  display: flex;
+  width: calc(100% - 36px);
+  align-items: center;
+  gap: 13px;
+  text-align: left;
+  margin: 19px 18px 0;
+  padding: 13px 14px;
+  border: 1px solid #dce5d6;
+  border-radius: 17px;
+  background: #fdfbf1;
+}
+.home-growth > span:nth-child(2) {
+  flex: 1;
+}
+.home-growth small {
+  display: block;
+  font-size: 11px;
+  color: var(--app-muted);
+  margin-bottom: 4px;
+}
+.home-growth strong {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.growth-avatar {
+  width: 30px;
+  height: 42px;
+}
+.app-view-home .recovery-board,
+.app-view-home .app-notice {
+  margin-inline: 18px;
+}
+.app-notice {
+  margin-block: 16px 0;
+  padding: 15px;
+  background: #f4edd8;
+  border: 1px solid #e0d5ad;
+  border-radius: 15px;
+  font-size: 13px;
+}
+.app-notice p {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* The same learning screen is used by daily discoveries and map encounters. */
+.app-view-encounter,
+.app-view-lesson {
+  background: #f7f6ed;
+}
+.app-view-encounter #main,
+.app-view-lesson #main {
+  padding: 0 20px max(24px, env(safe-area-inset-bottom));
+}
+.mobile-app .app-back {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #d4dfd3;
+  border-radius: 14px;
+  background: #fffdf7;
+  color: #30584d;
+}
+.app-location {
+  flex: 1;
+  min-width: 0;
+}
+.app-location strong,
+.app-location > span {
+  display: block;
+}
+.app-location strong {
+  font-size: 14px;
+}
+.app-location > span {
+  font-size: 11px;
+  color: var(--app-muted);
+  margin-top: 3px;
+}
+.mobile-app .learning-screen {
+  display: block;
+  padding-top: 23px;
+  margin: 0;
+}
+.mobile-app .learning-screen .question-panel {
+  border: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+.learning-meta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 19px;
+}
+.learning-meta > span:last-child {
+  font-size: 12px;
+  color: var(--app-muted);
+}
+.mobile-app .learning-screen h1 {
+  font-size: 22px;
+  font-weight: 720;
+  letter-spacing: -0.65px;
+  line-height: 1.65;
+  margin: 0;
+}
+.mobile-app .learning-screen.has-hint h1 {
+  font-size: 19px;
+  line-height: 1.6;
+}
+.mobile-app .question-life-rule {
+  font-size: 11px;
+  margin: 15px 0 0;
+  line-height: 1.6;
+  color: var(--app-muted);
+}
+.mobile-app .learning-screen .choices {
+  margin-top: 23px;
+  display: grid;
+  gap: 10px;
+}
+.mobile-app .learning-screen .choice {
+  padding: 15px 14px;
+  min-height: 60px;
+  background: #fffefa;
+  border: 1px solid #c7d8c9;
+  border-radius: 16px;
+  font-size: 16px;
+  line-height: 1.6;
+  gap: 13px;
+  text-align: left;
+  box-shadow: 0 2px 0 #d9e3d5;
+}
+.mobile-app .choice-letter {
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 30px;
+  font-size: 12px;
+  color: var(--app-muted);
+  background: #eaf0e6;
+  border-radius: 9px;
+}
+.mobile-app .choice:not(:disabled):hover {
+  border-color: #6b9c83;
+  background: #eef5e9;
+}
+.mobile-app .choice.incorrect {
+  background: #faf0e7;
+  border-color: #dcbcac;
+  color: #8a5241;
+  opacity: 1;
+  box-shadow: none;
+}
+.mobile-app .choice-feedback {
+  font-size: 11px;
+  margin-top: 3px;
+}
+.mobile-app .thinking-hint {
+  padding: 16px;
+  margin: 19px 0 0;
+  background: #fff5d8;
+  border: 1px solid #dfce97;
+  border-radius: 16px;
+}
+.mobile-app .thinking-hint h2 {
+  font-size: 15px;
+  margin: 0 0 7px;
+}
+.mobile-app .thinking-hint p {
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+}
+.mobile-app .thinking-hint small {
+  display: block;
+  color: #7a6849;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 9px;
+}
+.learning-secondary {
+  text-align: center;
+  margin: 14px 0 0;
+}
+.learning-empty {
+  padding-top: 30px;
+}
+.learning-empty h1 {
+  font-size: 25px;
+}
+.learning-empty p {
+  margin: 15px 0;
+}
+.mobile-app .outcome-screen {
+  padding: 21px 0 0;
+}
+.outcome-heading {
+  text-align: center;
+}
+.outcome-kicker {
+  color: var(--app-muted);
+  font-size: 12px;
+}
+.outcome-heading h1 {
+  margin: 7px 0 9px;
+  font-size: 23px;
+  line-height: 1.45;
+}
+.outcome-reward {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  color: #6c7258;
+  font-size: 12px;
+}
+.outcome-reward strong {
+  font-size: 15px;
+  color: #896b22;
+}
+.mobile-app .outcome-screen .single-result-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  margin: 20px 0 0;
+}
+.mobile-app .outcome-screen .result-card {
+  width: 176px;
+  max-width: 100%;
+  margin: 0 auto 18px;
+}
+.mobile-app .outcome-screen .knowledge-reveal {
+  padding: 0;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.mobile-app .outcome-screen .result-takeaway {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.mobile-app .outcome-screen .result-takeaway h2 {
+  font-size: 21px;
+  margin: 0 0 7px;
+}
+.mobile-app .outcome-screen .result-takeaway p {
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0;
+}
+.mobile-app .result-example {
+  border: 0;
+  padding: 13px 15px;
+  background: #eaf0df;
+  border-radius: 13px;
+  margin-top: 14px;
+}
+.mobile-app .result-example h3 {
+  color: var(--app-muted);
+  font-size: 12px;
+  margin: 0 0 5px;
+}
+.mobile-app .result-example p {
+  font-size: 14px;
+  line-height: 1.75;
+  margin: 0;
+}
+.mobile-app .outcome-screen .result-toolbar {
+  position: static;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  width: 100%;
+}
+.mobile-app .result-actions {
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  margin: 0;
+  gap: 9px;
+}
+.mobile-app .result-actions .button {
+  min-height: 50px;
+  font-size: 14px;
+}
+.mobile-app .result-collection-link {
+  display: block;
+  margin: 7px auto 0;
+}
+.mobile-app .confusion-details {
+  margin-top: 10px;
+}
+.mobile-app .confusion-details summary,
+.mobile-app .result-details summary {
+  color: #426450;
+  min-height: 44px;
+  padding-block: 11px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.mobile-app .confusion-details p {
+  font-size: 14px;
+  line-height: 1.75;
+  padding: 0 0 12px;
+}
+.mobile-app .result-details-body {
+  padding: 12px 0;
+}
+.mobile-app .outcome-retry {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Album cards use the same identity and art with less repeated interface text. */
+.mobile-app .collection-heading {
+  padding: 22px 0 13px;
+  margin: 0;
+  align-items: center;
+}
+.mobile-app .collection-heading h1 {
+  font-size: 25px;
+}
+.mobile-app .collection-progress {
+  margin: 0 0 15px;
+  gap: 7px;
+}
+.mobile-app .collection-progress button {
+  border-radius: 13px;
+  padding: 11px;
+  font-size: 11px;
+  background: #fffdf7;
+}
+.mobile-app .collection-ownership {
+  margin: 12px 0;
+}
+.mobile-app .collection-ownership .filter {
+  font-size: 12px;
+  min-height: 44px;
+  border-radius: 12px;
+  padding: 8px 5px;
+}
+.mobile-app .collection-tools {
+  margin-bottom: 5px;
+  gap: 8px;
+}
+.mobile-app .collection-tools input {
+  min-width: 0;
+  padding: 10px 12px;
+  background: #fffdf7;
+  border-radius: 12px;
+}
+.mobile-app .collection-tools .button {
+  min-height: 46px;
+  padding: 8px 16px;
+}
+.mobile-app .collection-filters summary {
+  font-size: 13px;
+}
+.mobile-app .collection-result-line {
+  margin-bottom: 14px;
+}
+.mobile-app .collectible-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.25em), 1fr));
+  gap: 16px 12px;
+}
+.mobile-app .collectible {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 5 / 7;
+  min-height: 0;
+  padding: 7px;
+  border: 1px solid #ad8758;
+  border-radius: 15px;
+  background: #f3e4cf;
+  box-shadow:
+    0 3px 0 #ba9c72,
+    inset 0 0 0 3px #fffbef;
+  overflow: hidden;
+}
+.mobile-app .collectible-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  min-height: 21px;
+  padding: 0 3px 5px;
+  color: #775633;
+  font-size: 10px;
+}
+.mobile-app .collectible-top > span:first-child {
+  font:
+    700 11px Georgia,
+    serif;
+  letter-spacing: 0;
+}
+.mobile-app .collectible-top > span:last-child {
+  font-size: 9px;
+}
+.mobile-app .collectible-art {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  border-radius: 9px 9px 4px 4px;
+  background: #fbf8ec;
+  overflow: hidden;
+}
+.mobile-app .unique-card-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mobile-app .collectible-bottom {
+  flex: none;
+  min-height: 0;
+  padding: 10px 3px 7px;
+  text-align: center;
+}
+.mobile-app .collectible-bottom .eyebrow {
+  font-size: 9px;
+  color: #786345;
+  letter-spacing: 0.2px;
+}
+.mobile-app .collectible-bottom h2 {
+  font-size: 15px;
+  line-height: 1.4;
+  margin: 5px 0 7px;
+  color: #5d492e;
+}
+.mobile-app .collectible-bottom .grade-badge {
+  padding: 3px 7px;
+  font-size: 10px;
+}
+.mobile-app .card-status {
+  display: none;
+}
+.mobile-app .collectible.grade-silver {
+  background: #e5ebed;
+  border-color: #8e9fa8;
+  box-shadow:
+    0 3px 0 #92a2a7,
+    inset 0 0 0 3px #fcfdf7;
+}
+.mobile-app .collectible.grade-gold {
+  background: #f5e5a5;
+  border-color: #bc943f;
+  box-shadow:
+    0 3px 0 #b89b45,
+    inset 0 0 0 3px #fff9df;
+}
+.mobile-app .collectible.sealed-card {
+  opacity: 0.82;
+}
+.mobile-app .sealed-card .collectible-art {
+  opacity: 0.65;
+  filter: saturate(0.55);
+}
+.mobile-app .large-card {
+  width: 100%;
+}
+.mobile-app .large-card .collectible-bottom {
+  padding: 9px 3px;
+  min-height: 0;
+}
+.mobile-app .large-card .collectible-bottom h2 {
+  font-size: 17px;
+}
+.result-reading {
+  margin-top: 12px;
+}
+.mobile-app .uncollected-result {
+  width: 135px !important;
+}
+.mobile-app .legacy-card-list {
+  gap: 8px;
+}
+
+/* Island maps retain square coordinates and keep the app navigation. */
+.app-view-islands {
+  background: var(--world-sky);
+}
+.mobile-app.app-view-islands #main {
+  padding-inline: 12px;
+}
+.mobile-app .world-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 18px 6px 12px;
+}
+.mobile-app .world-title .world-domain {
+  font-size: 11px;
+}
+.mobile-app .world-title h1 {
+  font-size: 25px;
+  margin: 4px 0 0;
+}
+.mobile-app .world-title p {
+  display: none;
+}
+.mobile-app .world-progress {
+  font-size: 12px;
+  padding: 7px 10px;
+  border-radius: 11px;
+  background: #ffffff80;
+}
+.mobile-app .island-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 7px;
+  margin: 0 0 13px;
+}
+.mobile-app .island-tabs .filter {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  font-size: 12px;
+  padding: 8px 4px;
+  border-radius: 13px;
+  white-space: normal;
+}
+.mobile-app .exploration-layout {
+  display: block;
+}
+.mobile-app .walking-map {
+  min-height: 0;
+  padding: 10px 7px 5px;
+  border: 1px solid #acc9b97d;
+  border-radius: 22px;
+  box-shadow: inset 0 1px 0 #ffffff88;
+}
+.mobile-app .map-heading,
+.mobile-app .world-landmarks,
+.mobile-app .walk-instruction {
+  display: none;
+}
+.mobile-app .walk-status {
+  min-height: 0;
+  margin: 0 7px 3px;
+  padding: 6px 8px;
+  font-size: 11px;
+  line-height: 1.5;
+  border-radius: 10px;
+  background: #fffdf4bd;
+  color: #3d6350;
+}
+.mobile-app .island-playfield {
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1;
+  margin: 0;
+}
+.mobile-app .walking-map .map-explorer,
+.mobile-app .map-explorer .character {
+  width: 32px;
+  height: 38px;
+}
+.mobile-app .walking-map .question-node {
+  width: 46px;
+  min-height: 48px;
+  gap: 2px;
+}
+.mobile-app .question-node strong {
+  width: 30px;
+  height: 32px;
+  font-size: 21px;
+  border-radius: 10px;
+}
+.mobile-app .question-node > span:last-child {
+  font-size: 10px;
+  line-height: 1.4;
+  padding: 2px 4px;
+  color: #385545;
+  background: #fffdf3ed;
+  border-radius: 5px;
+}
+.mobile-app .exploration-journal {
+  margin: 13px 0 0;
+  padding: 0 14px;
+  border: 1px solid #bfcebb;
+  border-radius: 15px;
+  background: #fffdf5b8;
+  box-shadow: none;
+}
+.mobile-app .exploration-journal > summary {
+  cursor: pointer;
+  min-height: 46px;
+  padding: 13px 0;
+  font-size: 13px;
+  font-weight: 650;
+}
+.mobile-app .exploration-journal > p {
+  margin: 0 0 13px;
+}
+.mobile-app .map-legend {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0;
+}
+.mobile-app .map-legend > div {
+  min-height: 44px;
+}
+.mobile-app .map-note {
+  font-size: 12px;
+  line-height: 1.7;
+}
+.mobile-app .resume-banner {
+  margin: 12px 0;
+  padding: 13px;
+  flex-wrap: wrap;
+  border-radius: 14px;
+}
+.mobile-app .resume-banner p {
+  font-size: 13px;
+}
+.mobile-app .recovery-board {
+  padding: 15px;
+  margin-top: 18px;
+  border-radius: 17px;
+}
+.mobile-app .recovery-board h2 {
+  font-size: 17px;
+}
+.mobile-app .recovery-board .section-top {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.mobile-app .recovery-item {
+  gap: 8px;
+}
+.mobile-app .recovery-item .grade-badge {
+  padding: 3px 5px;
+  font-size: 10px;
+}
+.mobile-app .recovery-item strong {
+  font-size: 13px;
+}
+.mobile-app .recovery-item .button {
+  min-height: 44px;
+  font-size: 12px;
+  padding: 8px 10px;
+}
+
+/* Personal explorer: a character stage with an inventory tray. */
+.mobile-app .wardrobe-layout {
+  display: block;
+}
+.mobile-app .dressing-room {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.9fr) minmax(0, 1.1fr);
+  gap: 10px;
+  text-align: center;
+  padding: 18px;
+  border: 1px solid #d9e3cb;
+  border-radius: 24px;
+  background: #e8efdc;
+}
+.mobile-app .dressing-room .section-top {
+  text-align: left;
+  grid-column: 1 / -1;
+}
+.mobile-app .dressing-stage {
+  height: 160px;
+  margin: 0;
+  align-self: center;
+}
+.mobile-app .dressing-stage .dressed {
+  height: 155px;
+}
+.mobile-app .dressing-identity {
+  text-align: left;
+  align-self: center;
+}
+.mobile-app .dressing-room > .avatar-locked-note,
+.mobile-app .dressing-room > .profile-growth {
+  grid-column: 1 / -1;
+}
+.mobile-app .map-explorer .character {
+  filter: drop-shadow(0 0 1px #fffbd6) drop-shadow(0 1px 2px #18372b);
+}
+.mobile-app .map-explorer::after {
+  content: '나';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 5px;
+  border: 1px solid #bdd0ad;
+  border-radius: 5px;
+  background: #fffdf1;
+  color: #28554b;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.mobile-app .dressing-identity h2 {
+  font-size: 20px;
+}
+.mobile-app .dressing-identity .small {
+  margin: 5px 0 0;
+}
+.mobile-app .avatar-locked-note {
+  margin: 12px 0 0;
+  padding: 8px;
+  font-size: 11px;
+  border-radius: 10px;
+  background: #ffffff80;
+}
+.mobile-app .shop {
+  padding: 19px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.mobile-app .shop > .section-top h2 {
+  font-size: 18px;
+}
+.mobile-app .shop > .muted {
+  font-size: 12px;
+  margin: 7px 0 14px;
+  line-height: 1.6;
+}
+.inventory-tray {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.mobile-app .shop-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #dce3d3;
+  border-radius: 18px;
+  background: #fffdf7;
+  align-items: stretch;
+}
+.mobile-app .item-preview {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  height: 132px;
+  padding: 9px;
+  border-radius: 12px;
+  background: #eef2e5;
+  border: 0;
+}
+.mobile-app .item-preview img {
+  max-width: 90%;
+  max-height: 112px;
+  width: auto;
+  object-fit: contain;
+}
+.mobile-app .item-info {
+  padding-top: 10px;
+}
+.mobile-app .item-info .eyebrow {
+  font-size: 10px;
+  letter-spacing: 0;
+}
+.mobile-app .item-info h3 {
+  font-size: 15px;
+  margin: 3px 0 6px;
+}
+.mobile-app .item-info > p {
+  display: none;
+}
+.mobile-app .item-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: stretch;
+}
+.mobile-app .item-actions .text-button {
+  min-height: 44px;
+  font-size: 12px;
+  text-align: left;
+}
+.mobile-app .item-actions .button {
+  min-height: 44px;
+  padding: 7px 8px;
+  font-size: 13px;
+}
+.mobile-app .shortfall {
+  font-size: 11px;
+  margin: 7px 0 0;
+}
+.mobile-app .default-items {
+  margin-top: 18px;
+  padding: 15px 0;
+  border-top: 1px solid #dbe3d3;
+}
+.mobile-app .default-items h3 {
+  font-size: 14px;
+  margin-bottom: 9px;
+}
+.mobile-app .points-guide {
+  margin-top: 6px;
+  padding: 15px;
+  background: #eaf0e0;
+  border-radius: 14px;
+}
+.profile-growth {
+  margin: 13px 0 0;
+  text-align: left;
+  padding-top: 13px;
+  border-top: 1px solid #cad9bd;
+}
+.profile-growth span {
+  display: block;
+  font-size: 12px;
+  color: #52704d;
+}
+.profile-growth progress {
+  width: 100%;
+  height: 5px;
+  margin-top: 9px;
+  accent-color: #44795e;
+}
+.profile-settings {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+.profile-settings button {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #d7e2d2;
+  border-radius: 13px;
+  background: #fffdf7;
+  font-size: 13px;
+  min-height: 48px;
+}
+
+/* Secondary details are mobile sheets. Learning itself never opens inside one. */
+#detail {
+  width: min(var(--app-width), 100%);
+  max-width: none;
+  max-height: 88dvh;
+  margin: 0 auto;
+  top: auto;
+  bottom: 0;
+  inset-inline: 0;
+  border-radius: 24px 24px 0 0;
+  padding: 24px 22px max(18px, env(safe-area-inset-bottom));
+  border: 1px solid #d6e0d1;
+  background: #fffdf7;
+  box-shadow: 0 -10px 60px #133a3126;
+}
+#detail::backdrop {
+  background: #143f3766;
+  backdrop-filter: blur(4px);
+}
+#detail > form {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+}
+#detail > form .button {
+  min-height: 46px;
+  border-radius: 13px;
+}
+#detail h2 {
+  font-size: 23px;
+}
+#detail p {
+  font-size: 14px;
+  line-height: 1.75;
+}
+#detail .small {
+  font-size: 12px;
+}
+.preferences-sheet > p {
+  margin: 12px 0;
+}
+.difficulty-options {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+.difficulty-options > button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+  border: 1px solid #d2dfca;
+  border-radius: 15px;
+  background: #f6f7ef;
+  padding: 14px;
+  min-height: 72px;
+}
+.difficulty-options > button[aria-pressed='true'] {
+  border-color: #4d8060;
+  background: #e7f0dd;
+}
+.difficulty-options > button > span:nth-child(2) {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.6;
+}
+#daily-draw {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  margin: 0 auto;
+  width: min(100%, var(--app-width));
+  max-width: none;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: max(28px, env(safe-area-inset-top)) 24px max(20px, env(safe-area-inset-bottom));
+  border: 0;
+  border-radius: 0;
+  background: #e8eee0;
+}
+#daily-draw .draw-heading {
+  padding-top: 20px;
+}
+#daily-draw .draw-heading h2 {
+  font-size: 26px;
+}
+#daily-draw .draw-table {
+  margin-block: 25px;
+}
+#daily-draw .draw-actions .button {
+  border-radius: 15px;
+}
+#daily-draw .button.primary,
+#detail .button.primary {
+  background: #21645b;
+  border-color: #21645b;
+  color: #fffdf5;
+}
+#detail .button {
+  border-radius: 15px;
+}
+#island-transit {
+  max-width: min(100%, var(--app-width));
+  border-radius: 24px;
+}
+.connection-status,
+.notice {
+  max-width: min(430px, calc(100% - 28px));
+  font-size: 13px;
+}
+
+@media (min-width: 700px) {
+  .mobile-app {
+    box-shadow:
+      0 0 0 1px #9db7aa55,
+      0 20px 100px #294d3d16;
+  }
+}
+@media (max-width: 360px) {
+  .mobile-app .app-topbar {
+    padding-inline: 13px;
+    gap: 7px;
+  }
+  .mobile-app .mobile-brand {
+    font-size: 21px;
+  }
+  .mobile-app #main {
+    padding-inline: 14px;
+  }
+  .mobile-app.app-view-home #main {
+    padding-inline: 0;
+  }
+  .mobile-app .learning-screen h1 {
+    font-size: 20px;
+  }
+  .mobile-app .learning-screen .choice {
+    padding: 12px;
+    min-height: 56px;
+  }
+  .village-scene {
+    height: 250px;
+  }
+  .today-panel > h2 {
+    font-size: 19px;
+  }
+  .mobile-app .today-panel {
+    margin-inline: 11px;
+    padding: 13px 15px 16px;
+  }
+  .mobile-app .outcome-screen .result-card {
+    width: 152px;
+  }
+  .mobile-app .world-title h1 {
+    font-size: 23px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-app *,
+  #daily-draw * {
+    scroll-behavior: auto !important;
+    animation: none !important;
+  }
+}

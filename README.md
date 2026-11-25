@@ -7,7 +7,7 @@
 퀴즈로 새로운 분야를 만나고, 지식을 카드로 모으며, 나만의 탐험가를 키우는 학습 서비스입니다.
 
 ![Prototype](https://img.shields.io/badge/Stage-Local_Prototype-526E58?style=flat-square)
-![Version](https://img.shields.io/badge/Version-0.7.0-C19A57?style=flat-square)
+![Version](https://img.shields.io/badge/Version-0.8.0-C19A57?style=flat-square)
 ![Node.js](https://img.shields.io/badge/Node.js-24.22.2-417E38?style=flat-square&logo=nodedotjs&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-Server_Owned-3D697C?style=flat-square&logo=sqlite&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/Runtime_Dependencies-0-65735E?style=flat-square)
@@ -16,7 +16,7 @@
 
 </div>
 
-> **2026-11-25 모바일 경험 고도화:** 10개 가상 평가 관점으로 시작·학습·도감·꾸미기와 연결 오류를 점검하고 수정했습니다. 오늘의 배움, 활용 예시, 최근 획득·복합 필터, 성장 목표를 연결했습니다. **79개 회귀·9,000개 합성 조합·14개 분리 브라우저 시나리오 통과.** [구현·근거·한계](docs/IMPROVEMENT_20261125.md).
+> **v0.8.0 폰 중심 앱:** 마을·세 섬·도감·내 탐험가를 같은 하단 탭으로 연결하고, 오늘·섬 문제를 동일한 전체 화면으로 통일했습니다. 카드·배움·꾸미기와 뒤로 가기, 설치용 manifest/아이콘을 정리했습니다. **80개 회귀·9,000개 합성 조합·15개 분리 브라우저 시나리오 그룹**으로 검증합니다. [기획·구현·근거·한계](docs/MOBILE_APP_V08.md).
 
 > **테마 발견판:** 장면을 보고 이름을 찾는 90문항을 섬마다 30개씩 만납니다. 무역항은 생활경제, 시민의 섬은 사회와 미디어, 별빛 연구섬은 우주와 항공을 다룹니다. 세 섬의 새 원화와 기존 수집 기록의 보관 방식은 [발견의 섬](docs/DISCOVERY_WORLDS_20261106.md)에 정리했습니다.
 
@@ -40,9 +40,9 @@
 </details>
 
 <p align="center">
-  <img src="docs/evidence/improvement-20261125/01-onboarding-390.jpg" width="240" alt="390px 모바일 탐험가 선택 화면">
-  <img src="docs/evidence/improvement-20261125/06-result-390.jpg" width="240" alt="카드 획득과 생활 지식 결과 화면">
-  <img src="docs/evidence/improvement-20261125/08-wardrobe-390.jpg" width="240" alt="탐험가와 포인트 상점 화면">
+  <img src="docs/evidence/mobile-app-v08-20261125/02-home-390.jpg" width="240" alt="390px 폰 중심 마을 화면">
+  <img src="docs/evidence/mobile-app-v08-20261125/06-result-390.jpg" width="240" alt="카드 획득과 생활 지식 결과 화면">
+  <img src="docs/evidence/mobile-app-v08-20261125/09-map-390.jpg" width="240" alt="휴대폰 지도와 공통 하단 메뉴">
 </p>
 
 > 현재 로컬 앱의 실제 실행 화면입니다. 마을 1곳과 테마 섬 3곳을 구현했습니다. 온라인 서비스 출시는 다음 단계입니다.
@@ -56,7 +56,7 @@
 | 담당 범위     | 문제 정의·MVP 기획·게임형 UX·화면/서버/저장 구현·문항 구성·검증과 문서화 |
 | 핵심 경험     | 오늘의 카드 → 난도색 물음표 → 힌트 재도전 → 카드 한 장 → 꾸미기          |
 | 구현 규모     | 3섬 · 활성 90개 4지선다/힌트 · 이전 849개 보관 · 기존 기록 보존         |
-| 검증          | 자동 79개 · 9,000개 합성 조합 · 모바일 브라우저 14개 시나리오 그룹       |
+| 검증          | 자동 80개 · 9,000개 합성 조합 · 모바일 브라우저 15개 시나리오 그룹       |
 | 다음 과제     | 창업자 직접 체험, 문항 난도 보정, 실제 재방문과 학습효과 관찰            |
 
 기획·구현·검토에 AI 개발 도구를 활용했습니다. 구현한 동작과 실제 이용자에게 검증해야 할 효과를 구분해 기록합니다. 초기 디자인에서 사용한 ‘아는섬’은 이전 시안명이며, 확정 서비스명은 VEREUM입니다.
@@ -77,7 +77,7 @@ VEREUM은 짧은 퀴즈를 새로운 분야로 들어가는 입구로 사용합�
 
 세 섬에는 물음표가 6개씩 있습니다. 브론즈·실버·골드 색으로 난도를 보고 고릅니다. 같은 위치도 다음 새 도전에는 다른 문제가 나오며, 틀린 카드는 별도 회복 목록에서 다시 만납니다.
 
-선택하면 작은 탐험가가 섬의 길과 다리를 따라 걸어갑니다. 도착한 물음표가 **느낌표**로 바뀌고 **문제 카드가 위로 올라옵니다.** 이동 중 화면을 바꿔도 열린 문제는 보관하며, 모션 축소 설정에서는 바로 문제를 엽니다. [실제 보행 장면](design/qa/v040/walking-viewport-desktop.png) · [문제 카드](design/qa/v040/civic-question-desktop.png).
+선택하면 작은 탐험가가 섬의 길과 다리를 따라 걸어갑니다. 도착한 물음표가 **느낌표**로 바뀌고 **같은 전체 화면의 문제를 엽니다.** 이동 중 화면을 바꿔도 열린 문제는 보관하며, 모션 축소 설정에서는 바로 문제를 엽니다. [실제 보행 장면](design/qa/v040/walking-viewport-desktop.png) · [문제 카드](design/qa/v040/civic-question-desktop.png).
 
 |                       생활경제 · 무역항의 섬                        |                       사회·미디어 · 시민의 섬                     |                        우주·항공 · 별빛 연구섬                        |
 | :-----------------------------------------------------------------: | :--------------------------------------------------------------: | :------------------------------------------------------------------: |
@@ -217,7 +217,7 @@ npm run content:audit
 npm run test:mobile
 ```
 
-`verify`는 회귀 79개와 활성 90문항×10개 행동, 콘텐츠·디자인·보안 경계를 검사합니다. `test:9000`은 보관 원본에 9,000개 조합을 적용합니다. `test:mobile`은 별도 Chrome 프로필과 메모리 DB로 14개 시나리오 그룹을 확인하며 사용자 DB에 접속하지 않습니다. 기본 Windows Chrome 외 경로는 `CHROME_PATH`, 일반 애니메이션 검사는 `QA_MOTION=full`로 지정합니다. [최신 검증 기록](docs/IMPROVEMENT_20261125.md)
+`verify`는 회귀 80개와 활성 90문항×10개 행동, 콘텐츠·디자인·보안 경계를 검사합니다. `test:9000`은 보관 원본에 9,000개 조합을 적용합니다. `test:mobile`은 별도 Chrome 프로필과 메모리 DB로 15개 시나리오 그룹을 확인하며 사용자 DB에 접속하지 않습니다. 기본 Windows Chrome 외 경로는 `CHROME_PATH`, 일반 애니메이션 검사는 `QA_MOTION=full`로 지정합니다. [최신 검증 기록](docs/MOBILE_APP_V08.md)
 
 브라우저에서 오늘 퀴즈·힌트·세 난도 카드·새 물음표·꾸미기·재접속/서버 재시작 보존을 확인했습니다. 10분 경계는 주입 시계 자동 검사와 실제 브라우저 대기를 구분해 [검증 기록](docs/TEST_REPORT.md)에 남겼습니다. 장기 학습효과와 실제 재방문을 입증한 결과는 아닙니다.
 

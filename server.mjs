@@ -18,6 +18,8 @@ const MIME = {
   '.css': 'text/css; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
+  '.png': 'image/png',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.ico': 'image/x-icon',
 };
 
@@ -85,10 +87,10 @@ export async function createApp({
           .find((s) => s.startsWith('aneun_guest='))
           ?.slice(12);
         const path = url.pathname;
-        const bootstrap = req.method === 'GET' && ['/api/state', '/api/explore/state'].includes(path);
-        let id = cookie && /^[a-f0-9]{64}$/.test(cookie)
-          ? game.identify(cookie, { create: false })
-          : null;
+        const bootstrap =
+          req.method === 'GET' && ['/api/state', '/api/explore/state'].includes(path);
+        let id =
+          cookie && /^[a-f0-9]{64}$/.test(cookie) ? game.identify(cookie, { create: false }) : null;
         if (!id && bootstrap) {
           const token = randomBytes(32).toString('hex');
           id = game.identify(token);
