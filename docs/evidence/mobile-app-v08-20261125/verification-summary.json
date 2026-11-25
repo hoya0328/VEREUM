@@ -7,10 +7,10 @@
   "originalQuestionProfilePairs": 9000,
   "browserScenarioGroups": 15,
   "secretScan": {
-    "checkedAt": "2026-11-25T06:31:03.899Z",
+    "checkedAt": "2026-11-25T06:40:24.217Z",
     "runtime": "v24.22.2",
-    "workingTextFiles": 1207,
-    "reachableTextObjects": 1401,
+    "workingTextFiles": 1219,
+    "reachableTextObjects": 1441,
     "thirdPartyDependencies": 0,
     "findings": []
   },

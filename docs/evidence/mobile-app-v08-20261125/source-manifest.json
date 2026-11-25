@@ -53,6 +53,10 @@
     {
       "path": "tests/security.test.mjs",
       "sha256": "d8d13e46fc68e11179f7e641ad626368192ef6ef6f2ffd2fc7d53ab4323f2e16"
+    },
+    {
+      "path": "scripts/security-scan.mjs",
+      "sha256": "f3918f52ca73e40fa18c8ed3e2d97bef8cb11adf36b590639f5cc9338f95b571"
     }
   ]
 }

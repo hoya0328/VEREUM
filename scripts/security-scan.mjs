@@ -16,6 +16,9 @@ const textFile = (name) =>
     '.mjs',
     '.cjs',
     '.json',
+    '.webmanifest',
+    '.py',
+    '.csv',
     '.html',
     '.css',
     '.svg',
@@ -73,20 +76,76 @@ for (const object of allObjects.filter((x) => privateFile(x.path)))
   });
 const objects = allObjects.filter((x) => textFile(x.path));
 if (objects.length) {
-  const output = execFileSync('git', ['cat-file', '--batch'], {
-    input: objects.map((x) => x.oid).join('\n') + '\n',
-    maxBuffer: 64 * 1024 * 1024,
-  });
-  let cursor = 0;
-  for (const object of objects) {
-    const end = output.indexOf(10, cursor),
-      header = output.subarray(cursor, end).toString(),
-      size = Number(header.split(' ')[2]);
-    if (!Number.isFinite(size)) throw new Error('Could not inspect a reachable Git object');
-    const content = output.subarray(end + 1, end + 1 + size).toString('utf8');
-    cursor = end + size + 2;
-    if (header.includes(' blob ')) scan(content, object.path, 'history:' + object.oid.slice(0, 12));
+  // Size the batches before reading blobs. Repository history grows independently
+  // of the working tree; it must not share one fixed output buffer.
+  function readObjects(args, input, maxBuffer) {
+    try {
+      return execFileSync('git', args, { input, maxBuffer });
+    } catch (error) {
+      // child_process errors include stdout, which may contain a secret under review.
+      throw new Error('Could not inspect Git history: ' + (error.code ?? 'git failed'));
+    }
   }
+  const metadata = readObjects(
+    ['cat-file', '--batch-check'],
+    objects.map((x) => x.oid).join('\n') + '\n',
+    Math.max(1024 * 1024, objects.length * 160),
+  )
+    .toString('utf8')
+    .trim()
+    .split('\n');
+  if (metadata.length !== objects.length) throw new Error('Incomplete Git object inventory');
+  const budget = 8 * 1024 * 1024;
+  let batch = [],
+    bytes = 0;
+  function inspectBatch() {
+    if (!batch.length) return;
+    const output = readObjects(
+      ['cat-file', '--batch'],
+      batch.map((x) => x.oid).join('\n') + '\n',
+      bytes + 4096,
+    );
+    let cursor = 0;
+    for (const object of batch) {
+      const end = output.indexOf(10, cursor);
+      if (end < 0) throw new Error('Incomplete Git object header');
+      const [oid, type, rawSize] = output.subarray(cursor, end).toString().split(' ');
+      const size = Number(rawSize);
+      if (
+        oid !== object.oid ||
+        !Number.isSafeInteger(size) ||
+        size < 0 ||
+        end + size + 2 > output.length
+      )
+        throw new Error('Could not inspect a reachable Git object');
+      if (type === 'blob')
+        scan(
+          output.subarray(end + 1, end + 1 + size).toString('utf8'),
+          object.path,
+          'history:' + oid.slice(0, 12),
+        );
+      cursor = end + size + 2;
+    }
+    batch = [];
+    bytes = 0;
+  }
+  for (let index = 0; index < objects.length; index++) {
+    const [oid, type, rawSize] = metadata[index].split(' ');
+    const size = Number(rawSize);
+    if (
+      oid !== objects[index].oid ||
+      !['blob', 'tree', 'commit', 'tag'].includes(type) ||
+      !Number.isSafeInteger(size) ||
+      size < 0
+    )
+      throw new Error('Invalid reachable Git object inventory');
+    const entryBytes = size + 128;
+    if (bytes + entryBytes > budget) inspectBatch();
+    batch.push(objects[index]);
+    bytes += entryBytes;
+    if (bytes >= budget) inspectBatch();
+  }
+  inspectBatch();
 }
 const links = [];
 async function inspectPublic(dir) {
