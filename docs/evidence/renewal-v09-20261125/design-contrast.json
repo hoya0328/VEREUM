@@ -1,0 +1,150 @@
+{
+  "status": "PASS",
+  "scope": "design fixtures, basic skill metadata, syntax, referenced assets and 36 shared/world/app text contrast pairs; not full accessibility certification",
+  "contrast": [
+    {
+      "pair": "ink/paper",
+      "ratio": 12.89
+    },
+    {
+      "pair": "muted/paper",
+      "ratio": 6.28
+    },
+    {
+      "pair": "muted/bg",
+      "ratio": 5.72
+    },
+    {
+      "pair": "paper/brand",
+      "ratio": 5.96
+    },
+    {
+      "pair": "bronze/bronze-bg",
+      "ratio": 5.17
+    },
+    {
+      "pair": "silver/silver-bg",
+      "ratio": 5.55
+    },
+    {
+      "pair": "gold/gold-bg",
+      "ratio": 5.48
+    },
+    {
+      "pair": "error/error-bg",
+      "ratio": 6
+    },
+    {
+      "pair": "harbor/ink/sky",
+      "ratio": 8.78
+    },
+    {
+      "pair": "harbor/ink/water",
+      "ratio": 6.68
+    },
+    {
+      "pair": "harbor/white/accent",
+      "ratio": 5.96
+    },
+    {
+      "pair": "civic/ink/sky",
+      "ratio": 8.23
+    },
+    {
+      "pair": "civic/ink/water",
+      "ratio": 6.78
+    },
+    {
+      "pair": "civic/white/accent",
+      "ratio": 5.88
+    },
+    {
+      "pair": "science/ink/sky",
+      "ratio": 8.32
+    },
+    {
+      "pair": "science/ink/water",
+      "ratio": 6.31
+    },
+    {
+      "pair": "science/white/accent",
+      "ratio": 5.89
+    },
+    {
+      "pair": "v0.9 ink/paper",
+      "ratio": 11.74
+    },
+    {
+      "pair": "v0.9 ink/sea",
+      "ratio": 9.82
+    },
+    {
+      "pair": "v0.9 paper/action",
+      "ratio": 8.96
+    },
+    {
+      "pair": "v0.9 muted/paper",
+      "ratio": 5.68
+    },
+    {
+      "pair": "v0.9 muted/canvas",
+      "ratio": 5.26
+    },
+    {
+      "pair": "v0.9 muted/sea",
+      "ratio": 4.75
+    },
+    {
+      "pair": "v0.9 muted/ticket",
+      "ratio": 5.25
+    },
+    {
+      "pair": "v0.9 muted/harbor-sky",
+      "ratio": 4.75
+    },
+    {
+      "pair": "v0.9 muted/civic-sky",
+      "ratio": 4.88
+    },
+    {
+      "pair": "v0.9 muted/science-sky",
+      "ratio": 4.61
+    },
+    {
+      "pair": "v0.9 bronze/bronze-bg",
+      "ratio": 5.33
+    },
+    {
+      "pair": "v0.9 silver/silver-bg",
+      "ratio": 5.89
+    },
+    {
+      "pair": "v0.9 card-gold/card-gold-bg",
+      "ratio": 5.92
+    },
+    {
+      "pair": "v0.9 error/error-bg",
+      "ratio": 5.92
+    },
+    {
+      "pair": "v0.9 success/success-bg",
+      "ratio": 6.18
+    },
+    {
+      "pair": "v0.9 hint-ink/hint",
+      "ratio": 6.91
+    },
+    {
+      "pair": "v0.9 paper/harbor-accent",
+      "ratio": 7.68
+    },
+    {
+      "pair": "v0.9 paper/civic-accent",
+      "ratio": 7.01
+    },
+    {
+      "pair": "v0.9 paper/science-accent",
+      "ratio": 7.81
+    }
+  ]
+}

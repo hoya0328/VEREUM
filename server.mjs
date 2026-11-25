@@ -20,6 +20,7 @@ const MIME = {
   '.webp': 'image/webp',
   '.png': 'image/png',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.woff2': 'font/woff2',
   '.ico': 'image/x-icon',
 };
 

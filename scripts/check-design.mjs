@@ -53,29 +53,42 @@ for (const match of worldText.matchAll(/\.world-(harbor|civic|science)\s*\{([^}]
     contrastResults.push({ pair: match[1] + '/' + label, ratio: Number(ratio.toFixed(2)) });
   }
 }
-const mobileCss = await readFile('public/mobile-app.css', 'utf8');
-const appMuted = mobileCss.match(/--app-muted:\s*(#[0-9a-f]{6})/i)?.[1];
-assert(appMuted, 'mobile app muted text token');
-for (const background of [
-  '#f7f6ed',
-  '#fffdf7',
-  '#e4eee4',
-  '#fdfbf1',
-  '#eaf0e6',
-  '#f0f6ef',
-  '#e8efdc',
-]) {
-  const ratio = contrast(appMuted, background);
-  assert(ratio >= 4.5, 'app-muted/' + background + ' ' + ratio);
-  contrastResults.push({ pair: 'app-muted/' + background, ratio: Number(ratio.toFixed(2)) });
+// Validate the sheet that index.html actually loads, rather than the retired v0.8 cascade.
+const renewal = await readFile('public/renewal.css', 'utf8');
+const liveTokens = Object.fromEntries(
+  [...renewal.matchAll(/--v-([\w-]+):\s*(#[0-9a-f]{6})\s*;/gi)].map((m) => [m[1], m[2]]),
+);
+const livePairs = [
+  ['ink', 'paper'],
+  ['ink', 'sea'],
+  ['paper', 'action'],
+  ...['paper', 'canvas', 'sea', 'ticket', 'harbor-sky', 'civic-sky', 'science-sky'].map((bg) => [
+    'muted',
+    bg,
+  ]),
+  ['bronze', 'bronze-bg'],
+  ['silver', 'silver-bg'],
+  ['card-gold', 'card-gold-bg'],
+  ['error', 'error-bg'],
+  ['success', 'success-bg'],
+  ['hint-ink', 'hint'],
+  ...['harbor', 'civic', 'science'].map((world) => ['paper', world + '-accent']),
+];
+for (const [fg, bg] of livePairs) {
+  assert(liveTokens[fg] && liveTokens[bg], `live token ${fg}/${bg}`);
+  const ratio = contrast(liveTokens[fg], liveTokens[bg]);
+  assert(ratio >= 4.5, `v0.9 ${fg}/${bg} ${ratio}`);
+  contrastResults.push({ pair: `v0.9 ${fg}/${bg}`, ratio: Number(ratio.toFixed(2)) });
 }
-const primaryRule = mobileCss.match(/\.mobile-app \.button\.primary\s*\{([^}]+)\}/)?.[1];
-const primaryText = primaryRule?.match(/(?:^|;)\s*color:\s*(#[0-9a-f]{6})/)?.[1];
-const primaryBackground = primaryRule?.match(/background:\s*(#[0-9a-f]{6})/)?.[1];
-assert(primaryText && primaryBackground, 'mobile primary button text and background');
-const primaryRatio = contrast(primaryText, primaryBackground);
-assert(primaryRatio >= 4.5, 'mobile primary button contrast');
-contrastResults.push({ pair: 'app/primary-button', ratio: Number(primaryRatio.toFixed(2)) });
+const entry = await readFile('public/index.html', 'utf8');
+assert(entry.includes('href="/renewal.css"'), 'v0.9 runtime stylesheet is active');
+assert(!entry.includes('href="/mobile-app.css"'), 'retired cascade must not run');
+assert(
+  /\.button\.primary\s*\{[^}]*color:\s*var\(--v-paper\)[^}]*background:\s*var\(--v-action\)/.test(
+    renewal,
+  ),
+  'live primary uses verified tokens',
+);
 for (const path of [
   'design/skills/vereum-designer/SKILL.md',
   'design/vendor-skills/frontend-design/SKILL.md',
@@ -101,6 +114,17 @@ for (const file of [
 const source = JSON.parse(
   await readFile('design/vendor-skills/frontend-design/SOURCE.json', 'utf8'),
 );
+const liveAssets = JSON.parse(await readFile('design/ASSETS_V09.json', 'utf8'));
+for (const asset of liveAssets.files) {
+  const bytes = await readFile(asset.path);
+  assert.equal(bytes.length, asset.bytes, asset.path + ' size');
+  assert.equal(
+    createHash('sha256').update(bytes).digest('hex'),
+    asset.sha256,
+    asset.path + ' upstream bytes',
+  );
+}
+for (const asset of liveAssets.sources) await access(asset.licenseFile);
 for (const [name, key] of [
   ['SKILL.md', 'skillSha256'],
   ['LICENSE.txt', 'licenseSha256'],

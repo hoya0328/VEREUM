@@ -58,22 +58,23 @@ const esc = (value) =>
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   );
-const paths = {
-  home: '<path d="m3 11 9-8 9 8M5 10v10h14V10M9 20v-7h6v7"/>',
-  islands: '<circle cx="12" cy="12" r="9"/><path d="m16 8-3 5-5 3 3-5z"/>',
-  cards: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6m-6 4 2 2 4-3"/>',
-  wardrobe: '<path d="m8 3-5 4 3 5 2-1v10h8V11l2 1 3-5-5-4c0 4-8 4-8 0Z"/>',
-  arrow: '<path d="M4 12h15m-5-5 5 5-5 5"/>',
-  back: '<path d="M20 12H5m5-5-5 5 5 5"/>',
-  boat: '<path d="M3 16h18l-4 5H7zm9-14v12H5L12 2Zm2 2 5 10h-5"/>',
-  star: '<path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>',
-  check: '<path d="m5 12 4 4L19 6"/>',
-  heart:
-    '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',
+const iconFiles = {
+  home: 'house',
+  islands: 'compass',
+  cards: 'book-open',
+  wardrobe: 'shirt',
+  arrow: 'arrow-right',
+  back: 'arrow-left',
+  boat: 'sailboat',
+  star: 'sparkles',
+  check: 'check',
+  heart: 'heart',
+  settings: 'settings-2',
+  down: 'chevron-down',
+  close: 'x',
 };
-
 const icon = (name) =>
-  `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] ?? paths.star}</svg>`;
+  `<img class="icon" src="/assets/icons/${iconFiles[name] ?? 'sparkles'}.svg" width="22" height="22" alt="" aria-hidden="true" draggable="false">`;
 const date = (ms) =>
   new Intl.DateTimeFormat('ko-KR', {
     timeZone: 'Asia/Seoul',
@@ -145,9 +146,9 @@ async function refresh() {
 function nav() {
   return `<nav class="nav" aria-label="주 메뉴">${[
     ['home', '마을'],
-    ['islands', '섬 탐험'],
-    ['cards', '카드 도감'],
-    ['wardrobe', '내 탐험가'],
+    ['islands', '탐험'],
+    ['cards', '도감'],
+    ['wardrobe', '옷장'],
   ]
     .map(
       ([id, name]) =>
@@ -164,8 +165,8 @@ function shell(content) {
   const region = state.regions.find((item) => item.id === regionId);
   const daily = encounter?.mode.startsWith('daily');
   const header = learning
-    ? `<button class="app-back" data-action="learning-back" aria-label="${daily ? '마을로' : '지도로'}">${icon('back')}</button><div class="app-location"><strong>${daily ? '오늘의 발견' : esc(region?.short ?? '이전 탐험')}</strong><span>${encounter?.archived ? '보관한 발견' : esc(region?.domain ?? '')}</span></div>`
-    : '<a class="mobile-brand" href="#home" data-action="nav" data-view="home">VEREUM<span>✦</span></a>';
+    ? `<button class="app-back" data-action="learning-back" aria-label="${daily ? '마을로' : '지도로'}">${icon('back')}</button><div class="app-location"><strong>${daily ? '오늘의 카드' : esc(region?.short ?? '이전 탐험')}</strong><span>${encounter?.archived ? '보관한 발견' : esc(region?.domain ?? '')}</span></div>`
+    : '<a class="mobile-brand" href="#home" data-action="nav" data-view="home">VEREUM</a>';
   return `<div class="mobile-app app-view-${view} ${['islands', 'encounter'].includes(view) ? `world-${regionId}` : ''}"><header class="topbar app-topbar">${header}<button class="token-wallet" data-action="token-info" aria-label="남은 라이프 ${state.lives.available}개">${icon('heart')}<strong>${state.lives.available}</strong></button>${learning ? '' : `<div class="wallet" aria-label="보유 포인트"><span class="point-icon">P</span><strong>${state.player.points.toLocaleString()}</strong></div><button class="profile" data-action="nav" data-view="wardrobe" aria-label="내 탐험가 꾸미기">${character({ size: 'tiny' })}</button>`}</header><main id="main">${content}</main>${learning ? '' : `<aside class="sidebar app-tabbar">${nav()}</aside>`}</div>`;
 }
 
@@ -225,7 +226,7 @@ function render(focus = false) {
   app.innerHTML = state.player.avatar
     ? shell((views[view] ?? views.home)())
     : `<div class="mobile-app app-view-onboarding">${explorer.onboarding(context())}</div>`;
-  if (focus) app.firstElementChild?.classList.add('screen-enter');
+
   navigationObserver.disconnect();
   const navigation = app.querySelector('.sidebar');
   if (navigation) navigationObserver.observe(navigation);
@@ -233,7 +234,7 @@ function render(focus = false) {
   if (view === 'cards' && !focus && filtersOpen)
     app.querySelector('.collection-filters').open = true;
   if (view === 'islands') positionScene(app, selectedIsland, mapPositions[selectedIsland]);
-  document.title = `VEREUM · ${!state.player.avatar ? '모험의 시작' : ({ home: '내 마을', islands: '물음표 탐험', cards: '카드 도감', encounter: '오늘의 발견', lesson: '이전 탐험', wardrobe: '탐험가 꾸미기' }[view] ?? '작은 발견')}`;
+  document.title = `VEREUM · ${!state.player.avatar ? '모험의 시작' : ({ home: '내 마을', islands: '물음표 탐험', cards: '카드 도감', encounter: '퀴즈', lesson: '이전 탐험', wardrobe: '탐험가 꾸미기' }[view] ?? '작은 발견')}`;
   if (focus) {
     window.scrollTo({ top: 0, behavior: 'instant' });
     const h = app.querySelector('h1') ?? app.querySelector('h2');
@@ -412,9 +413,9 @@ function displayDetail(html) {
 }
 const detailInfo = {
   about:
-    '<p class="eyebrow">모험 기록</p><h2>이 기기의 게스트 기록</h2><p>같은 주소·브라우저로 접속하면 연결된 서버에 저장된 기록을 이어가요. 쿠키를 지우면 접근할 수 없어 계정 연결과 복구는 후속 과제예요.</p><p>새 문제은행에서도 이전에 모은 카드와 보유품을 그대로 보관해요. 난도는 편집자의 초기 분류이며 지식 수준 인증이 아니에요.</p><p>내보내기는 열람·보관용이며 로그인이나 기록 복구 수단은 아니에요.</p><a class="button secondary" href="/api/export" download>내 기록 JSON 내보내기</a>',
+    '<p class="eyebrow">모험 기록</p><h2>이 기기의 게스트 기록</h2><p>같은 주소·브라우저로 접속하면 연결된 서버에 저장된 기록을 이어가요. 쿠키를 지우면 접근할 수 없어 계정 연결과 복구는 후속 과제예요.</p><p>새 문제은행에서도 이전에 모은 카드와 보유품을 그대로 보관해요. 난도는 편집자의 초기 분류이며 지식 수준 인증이 아니에요.</p><p>내보내기는 열람·보관용이며 로그인이나 기록 복구 수단은 아니에요.</p><a class="button secondary" href="/api/export" download>내 기록 JSON 내보내기</a><p class="small"><a href="/licenses.html" target="_blank" rel="noopener">오픈소스 라이선스</a></p>',
   'token-info':
-    '<p class="eyebrow">하루의 탐험</p><h2>하루의 작은 용기, 라이프3</h2><p>정답이면 그대로, 첫 오답에는1개를 써요. 힌트 후 한 번은 추가 차감 없이 답할 수 있어요. 같은 카드는 그날 최대1개만 소모해요.</p><p>미획득 카드의 다음 도전은 마친 뒤10분 후 열려요. 그동안 다른 문제를 풀어도 좋아요. 라이프0이면 진행 중 힌트와 해설까지만 마치고 내일 다시 시작해요.</p><p>한국 시간0시에3개로 충전돼요. 추가 라이프·무제한 이용권의 실제 결제는 아직 없어요.</p>',
+    '<h2>라이프 안내</h2><ul class="rules-list"><li>매일 한국 시간 0시에 3개로 충전돼요.</li><li>정답이면 줄지 않아요. 오답은 같은 카드에서 하루 최대 1개만 차감돼요.</li><li>힌트를 받은 뒤 한 번 더 답할 수 있어요. 추가 라이프는 쓰지 않아요.</li><li>카드를 못 모았으면 문제를 마친 뒤 10분 후 재도전할 수 있어요.</li><li>라이프가 없어도 열린 힌트와 해설은 마칠 수 있어요. 새 문제는 충전 뒤 풀 수 있어요.</li></ul><p class="small muted">추가 라이프와 이용권 결제는 아직 제공하지 않아요.</p>',
 };
 function currentNavigationEntry() {
   const entry = history.state;
@@ -527,7 +528,7 @@ async function run(fn) {
     failed = true;
     clearTimeout(waiting);
     const message =
-      error instanceof TypeError ? '다시 연결한 뒤 현재 발견을 이어주세요.' : error.message;
+      error instanceof TypeError ? '다시 연결한 뒤 풀던 문제를 이어주세요.' : error.message;
     requestMessage(message + ' 저장된 기록을 확인하고 있어요…', true, 'feedback');
     try {
       await reconcile();
@@ -694,7 +695,7 @@ function startWalk(result, node) {
   const root = app.querySelector('.walking-map');
   mapPositions[region] = { ...mapPositions[region], targetNode: node, encounterId: encounter.id };
   root.querySelector('.island-playfield').scrollIntoView({ block: 'center', behavior: 'instant' });
-  root.querySelector('[data-walk-status]').textContent = '뚜벅뚜벅, 새로운 발견을 만나러 가는 중…';
+  root.querySelector('[data-walk-status]').textContent = '고른 물음표로 이동 중…';
   void (async () => {
     try {
       const point = await walkExplorer(
@@ -712,7 +713,7 @@ function startWalk(result, node) {
       if (error.name !== 'AbortError') {
         journey = null;
         render();
-        toast('이동을 마치지 못했어요. 발견 이어가기로 같은 문제를 열어주세요.', true);
+        toast('이동을 마치지 못했어요. 문제 이어풀기로 같은 문제를 열어주세요.', true);
       }
     }
   })();
@@ -834,7 +835,7 @@ document.addEventListener('click', (event) => {
     else if (action === 'resume') {
       await refresh();
       if (!state.activeEncounter)
-        throw new Error('진행 중 발견이 없어요. 오늘의 카드나 물음표를 골라주세요.');
+        throw new Error('풀던 문제가 없어요. 오늘의 카드나 물음표를 골라주세요.');
       const e = state.activeEncounter,
         pos = mapPositions[e.card.regionId];
       if (view === 'islands' && e.mode === 'node' && pos?.encounterId === e.id) {
@@ -884,7 +885,7 @@ document.addEventListener('click', (event) => {
       await api('/explore/encounters/' + encounter.id + '/leave', {});
       await refresh();
       go('islands', true, true);
-      toast('미완료 카드는 다시 만나볼 카드에 보관했어요.');
+      toast('문제를 재도전할 카드에 보관했어요.');
     } else if (action === 'explore-card')
       showDetail(explorer.cardDetail(context(), await api('/explore/cards/' + el.dataset.card)), {
         kind: 'card',
@@ -937,7 +938,7 @@ document.addEventListener('submit', (event) => {
   if (!busy) run(() => answerLegacy(document.querySelector('#short-answer').value));
 });
 window.addEventListener('offline', () =>
-  toast('연결이 끊겼어요. 다시 연결한 뒤 현재 발견을 이어주세요.', true),
+  toast('연결이 끊겼어요. 다시 연결한 뒤 풀던 문제를 이어주세요.', true),
 );
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && state && !busy) {

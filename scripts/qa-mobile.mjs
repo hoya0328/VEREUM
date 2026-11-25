@@ -59,6 +59,7 @@ const report = {
   completed: [],
   jsErrors: [],
   unexpectedRequests: [],
+  failedAssets: [],
 };
 let browserError;
 browser.on('error', (error) => {
@@ -219,6 +220,16 @@ try {
       !item.params.request.url.startsWith(base + '/')
     ) {
       report.unexpectedRequests.push(new URL(item.params.request.url).origin);
+    } else if (
+      item.method === 'Network.responseReceived' &&
+      item.params.response.status >= 400 &&
+      new URL(item.params.response.url).origin === base &&
+      !new URL(item.params.response.url).pathname.startsWith('/api/')
+    ) {
+      report.failedAssets.push({
+        path: new URL(item.params.response.url).pathname,
+        status: item.params.response.status,
+      });
     } else if (item.method === 'Fetch.requestPaused') {
       void (async () => {
         if (dropResponse && item.params.responseStatusCode) {
@@ -261,6 +272,28 @@ try {
   await command('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
   await command('Page.navigate', { url: base + '/#home' });
   await exists('.avatar-options');
+  await evaluate('document.fonts.ready.then(() => true)');
+  report.fonts = await evaluate(`({
+    title: document.fonts.check('25px NeoDunggeunmo'),
+    body: document.fonts.check('16px Pretendard')
+  })`);
+  assert(report.fonts.title && report.fonts.body, 'self-hosted app fonts loaded');
+  await screen(1280, 800, false);
+  const welcome = await evaluate(`(() => {
+    const rect = s => document.querySelector(s).getBoundingClientRect();
+    const brand=rect('.welcome-brand'), art=rect('.welcome-art'), title=rect('.welcome-form h1');
+    return {brandBottom:brand.bottom, artTop:art.top, artBottom:art.bottom,
+      titleTop:title.top, width:rect('.onboarding').width};
+  })()`);
+  assert(welcome.brandBottom <= welcome.artTop, 'brand and artwork do not overlap');
+  assert(welcome.artBottom <= welcome.titleTop, 'artwork and title do not overlap');
+  assert(welcome.width <= 480, 'wide-window onboarding keeps phone canvas');
+  report.onboardingWide = welcome;
+  await shot('00-onboarding-1280');
+  await screen(320, 740, true);
+  await shot('00-onboarding-320');
+  await geometry(320, 740, 'onboarding scrollable start', '[data-action=begin]', { fit: false });
+  await screen(390, 844, true);
   const manifest = await command('Page.getAppManifest');
   assert.equal(manifest.errors.length, 0, 'browser manifest errors');
   const metadata = JSON.parse(manifest.data);
@@ -418,8 +451,14 @@ try {
   await tap('.sidebar .nav-item[data-view=wardrobe]');
   await exists('.wardrobe-layout');
   await geometry(390, 844, 'first shop price', '[data-action=purchase][data-item=ocean-cape]', {
-    fit: false,
+    fit: true,
   });
+  assert(
+    await evaluate(
+      `document.querySelector('[data-action=purchase][data-item=ocean-cape]').getBoundingClientRect().bottom <= document.querySelector('.app-tabbar').getBoundingClientRect().top`,
+    ),
+    'first shop price is above navigation',
+  );
   await shot('08-wardrobe-390');
   await tap('[data-action=preview][data-item=ocean-cape]');
   await exists('#detail[open] .outfit-preview');
@@ -616,6 +655,12 @@ try {
     'slow request finished',
   );
   assert.equal(game.settings(a.player).difficulty, 'silver');
+  assert(
+    await evaluate(
+      'document.querySelector(".today-heading .grade-badge").textContent.includes("브론즈")',
+    ),
+    'fixed daily grade stays bronze after next-day preference changes',
+  );
   assert.equal(game.player(a.player).points, beforeOffline);
   slowRequests = false;
   await command('Fetch.disable');
@@ -841,6 +886,7 @@ try {
   );
   assert.equal(report.jsErrors.length, 0);
   assert.equal(report.unexpectedRequests.length, 0);
+  assert.deepEqual(report.failedAssets, [], 'all requested local design assets load');
   report.status = 'PASS';
   console.log(JSON.stringify(report));
 } catch (error) {

@@ -5,6 +5,7 @@ import { mkdir, mkdtemp, rm, rmdir, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createApp } from '../server.mjs';
+import { mobileHome } from '../public/mobile-home.js';
 
 const epoch = Date.parse('2026-10-30T03:00:00Z');
 async function fixture(t, options = {}) {
@@ -80,6 +81,19 @@ test('앱 설치 메타데이터와 아이콘은 공개 정적 자산이며 게�
     '/design/build-app-icons.py',
   ])
     assert.equal((await request(path)).status, 404);
+  for (const font of ['neodgm', 'pretendard-variable']) {
+    const response = await request(`/assets/fonts/${font}.woff2`);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('content-type'), 'font/woff2');
+    assert.equal(response.headers.get('set-cookie'), null);
+    assert.equal(
+      Buffer.from(await response.arrayBuffer())
+        .subarray(0, 4)
+        .toString(),
+      'wOF2',
+    );
+  }
+  assert.equal((await request('/design/licenses/neodgm-OFL.txt')).status, 404);
   assert.equal(game.one('SELECT COUNT(*) AS n FROM players').n, before);
 });
 
@@ -96,6 +110,12 @@ test('보안: 오늘의 배움과 혼동 설명은 종료 후 소유자에게만
   const firstWrong = (q.correct + 1) % q.choices.length;
   assert(q.learning.oneLine && q.distractorNotes.length);
   const state = async (cookie) => (await send('/api/explore/state', { cookie })).body;
+  const home = (snapshot) =>
+    mobileHome({ state: snapshot, esc: String, icon: () => '', character: () => '' }, () => '');
+  assert(
+    !home(await state(a.cookie)).includes(`/assets/cards/${q.id}.svg`),
+    'pending daily art stays hidden',
+  );
   assert.equal('takeaway' in (await state(a.cookie)).daily, false);
   assert.equal('confusion' in e, false);
   ({ body: e } = await send(`/api/explore/encounters/${e.id}/answer`, {
@@ -119,6 +139,16 @@ test('보안: 오늘의 배움과 혼동 설명은 종료 후 소유자에게만
   const completed = await state(a.cookie);
   assert.equal(completed.daily.takeaway, q.learning.oneLine);
   assert.equal(completed.player.points, 25);
+  const changedPreference = {
+    ...completed,
+    settings: { ...completed.settings, difficulty: 'gold' },
+  };
+  const homeHtml = home(changedPreference);
+  assert(homeHtml.includes(`/assets/cards/${q.id}.svg`), 'won daily card is displayed');
+  assert(
+    homeHtml.match(/class="difficulty-link"[^>]*>.*?grade-bronze/s),
+    'fixed daily grade overrides next-day setting',
+  );
   assert.equal((await send(`/api/explore/encounters/${e.id}`, { cookie: b.cookie })).status, 404);
   assert.equal((await state(b.cookie)).daily, null);
   assert(

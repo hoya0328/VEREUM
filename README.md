@@ -2,12 +2,12 @@
 
 # VEREUM
 
-### 매일 하나의 발견이, 다음 섬으로.
+### 하루 한 문제, 지식을 모으는 여행.
 
 퀴즈로 새로운 분야를 만나고, 지식을 카드로 모으며, 나만의 탐험가를 키우는 학습 서비스입니다.
 
 ![Prototype](https://img.shields.io/badge/Stage-Local_Prototype-526E58?style=flat-square)
-![Version](https://img.shields.io/badge/Version-0.8.0-C19A57?style=flat-square)
+![Version](https://img.shields.io/badge/Version-0.9.0-C19A57?style=flat-square)
 ![Node.js](https://img.shields.io/badge/Node.js-24.22.2-417E38?style=flat-square&logo=nodedotjs&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-Server_Owned-3D697C?style=flat-square&logo=sqlite&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/Runtime_Dependencies-0-65735E?style=flat-square)
@@ -15,6 +15,8 @@
 [시작하기](#시작하기) · [핵심 경험](#핵심-경험) · [구현과 검증](#구현과-검증) · [변경 내역](CHANGELOG.md) · [설계 문서](#설계-문서)
 
 </div>
+
+> **v0.9.0 디자인 리뉴얼:** Neo둥근모·Pretendard와 Lucide, 밝은 바다색과 금속색 카드로 마을·지도·문제/힌트·카드 뽑기·도감·옷장을 교체했습니다. 겹치던 시작 제목, 반복 카피와 스타일 덮어쓰기를 정리했습니다. 기존 사용자 기록과 보상 규칙은 유지합니다. [리서치·설계·적용·검증](docs/RENEWAL_V09.md) · [Figma 토큰/컴포넌트 보드](https://www.figma.com/design/9wdwKpdbxo38hN8qs6PCB0).
 
 > **v0.8.0 폰 중심 앱:** 마을·세 섬·도감·내 탐험가를 같은 하단 탭으로 연결하고, 오늘·섬 문제를 동일한 전체 화면으로 통일했습니다. 카드·배움·꾸미기와 뒤로 가기, 설치용 manifest/아이콘을 정리했습니다. **80개 회귀·9,000개 합성 조합·15개 분리 브라우저 시나리오 그룹**으로 검증합니다. [기획·구현·근거·한계](docs/MOBILE_APP_V08.md).
 
@@ -40,9 +42,9 @@
 </details>
 
 <p align="center">
-  <img src="docs/evidence/mobile-app-v08-20261125/02-home-390.jpg" width="240" alt="390px 폰 중심 마을 화면">
-  <img src="docs/evidence/mobile-app-v08-20261125/06-result-390.jpg" width="240" alt="카드 획득과 생활 지식 결과 화면">
-  <img src="docs/evidence/mobile-app-v08-20261125/09-map-390.jpg" width="240" alt="휴대폰 지도와 공통 하단 메뉴">
+  <img src="docs/evidence/renewal-v09-20261125/after/02-home-390.jpg" width="240" alt="390px 폰 중심 마을 화면">
+  <img src="docs/evidence/renewal-v09-20261125/after/06-result-390.jpg" width="240" alt="카드 획득과 생활 지식 결과 화면">
+  <img src="docs/evidence/renewal-v09-20261125/after/09-map-390.jpg" width="240" alt="휴대폰 지도와 공통 하단 메뉴">
 </p>
 
 > 현재 로컬 앱의 실제 실행 화면입니다. 마을 1곳과 테마 섬 3곳을 구현했습니다. 온라인 서비스 출시는 다음 단계입니다.
@@ -55,7 +57,7 @@
 | 프로젝트 형태 | HOYA 개인 프로젝트 · 일반 성인용 학습 게임 프로토타입                    |
 | 담당 범위     | 문제 정의·MVP 기획·게임형 UX·화면/서버/저장 구현·문항 구성·검증과 문서화 |
 | 핵심 경험     | 오늘의 카드 → 난도색 물음표 → 힌트 재도전 → 카드 한 장 → 꾸미기          |
-| 구현 규모     | 3섬 · 활성 90개 4지선다/힌트 · 이전 849개 보관 · 기존 기록 보존         |
+| 구현 규모     | 3섬 · 활성 90개 4지선다/힌트 · 이전 849개 보관 · 기존 기록 보존          |
 | 검증          | 자동 80개 · 9,000개 합성 조합 · 모바일 브라우저 15개 시나리오 그룹       |
 | 다음 과제     | 창업자 직접 체험, 문항 난도 보정, 실제 재방문과 학습효과 관찰            |
 
@@ -79,18 +81,18 @@ VEREUM은 짧은 퀴즈를 새로운 분야로 들어가는 입구로 사용합�
 
 선택하면 작은 탐험가가 섬의 길과 다리를 따라 걸어갑니다. 도착한 물음표가 **느낌표**로 바뀌고 **같은 전체 화면의 문제를 엽니다.** 이동 중 화면을 바꿔도 열린 문제는 보관하며, 모션 축소 설정에서는 바로 문제를 엽니다. [실제 보행 장면](design/qa/v040/walking-viewport-desktop.png) · [문제 카드](design/qa/v040/civic-question-desktop.png).
 
-|                       생활경제 · 무역항의 섬                        |                       사회·미디어 · 시민의 섬                     |                        우주·항공 · 별빛 연구섬                        |
-| :-----------------------------------------------------------------: | :--------------------------------------------------------------: | :------------------------------------------------------------------: |
+|                            생활경제 · 무역항의 섬                            |                          사회·미디어 · 시민의 섬                          |                            우주·항공 · 별빛 연구섬                            |
+| :--------------------------------------------------------------------------: | :-----------------------------------------------------------------------: | :---------------------------------------------------------------------------: |
 | <img src="public/assets/harbor-world-v2.webp" width="160" alt="무역항의 섬"> | <img src="public/assets/civic-world-v2.webp" width="160" alt="시민의 섬"> | <img src="public/assets/science-world-v2.webp" width="160" alt="별빛 연구섬"> |
-|                      단위가격 · 기회비용 · 매몰비용                  |                        가명정보 · 오정보 · 일차자료                |                      위성 · 중력렌즈 · 복행                          |
+|                        단위가격 · 기회비용 · 매몰비용                        |                       가명정보 · 오정보 · 일차자료                        |                            위성 · 중력렌즈 · 복행                             |
 
 ### 3. 맞힌 난도만큼 빛나는 카드
 
-| 카드      | 의미           |
-| --------- | -------------- |
+| 카드      | 의미                      |
+| --------- | ------------------------- |
 | 🟤 브론즈 | 익숙한 개념의 뜻부터 탐색 |
-| ⚪ 실버   | 헷갈리는 개념을 구별 |
-| 🟡 골드   | 조건과 맥락까지 살펴보기 |
+| ⚪ 실버   | 헷갈리는 개념을 구별      |
+| 🟡 골드   | 조건과 맥락까지 살펴보기  |
 
 현재 수집 흐름은 모두 4지선다입니다. 난도별로 서로 다른 문제와 카드가 있으며 서술형은 없습니다.
 

@@ -16,13 +16,13 @@ export function drawDailyCard({ dialog, encounter, region, esc, signal }) {
     grade = { bronze: '브론즈', silver: '실버', gold: '골드' }[card.difficulty],
     preview = questionPreview(card, region),
     image = preview.hideCollectibleArt ? preview.fallbackImage : (cardImage(card) ?? region.image);
-  dialog.innerHTML = `<div class="draw-heading"><p class="eyebrow">하루 하나의 발견</p><h2 id="draw-title">오늘의 한 장을 뽑았어요.</h2><p id="draw-instruction">카드를 뒤집어 어떤 발견인지 확인해보세요.</p></div>
+  dialog.innerHTML = `<div class="draw-heading"><h2 id="draw-title">오늘의 카드</h2><p id="draw-instruction">카드를 눌러 오늘의 주제를 확인하세요.</p></div>
   <div class="draw-table"><span class="deck-ghost ghost-one" aria-hidden="true"></span><span class="deck-ghost ghost-two" aria-hidden="true"></span>
     <button class="draw-card" type="button" aria-label="오늘의 카드 뒤집기" aria-describedby="draw-instruction">
-      <span class="draw-face draw-back" aria-hidden="true"><span class="draw-brand">VEREUM</span><span class="draw-compass">✦</span><span>하루 하나의 발견</span><span class="draw-serial">나의 작은 모험 수첩</span></span>
+      <span class="draw-face draw-back" aria-hidden="true"><span class="draw-brand">VEREUM</span><img class="draw-back-art" src="/assets/village.webp" alt=""><span>오늘의 카드</span><span class="draw-serial">한 문제, 한 장의 지식</span></span>
       <span class="draw-face draw-front grade-${card.difficulty}" aria-hidden="true"><span class="draw-front-top">VEREUM <span>No.${card.number == null ? '???' : String(card.number).padStart(3, '0')}</span></span><img class="unique-card-art" src="${esc(image)}" alt=""><span class="draw-domain">${esc(region.domain)}</span><strong>${esc(preview.title)}</strong><span class="grade-badge grade-${card.difficulty}">${grade}</span></span>
     </button>
-  </div><div class="draw-actions"><p class="draw-status" role="status">뽑은 카드는 정답을 맞히면 내 도감에 남아요.</p><button class="button primary wide" type="button" data-draw-next>카드 뒤집기</button><button class="text-button" type="button" data-draw-later>나중에 이어하기</button></div>`;
+  </div><div class="draw-actions"><p class="draw-status" role="status">정답을 맞히면 도감에 추가돼요.</p><button class="button primary wide" type="button" data-draw-next>카드 뒤집기</button><button class="text-button" type="button" data-draw-later>나중에 이어하기</button></div>`;
   const cardButton = dialog.querySelector('.draw-card'),
     next = dialog.querySelector('[data-draw-next]'),
     later = dialog.querySelector('[data-draw-later]');
@@ -57,7 +57,7 @@ export function drawDailyCard({ dialog, encounter, region, esc, signal }) {
       dialog.querySelector('.draw-status').textContent =
         encounter.mode === 'daily-recovery'
           ? '다시 만나는 발견이에요. 정답으로 수집해보세요.'
-          : '어떤 문제일까요? 정답을 맞혀 한 장을 모아보세요.';
+          : '문제를 풀고 카드를 모아보세요.';
       cardButton.focus({ preventScroll: true });
     }
     function advance() {

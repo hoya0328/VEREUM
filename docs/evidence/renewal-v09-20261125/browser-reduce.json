@@ -1,0 +1,132 @@
+{
+  "startedAt": "2026-11-25T09:20:45.727Z",
+  "environment": "isolated Chromium profile / in-memory SQLite",
+  "runtime": "v24.22.2",
+  "motion": "reduce",
+  "widths": {
+    "320": {
+      "onboarding scrollable start": {
+        "viewport": 320,
+        "document": 320,
+        "bottom": 691,
+        "top": 641,
+        "height": 50
+      }
+    },
+    "390": {
+      "onboarding start": {
+        "viewport": 390,
+        "document": 390,
+        "bottom": 721,
+        "top": 671,
+        "height": 50
+      },
+      "result collection action": {
+        "viewport": 390,
+        "document": 390,
+        "bottom": 780,
+        "top": 736,
+        "height": 44
+      },
+      "first shop price": {
+        "viewport": 390,
+        "document": 390,
+        "bottom": 748,
+        "top": 704,
+        "height": 44
+      }
+    }
+  },
+  "completed": [
+    "first visit: visible CTA, difficulty meaning, female appearance confirmed once",
+    "daily wrong → protected hint → card; direct collection, Back and repeated reads preserve reward",
+    "compound filters and unsubmitted search/selection survive app return",
+    "wardrobe inventory preview; other-tab purchase refreshes without duplicate cost",
+    "browser Back restores map, blocks another draw and resumes the exact same question",
+    "walking map → full-screen hint, passive return preserves focus/scroll, free reveal → original map with tab bar",
+    "learning offline and delayed answers show feedback without consuming extra lives",
+    "offline failure releases controls; slow request shows status; reconnect uses server state without extra reward",
+    "lost purchase response reconciles committed inventory and permits equip without duplicate point debit",
+    "240 archived owned cards remain separate and paginated at 24 per page",
+    "844×390 landscape result stays scrollable without a sticky action panel covering the viewport",
+    "zero lives still permits protected hint/card and blocks all new map encounters",
+    "200% text simulation: reflowed header/menu/cards, no horizontal clipping",
+    "completed difficulty gives a truthful home CTA and keeps other grades selectable",
+    "home re-reads server state once recovery becomes ready; complete and waiting states stay distinct"
+  ],
+  "jsErrors": [],
+  "unexpectedRequests": [],
+  "failedAssets": [],
+  "fonts": {
+    "title": true,
+    "body": true
+  },
+  "onboardingWide": {
+    "brandBottom": 62,
+    "artTop": 62,
+    "artBottom": 230,
+    "titleTop": 254,
+    "width": 480
+  },
+  "manifest": {
+    "status": "parsed",
+    "display": "standalone",
+    "icons": [
+      "192x192",
+      "512x512"
+    ],
+    "installed": false
+  },
+  "mapCharacters": {
+    "map-science-390": {
+      "player": "<div class=\"map-explorer\" aria-hidden=\"true\" style=\"left: 38%; top: 77%;\"><span class=\"character map-avatar\"><img src=\"/assets/female-ocean.webp\" alt=\"\" draggable=\"false\"></span><span class=\"walking-shadow\"></span></div>",
+      "rect": {
+        "x": 135.546875,
+        "y": 497.125,
+        "width": 32,
+        "height": 40
+      },
+      "display": "block",
+      "opacity": "1",
+      "loaded": true,
+      "natural": 273,
+      "cover": "island-playfield"
+    },
+    "map-civic-390": {
+      "player": "<div class=\"map-explorer\" aria-hidden=\"true\" style=\"left: 78%; top: 80%;\"><span class=\"character map-avatar\"><img src=\"/assets/female-ocean.webp\" alt=\"\" draggable=\"false\"></span><span class=\"walking-shadow\"></span></div>",
+      "rect": {
+        "x": 280.359375,
+        "y": 507.984375,
+        "width": 32,
+        "height": 40
+      },
+      "display": "block",
+      "opacity": "1",
+      "loaded": true,
+      "natural": 273,
+      "cover": "island-playfield"
+    },
+    "map-harbor-390": {
+      "player": "<div class=\"map-explorer\" aria-hidden=\"true\" style=\"left: 43%; top: 75%;\"><span class=\"character map-avatar\"><img src=\"/assets/female-ocean.webp\" alt=\"\" draggable=\"false\"></span><span class=\"walking-shadow\"></span></div>",
+      "rect": {
+        "x": 153.65625,
+        "y": 489.890625,
+        "width": 32,
+        "height": 40
+      },
+      "display": "block",
+      "opacity": "1",
+      "loaded": true,
+      "natural": 273,
+      "cover": ""
+    }
+  },
+  "largeText": {
+    "width": 390,
+    "document": 390,
+    "clipped": [],
+    "outside": []
+  },
+  "status": "PASS",
+  "finishedAt": "2026-11-25T09:21:18.967Z"
+}

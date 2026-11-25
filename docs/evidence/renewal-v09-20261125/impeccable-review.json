@@ -1,0 +1,17 @@
+{
+  "engine": "0.1.18",
+  "checkedAt": "2026-11-25",
+  "findings": [
+    {
+      "antipattern": "border-accent-on-rounded",
+      "name": "Border accent on rounded element",
+      "description": "Thick accent border on a rounded card — the border clashes with the rounded corners. Remove the border or the border-radius.",
+      "severity": "warning",
+      "category": "slop",
+      "file": "public/renewal.css",
+      "line": 862,
+      "snippet": "border-bottom: 3px solid",
+      "review": "평평한 섬 탭의 선택 밑줄이며 border-radius:0. 실제 스타일/화면과 대조해 유지했다. 규칙을 끄거나 무시 설정하지 않았다."
+    }
+  ]
+}
