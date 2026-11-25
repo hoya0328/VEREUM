@@ -1,7 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { retryStatus, koreaDay, islandProgress } from '../public/experience-state.js';
+import { retryStatus, koreaDay, islandProgress, encounterRevision } from '../public/experience-state.js';
 import { shouldDrawDaily } from '../public/daily-draw.js';
+
+test('수동 조작 없는 복귀는 서버 시각만 달라지면 같은 문제로 판단하고 실제 답변 변경은 반영한다', () => {
+  const e = { id: 'owned-encounter', phase: 'hint', answers: [1], serverTime: 1000 };
+  assert.equal(encounterRevision(e), encounterRevision({ ...e, serverTime: 2000 }));
+  assert.notEqual(encounterRevision(e), encounterRevision({ ...e, phase: 'won', answers: [1, 2] }));
+  assert.equal(encounterRevision(null), null);
+});
 
 test('오늘 카드 연출은 새 일일 배정에만 적용하고 열린 문제·힌트·결과 재생에는 적용하지 않는다', () => {
   const fresh = { daily: null, activeEncounter: null },

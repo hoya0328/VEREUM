@@ -91,6 +91,34 @@ test('학습 해설은 새 배움·이유·생활예·범위를 나누고 원문
   assert(links.includes('rel="noopener noreferrer"'));
 });
 
+test('보유·난도·섬 조건을 함께 유지하고 최근 획득순으로 찾는다', () => {
+  const collection = cards.map((card, index) => ({ ...card, acquiredAt: card.owned ? index : null }));
+  const result = collectionPage(collection, {
+    ownershipFilter: 'owned', gradeFilter: 'gold', filter: 'science', collectionSearch: '개념 89',
+  });
+  assert.equal(result.total, 5);
+  assert.deepEqual(result.items.map((card) => card.id), ['q898', 'q896', 'q894', 'q892', 'q890']);
+  const missing = collectionPage(collection, { ownershipFilter: 'missing', gradeFilter: 'gold', filter: 'science' });
+  assert.equal(missing.total, 50);
+  assert(missing.items.every((card) => !card.owned && card.difficulty === 'gold' && card.regionId === 'science'));
+});
+
+test('이전 도감에도 검색과 페이지를 적용해 전체 카드를 한 번에 출력하지 않는다', () => {
+  const archive = cards.slice(0, 240).map((card) => ({ ...card, owned: true }));
+  const ctx = {
+    esc, filter: 'all', gradeFilter: 'all', ownershipFilter: 'owned', collectionScope: 'archive',
+    collectionPage: 8, state: { collection: cards, archiveCards: archive, legacyCards: [], regions: [], difficulties: [] },
+  };
+  let rendered = 0;
+  const html = renderCollection(ctx, () => { rendered++; return 'card'; });
+  assert.equal(rendered, 24);
+  assert.match(html, /193~216장/);
+  rendered = 0;
+  const empty = renderCollection({ ...ctx, collectionSearch: '없는 카드' }, () => { rendered++; return 'card'; });
+  assert.equal(rendered, 0);
+  assert.match(empty, /이 조건의 카드가 아직 없어요/);
+});
+
 test('실버·골드도 정답이 이름인 문제에서 수집명·SVG가 먼저 답을 알려주지 않는다', () => {
   for (const difficulty of ['bronze', 'silver', 'gold']) {
     const card = { difficulty, title: '수집용 정답 명칭' };

@@ -53,6 +53,47 @@ const right = (game, e) =>
     game.one('SELECT question_json FROM explore_encounters WHERE id=?', e.id).question_json,
   ).correct;
 
+test('보안: 오늘의 배움과 혼동 설명은 종료 후 소유자에게만 공개하고 재열람 보상은 없다', async (t) => {
+  const { game, guest, send, request } = await fixture(t);
+  game.draw = () => 0;
+  const a = await guest(), b = await guest();
+  await send('/api/avatar', { cookie: a.cookie, body: { variant: 'female' } });
+  let { body: e } = await send('/api/explore/daily', { cookie: a.cookie, body: {} });
+  const q = JSON.parse(game.one('SELECT question_json FROM explore_encounters WHERE id=?', e.id).question_json);
+  const firstWrong = (q.correct + 1) % q.choices.length;
+  assert(q.learning.oneLine && q.distractorNotes.length);
+  const state = async (cookie) => (await send('/api/explore/state', { cookie })).body;
+  assert.equal('takeaway' in (await state(a.cookie)).daily, false);
+  assert.equal('confusion' in e, false);
+  ({ body: e } = await send(`/api/explore/encounters/${e.id}/answer`, {
+    cookie: a.cookie, body: { sequence: 0, choice: firstWrong },
+  }));
+  assert.equal(e.phase, 'hint');
+  assert.equal('confusion' in e, false);
+  assert.equal('takeaway' in (await state(a.cookie)).daily, false);
+  const pendingExport = await (await request('/api/export', { cookie: a.cookie })).text();
+  assert(!pendingExport.includes(q.learning.oneLine));
+  ({ body: e } = await send(`/api/explore/encounters/${e.id}/answer`, {
+    cookie: a.cookie, body: { sequence: 1, choice: q.correct },
+  }));
+  assert.equal(e.phase, 'won');
+  assert.equal(e.confusion, q.distractorNotes.find((note) => note.choice === q.choices[firstWrong]).reason);
+  const completed = await state(a.cookie);
+  assert.equal(completed.daily.takeaway, q.learning.oneLine);
+  assert.equal(completed.player.points, 25);
+  assert.equal((await send(`/api/explore/encounters/${e.id}`, { cookie: b.cookie })).status, 404);
+  assert.equal((await state(b.cookie)).daily, null);
+  assert(!(await (await request('/api/export', { cookie: b.cookie })).text()).includes(q.learning.oneLine));
+  for (let repeat = 0; repeat < 3; repeat++) {
+    assert.equal((await send(`/api/explore/encounters/${e.id}`, { cookie: a.cookie })).body.phase, 'won');
+    await send(`/api/explore/encounters/${e.id}/finish`, { cookie: a.cookie, body: {} });
+  }
+  const revisited = await state(a.cookie);
+  assert.deepEqual(revisited.player, completed.player);
+  assert.deepEqual(revisited.lives, completed.lives);
+  assert.deepEqual(revisited.cards, completed.cards);
+});
+
 test('보안: 거부된 API 요청은 게스트를 만들거나 쿠키를 발급하지 않는다', async (t) => {
   const { game, request } = await fixture(t);
   const unknownCookie = 'aneun_guest=' + 'a'.repeat(64);

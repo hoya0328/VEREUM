@@ -1,4 +1,10 @@
 // Shared presentation decisions; the server still enforces every entry rule.
+export function encounterRevision(encounter) {
+  if (!encounter) return null;
+  const { serverTime, ...content } = encounter;
+  return JSON.stringify(content);
+}
+
 export function retryStatus({ retryAt = 0, now, lives, active = false }) {
   if (lives <= 0)
     return {

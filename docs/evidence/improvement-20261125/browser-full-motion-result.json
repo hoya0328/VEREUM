@@ -1,0 +1,64 @@
+{
+  "startedAt": "2026-11-25T04:26:17.471Z",
+  "environment": "isolated Chromium profile / in-memory SQLite",
+  "runtime": "v24.22.2",
+  "motion": "no-preference",
+  "widths": {
+    "390": {
+      "onboarding start": {
+        "viewport": 390,
+        "document": 390,
+        "bottom": 743,
+        "top": 694,
+        "height": 49
+      },
+      "result collection action": {
+        "viewport": 390,
+        "document": 390,
+        "bottom": 743,
+        "top": 699,
+        "height": 44
+      },
+      "first shop price": {
+        "viewport": 390,
+        "document": 390,
+        "bottom": 763,
+        "top": 719,
+        "height": 44
+      },
+      "modal error area": {
+        "viewport": 390,
+        "document": 390,
+        "bottom": 781,
+        "top": 703,
+        "height": 78
+      }
+    }
+  },
+  "completed": [
+    "first visit: visible CTA, difficulty meaning, female appearance confirmed once",
+    "daily wrong → protected hint → card; direct collection, Back and repeated reads preserve reward",
+    "compound filters and unsubmitted search/selection survive app return",
+    "wardrobe first item visible; other-tab purchase refreshes preview without duplicate cost",
+    "walking map → modal hint, passive return preserves exact focus/scroll, sticky close, free reveal",
+    "modal offline and delayed answers show internal feedback without consuming extra lives or hiding behind top layer",
+    "offline failure releases controls; slow request shows status; reconnect uses server state without extra reward",
+    "lost purchase response reconciles committed inventory and permits equip without duplicate point debit",
+    "240 archived owned cards remain separate and paginated at 24 per page",
+    "844×390 landscape result stays scrollable without a sticky action panel covering the viewport",
+    "zero lives still permits protected hint/card and blocks all new map encounters",
+    "200% text simulation: reflowed header/menu/cards, no horizontal clipping",
+    "completed difficulty gives a truthful home CTA and keeps other grades selectable",
+    "home re-reads server state once recovery becomes ready; complete and waiting states stay distinct"
+  ],
+  "jsErrors": [],
+  "unexpectedRequests": [],
+  "largeText": {
+    "width": 390,
+    "document": 390,
+    "clipped": [],
+    "outside": []
+  },
+  "status": "PASS",
+  "finishedAt": "2026-11-25T04:26:37.010Z"
+}

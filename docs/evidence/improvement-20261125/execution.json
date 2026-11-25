@@ -1,0 +1,11 @@
+{
+  "startedAt": "2026-11-25T03:35:56Z",
+  "finishedAt": "2026-11-25T04:35:59.000Z",
+  "elapsedSeconds": 3603,
+  "scope": "10 virtual evaluation perspectives; iterative local implementation and isolated verification",
+  "regressionTests": 79,
+  "expandedEngineCases": 9000,
+  "browserScenarioGroups": 14,
+  "preview": "http://localhost:4173/#home",
+  "publication": "local working tree, no commit/push/deployment"
+}

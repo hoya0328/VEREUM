@@ -5,6 +5,7 @@ import { difficulties } from './question-bank.mjs';
 import { cardMetadata, EXPLORE_RULES as RULES, EXPLORE_VERSION } from './exploration-bank.mjs';
 import { defaultExplorationCatalog } from './exploration-catalog.mjs';
 import { encounterCard, concealsCardIdentity } from './encounter-visibility.mjs';
+import { levelProgress } from './progression.mjs';
 
 const fail = (code, message, status = 409) => {
   throw new GameError(code, message, status);
@@ -175,8 +176,9 @@ export class ExplorationGame extends Game {
       .map(presentCard);
     const current = this.currentEncounter(id);
     const dayEncounter = this.dailyEncounter(id);
+    const dailyQuestion = dayEncounter ? JSON.parse(dayEncounter.question_json) : null;
     const dailyCard = dayEncounter
-      ? encounterCard(JSON.parse(dayEncounter.question_json), dayEncounter)
+      ? encounterCard(dailyQuestion, dayEncounter)
       : null;
     return {
       version: EXPLORE_VERSION,
@@ -184,6 +186,7 @@ export class ExplorationGame extends Game {
       rules: RULES,
       difficulties,
       player: legacy.player,
+      growth: levelProgress(legacy.player.xp),
       catalog: legacy.catalog,
       settings: this.settings(id),
       lives: this.lives(id),
@@ -219,6 +222,10 @@ export class ExplorationGame extends Game {
             phase: dayEncounter.phase,
             completed: terminalPhase(dayEncounter.phase),
             acknowledged: Boolean(dayEncounter.acknowledged_at),
+            // Only completed, owner-scoped snapshots may disclose learned knowledge.
+            ...(terminalPhase(dayEncounter.phase)
+              ? { takeaway: dailyQuestion.learning?.oneLine ?? null }
+              : {}),
           }
         : null,
       recovery: this.recoveryList(id, known),
@@ -249,6 +256,9 @@ export class ExplorationGame extends Game {
             source: q.source,
             learning: q.learning,
             evidence: q.evidence,
+            ...(answers.length && answers[0] !== q.correct
+              ? { confusion: q.distractorNotes?.find((note) => note.choice === q.choices[answers[0]])?.reason ?? null }
+              : {}),
             reward: JSON.parse(e.reward_json ?? '{}'),
           }
         : {}),

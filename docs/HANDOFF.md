@@ -1,5 +1,9 @@
 # VEREUM 인수인계 — v0.7.0
 
+**최신: 2026-11-25.** [가상 평가 10개 관점과 구현](IMPROVEMENT_20261125.md). 현재 90문항/849보관, schema3와 학습·보상·구매 규칙을 유지하며 모바일 시작·도감·결과·꾸미기, 앱 복귀와 모달 내부 연결 오류를 고도화했다. 12개 생활 예시는 canonical editorial JSON에서 수정·빌드했다. 새 서버 필드는 종료 후 소유자에게만 주는 `daily.takeaway`, 최초 오답 `confusion`, 기존 XP의 `growth` 표시다.
+
+검증: `npm run verify` 79개 회귀+90×10, `npm run test:9000` 9,000조합, `npm run test:mobile` 14개 Chromium 시나리오. 기본 Chrome 외 경로는 `CHROME_PATH`; QA는 실제 DB나 기존 브라우저에 접속하지 않는다. 결과는 `docs/evidence/improvement-20261125/`와 `.tmp/mobile-qa/`에 있다. 후속 사용자 요청으로 코드·README·[CHANGELOG](../CHANGELOG.md)·검증 근거를 기존 비공개 기본 브랜치 `codex/prototype-v0.2`에 함께 저장한다. 최종 커밋과 원격 CI 상태는 Git/GitHub Actions에서 확인한다. 공개 배포·구독·로그인 추가는 없다. 다음은 휴대폰 직접 체험이며 기존 계획·아트·호환 기록을 보존한다.
+
 **2026-11-06 테마 발견판.** [발견의 섬](DISCOVERY_WORLDS_20261106.md). 현재 로컬 은행은 `content/reviewed/discovery.json`의 90문항이다. `content/reviewed/bank.json`은 이전 편집본과 소유자 기록 호환용으로 유지한다. 새 문항 원본 두 파일을 편집한 뒤 `npm run content:build`, `npm run verify`, `npm run test:discoveries`를 실행한다. 다음은 창업자가 세 섬에서 용어의 흥미와 체감 난도를 확인하는 단계다.
 
 **2026-11-06 GitHub 반영 검증.** 모바일 UI·보안 수정·출제 공정성 편집을 함께 재검사했다. 자동 71개·9,000개 합성 조합·320/390px와 데스크톱 Chromium의 주요 경로를 통과했다. [범위와 결과](VERIFICATION_20261106.md).

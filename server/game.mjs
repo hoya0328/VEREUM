@@ -2,12 +2,12 @@ import { DatabaseSync } from 'node:sqlite';
 import { randomUUID, randomInt, createHash } from 'node:crypto';
 import { concepts, conceptById, regions, regionById, catalog, RULES, DAY, serviceDay, CONTENT_VERSION } from './content.mjs';
 import { difficulties, rank, questions, availableGrades, legacyQuestion, isCorrect } from './question-bank.mjs';
+import { levelFor } from './progression.mjs';
 
 export class GameError extends Error {
   constructor(code, message, status = 400) { super(message); this.code = code; this.status = status; }
 }
 const fail = (code, message, status) => { throw new GameError(code, message, status); };
-const levelFor = xp => xp < 30 ? 1 : xp < 90 ? 2 : xp < 180 ? 3 : 4 + Math.floor((xp - 180) / 120);
 const targetKey = (concept, grade) => concept + ':' + grade;
 
 export class Game {

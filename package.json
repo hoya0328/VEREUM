@@ -17,6 +17,7 @@
     "content:audit": "node scripts/run.mjs scripts/audit-editorial.mjs",
     "test:9000": "node scripts/run.mjs scripts/run-expanded-qa.mjs",
     "test:discoveries": "node scripts/run.mjs scripts/run-expanded-qa.mjs --discovery",
+    "test:mobile": "node scripts/run.mjs scripts/qa-mobile.mjs",
     "security:scan": "node scripts/run.mjs scripts/security-scan.mjs",
     "security:probe": "node scripts/run.mjs scripts/security-boundary-probe.mjs",
     "verify": "node scripts/run.mjs scripts/verify.mjs"

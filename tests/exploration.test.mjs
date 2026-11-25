@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { Game } from '../server/game.mjs';
 import { ExplorationGame } from '../server/exploration.mjs';
-import { createExplorationCatalog, legacyExplorationCatalog } from '../server/exploration-catalog.mjs';
+import { createExplorationCatalog, legacyExplorationCatalog, defaultExplorationCatalog } from '../server/exploration-catalog.mjs';
 import { explorationCards, EXPLORE_RULES } from '../server/exploration-bank.mjs';
 import { DAY } from '../server/content.mjs';
 import { createApp } from '../server.mjs';
@@ -38,6 +38,36 @@ function lose(game, id, e) {
 function win(game, id, e) {
   return game.answerEncounter(id, e.id, e.sequence, correct(game, id, e));
 }
+
+test('오늘의 배움은 오답·무료 해설 종료에도 남지만 미답변·보호 힌트에는 공개하지 않는다', (t) => {
+  for (const phase of ['lost', 'revealed', 'abandoned', 'hint']) {
+    const { game, id } = setup(t, ':memory:', defaultExplorationCatalog);
+    let e = game.openDaily(id);
+    const q = JSON.parse(game.encounter(id, e.id).question_json);
+    if (phase === 'lost') e = lose(game, id, e);
+    else if (phase === 'revealed') {
+      e = game.answerEncounter(id, e.id, 0, wrong(game, id, e));
+      e = game.revealEncounter(id, e.id);
+    } else {
+      if (phase === 'hint') {
+        game.answerEncounter(id, e.id, 0, wrong(game, id, e));
+        assert.throws(() => game.abandonEncounter(id, e.id), error => error.code === 'HINT_PENDING');
+      } else game.abandonEncounter(id, e.id);
+    }
+    const state = game.explorationState(id);
+    if (phase === 'abandoned' || phase === 'hint') {
+      assert.equal(state.daily.completed, false);
+      assert.equal('takeaway' in state.daily, false);
+      assert(!JSON.stringify(game.export(id)).includes(q.learning.oneLine));
+    } else {
+      assert.equal(state.daily.takeaway, q.learning.oneLine);
+      assert.equal(state.daily.completed, true);
+      assert.equal(state.player.points, 20);
+      assert.equal(state.player.xp, 10);
+      assert.equal(state.cards.length, 0);
+    }
+  }
+});
 
 test('새 카드27장: 섬/난도별3문제·4지선다·힌트·번호·출처', () => {
   assert.equal(explorationCards.length, 27);

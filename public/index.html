@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="/design-tokens.css" />
     <link rel="stylesheet" href="/design.css" />
     <link rel="stylesheet" href="/island-world.css" />
+    <link rel="stylesheet" href="/experience.css" />
     <script type="module" src="/app.js"></script>
   </head>
   <body>
@@ -27,9 +28,11 @@
       </main>
     </div>
     <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <div id="connection-status" class="connection-status" data-request-status role="status" aria-live="polite" hidden></div>
     <dialog id="detail">
       <div id="detail-content"></div>
       <form method="dialog"><button class="button secondary">닫기</button></form>
+      <div id="detail-status" class="detail-status" data-request-status role="status" aria-live="polite" hidden></div>
     </dialog>
     <dialog id="daily-draw" class="daily-draw" aria-labelledby="draw-title"></dialog>
     <dialog id="island-transit" aria-labelledby="transit-title"></dialog>

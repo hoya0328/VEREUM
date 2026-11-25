@@ -1,0 +1,95 @@
+{
+  "checkedAt": "2026-11-25T04:34:41.708Z",
+  "baseCommit": "416bfd41ac25c5187364f937c9078ee024d5cc40",
+  "source": "local working tree; not committed or pushed",
+  "files": [
+    {
+      "path": "public/app.js",
+      "sha256": "c53cd9d7df199321efd546ec585fc4ff6b51b5734450ef5c316b8f6fc42b58f3"
+    },
+    {
+      "path": "public/collection-ui.js",
+      "sha256": "042fb210e9ba0aeb84a147bd9cd2522a2dcbe61da01c70118f9cd41378065e73"
+    },
+    {
+      "path": "public/exploration-ui.js",
+      "sha256": "05381cde4fcee58a5d870eded9c08ea76423bd51415f1fc7a077be3091b3d636"
+    },
+    {
+      "path": "public/experience-state.js",
+      "sha256": "eb10a99db6fc7eea2f68261a59576652791837869157c262920a4898edadece4"
+    },
+    {
+      "path": "public/experience.css",
+      "sha256": "7b728f8daa10f276cdc870c785834b9cde50a11d2d3c8cef017a9db3ec155b2c"
+    },
+    {
+      "path": "public/wardrobe-ui.js",
+      "sha256": "97ca039de6d66c37c886d58a888c85d72c90d5294a910e3afe52f658e521cc4b"
+    },
+    {
+      "path": "public/knowledge-reveal.js",
+      "sha256": "37d7fc48ff84c4bfc4651cbd78ae8a34cb2609be734ba96fe3cb32459cc73936"
+    },
+    {
+      "path": "public/index.html",
+      "sha256": "8a7a0e1581c2f9036c329228ecc4471630cf0805a2522cb7b9a9c2765b570088"
+    },
+    {
+      "path": "server/exploration.mjs",
+      "sha256": "aea63e4e398a31233239b39b46ac20da1a6669c6cf792910a7d67941005bd6b7"
+    },
+    {
+      "path": "server/game.mjs",
+      "sha256": "c3e664ad7432774701f9d1b4852c1d9e21f19f79cbbf5a842d982a46f2b3f473"
+    },
+    {
+      "path": "server/progression.mjs",
+      "sha256": "f979012d31c3924303f46446b3b22810d808d9a527b6925849ea1c5630f707c8"
+    },
+    {
+      "path": "scripts/qa-mobile.mjs",
+      "sha256": "bd848251c56d9d92e7f9c3db9af119b3eb750de755570a5b22e11057759ebf5b"
+    },
+    {
+      "path": "content/editorial/harbor.json",
+      "sha256": "d96121eca568e4917dd8cfb60714cf4efeb042f39554af1931617f611ef71fec"
+    },
+    {
+      "path": "content/editorial/civic.json",
+      "sha256": "cd99c12fea5016d7f7f4ed771d34d1600c2188cb5382e91e44e40a4f01a08fbb"
+    },
+    {
+      "path": "content/editorial/science.json",
+      "sha256": "df21442ed4ebec9baec09a6ea13daa7aadc09990c1685c3a13d233ae452f1710"
+    },
+    {
+      "path": "content/reviewed/discovery.json",
+      "sha256": "a551838c7c1780a62698c15b0a0791f7576acfc8ea609f5c1d523fb17b74c1c3"
+    },
+    {
+      "path": "content/reviewed/bank.json",
+      "sha256": "70077cf418e42c43bbbf47252910bf6d1aefe91a64e45d85f414c0f2aefc752c"
+    },
+    {
+      "path": "tests/collection-learning.test.mjs",
+      "sha256": "b4190ce6ac55cea4173866c7fc5f27e5e9db400c8b6be8e98bca6999731078a3"
+    },
+    {
+      "path": "tests/experience-state.test.mjs",
+      "sha256": "f8c72d2af637774fce8ceb74ca7a143e71283827d53bd689af353ae86493f210"
+    },
+    {
+      "path": "tests/exploration.test.mjs",
+      "sha256": "fc7000ecbe27d5df0e726235b473dea001548b8410ce348f15b1add7c7021de8"
+    },
+    {
+      "path": "tests/progression.test.mjs",
+      "sha256": "2847708b4debc8341e69d3026b6e4d35a2242758b7fd62af175d49cba5c86a2a"
+    },
+    {
+      "path": "tests/security.test.mjs",
+      "sha256": "8fc6f50bb25f79ee236fbdd5cac794d3e82b3e800a8272517fd9afd4039d13da"
+    }
+  ]
+}
