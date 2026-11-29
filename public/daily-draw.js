@@ -19,7 +19,7 @@ export function drawDailyCard({ dialog, encounter, region, esc, signal }) {
   dialog.innerHTML = `<div class="draw-heading"><h2 id="draw-title">오늘의 카드</h2><p id="draw-instruction">카드를 눌러 오늘의 주제를 확인하세요.</p></div>
   <div class="draw-table"><span class="deck-ghost ghost-one" aria-hidden="true"></span><span class="deck-ghost ghost-two" aria-hidden="true"></span>
     <button class="draw-card" type="button" aria-label="오늘의 카드 뒤집기" aria-describedby="draw-instruction">
-      <span class="draw-face draw-back" aria-hidden="true"><span class="draw-brand">VEREUM</span><img class="draw-back-art" src="/assets/village.webp" alt=""><span>오늘의 카드</span><span class="draw-serial">한 문제, 한 장의 지식</span></span>
+      <span class="draw-face draw-back" aria-hidden="true"><span class="draw-brand">VEREUM</span><img class="draw-back-art" src="/assets/illustrated/card-back.webp" alt=""><span>오늘의 카드</span><span class="draw-serial">한 문제, 한 장의 지식</span></span>
       <span class="draw-face draw-front grade-${card.difficulty}" aria-hidden="true"><span class="draw-front-top">VEREUM <span>No.${card.number == null ? '???' : String(card.number).padStart(3, '0')}</span></span><img class="unique-card-art" src="${esc(image)}" alt=""><span class="draw-domain">${esc(region.domain)}</span><strong>${esc(preview.title)}</strong><span class="grade-badge grade-${card.difficulty}">${grade}</span></span>
     </button>
   </div><div class="draw-actions"><p class="draw-status" role="status">정답을 맞히면 도감에 추가돼요.</p><button class="button primary wide" type="button" data-draw-next>카드 뒤집기</button><button class="text-button" type="button" data-draw-later>나중에 이어하기</button></div>`;

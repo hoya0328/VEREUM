@@ -1,0 +1,62 @@
+{
+  "checkedOn": "2026-11-26",
+  "timeZone": "Asia/Seoul",
+  "method": "current web retrieval of official product/developer descriptions; no paid internal competitor audit",
+  "sources": [
+    {
+      "name": "Kinnu",
+      "url": "https://www.kinnu.xyz/",
+      "usedFor": "공식 제품 소개, 무료 교양 경로 안내"
+    },
+    {
+      "name": "Kinnuverse",
+      "url": "https://www.kinnu.xyz/kinnuverse",
+      "usedFor": "학습 경로와 짧은 학습·기억·습관 안내"
+    },
+    {
+      "name": "Imprint",
+      "url": "https://www.imprintapp.com/",
+      "usedFor": "시각적 개념 학습·저장·재열람"
+    },
+    {
+      "name": "Imprint App Store",
+      "url": "https://apps.apple.com/us/app/imprint-visual-micro-learning/id1482780647",
+      "usedFor": "개발자 설명의 짧은 학습·퀴즈·월/연 구독"
+    },
+    {
+      "name": "Nerdish",
+      "url": "https://nerdish.io/",
+      "usedFor": "성인 교양·짧은 장·오디오·편집 방식"
+    },
+    {
+      "name": "뉴닉",
+      "url": "https://play.google.com/store/apps/details?hl=ko&id=com.newneek.newneekapp",
+      "usedFor": "개발자 제공 뉴스/오디오/퀴즈/프리미엄/습관 기능"
+    },
+    {
+      "name": "뉴닉 뉴스레터",
+      "url": "https://newneek.co/subscribe",
+      "usedFor": "일상과 세상 소식의 짧은 편집"
+    },
+    {
+      "name": "싸다보카",
+      "url": "https://ssadavoca.com/",
+      "usedFor": "개인화·복습·성장·게임 및 웹 할인/갱신 가격"
+    },
+    {
+      "name": "Trivia Crack",
+      "url": "https://about.triviacrack.com/play",
+      "usedFor": "퀴즈·친구·분야 소개"
+    },
+    {
+      "name": "Trivia Crack Challengers",
+      "url": "https://about.triviacrack.com/challengers",
+      "usedFor": "같은 질문으로 친구 대결"
+    },
+    {
+      "name": "Duolingo Energy",
+      "url": "https://blog.duolingo.com/duolingo-energy/",
+      "usedFor": "오답 하트의 초보자 부담과 일부 사용자 대상 Energy 설명"
+    }
+  ]
+}

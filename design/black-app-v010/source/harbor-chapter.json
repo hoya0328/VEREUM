@@ -1,0 +1,11 @@
+{
+  "method": "built-in ImageGen",
+  "prompt": "Edit the FIRST reference image (the existing VEREUM harbor island) into the hand-drawn art direction of the SECOND reference image, preserving composition, land silhouette, road geometry, bridge and pier positions EXACTLY. This is an existing navigable map, so path centers must stay in the same normalized locations. Square1024x1024 artwork, full scene, opaque near-black #090E0E surrounding sea. Replace every pixel-art /3D game texture with confident modern art-nouveau screenprint/woodcut illustration: large clear ink shapes, warm ivory etched architectural detail, muted ochre/copper, petrol teal roofs and water, sparse burgundy accents, print grain. A beautiful adult illustrated atlas of a trading harbor, not a cute game or photo. The C-shaped island keeps existing left market, top market and lighthouse at top-right, cargo wharf and crane on right upper arm, merchant boat in bay, arrival pier at bottom-right. Existing broad WALKABLE pale paths still readable and aligned with the reference, existing scale/perspective unchanged. No text, letters, labels, questions, icons, avatars, glyphs, frame, UI, glowing elements or city full of tiny irrelevant detail. No photo, realistic3D or pixels. This image is both a map background and a chapter illustration in a black editorial mobile knowledge app.",
+  "output": "public/assets/illustrated/harbor-chapter.webp",
+  "scope": "presentation only; no content or data changes",
+  "references": [
+    "public/assets/harbor-world-v2.webp",
+    "design/illustrated-cards-20261126/03-modern-nouveau.png"
+  ],
+  "sha256": "d3e2b4585765d7cceda502a4e12007482b585a4d576890a14d008174337af4d9"
+}

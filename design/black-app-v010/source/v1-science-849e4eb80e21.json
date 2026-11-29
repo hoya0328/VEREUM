@@ -1,0 +1,21 @@
+{
+  "id": "v1-science-849e4eb80e21",
+  "title": "중력렌즈",
+  "grade": "gold",
+  "prompt": "Create a single original artwork for a VEREUM collectible knowledge card. Portrait 2:3, 1024x1536 intended. One full-bleed ILLUSTRATION only, NO card frame, NO border, NO text, lettering, symbols-as-labels, logos, numbers, caption, title band or metadata. Modern Art Nouveau silkscreen/engraved ink illustration: decisive drawn contours, textured flat ink fields, restrained hatching, flowing curves, mature adult collectible quality. Deep charcoal-black and midnight petrol-teal with muted ivory, oxblood, soft ochre and dusky plum accents. Visually warm and authored, not stock icons, not diagram clipart, no photographs or photo collage, no realistic render/3D/glass. Primary concept silhouette legible when small. The supplied reference is ONLY an illustration-language guide; do not reproduce its frame, text, layout or specific image. Invent a unique symbolic scene for this concept. Full image used inside the existing app's card; keep main focal objects away from the outer 8% for crop safety. Art is a metaphor but must not contradict the given science. No astrology/zodiac, spells, fantasy gods or magic symbols.\nConcept meaning supplied: 질량이 있는 물체 주변의 시공간 때문에 빛의 경로가 휘어 보이는 현상\nCONCEPT: gravitational lensing. Foreground is a small CLUSTER OF GALAXIES: several luminous elliptical galaxy cores embedded in a soft deep-blue mass field, never a solid rocky sphere, planet, moon or black-hole disk. Behind the cluster, one distant warm spiral source is seen as two separated long curved light-arc images on opposite sides of the cluster. Curves trace how light is bent around the foreground mass; use graceful open broken arcs, NOT closed orbital rings. Compose foreground cluster low-center and background source high, arcs weaving around cluster toward viewer. No glass lens or magnifying glass, no solar-system imagery. Beautiful clear symbolic cosmic silk-screen, wholly DRAWN.",
+  "reference": "design/illustrated-cards-20261126/03-modern-nouveau.png",
+  "symbolism": "CONCEPT: gravitational lensing. Foreground is a small CLUSTER OF GALAXIES: several luminous elliptical galaxy cores embedded in a soft deep-blue mass field, never a solid rocky sphere, planet, moon or black-hole disk. Behind the cluster, one distant warm spiral source is seen as two separated long curved light-arc images on opposite sides of the cluster. Curves trace how light is bent around the foreground mass; use graceful open broken arcs, NOT closed orbital rings. Compose foreground cluster low-center and background source high, arcs weaving around cluster toward viewer. No glass lens or magnifying glass, no solar-system imagery. Beautiful clear symbolic cosmic silk-screen, wholly DRAWN.",
+  "limitations": "Original generated symbolic illustration; no scientific diagram validation or claim of actual observation.",
+  "method": "built-in ImageGen",
+  "source": "design\\black-app-v010\\source\\v1-science-849e4eb80e21.png",
+  "asset": "public\\assets\\illustrated\\v1-science-849e4eb80e21.webp",
+  "sourceSize": [
+    1024,
+    1536
+  ],
+  "assetSize": [
+    512,
+    768
+  ],
+  "sha256": "f06e46f408999d539ab506dcfcd51bddbd89c70868ae35b67b739de313207f88"
+}

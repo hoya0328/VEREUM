@@ -1,0 +1,19 @@
+{
+  "id": "v1-civic-f10893450307",
+  "title": "조례",
+  "method": "built-in ImageGen",
+  "reference": "design/illustrated-cards-20261126/03-modern-nouveau.png",
+  "prompt": "Use case: stylized-concept. Make ONE original illustration asset for VEREUM's premium adult knowledge tarot-like cards. A single full-bleed 2:3 portrait illustration, no card framing, no text band, NO TEXT of any kind, no title, no numerals, no logo, no watermark, no border. No mockup or multiple panels. The provided reference is a STYLE reference only: match its modern art-nouveau screenprint/engraved-ink language, bold fluid silhouettes, subtly grainy flat pigments, deliberate negative space, restrained detail. Deep charcoal, midnight teal, burgundy, warm ivory and antique ochre, with small semantic color accents. It must be a DRAWN ILLUSTRATION, not a photo, 3D render, stock icon, diagram, school worksheet, generic game loot, kawaii or occult prophecy. Original symbols grounded in the knowledge concept; do not copy existing cards. Make the focal subject readable at 160px width but rich at full size. Important objects stay comfortably inside 8% safe margins while background extends edge to edge. No repeated scene from prior images. This is symbolic editorial art, not a factual diagram or real photograph. Read the concept carefully and distinguish its meaning from neighboring concepts.\nConcept: 조례. Meaning: 지방자치단체가 법령의 범위에서 정하는 자치 규범. Everyday context: 우리 시에서만 적용되는 공공시설 이용 규칙을 시의회가 법령의 범위 안에서 정했어요. 이런 지역 규범의 이름은?.\nSymbolic scene: An elegant local town hall and a ring of nearby houses stand within one circular boundary. A single unfurled parchment rule scroll connects to these local buildings under a larger quiet arch suggesting the wider legal framework. No readable letters, seals or national flags.",
+  "symbolism": "An elegant local town hall and a ring of nearby houses stand within one circular boundary. A single unfurled parchment rule scroll connects to these local buildings under a larger quiet arch suggesting the wider legal framework. No readable letters, seals or national flags.",
+  "limitation": "Symbolic editorial art, not an independently verified diagram.",
+  "source": "design/black-app-v010/source/v1-civic-f10893450307.png",
+  "asset": "public/assets/illustrated/v1-civic-f10893450307.webp",
+  "assetDimensions": [
+    512,
+    768
+  ],
+  "sourceSha256": "b7aef29892f8862fcabff2aeb85daa2bf499fb0d7b4a4296e04e225e3068fba4",
+  "assetSha256": "432c3215956c5df0fa0b604a5bfc7acd88b74f5b76d5a960b348ff05153872ad",
+  "assetBytes": 89816,
+  "visualReview": "Viewed full compressed asset: consistent drawn style, no readable lettering, unique metaphor composition; not a formal expert factual validation."
+}

@@ -53,4 +53,5 @@ export const concepts = [
 ];
 export const conceptById = new Map(concepts.map(c => [c.id, c]));
 export const regionById = new Map(regions.map(r => [r.id, r]));
-export function serviceDay(ms) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms)); }
+const serviceDayFormatter = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' });
+export function serviceDay(ms) { return serviceDayFormatter.format(new Date(ms)); }

@@ -1,0 +1,27 @@
+Use case: ui-mockup.
+Create a realistic, production-quality primary HOME SCREEN for VEREUM, a MOBILE APP for adult general knowledge. Treat this as an independent editorial BRAND with a considered art direction, not a recolored quiz website. Logical target 390 x 844 portrait; output ONLY app content, full-bleed canvas, no phone/device/bezel/OS clock/status bar/home indicator/browser/outside background or multi-screen board.
+HARD USER DIRECTION: BLACK-background premium magazine. The entire app shell, header, reading area and bottom nav are neutral charcoal BLACK #090A0B. At least 65% of the total screen should read visually as black/dark, not a giant luminous illustration or white panel. Never light-background, beige, cream surface, white cards, large pale-blue zones, warm paper, navy-space themed app, neon gaming, futuristic sci-fi UI, black-and-gold perfume ad, or faux luxury foil decoration. Content subjects vary widely; the brand must be reusable across economics, society, space, culture.
+ONE coherent brand across variants:
+- Brand wordmark 'VEREUM', a confidently drawn compact editorial LATIN SERIF wordmark, natural proportions, moderate contrast, no ultra-thin strokes, no widely tracked luxury cliché, about 27 logical px. Keep the name exactly. No second logo, English slogan, fake brand partners or new brand name.
+- All Korean UI and headline in elegant contemporary Korean SANS resembling Pretendard; use no Korean serif, no pixel fonts. At most two font families total.
+- Text warm white #F2F0EB, secondary #ADA9A3, raised surface #17191B, quiet divider #393C3D. Small sage accent #BACCC5 only for selected nav, tiny brand detail or focus; no huge bright colored areas. Silver is difficulty, never rarity, payment, subscription or chance.
+- Primary action a refined full-width warm-white button with BLACK text, 52px high, 8px corners, 24px gutters, 16px semibold label. No oversized pill or CTA with a giant arrow.
+- Quiet fixed BLACK bottom nav with consistent thin library-quality icons, 4 exact labels: '오늘', '탐험', '도감', '내 공간'. Selected 오늘 in sage/white, other labels readable gray, 44px hit targets. Calm, native-app, bottom breathing room. No floating tab pill or heavy dividers.
+- Strong disciplined alignment and typography with generous black negative space. Main title about 29-32 logical px / 1.3 line height, body 15-16, metadata 13-14. A single memorable visual per screen, not a dashboard of rounded panels.
+FACTS TO PRESERVE: daily ONE random question at a selected difficulty, 3 daily lives, optional hints, ONE unique card earned only after correct. This HOME is before answering; do NOT reveal the answer '매몰비용', card name, card serial or final reward artwork. Art here is an editorial TEASER, not the hidden earned card. No pricing, paywall, social stats, invented counts/streaks, fake verified-expert badge, or new learning rules. Existing islands/avatar remain available elsewhere; do not draw game villages on this HOME.
+REAL CONTENT, IDENTICAL IN ALL VARIANTS:
+- Date small: '11월 26일' (today 2026-11-26 Korea)
+- A quiet heart outline with '3', not three giant hearts.
+- Feature topic '생활경제' and difficulty '실버', understated separate text, not many pills.
+- Exact main title on two lines: '이미 낸 돈 때문에' / '끝까지 봐야 할까?'
+- ONE primary action EXACTLY '오늘의 질문 열기'. This opens a quiz, NOT an article.
+- Optional one-line helper: '정답을 맞히면 카드 1장을 받아요.'
+- At most ONE compact supporting area '최근 모은 카드' with two small owned-card art thumbnails only if room: '단위가격' (a clean supermarket price-label still life with NO printed amounts/units) and '중력렌즈' (an artful cosmic light-arc composition, no scientific labels). They are synthetic owned-card examples, not user records. No extra stats, progress rings, category buttons, search field, weather, streaming player, subscription, autoplay, article list or music controls.
+TEASER SUBJECT: current canonical quiz is about sitting through an unenjoyable movie because the nonrefundable ticket has already been paid for; it asks the name of that nonrecoverable cost. Suggest a cinematic cinema setting, an empty plush seat, a ticket with NO readable printed words, a projection beam. No money stacks, roulette, random galaxies, school books, classroom icons or cartoon mascots. Use original generated photography/art, not copyrighted film frames.
+REFERENCES supplied:
+1 NOWNESS screenshot: reference for clear editorial focus and image/copy hierarchy; ignore its white base and actual people/content/logo.
+2 MUBI screenshot: reference for cinematic image emphasis and curation; do not copy movie still, actors, logo, streaming/purchase controls, pricing.
+3 Kinfolk screenshot: reference for restrained wordmark and art-directed visual proportions, not its white background, logo or actual cover.
+4 NTS screenshot: black content surface continuity and independent culture brand, NOT its dense desktop navigation/audio UI.
+5 Current VEREUM HOME: product grounding only; its pixel art, colors, existing type and layout are intentionally being replaced in this exploration.
+Create fresh original imagery and composition; no imitation of previous generated VEREUM galaxy/price-row screens. Images should feel editorial and emotionally specific. Do not place labels on top of busy images or use black text on black. No gratuitous decorative dots, numbered chapters or tiny English text. Product-quality Korean typesetting, all main actions visible within the single phone viewport.

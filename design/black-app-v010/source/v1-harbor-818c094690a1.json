@@ -1,0 +1,23 @@
+{
+  "id": "v1-harbor-818c094690a1",
+  "title": "슈링크플레이션",
+  "grade": "silver",
+  "region": "harbor",
+  "generatedOn": "2026-11-26",
+  "method": "built-in ImageGen",
+  "prompt": "Create ONE original illustration raster asset for VEREUM adult knowledge cards. Portrait 2:3 composition, single full-bleed artwork, not a card mockup or a sheet. Use the supplied reference ONLY for its modern Art Nouveau screenprint / engraved ink visual language. Restrained rich ink black, deep petrol teal, oxblood, muted coral, warm ivory and antique ochre. Confident flowing curves, flat painted/printed shapes, delicate visible hatching and grain, a strong memorable silhouette, subtle narrative depth, mature and collectible. Each concept must have its own composition and object story. Absolutely NO text, lettering, numerals, logo, card border/frame, title band, metadata, labels, glyphs, existing artwork replicas, photo, photorealistic shading, 3D, clipart icons, UI, neon, gemstones, occult spells or decorative zodiac. The image must extend to every edge, with important subjects safely inside a 7% margin, and retain clarity at 160px display width. This is an editorial metaphor illustrating a real knowledge concept, not a literal factual diagram or investment advice. Do not copy the exact scene or objects from the reference cards. Create the scene below freshly.\n\nConcept: 슈링크플레이션. Meaning: 가격을 유지하며 용량 등을 줄여 사실상 단가를 높이는 현상.\nA symbolic scene for SHRINKFLATION: two elegantly drawn identical outer paper snack packets stand side by side; one opens onto a visibly smaller portion inside while the same small plain coin rests between them. Negative space inside the newer packet carries the idea. No dates, amounts, words, or implication lowering quality is the defining feature.",
+  "references": [
+    "C:/Users/letsh/Documents/ChatGPT/VEREUM/design/illustrated-cards-20261126/03-modern-nouveau.png"
+  ],
+  "symbolism": "A symbolic scene for SHRINKFLATION: two elegantly drawn identical outer paper snack packets stand side by side; one opens onto a visibly smaller portion inside while the same small plain coin rests between them. Negative space inside the newer packet carries the idea. No dates, amounts, words, or implication lowering quality is the defining feature.",
+  "status": "generated-editorial-provisional",
+  "meaningLimit": "Symbolic editorial metaphor, not a factual diagram, legal ruling, price claim or advice.",
+  "sourceFile": "C:\\Users\\letsh\\Documents\\ChatGPT\\VEREUM\\design\\black-app-v010\\source\\v1-harbor-818c094690a1.png",
+  "runtimeFile": "C:\\Users\\letsh\\Documents\\ChatGPT\\VEREUM\\public\\assets\\illustrated\\v1-harbor-818c094690a1.webp",
+  "sourceSha256": "9501499cbd5319fd324f37df263fe6c4c180e5635ee6bf980b2ae38eb6c23b80",
+  "runtimeSha256": "34fd1019314da5fa9503834a6c21c131f42149aa2bc2c5dda10ab2a9b918c95f",
+  "runtimePixels": [
+    512,
+    768
+  ]
+}

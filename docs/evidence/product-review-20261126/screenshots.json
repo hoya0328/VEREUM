@@ -1,0 +1,94 @@
+{
+  "date": "2026-11-26",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "environment": "in-app browser, isolated in-memory VEREUM server at 127.0.0.1:4199",
+  "files": [
+    {
+      "file": "01-start.jpg",
+      "bytes": 57867,
+      "sha256": "62524df43c4e6a990503c3ab11e31244dd8ba336784d9181556ca000075c9470",
+      "imageWidth": 390,
+      "imageHeight": 844
+    },
+    {
+      "file": "02-draw.jpg",
+      "bytes": 31687,
+      "sha256": "b081a2b9d6245c9036d1762189ba20f586da5059ea3b7999774ede4fa97aa777",
+      "imageWidth": 390,
+      "imageHeight": 844
+    },
+    {
+      "file": "03-question.jpg",
+      "bytes": 31864,
+      "sha256": "c29feab212af6ddaa409652c2d982502bd5829c117479cefdf4fc65dda102b82",
+      "imageWidth": 390,
+      "imageHeight": 844
+    },
+    {
+      "file": "04-hint.jpg",
+      "bytes": 36377,
+      "sha256": "6f34bf190032ddf57a4020a6fad363b7d65a54cac529e7e2bf7fe33fc1673fbe",
+      "imageWidth": 390,
+      "imageHeight": 844
+    },
+    {
+      "file": "05-card.jpg",
+      "bytes": 29758,
+      "sha256": "947437c22a197e422417333451e1efdb86662b6205a7276293ec098e52d511dd",
+      "imageWidth": 375,
+      "imageHeight": 812
+    },
+    {
+      "file": "06-home.jpg",
+      "bytes": 55491,
+      "sha256": "1800cd9ad1dc5d022ab71651522d89c6e0bc38af5cb79179e162144e036dbb63",
+      "imageWidth": 375,
+      "imageHeight": 812
+    },
+    {
+      "file": "07-map.jpg",
+      "bytes": 46733,
+      "sha256": "b9687f00f5c9b2349547371c889dec681edae19c541987d3e28ba441a228e5b5",
+      "imageWidth": 390,
+      "imageHeight": 844
+    },
+    {
+      "file": "08-science-question.jpg",
+      "bytes": 29900,
+      "sha256": "35a7b011411fe60eb0142477e777505318b88f5cdbac4fffbc3babf9b280e920",
+      "imageWidth": 390,
+      "imageHeight": 844
+    },
+    {
+      "file": "09-science-card.jpg",
+      "bytes": 30200,
+      "sha256": "bb635afdb58d1ae66c3be99a359b519816f5ce119f7467f5b0275ab0cda49c46",
+      "imageWidth": 375,
+      "imageHeight": 812
+    },
+    {
+      "file": "10-album.jpg",
+      "bytes": 32182,
+      "sha256": "2dd6f7487dd56c4f3b2162a4747353df0fd85d54dcb07d2483717c878bae6df5",
+      "imageWidth": 390,
+      "imageHeight": 844
+    },
+    {
+      "file": "11-wardrobe.jpg",
+      "bytes": 29566,
+      "sha256": "a76d36ab6308879344f3bd75464dbd5c419adfd706394bc0d270f4c1cb5b0c63",
+      "imageWidth": 375,
+      "imageHeight": 812
+    },
+    {
+      "file": "12-preview.jpg",
+      "bytes": 28851,
+      "sha256": "762abe48dd2297ad6a563e4a35d8102a15c9bf4fb66b10a54535efcfeddf56a0",
+      "imageWidth": 390,
+      "imageHeight": 844
+    }
+  ]
+}

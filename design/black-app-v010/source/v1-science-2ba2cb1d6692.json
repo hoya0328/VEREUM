@@ -1,0 +1,21 @@
+{
+  "id": "v1-science-2ba2cb1d6692",
+  "title": "청천난기류",
+  "grade": "gold",
+  "prompt": "Create a single original artwork for a VEREUM collectible knowledge card. Portrait 2:3, 1024x1536 intended. One full-bleed ILLUSTRATION only, NO card frame, NO border, NO text, lettering, symbols-as-labels, logos, numbers, caption, title band or metadata. Modern Art Nouveau silkscreen/engraved ink illustration: decisive drawn contours, textured flat ink fields, restrained hatching, flowing curves, mature adult collectible quality. Deep charcoal-black and midnight petrol-teal with muted ivory, oxblood, soft ochre and dusky plum accents. Visually warm and authored, not stock icons, not diagram clipart, no photographs or photo collage, no realistic render/3D/glass. Primary concept silhouette legible when small. The supplied reference is ONLY an illustration-language guide; do not reproduce its frame, text, layout or specific image. Invent a unique symbolic scene for this concept. Full image used inside the existing app's card; keep main focal objects away from the outer 8% for crop safety. Art is a metaphor but must not contradict the given science. No astrology/zodiac, spells, fantasy gods or magic symbols.\nConcept: 청천난기류\nMeaning: 눈에 보이는 구름이 없는 공기에서 만나는 난기류\nCONCEPT: clear-air turbulence. A small cruise aircraft in a CLEAR deep-blue sky without storm or cloud, several alternating transparent-ish drawn air-flow ribbons indicate invisible uneven motion around it. A subtle wavy atmospheric layer spans behind aircraft, no dark cloud/lightning, no arrows or motion comic marks. Sparse distant horizon, quiet but disturbed flow as the main visual, not a weather disaster.",
+  "reference": "design/illustrated-cards-20261126/03-modern-nouveau.png",
+  "symbolism": "CONCEPT: clear-air turbulence. A small cruise aircraft in a CLEAR deep-blue sky without storm or cloud, several alternating transparent-ish drawn air-flow ribbons indicate invisible uneven motion around it. A subtle wavy atmospheric layer spans behind aircraft, no dark cloud/lightning, no arrows or motion comic marks. Sparse distant horizon, quiet but disturbed flow as the main visual, not a weather disaster.",
+  "limitations": "Original generated symbolic illustration; not a scientifically validated diagram or actual observation.",
+  "method": "built-in ImageGen",
+  "source": "design\\black-app-v010\\source\\v1-science-2ba2cb1d6692.png",
+  "asset": "public\\assets\\illustrated\\v1-science-2ba2cb1d6692.webp",
+  "sourceSize": [
+    1024,
+    1536
+  ],
+  "assetSize": [
+    512,
+    768
+  ],
+  "sha256": "49885a6966daaae43f507548be960a9afe650b5f9ec288c59fd17d67edb106ab"
+}

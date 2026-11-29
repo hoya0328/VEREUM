@@ -1,0 +1,23 @@
+{
+  "id": "v1-harbor-c6abb0b9254c",
+  "title": "배당",
+  "grade": "bronze",
+  "region": "harbor",
+  "generatedOn": "2026-11-26",
+  "method": "built-in ImageGen",
+  "prompt": "Create ONE original illustration raster asset for VEREUM adult knowledge cards. Portrait 2:3 composition, single full-bleed artwork, not a card mockup or a sheet. Use the supplied reference ONLY for its modern Art Nouveau screenprint / engraved ink visual language. Restrained rich ink black, deep petrol teal, oxblood, muted coral, warm ivory and antique ochre. Confident flowing curves, flat painted/printed shapes, delicate visible hatching and grain, a strong memorable silhouette, subtle narrative depth, mature and collectible. Each concept must have its own composition and object story. Absolutely NO text, lettering, numerals, logo, card border/frame, title band, metadata, labels, glyphs, existing artwork replicas, photo, photorealistic shading, 3D, clipart icons, UI, neon, gemstones, occult spells or decorative zodiac. The image must extend to every edge, with important subjects safely inside a 7% margin, and retain clarity at 160px display width. This is an editorial metaphor illustrating a real knowledge concept, not a literal factual diagram or investment advice. Do not copy the exact scene or objects from the reference cards. Create the scene below freshly.\n\nConcept: 배당. Meaning: 회사가 이익 등을 주주에게 나누어 주는 것.\nA symbolic scene for DIVIDEND: a fruitful tree grows from a modest workshop at center; several small branches extend copper fruit/coins toward separate empty shareholder bowls held by different hands. The rooted workshop remains intact, suggesting ownership is retained while a portion is distributed. No guaranteed yield, no numbers or exponential money tree.",
+  "references": [
+    "C:/Users/letsh/Documents/ChatGPT/VEREUM/design/illustrated-cards-20261126/03-modern-nouveau.png"
+  ],
+  "symbolism": "A symbolic scene for DIVIDEND: a fruitful tree grows from a modest workshop at center; several small branches extend copper fruit/coins toward separate empty shareholder bowls held by different hands. The rooted workshop remains intact, suggesting ownership is retained while a portion is distributed. No guaranteed yield, no numbers or exponential money tree.",
+  "status": "generated-editorial-provisional",
+  "meaningLimit": "Symbolic editorial metaphor, not a factual diagram, legal ruling, price claim or advice.",
+  "sourceFile": "C:\\Users\\letsh\\Documents\\ChatGPT\\VEREUM\\design\\black-app-v010\\source\\v1-harbor-c6abb0b9254c.png",
+  "runtimeFile": "C:\\Users\\letsh\\Documents\\ChatGPT\\VEREUM\\public\\assets\\illustrated\\v1-harbor-c6abb0b9254c.webp",
+  "sourceSha256": "1fe42fbf354388eb76ced97e70b04054267d924796a2a5d0dab3440481890679",
+  "runtimeSha256": "4f5aa222275dc290468d340efc0ae71e1622a5481e1ada96933eb03943e572df",
+  "runtimePixels": [
+    512,
+    768
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "v1-harbor-3526bd93cee0",
+  "title": "다크패턴",
+  "grade": "silver",
+  "region": "harbor",
+  "generatedOn": "2026-11-26",
+  "method": "built-in ImageGen",
+  "prompt": "Create ONE original illustration raster asset for VEREUM adult knowledge cards. Portrait 2:3 composition, single full-bleed artwork, not a card mockup or a sheet. Use the supplied reference ONLY for its modern Art Nouveau screenprint / engraved ink visual language. Restrained rich ink black, deep petrol teal, oxblood, muted coral, warm ivory and antique ochre. Confident flowing curves, flat painted/printed shapes, delicate visible hatching and grain, a strong memorable silhouette, subtle narrative depth, mature and collectible. Each concept must have its own composition and object story. Absolutely NO text, lettering, numerals, logo, card border/frame, title band, metadata, labels, glyphs, existing artwork replicas, photo, photorealistic shading, 3D, clipart icons, UI, neon, gemstones, occult spells or decorative zodiac. The image must extend to every edge, with important subjects safely inside a 7% margin, and retain clarity at 160px display width. This is an editorial metaphor illustrating a real knowledge concept, not a literal factual diagram or investment advice. Do not copy the exact scene or objects from the reference cards. Create the scene below freshly.\n\nConcept: 다크패턴. Meaning: 이용자에게 불리한 선택을 유도하는 기만적 화면 설계.\nA symbolic scene for DARK PATTERNS: an appealing illuminated entrance in a refined architectural maze, while the exit door is hidden behind several turning corridors and curtains. A tiny traveler sees the inviting entrance but the path out is more convoluted. Show manipulative asymmetric effort, not danger or impossible imprisonment. No text/arrows/logos.",
+  "references": [
+    "C:/Users/letsh/Documents/ChatGPT/VEREUM/design/illustrated-cards-20261126/03-modern-nouveau.png"
+  ],
+  "symbolism": "A symbolic scene for DARK PATTERNS: an appealing illuminated entrance in a refined architectural maze, while the exit door is hidden behind several turning corridors and curtains. A tiny traveler sees the inviting entrance but the path out is more convoluted. Show manipulative asymmetric effort, not danger or impossible imprisonment. No text/arrows/logos.",
+  "status": "generated-editorial-provisional",
+  "meaningLimit": "Symbolic editorial metaphor, not a factual diagram, legal ruling, price claim or advice.",
+  "sourceFile": "C:\\Users\\letsh\\Documents\\ChatGPT\\VEREUM\\design\\black-app-v010\\source\\v1-harbor-3526bd93cee0.png",
+  "runtimeFile": "C:\\Users\\letsh\\Documents\\ChatGPT\\VEREUM\\public\\assets\\illustrated\\v1-harbor-3526bd93cee0.webp",
+  "sourceSha256": "b9b07e300b523aba72a7a17a114a5a8fdd29c8d441104e1cfefcaaf37ef13bd8",
+  "runtimeSha256": "31b7d5b0e3b1757b45f501fedfb22ceb30e5548cd4aab33aceb95841d8092d77",
+  "runtimePixels": [
+    512,
+    768
+  ]
+}

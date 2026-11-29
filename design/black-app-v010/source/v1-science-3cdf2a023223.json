@@ -1,0 +1,21 @@
+{
+  "id": "v1-science-3cdf2a023223",
+  "title": "후류 난기류",
+  "grade": "gold",
+  "prompt": "Create a single original artwork for a VEREUM collectible knowledge card. Portrait 2:3, 1024x1536 intended. One full-bleed ILLUSTRATION only, NO card frame, NO border, NO text, lettering, symbols-as-labels, logos, numbers, caption, title band or metadata. Modern Art Nouveau silkscreen/engraved ink illustration: decisive drawn contours, textured flat ink fields, restrained hatching, flowing curves, mature adult collectible quality. Deep charcoal-black and midnight petrol-teal with muted ivory, oxblood, soft ochre and dusky plum accents. Visually warm and authored, not stock icons, not diagram clipart, no photographs or photo collage, no realistic render/3D/glass. Primary concept silhouette legible when small. The supplied reference is ONLY an illustration-language guide; do not reproduce its frame, text, layout or specific image. Invent a unique symbolic scene for this concept. Full image used inside the existing app's card; keep main focal objects away from the outer 8% for crop safety. Art is a metaphor but must not contradict the given science. No astrology/zodiac, spells, fantasy gods or magic symbols.\nConcept: 후류 난기류\nMeaning: 항공기가 양력을 만들 때 남긴 소용돌이 때문에 생기는 난기류\nCONCEPT: wake turbulence. Rear three-quarter view of one substantial aircraft, two distinct counter-rotating trailing wingtip vortex ribbons curl backward into the lower half of frame, one smaller following aircraft far behind but clearly outside the strongest curls. No storm clouds or engine exhaust as the cause. Strong paired spiral ribbons, entirely engraved silkscreen art, not a cyclone over ground.",
+  "reference": "design/illustrated-cards-20261126/03-modern-nouveau.png",
+  "symbolism": "CONCEPT: wake turbulence. Rear three-quarter view of one substantial aircraft, two distinct counter-rotating trailing wingtip vortex ribbons curl backward into the lower half of frame, one smaller following aircraft far behind but clearly outside the strongest curls. No storm clouds or engine exhaust as the cause. Strong paired spiral ribbons, entirely engraved silkscreen art, not a cyclone over ground.",
+  "limitations": "Original generated symbolic illustration; not a scientifically validated diagram or actual observation.",
+  "method": "built-in ImageGen",
+  "source": "design\\black-app-v010\\source\\v1-science-3cdf2a023223.png",
+  "asset": "public\\assets\\illustrated\\v1-science-3cdf2a023223.webp",
+  "sourceSize": [
+    1024,
+    1536
+  ],
+  "assetSize": [
+    512,
+    768
+  ],
+  "sha256": "4c9bd7816a6abba233408316323c6d860fc978bad68eb4346340ec1d6c647521"
+}

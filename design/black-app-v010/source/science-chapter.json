@@ -1,0 +1,11 @@
+{
+  "method": "built-in ImageGen",
+  "prompt": "Edit the FIRST reference image (VEREUM science island's navigable map) into the SECOND reference's mature hand-drawn modern art-nouveau print illustration. Square1024x1024, preserve EXACT island silhouette,3/4 overhead perspective and all path/bridge center positions, sizes and landing points; these are gameplay coordinates. Keep the large domed observatory/telescope at upper-left on high ridge, radio dish with solar panels/landing dock at lower-left, workshop/hangar and small space launch rocket at right, connected across middle by broad pale stairs/trails/bridge matching the reference. Opaque charcoal #0A0C14 sea/space around island, etched ivory details, deep desaturated indigo/teal vegetation/roofs, muted ochre lamps, tiny burgundy accents. Beautiful original illustrated atlas, strong recognizable buildings, quiet linework/flat screenprint color and natural grain, NOT pixel art or a realistic3D game render. Remain a geographically walkable island, not free-floating star charts or unrelated cosmos illustration. No text, letters, labels, avatars, planet glows, '?' markers, UI, frame, photo or over-dense tiny motifs. Telescope should point upward; rocket upright with clear launch pad, nothing dramatic/firing. Match mature adult knowledge card artwork and black app shell.",
+  "output": "public/assets/illustrated/science-chapter.webp",
+  "scope": "presentation only; no content or data changes",
+  "references": [
+    "public/assets/science-world-v2.webp",
+    "design/illustrated-cards-20261126/03-modern-nouveau.png"
+  ],
+  "sha256": "1e8e1293b2a73e3c1fb043f992c3c0b2bbf11ed7f94df60537aa93032a613192"
+}

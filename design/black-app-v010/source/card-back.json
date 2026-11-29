@@ -1,0 +1,7 @@
+{
+  "method": "built-in ImageGen",
+  "prompt": "Create ONE production-ready raster artwork for the BACK of a collectible knowledge card in VEREUM, a mature adult learning app. Portrait 2:3, full artwork to all edges, flat front-facing, no perspective, no mockup scene, no text/letters/numbers/logos. Art direction reference: the attached modern-nouveau illustrated knowledge deck, but make an original COMMON BACK shared by every topic and difficulty so no answer or topic can be inferred. Deep charcoal-black #090A0B, restrained muted sage/ivory linework, tiny warm ochre accents. A beautiful simple central motif of two flowing book-page-like planes creating a slender opening shaped like a V, surrounded by an elegant rounded arch and sparse symmetrical botanical curves. Rich original hand-drawn screenprint/etching illustration, bold readable silhouette, a little print grain. Fine framed outer edge is part of the card artwork, not gold foil. Black makes at least80%of the card. No photos, realistic3D, casino, fantasy warrior, occult emblems, planet diagrams, jewel, big celestial sun/moon or numbered arcana. Leave calm black negative space around the central mark. This is a premium mysterious illustrated object inviting one daily question.",
+  "reference": "design/illustrated-cards-20261126/03-modern-nouveau.png",
+  "output": "public/assets/illustrated/card-back.webp",
+  "scope": "presentation only; no content or data changes"
+}

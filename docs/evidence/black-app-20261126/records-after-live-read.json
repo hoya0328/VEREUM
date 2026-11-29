@@ -1,0 +1,38 @@
+{
+  "checkedAt": "2026-11-26T07:32:44.440Z",
+  "scope": "post-restart normal browser GET; values omitted",
+  "integrity": "ok",
+  "changes": [
+    {
+      "table": "activity",
+      "before": 46,
+      "after": 47,
+      "added": 1,
+      "removed": 0,
+      "updated": 0,
+      "columns": []
+    },
+    {
+      "table": "daily_discoveries",
+      "before": 5,
+      "after": 6,
+      "added": 1,
+      "removed": 0,
+      "updated": 0,
+      "columns": []
+    },
+    {
+      "table": "sqlite_sequence",
+      "before": 2,
+      "after": 2,
+      "added": 0,
+      "removed": 0,
+      "updated": 1,
+      "columns": [
+        "seq"
+      ]
+    }
+  ],
+  "existingRecordsPreserved": true,
+  "expectedNewRecords": "one daily assignment and its daily_assigned activity; no answer/reward/purchase changes"
+}

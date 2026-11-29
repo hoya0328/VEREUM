@@ -2,7 +2,12 @@ function shopItem(ctx, item) {
   const { esc, state } = ctx;
   const player = state.player;
   const id = esc(item.id);
-  const image = item.slot === 'outfit' ? `/assets/${player.avatar}-ocean.webp` : item.image;
+  const image =
+    item.slot === 'outfit'
+      ? `/assets/${player.avatar}-ocean.webp`
+      : item.id === 'star-badge'
+        ? '/assets/illustrated/star-badge.webp'
+        : item.image;
   const purchase = item.equipped
     ? '<span class="owned-label">✓ 착용 중</span>'
     : item.owned
@@ -16,10 +21,10 @@ function shopItem(ctx, item) {
     </div></article>`;
 }
 
-export function renderWardrobe(ctx) {
+export function renderWardrobe(ctx, { showHeading = true, showSettings = true } = {}) {
   const { state, character, heading } = ctx;
   const p = state.player;
-  return `${heading('', '옷장')}
+  return `${showHeading ? heading('', '내 공간') : ''}
     <div class="wardrobe-layout"><section class="dressing-room">
       <div class="section-top"><span class="label">내 탐험가</span><span class="tag">Lv.${p.level}</span></div>
       <div class="dressing-stage">${character({ size: 'dressed', decorative: false })}<span class="stage-shadow"></span></div>
@@ -31,5 +36,5 @@ export function renderWardrobe(ctx) {
       <div class="inventory-tray">${state.catalog.map((item) => shopItem(ctx, item)).join('')}</div>
       <div class="default-items"><h3>기본 아이템</h3><div><button class="button secondary small-button" data-action="reset-outfit" ${p.outfit === 'base' ? 'disabled' : ''}>기본 탐험복 ${p.outfit === 'base' ? '착용 중' : '입기'}</button><button class="button secondary small-button" data-action="reset-accessory" ${!p.accessory ? 'disabled' : ''}>소품 빼기</button></div><p class="small muted">아이템을 바꿔도 구입한 물건은 사라지지 않아요.</p></div>
       <div class="points-guide"><h3>포인트는 이렇게 모아요</h3><p><span>문제 학습 완료</span><strong>20P</strong></p><p><span>카드 첫 획득 보너스</span><strong>+5P</strong></p><small>같은 카드 재도전으로 기본 포인트가 중복 지급되지 않아요. 옷과 소품에 따른 학습 능력·보상 차이는 없어요.</small></div>
-    </section></div><div class="profile-settings"><button data-action="preferences">탐험 난도 설정</button><button data-action="about">내 기록 안내</button></div>`;
+    </section></div>${showSettings ? '<div class="profile-settings"><button data-action="preferences">탐험 난도 설정</button><button data-action="about">내 기록 안내</button></div>' : ''}`;
 }

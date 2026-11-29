@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-26",
+  "kind": "generated-ui-concepts",
+  "status": "awaiting-founder-selection",
+  "method": "built-in ImageGen; three independent calls",
+  "logicalTarget": [
+    390,
+    844
+  ],
+  "displayOrder": [
+    {
+      "number": 1,
+      "file": "01-cinematic-discovery.png",
+      "pixels": [
+        853,
+        1844
+      ],
+      "sha256": "d1c51947d1a42575ef66bad93d76a851058345fc264dc1df0126c41b2ee5c4c8"
+    },
+    {
+      "number": 2,
+      "file": "02-graphic-discovery.png",
+      "pixels": [
+        852,
+        1846
+      ],
+      "sha256": "ec6fd98c8f8edebaabd7b6c39ce76dd8ab7727c903140989bafc46492a8451c0"
+    },
+    {
+      "number": 3,
+      "file": "03-open-gallery.png",
+      "pixels": [
+        852,
+        1846
+      ],
+      "sha256": "1f4f747fb2366a9b353fba540f39174daa2bbd438a99e5639579420c53944298"
+    }
+  ],
+  "runtimeModified": false,
+  "extraPrompts": {
+    "02": "Create the astronomical collage and recent-card price-label illustration freshly. Do not reuse or imitate imagery/layout from any previous generated VEREUM screen. The shopping illustration should have a tiny clean label '100 g' and '₩1,200', with NO '1개당 가격' text, to avoid mixing per-item and per-weight units.",
+    "03": "Create a freshly designed card BACK as described; no galaxy-photo front card from previous outputs. Distinguish closed-card ritual from a news cover. For the supporting price-label graphic use only the small text '100 g' and '₩1,200', no contradictory '1개당' label. This is a fresh independent concept, not an edit of previous outputs."
+  },
+  "references": [
+    "references/cosmos.jpg",
+    "references/its-nice-that.jpg",
+    "../../docs/evidence/product-review-20261126/01-start.jpg"
+  ],
+  "antiReferenceFirstOnly": "../directions-20261126/03-collectors-folio.png"
+}

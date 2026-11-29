@@ -1,0 +1,21 @@
+{
+  "id": "v1-science-d868d9ea930e",
+  "title": "거주가능영역",
+  "grade": "gold",
+  "prompt": "Create a single original artwork for a VEREUM collectible knowledge card. Portrait 2:3, 1024x1536 intended. One full-bleed ILLUSTRATION only, NO card frame, NO border, NO text, lettering, symbols-as-labels, logos, numbers, caption, title band or metadata. Modern Art Nouveau silkscreen/engraved ink illustration: decisive drawn contours, textured flat ink fields, restrained hatching, flowing curves, mature adult collectible quality. Deep charcoal-black and midnight petrol-teal with muted ivory, oxblood, soft ochre and dusky plum accents. Visually warm and authored, not stock icons, not diagram clipart, no photographs or photo collage, no realistic render/3D/glass. Primary concept silhouette legible when small. The supplied reference is ONLY an illustration-language guide; do not reproduce its frame, text, layout or specific image. Invent a unique symbolic scene for this concept. Full image used inside the existing app's card; keep main focal objects away from the outer 8% for crop safety. Art is a metaphor but must not contradict the given science. No astrology/zodiac, spells, fantasy gods or magic symbols.\nConcept: 거주가능영역\nMeaning: 특정 조건에서 표면의 액체 물이 가능할 수 있는 별 주변 거리 영역\nCONCEPT: habitable zone. A small luminous star offset left, around it a SINGLE broad subtle blue-green annular DISTANCE BAND (not an orbital trail), with a modest rocky planet situated within that band. Planet has a small possible water sheen but no forests/aliens/cities, no guarantee of habitability. Inner region warmer ochre, outer region cooler indigo, balanced gentle thermal-distance metaphor, no labels or zodiac.",
+  "reference": "design/illustrated-cards-20261126/03-modern-nouveau.png",
+  "symbolism": "CONCEPT: habitable zone. A small luminous star offset left, around it a SINGLE broad subtle blue-green annular DISTANCE BAND (not an orbital trail), with a modest rocky planet situated within that band. Planet has a small possible water sheen but no forests/aliens/cities, no guarantee of habitability. Inner region warmer ochre, outer region cooler indigo, balanced gentle thermal-distance metaphor, no labels or zodiac.",
+  "limitations": "Original generated symbolic illustration; not a scientifically validated diagram or actual observation.",
+  "method": "built-in ImageGen",
+  "source": "design\\black-app-v010\\source\\v1-science-d868d9ea930e.png",
+  "asset": "public\\assets\\illustrated\\v1-science-d868d9ea930e.webp",
+  "sourceSize": [
+    1024,
+    1536
+  ],
+  "assetSize": [
+    512,
+    768
+  ],
+  "sha256": "3f87ad8c3a1b54feb7237402be9fde6f85ee4a2eb899ea3e9f99073e2e8111f7"
+}

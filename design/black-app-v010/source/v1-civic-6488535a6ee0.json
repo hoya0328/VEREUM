@@ -1,0 +1,19 @@
+{
+  "id": "v1-civic-6488535a6ee0",
+  "title": "주민참여예산",
+  "method": "built-in ImageGen",
+  "reference": "design/illustrated-cards-20261126/03-modern-nouveau.png",
+  "prompt": "Use case: stylized-concept. Make ONE original illustration asset for VEREUM's premium adult knowledge tarot-like cards. A single full-bleed 2:3 portrait illustration, no card framing, no text band, NO TEXT of any kind, no title, no numerals, no logo, no watermark, no border. No mockup or multiple panels. The provided reference is a STYLE reference only: match its modern art-nouveau screenprint/engraved-ink language, bold fluid silhouettes, subtly grainy flat pigments, deliberate negative space, restrained detail. Deep charcoal, midnight teal, burgundy, warm ivory and antique ochre, with small semantic color accents. It must be a DRAWN ILLUSTRATION, not a photo, 3D render, stock icon, diagram, school worksheet, generic game loot, kawaii or occult prophecy. Original symbols grounded in the knowledge concept; do not copy existing cards. Make the focal subject readable at 160px width but rich at full size. Important objects stay comfortably inside 8% safe margins while background extends edge to edge. No repeated scene from prior images. This is symbolic editorial art, not a factual diagram or real photograph. Read the concept carefully and distinguish its meaning from neighboring concepts.\nConcept: 주민참여예산. Meaning: 주민이 지역 예산 편성 과정에 참여하는 제도. Everyday context: 우리 동네에 가로등을 더 달자는 제안을 주민이 직접 내고, 그 제안이 지역 예산 편성 과정에서 검토돼요. 이 제도의 이름은?.\nSymbolic scene: Several adult hands contribute small illustrated idea tiles—a streetlamp, tree and bench—into a shared open ledger that becomes the base of a town square. A few balanced coin shapes sit beside the ledger. Residents propose uses of public funds; no lottery, treasury pile or voting tally.",
+  "symbolism": "Several adult hands contribute small illustrated idea tiles—a streetlamp, tree and bench—into a shared open ledger that becomes the base of a town square. A few balanced coin shapes sit beside the ledger. Residents propose uses of public funds; no lottery, treasury pile or voting tally.",
+  "limitation": "Symbolic editorial art, not an independently verified diagram.",
+  "source": "design/black-app-v010/source/v1-civic-6488535a6ee0.png",
+  "asset": "public/assets/illustrated/v1-civic-6488535a6ee0.webp",
+  "assetDimensions": [
+    512,
+    768
+  ],
+  "sourceSha256": "9f5f0d908b7e82a116971510e77254cdfb68601526de1b2e09c604a4e93d9376",
+  "assetSha256": "17c3321f9f3f59a24252e5f2d5b92849b916a65de892410c9ad188f2b3421d12",
+  "assetBytes": 97042,
+  "visualReview": "Viewed full compressed asset: consistent drawn style, no readable lettering, unique metaphor composition; not a formal expert factual validation."
+}

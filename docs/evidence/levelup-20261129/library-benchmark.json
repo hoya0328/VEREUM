@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-11-29T11:17:58.818Z",
+  "runtime": "v24.22.2",
+  "environment": "synthetic in-memory engine; serialization included; network excluded",
+  "userDatabaseOpened": false,
+  "cards": 939,
+  "notes": 939,
+  "requests": 100,
+  "p50Ms": 17.06,
+  "p95Ms": 20.86,
+  "maxMs": 27.69,
+  "responseBytes": 1861109,
+  "gzipBytes": 209803,
+  "rssBeforeMiB": 149.4,
+  "rssAfterMiB": 225.8,
+  "forcedGcAvailable": true,
+  "status": "PASS"
+}

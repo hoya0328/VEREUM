@@ -1,0 +1,5 @@
+{
+  "method": "built-in ImageGen edit",
+  "prompt": "Edit this exact app-icon image, changing ONLY the scale of the central symbol. Preserve the flat charcoal black square canvas, ivory upper page planes, sage lower page planes, ochre spark, line shapes and colors. The current symbol is too wide for a maskable icon. Uniformly SHRINK the entire page-and-spark motif by 25% around the center. The final motif bounding box must occupy at most 60% of the canvas width, approximately x=205 to819 on a1024px square, with the center at the canvas center. Keep a large uninterrupted solid black margin on every side. All indispensable motif pixels must fall safely inside the central circle radius40%of canvas width. Do not add border, text, extra decoration, shadow, gradients or a rounded outer shape. Do not crop the symbol. One clean raster app icon square, target1024x1024.",
+  "reference": "C:/Users/letsh/Documents/ChatGPT/VEREUM/public/assets/illustrated/app-icon-512.png"
+}

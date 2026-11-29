@@ -1,0 +1,23 @@
+{
+  "id": "star-badge",
+  "title": "별빛 배지",
+  "role": "Decorative accessory; existing ownership/item ID preserved",
+  "method": "built-in ImageGen",
+  "transparent_background": true,
+  "prompt": "Use case: stylized-concept / transparent accessory cutout. Create ONE tiny wearable \"starlight badge\" accessory illustration for VEREUM's adult knowledge explorer. Square composition, 1:1, single isolated centered small eight-point compass-star enamel badge, FRONT FACING, with a bold dark charcoal outline and subtly imperfect drawn ink contours. Warm ivory center, muted antique ochre edges and very small sage enamel accents, lightly screenprinted hand-drawn detail. Match the provided VEREUM modern art-nouveau printed illustration language, but simplify strongly so the badge remains readable at 24-40px on an explorer's clothing. A true small badge with a compact silhouette, no gigantic gemstone, ornate medal, ribbon, chain, crown, military insignia, sparkle spray, celestial scene, photoreal materials, 3D render, photo, lettering, logo, numbers or UI frame. Preserve meaning as a decorative star accessory, with no gameplay power. Keep about 15% EMPTY transparent margin around all outer points, object occupies around 65-70% of square. Background MUST be genuinely transparent with alpha, no white or black square, no checkerboard drawn into image, no drop shadow behind it. Flat refined ink/enamel illustration, not a stock vector star icon.",
+  "reference": "design/illustrated-cards-20261126/03-modern-nouveau.png",
+  "source": "design/black-app-v010/source/star-badge.png",
+  "asset": "public/assets/illustrated/star-badge.webp",
+  "limitation": "Presentation-only replacement; no gameplay effect, rewards, item ID or ownership changes.",
+  "sourceSha256": "cda0e834884a107a46e3dcba8f3bbe124f177d6b026b1099339a3dca93dc6337",
+  "assetSha256": "055ae784dc2bbc116465f52ffa63cf11e7a67ecff3c249e258c80cddecf4eb51",
+  "assetDimensions": [
+    256,
+    256
+  ],
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "assetBytes": 11150
+}

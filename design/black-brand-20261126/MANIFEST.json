@@ -1,0 +1,94 @@
+{
+  "createdOn": "2026-11-26",
+  "timezone": "Asia/Seoul",
+  "kind": "generated-mobile-home-concepts",
+  "status": "awaiting-founder-feedback",
+  "method": "built-in ImageGen, three independent successful calls",
+  "logicalTarget": [
+    390,
+    844
+  ],
+  "sharedBrand": "VEREUM Black Editorial proposal",
+  "runtimeModified": false,
+  "displayOrder": [
+    {
+      "number": 1,
+      "file": "01-black-editorial.png",
+      "pixelSize": [
+        853,
+        1844
+      ],
+      "sha256": "f796afa45c817b3fabf121566838367544de9b798f23fba75dfd7c43867f2248",
+      "roughDarkPixelFractionMaxRGBUnder80": 0.861
+    },
+    {
+      "number": 2,
+      "file": "02-cinematic-feature.png",
+      "pixelSize": [
+        852,
+        1846
+      ],
+      "sha256": "6ce100677a6a3bbd7b0dcd51ea102974507ec5d1d5457144c52c0011ee339dbf",
+      "roughDarkPixelFractionMaxRGBUnder80": 0.849
+    },
+    {
+      "number": 3,
+      "file": "03-black-edition.png",
+      "pixelSize": [
+        852,
+        1846
+      ],
+      "sha256": "d945249ec68c3cae0e5c07a3068a3beac2c2cf4c2aee6f2b32a4752b77f10908",
+      "roughDarkPixelFractionMaxRGBUnder80": 0.867
+    }
+  ],
+  "attachedReferences": [
+    "references/nowness.jpg",
+    "references/mubi.jpg",
+    "references/kinfolk.jpg",
+    "references/nts.jpg",
+    "../../docs/evidence/product-review-20261126/06-home.jpg"
+  ],
+  "researchOnlyReference": "references/emergence.jpg",
+  "referenceCaptures": [
+    {
+      "file": "references/emergence.jpg",
+      "pixelSize": [
+        375,
+        812
+      ]
+    },
+    {
+      "file": "references/kinfolk.jpg",
+      "pixelSize": [
+        1265,
+        712
+      ]
+    },
+    {
+      "file": "references/mubi.jpg",
+      "pixelSize": [
+        1265,
+        712
+      ]
+    },
+    {
+      "file": "references/nowness.jpg",
+      "pixelSize": [
+        375,
+        812
+      ]
+    },
+    {
+      "file": "references/nts.jpg",
+      "pixelSize": [
+        375,
+        211
+      ]
+    }
+  ],
+  "promptFiles": [
+    "COMMON_PROMPT.txt",
+    "DIRECTION_PROMPTS.json"
+  ]
+}

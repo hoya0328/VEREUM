@@ -1,3 +1,11 @@
+# 현재 구조 — v0.11 / schema3
+
+Node24.22.2 기본HTTP·SQLite/WAL·브라우저ESM을 유지한다. `server/personal-library.mjs`는 소유 카드의 저장/메모/revision, `personal-summary.mjs`는 개인7일/수집 요약, `record-recovery.mjs`는 해시 키/준비 쿠키와 수신 증명, `content-feedback.mjs`는 실제 본 해설의 개인 의견을 담당한다.4테이블 추가 방식이며 이전 행/세션/ID/보상은 보존한다. [API·소유권 계약](PERSONAL_KNOWLEDGE_V011.md)·[보안](SECURITY_REVIEW_20261129.md).
+
+프론트는 `personal-library.js`/`personal-space.js`/`record-recovery.js`/`content-feedback.js`/`service-information.js`를 app.js가 조합한다. recordScope는 화면/초안 분리용이며 인증 권한이 아니다. 키 원문은 URL/history/내보내기/로그에 없다. service-worker는 공개 안내4개만 캐시한다. 공개 파일 ETag와 일반 개인JSON의 no-store gzip(인증 제외)을 구분한다. 날짜 formatter는 재사용하고 전역/로컬 기록을 임의로 초기화하지 않는다.
+
+---
+
 # 최신 구현 — v0.3 / schema3
 
 **최신 v0.5.2 UI:** experience-state.islandProgress가 서버가 보고한 보유/총수/새 후보 수로 완료·다음 섬을 선택한다. 탐색/회복 권한은 기존 서버가 계속 결정한다. exploration-ui의 공통 result는 요약/행동→카드→해설 DOM을 쓰고 PC grid/모바일 column으로 표시한다. island-walk는 완료 체크를 보존한다. 서버/API/DB 변경은 없다. [검증](UI_FIXES_20261102.md).

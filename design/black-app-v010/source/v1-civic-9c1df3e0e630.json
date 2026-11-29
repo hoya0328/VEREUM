@@ -1,0 +1,19 @@
+{
+  "id": "v1-civic-9c1df3e0e630",
+  "title": "이미지 역검색",
+  "method": "built-in ImageGen",
+  "reference": "design/illustrated-cards-20261126/03-modern-nouveau.png",
+  "prompt": "Use case: stylized-concept. Make ONE original illustration asset for VEREUM's premium adult knowledge tarot-like cards. A single full-bleed 2:3 portrait illustration, no card framing, no text band, NO TEXT of any kind, no title, no numerals, no logo, no watermark, no border. No mockup or multiple panels. The provided reference is a STYLE reference only: match its modern art-nouveau screenprint/engraved-ink language, bold fluid silhouettes, subtly grainy flat pigments, deliberate negative space, restrained detail. Deep charcoal, midnight teal, burgundy, warm ivory and antique ochre, with small semantic color accents. It must be a DRAWN ILLUSTRATION, not a photo, 3D render, stock icon, diagram, school worksheet, generic game loot, kawaii or occult prophecy. Original symbols grounded in the knowledge concept; do not copy existing cards. Make the focal subject readable at 160px width but rich at full size. Important objects stay comfortably inside 8% safe margins while background extends edge to edge. No repeated scene from prior images. This is symbolic editorial art, not a factual diagram or real photograph. Read the concept carefully and distinguish its meaning from neighboring concepts.\nConcept: 이미지 역검색. Meaning: 이미지를 바탕으로 비슷하거나 이전에 게시된 자료를 찾는 방법. Everyday context: 지금 벌어진 사건의 사진이라는 글을 보고, 글자 대신 사진 자체를 검색창에 넣어 예전에 쓰인 곳이 있는지 찾아봤어요. 이 방식은?.\nSymbolic scene: A hand-held drawn magnifying lens follows a ribbon from a central picture of a mountain to two older identical landscape prints within an archive shelf. The image itself, not typed words, initiates the search. No readable dates, brand search logos or accurate software UI.",
+  "symbolism": "A hand-held drawn magnifying lens follows a ribbon from a central picture of a mountain to two older identical landscape prints within an archive shelf. The image itself, not typed words, initiates the search. No readable dates, brand search logos or accurate software UI.",
+  "limitation": "Symbolic editorial art, not an independently verified diagram.",
+  "source": "design/black-app-v010/source/v1-civic-9c1df3e0e630.png",
+  "asset": "public/assets/illustrated/v1-civic-9c1df3e0e630.webp",
+  "assetDimensions": [
+    512,
+    768
+  ],
+  "sourceSha256": "961698bd0bc7519b29fad72c3b1067dd03ff7e74b3c24a7d4b837c25ec3fa59a",
+  "assetSha256": "3c9235f8a6c440b21a2a326288f40841bafb05e83d30f6f55b9efc16f44a1cc7",
+  "assetBytes": 97304,
+  "visualReview": "Viewed full compressed asset: consistent drawn style, no readable lettering, unique metaphor composition; not a formal expert factual validation."
+}

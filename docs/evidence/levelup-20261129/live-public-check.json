@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-11-29T11:30:39.424Z",
+  "base": "http://localhost:4173",
+  "onlyPublicAndAnonymousDenyRequests": true,
+  "noUserSessionCreated": true,
+  "routes": {
+    "/": "200 / exact workspace bytes / conditional304",
+    "/app.js": "200 / exact workspace bytes / conditional304",
+    "/journal.css": "200 / exact workspace bytes / conditional304",
+    "/assets/fonts/pretendard-subset.css": "200 / exact workspace bytes / conditional304",
+    "/service-worker.js": "200 / exact workspace bytes / conditional304",
+    "/.data/aneun-island.sqlite": 404,
+    "/server.mjs": 404,
+    "/content/reviewed/discovery.json": 404,
+    "/api/export": 404
+  },
+  "status": "PASS"
+}

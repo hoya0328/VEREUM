@@ -1,0 +1,82 @@
+[
+  {
+    "name": "body",
+    "foreground": "#f2f0eb",
+    "background": "#101214",
+    "ratio": 16.48,
+    "target": 4.5,
+    "passed": true
+  },
+  {
+    "name": "muted",
+    "foreground": "#ada9a3",
+    "background": "#101214",
+    "ratio": 8.03,
+    "target": 4.5,
+    "passed": true
+  },
+  {
+    "name": "primary",
+    "foreground": "#090a0b",
+    "background": "#f2f0eb",
+    "ratio": 17.4,
+    "target": 4.5,
+    "passed": true
+  },
+  {
+    "name": "focus",
+    "foreground": "#baccc5",
+    "background": "#101214",
+    "ratio": 11.2,
+    "target": 3,
+    "passed": true
+  },
+  {
+    "name": "bronze",
+    "foreground": "#dbb48c",
+    "background": "#2c241f",
+    "ratio": 7.92,
+    "target": 4.5,
+    "passed": true
+  },
+  {
+    "name": "silver",
+    "foreground": "#ced6dd",
+    "background": "#272e33",
+    "ratio": 9.37,
+    "target": 4.5,
+    "passed": true
+  },
+  {
+    "name": "gold",
+    "foreground": "#e4cb8e",
+    "background": "#332b1f",
+    "ratio": 8.79,
+    "target": 4.5,
+    "passed": true
+  },
+  {
+    "name": "error",
+    "foreground": "#f2ada0",
+    "background": "#2c1b19",
+    "ratio": 8.81,
+    "target": 4.5,
+    "passed": true
+  },
+  {
+    "name": "hint",
+    "foreground": "#dadcc6",
+    "background": "#25271e",
+    "ratio": 10.83,
+    "target": 4.5,
+    "passed": true
+  },
+  {
+    "name": "control border",
+    "foreground": "#6a736d",
+    "background": "#101214",
+    "ratio": 3.83,
+    "target": 3,
+    "passed": true
+  }
+]

@@ -1,0 +1,12 @@
+
+> vereum@0.10.0 security:scan
+> node scripts/run.mjs scripts/security-scan.mjs
+
+{
+  "checkedAt": "2026-11-26T07:29:43.323Z",
+  "runtime": "v24.22.2",
+  "workingTextFiles": 1382,
+  "reachableTextObjects": 1540,
+  "thirdPartyDependencies": 0,
+  "findings": []
+}

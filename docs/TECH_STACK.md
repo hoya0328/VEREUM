@@ -1,3 +1,11 @@
+# 현재 기술 구성 — v0.11 / 2026-11-29
+
+Node24.22.2의 기본 HTTP/SQLite/test runner/crypto/zlib와 브라우저 ES 모듈, runtime 외부 의존성0을 유지한다. 개인 도감/메모/요약/복구/의견 테이블4개를 schema3에 추가하며 기존 값을 보존한다. [v0.11 계약](PERSONAL_KNOWLEDGE_V011.md)·[현재 구조](ARCHITECTURE.md). public/만 정적 제공하며 .data/server/tests/원화 제작본은 서빙하지 않는다.
+
+실행 디자인은 journal.css, Cormorant와 공식 Pretendard 서브셋·Lucide를 자체 제공한다. 공개 파일 ETag·개인API no-store gzip·공개 안내 전용 SW를 구분한다. `npm run test:migration`은 원본 읽기 전용 복사로 검사하고, `feedback:review`는 비공개 읽기 전용 검토, `benchmark:library`는 합성939도감 측정이다. 실제 모바일 네이티브 패키지/운영 HTTPS·계정 서버는 후속이다.
+
+---
+
 # 현재 기술 구성 — v0.3 / schema3
 
 > 2026-11-04 v0.7 추가: 검수900 출제·이전27 보관·새 도감/해설/식별 경계는 [v0.7 계약](PROTOTYPE_V07.md)과 [현재 상태](../PROJECT_STATE.md)를 우선한다. 라이프/보상/schema3·기존 기록은 유지한다. 아래 수치는 이전 구현 이력이다.

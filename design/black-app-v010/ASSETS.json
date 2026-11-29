@@ -1,0 +1,1455 @@
+{
+  "version": "0.10.0",
+  "date": "2026-11-26",
+  "method": "built-in ImageGen; individual raster artwork",
+  "cards": [
+    {
+      "id": "v1-harbor-bada97d0c3f1",
+      "term": "단위가격",
+      "grade": "bronze",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-bada97d0c3f1.webp",
+      "source": "source/v1-harbor-bada97d0c3f1.png",
+      "instruction": "source/v1-harbor-bada97d0c3f1.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 115908,
+      "sha256": "cb870ae37900b6197e3b04bef0bf378ea75b4f06c61cef5a372e00f988acb2ac"
+    },
+    {
+      "id": "v1-harbor-8e1926390949",
+      "term": "수수료",
+      "grade": "bronze",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-8e1926390949.webp",
+      "source": "source/v1-harbor-8e1926390949.png",
+      "instruction": "source/v1-harbor-8e1926390949.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 124650,
+      "sha256": "e15825dd092b21d37c5c996e8b2db82575b3fb5bcbc1b868790c8e7ff0a2255a"
+    },
+    {
+      "id": "v1-harbor-f7cffee3ee30",
+      "term": "리콜",
+      "grade": "bronze",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-f7cffee3ee30.webp",
+      "source": "source/v1-harbor-f7cffee3ee30.png",
+      "instruction": "source/v1-harbor-f7cffee3ee30.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 119100,
+      "sha256": "1dbb3c5279966b920e24349caf08e14f06827f3fccb160f80288ef019dd02b8c"
+    },
+    {
+      "id": "v1-harbor-0c07e7b5e876",
+      "term": "자동갱신",
+      "grade": "bronze",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-0c07e7b5e876.webp",
+      "source": "source/v1-harbor-0c07e7b5e876.png",
+      "instruction": "source/v1-harbor-0c07e7b5e876.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 122960,
+      "sha256": "168885b2654a3b8cd9a7c2ad9f45430903f02c6190d95b29b30891993ec2ac1b"
+    },
+    {
+      "id": "v1-harbor-6e87c5a64cc0",
+      "term": "청약철회",
+      "grade": "bronze",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-6e87c5a64cc0.webp",
+      "source": "source/v1-harbor-6e87c5a64cc0.png",
+      "instruction": "source/v1-harbor-6e87c5a64cc0.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 116922,
+      "sha256": "ed7b2044c27db5101cce714ec0f6ae88072d095cd3b96f021674c28c94805927"
+    },
+    {
+      "id": "v1-harbor-36bfa1fd7ec5",
+      "term": "인플레이션",
+      "grade": "bronze",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-36bfa1fd7ec5.webp",
+      "source": "source/v1-harbor-36bfa1fd7ec5.png",
+      "instruction": "source/v1-harbor-36bfa1fd7ec5.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 129264,
+      "sha256": "7b732c8686e6158c71d0f37a7bde9ff1f7cbbff8c8b5a2db7070055fcbe161bb"
+    },
+    {
+      "id": "v1-harbor-7fc27e508213",
+      "term": "관세",
+      "grade": "bronze",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-7fc27e508213.webp",
+      "source": "source/v1-harbor-7fc27e508213.png",
+      "instruction": "source/v1-harbor-7fc27e508213.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 151254,
+      "sha256": "b5f45016c80c630840a039afec5204c0a03eb000c0ab0badcb85f878862cbf3b"
+    },
+    {
+      "id": "v1-harbor-c6abb0b9254c",
+      "term": "배당",
+      "grade": "bronze",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-c6abb0b9254c.webp",
+      "source": "source/v1-harbor-c6abb0b9254c.png",
+      "instruction": "source/v1-harbor-c6abb0b9254c.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 133344,
+      "sha256": "4f5aa222275dc290468d340efc0ae71e1622a5481e1ada96933eb03943e572df"
+    },
+    {
+      "id": "v1-harbor-5825d547c043",
+      "term": "명의도용",
+      "grade": "bronze",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-5825d547c043.webp",
+      "source": "source/v1-harbor-5825d547c043.png",
+      "instruction": "source/v1-harbor-5825d547c043.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 118692,
+      "sha256": "3a93ae41cc03df18b5e05a571f150430895c08b5c3a8bd4607df8aca8c85c556"
+    },
+    {
+      "id": "v1-harbor-e932e1bfc191",
+      "term": "예금자보호",
+      "grade": "bronze",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-e932e1bfc191.webp",
+      "source": "source/v1-harbor-e932e1bfc191.png",
+      "instruction": "source/v1-harbor-e932e1bfc191.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 140944,
+      "sha256": "d8b6fe96a2baa47d9ef0cef5b0e10136303bd2041c7e043d831b1431d3820f76"
+    },
+    {
+      "id": "v1-harbor-5f6dd12989be",
+      "term": "기회비용",
+      "grade": "silver",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-5f6dd12989be.webp",
+      "source": "source/v1-harbor-5f6dd12989be.png",
+      "instruction": "source/v1-harbor-5f6dd12989be.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 133178,
+      "sha256": "d3fcec8b6738e89f96b738ddf3ae526a036ec94776e6958bcd4335fbb2a1ef29"
+    },
+    {
+      "id": "v1-harbor-922e33334410",
+      "term": "매몰비용",
+      "grade": "silver",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-922e33334410.webp",
+      "source": "source/v1-harbor-922e33334410.png",
+      "instruction": "source/v1-harbor-922e33334410.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 96486,
+      "sha256": "875197b46a9fd2e852acc276027a46cd5925714491a19027643d5050908bbb3c"
+    },
+    {
+      "id": "v1-harbor-440f9e61496d",
+      "term": "준거가격",
+      "grade": "silver",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-440f9e61496d.webp",
+      "source": "source/v1-harbor-440f9e61496d.png",
+      "instruction": "source/v1-harbor-440f9e61496d.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 120766,
+      "sha256": "f6b2ab9aa74c964fda6dd5ca02221c34f9ae4e17be0a1d5842f05a2cb4d6bebe"
+    },
+    {
+      "id": "v1-harbor-d328542e5ff3",
+      "term": "디폴트 효과",
+      "grade": "silver",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-d328542e5ff3.webp",
+      "source": "source/v1-harbor-d328542e5ff3.png",
+      "instruction": "source/v1-harbor-d328542e5ff3.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 115916,
+      "sha256": "b3b9e75e1d8a13aacbae1631e275ef2f9deaf74b9f70de067862c15c49bb4cd0"
+    },
+    {
+      "id": "v1-harbor-3526bd93cee0",
+      "term": "다크패턴",
+      "grade": "silver",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-3526bd93cee0.webp",
+      "source": "source/v1-harbor-3526bd93cee0.png",
+      "instruction": "source/v1-harbor-3526bd93cee0.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 122762,
+      "sha256": "31b7d5b0e3b1757b45f501fedfb22ceb30e5548cd4aab33aceb95841d8092d77"
+    },
+    {
+      "id": "v1-harbor-818c094690a1",
+      "term": "슈링크플레이션",
+      "grade": "silver",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-818c094690a1.webp",
+      "source": "source/v1-harbor-818c094690a1.png",
+      "instruction": "source/v1-harbor-818c094690a1.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 116806,
+      "sha256": "34fd1019314da5fa9503834a6c21c131f42149aa2bc2c5dda10ab2a9b918c95f"
+    },
+    {
+      "id": "v1-harbor-6d50bbcb3013",
+      "term": "동적가격제",
+      "grade": "silver",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-6d50bbcb3013.webp",
+      "source": "source/v1-harbor-6d50bbcb3013.png",
+      "instruction": "source/v1-harbor-6d50bbcb3013.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 114036,
+      "sha256": "361b375f6dcf2af4e2d62c46fc03aa305b04b3baa53dbc65c3c8290996714fab"
+    },
+    {
+      "id": "v1-harbor-f7797ed7e4e3",
+      "term": "전환비용",
+      "grade": "silver",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-f7797ed7e4e3.webp",
+      "source": "source/v1-harbor-f7797ed7e4e3.png",
+      "instruction": "source/v1-harbor-f7797ed7e4e3.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 127582,
+      "sha256": "ef6cca0ec27f84ec082d73879eef17f961071ac11a92e030279366cd4deadfeb"
+    },
+    {
+      "id": "v1-harbor-fb0dd4cf22df",
+      "term": "해외원화결제",
+      "grade": "silver",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-fb0dd4cf22df.webp",
+      "source": "source/v1-harbor-fb0dd4cf22df.png",
+      "instruction": "source/v1-harbor-fb0dd4cf22df.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 126908,
+      "sha256": "2d27baa003e579183ffb2b6370debeebfa0a730da2f3cf1d5d2f675e0354b392"
+    },
+    {
+      "id": "v1-harbor-da0688bfa2ab",
+      "term": "에스크로",
+      "grade": "silver",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-da0688bfa2ab.webp",
+      "source": "source/v1-harbor-da0688bfa2ab.png",
+      "instruction": "source/v1-harbor-da0688bfa2ab.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 106436,
+      "sha256": "67800f0095a9cabb0482c8ec74103ccf30c64a87895e779c399333ca943a7366"
+    },
+    {
+      "id": "v1-harbor-1ab1b2f77834",
+      "term": "폰지사기",
+      "grade": "gold",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-1ab1b2f77834.webp",
+      "source": "source/v1-harbor-1ab1b2f77834.png",
+      "instruction": "source/v1-harbor-1ab1b2f77834.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 126220,
+      "sha256": "5a21dd8d3cfaf1db39321b0454fc0c2be78bbf5072199efd58d0f847f04f2e6b"
+    },
+    {
+      "id": "v1-harbor-0870b30d28ad",
+      "term": "기저효과",
+      "grade": "gold",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-0870b30d28ad.webp",
+      "source": "source/v1-harbor-0870b30d28ad.png",
+      "instruction": "source/v1-harbor-0870b30d28ad.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 135432,
+      "sha256": "d69a63a895e93d75a526b63d75faabbba0d54f0ac28ab4058e4489ba9deb991f"
+    },
+    {
+      "id": "v1-harbor-20f6bda5e8bb",
+      "term": "스태그플레이션",
+      "grade": "gold",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-20f6bda5e8bb.webp",
+      "source": "source/v1-harbor-20f6bda5e8bb.png",
+      "instruction": "source/v1-harbor-20f6bda5e8bb.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 107882,
+      "sha256": "535eea7a7ea83d848888180049defeea91bd4ea168c6cdbab95f00c0c9b20809"
+    },
+    {
+      "id": "v1-harbor-9324316b3ecc",
+      "term": "공급충격",
+      "grade": "gold",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-9324316b3ecc.webp",
+      "source": "source/v1-harbor-9324316b3ecc.png",
+      "instruction": "source/v1-harbor-9324316b3ecc.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 137208,
+      "sha256": "b23a7c052a3e338e596d515c0d8363c09baf6c5be3e1777151ffb99dda449a96"
+    },
+    {
+      "id": "v1-harbor-069a42d1b06b",
+      "term": "외부효과",
+      "grade": "gold",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-069a42d1b06b.webp",
+      "source": "source/v1-harbor-069a42d1b06b.png",
+      "instruction": "source/v1-harbor-069a42d1b06b.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 150690,
+      "sha256": "21e22ecdcd394bd2c537c29817d0db9b434922c42e18c2c799f5fee13a34c8a7"
+    },
+    {
+      "id": "v1-harbor-f693aa97cf18",
+      "term": "무임승차",
+      "grade": "gold",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-f693aa97cf18.webp",
+      "source": "source/v1-harbor-f693aa97cf18.png",
+      "instruction": "source/v1-harbor-f693aa97cf18.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 129934,
+      "sha256": "cca30d9b770ba6c5078e39d27d4400a1aefc7fa23d9aff53c65646f74137ba9e"
+    },
+    {
+      "id": "v1-harbor-aa3900cc718d",
+      "term": "정보비대칭",
+      "grade": "gold",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-aa3900cc718d.webp",
+      "source": "source/v1-harbor-aa3900cc718d.png",
+      "instruction": "source/v1-harbor-aa3900cc718d.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 115988,
+      "sha256": "3818806b97605fb028cb46fa0846ea8b2ad6f95d40a52855ba4a819d2b266fc8"
+    },
+    {
+      "id": "v1-harbor-2b9965e5d94c",
+      "term": "도덕적 해이",
+      "grade": "gold",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-2b9965e5d94c.webp",
+      "source": "source/v1-harbor-2b9965e5d94c.png",
+      "instruction": "source/v1-harbor-2b9965e5d94c.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 114538,
+      "sha256": "4a6cb2675973635cc03fa4627b880c9fb834298939d8ed2d8f93c841a2fe8929"
+    },
+    {
+      "id": "v1-harbor-8e7f80de59f7",
+      "term": "네트워크 효과",
+      "grade": "gold",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-8e7f80de59f7.webp",
+      "source": "source/v1-harbor-8e7f80de59f7.png",
+      "instruction": "source/v1-harbor-8e7f80de59f7.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 121984,
+      "sha256": "abff8909c001ed8b6bbb2943a0f999a23eeb80ff46c9fa37fcd99424df2ff3f0"
+    },
+    {
+      "id": "v1-harbor-783de88e83fd",
+      "term": "규모의 경제",
+      "grade": "gold",
+      "region": "harbor",
+      "asset": "../../public/assets/illustrated/v1-harbor-783de88e83fd.webp",
+      "source": "source/v1-harbor-783de88e83fd.png",
+      "instruction": "source/v1-harbor-783de88e83fd.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 126894,
+      "sha256": "34d74525b1ce7cf38fd802166ff7e820d38233d1cebb27e72411bbd052bf25f4"
+    },
+    {
+      "id": "v1-civic-f10893450307",
+      "term": "조례",
+      "grade": "bronze",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-f10893450307.webp",
+      "source": "source/v1-civic-f10893450307.png",
+      "instruction": "source/v1-civic-f10893450307.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 89816,
+      "sha256": "432c3215956c5df0fa0b604a5bfc7acd88b74f5b76d5a960b348ff05153872ad"
+    },
+    {
+      "id": "v1-civic-e774248c36e2",
+      "term": "공약",
+      "grade": "bronze",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-e774248c36e2.webp",
+      "source": "source/v1-civic-e774248c36e2.png",
+      "instruction": "source/v1-civic-e774248c36e2.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 93340,
+      "sha256": "9439e50e1ffc4b8b061aaf9f2b13fa69c794cb9b0e152f9895f223499b8b6623"
+    },
+    {
+      "id": "v1-civic-286f576850bb",
+      "term": "공청회",
+      "grade": "bronze",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-286f576850bb.webp",
+      "source": "source/v1-civic-286f576850bb.png",
+      "instruction": "source/v1-civic-286f576850bb.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 112618,
+      "sha256": "40cbe3327a020e60bd3828e74c9dd8f90f373d157bf366c83f255ff84597edc5"
+    },
+    {
+      "id": "v1-civic-6488535a6ee0",
+      "term": "주민참여예산",
+      "grade": "bronze",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-6488535a6ee0.webp",
+      "source": "source/v1-civic-6488535a6ee0.png",
+      "instruction": "source/v1-civic-6488535a6ee0.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 97042,
+      "sha256": "17c3321f9f3f59a24252e5f2d5b92849b916a65de892410c9ad188f2b3421d12"
+    },
+    {
+      "id": "v1-civic-a54ec627acda",
+      "term": "정보공개청구",
+      "grade": "bronze",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-a54ec627acda.webp",
+      "source": "source/v1-civic-a54ec627acda.png",
+      "instruction": "source/v1-civic-a54ec627acda.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 96730,
+      "sha256": "935ab789fb955f95d55a16d6a2069c8930132293f97e8015a6c91eff74fd7c5a"
+    },
+    {
+      "id": "v1-civic-2abad38d068e",
+      "term": "보도자료",
+      "grade": "bronze",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-2abad38d068e.webp",
+      "source": "source/v1-civic-2abad38d068e.png",
+      "instruction": "source/v1-civic-2abad38d068e.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 100700,
+      "sha256": "8ba26ffc1d287067200e33cc0c8674a4e3a4c42be418b041763450309d9a9998"
+    },
+    {
+      "id": "v1-civic-f6adabd612af",
+      "term": "사설",
+      "grade": "bronze",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-f6adabd612af.webp",
+      "source": "source/v1-civic-f6adabd612af.png",
+      "instruction": "source/v1-civic-f6adabd612af.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 102884,
+      "sha256": "62c8e5f2055d5f9e4c91480cd8127ca48ecf4ae1df0c7461592c25a527bde7bc"
+    },
+    {
+      "id": "v1-civic-1e10f1a2b2fd",
+      "term": "정정보도",
+      "grade": "bronze",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-1e10f1a2b2fd.webp",
+      "source": "source/v1-civic-1e10f1a2b2fd.png",
+      "instruction": "source/v1-civic-1e10f1a2b2fd.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 95804,
+      "sha256": "b228f03a873f2a17362296696b6266aebb602c92f3b3c657ddfffdfebc0c73c3"
+    },
+    {
+      "id": "v1-civic-0d8de7bb3489",
+      "term": "피싱",
+      "grade": "bronze",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-0d8de7bb3489.webp",
+      "source": "source/v1-civic-0d8de7bb3489.png",
+      "instruction": "source/v1-civic-0d8de7bb3489.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 80158,
+      "sha256": "a8841c2705fd0a6a43507f6835fa695dd62da3fad94df0ca4e1d05ba2696e5e3"
+    },
+    {
+      "id": "v1-civic-42b51652593e",
+      "term": "랜섬웨어",
+      "grade": "bronze",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-42b51652593e.webp",
+      "source": "source/v1-civic-42b51652593e.png",
+      "instruction": "source/v1-civic-42b51652593e.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 93238,
+      "sha256": "f84dee5bb3ed8978c76e5be3c88b3f25f5bc38291f938a6a7f88408dbf0511ba"
+    },
+    {
+      "id": "v1-civic-e036824f43a2",
+      "term": "가명정보",
+      "grade": "silver",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-e036824f43a2.webp",
+      "source": "source/v1-civic-e036824f43a2.png",
+      "instruction": "source/v1-civic-e036824f43a2.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 110066,
+      "sha256": "28d840a166d6566228d1451386ecbb91151f4964b92f84f1f3a98fb4a27beff6"
+    },
+    {
+      "id": "v1-civic-f54b028062a1",
+      "term": "익명정보",
+      "grade": "silver",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-f54b028062a1.webp",
+      "source": "source/v1-civic-f54b028062a1.png",
+      "instruction": "source/v1-civic-f54b028062a1.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 94686,
+      "sha256": "b31ef35abf3ed3e920c261673d17002f9f04db4eb768e9216804f2715c83caa7"
+    },
+    {
+      "id": "v1-civic-398f52b885ef",
+      "term": "민감정보",
+      "grade": "silver",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-398f52b885ef.webp",
+      "source": "source/v1-civic-398f52b885ef.png",
+      "instruction": "source/v1-civic-398f52b885ef.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 102666,
+      "sha256": "be6f0d72e052609d3a76151eff0c63246cd8b23890aaa70768985613c512ffe3"
+    },
+    {
+      "id": "v1-civic-ac0a1b7fb901",
+      "term": "교차검증",
+      "grade": "silver",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-ac0a1b7fb901.webp",
+      "source": "source/v1-civic-ac0a1b7fb901.png",
+      "instruction": "source/v1-civic-ac0a1b7fb901.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 101680,
+      "sha256": "5603749fd758e2454130dcbefe9b5b8516b0875c7de7d18342476857bfe0c845"
+    },
+    {
+      "id": "v1-civic-e82bcd326bcd",
+      "term": "일차자료",
+      "grade": "silver",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-e82bcd326bcd.webp",
+      "source": "source/v1-civic-e82bcd326bcd.png",
+      "instruction": "source/v1-civic-e82bcd326bcd.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 106176,
+      "sha256": "1d79b4eddb481fc9828d60b15db4cddb8b54ba26017e5a3038408c42547c3dc7"
+    },
+    {
+      "id": "v1-civic-9018b765e7fd",
+      "term": "이차자료",
+      "grade": "silver",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-9018b765e7fd.webp",
+      "source": "source/v1-civic-9018b765e7fd.png",
+      "instruction": "source/v1-civic-9018b765e7fd.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 98882,
+      "sha256": "1185dd79a5d8829297561653c68ee1abb151746154330899b8550261792d6d81"
+    },
+    {
+      "id": "v1-civic-331d93470bf8",
+      "term": "네이티브광고",
+      "grade": "silver",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-331d93470bf8.webp",
+      "source": "source/v1-civic-331d93470bf8.png",
+      "instruction": "source/v1-civic-331d93470bf8.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 96684,
+      "sha256": "b7080d8d7f0a619728f29cab0a7131934e8b12fb774ba5acb7d2328825f502b0"
+    },
+    {
+      "id": "v1-civic-c770ea97c585",
+      "term": "클릭베이트",
+      "grade": "silver",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-c770ea97c585.webp",
+      "source": "source/v1-civic-c770ea97c585.png",
+      "instruction": "source/v1-civic-c770ea97c585.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 72880,
+      "sha256": "5e836ed9d44fbd8b9ee24aab91564eace72c9db2ace5150b37d64f813579d38a"
+    },
+    {
+      "id": "v1-civic-f82863b913c4",
+      "term": "엠바고",
+      "grade": "silver",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-f82863b913c4.webp",
+      "source": "source/v1-civic-f82863b913c4.png",
+      "instruction": "source/v1-civic-f82863b913c4.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 85782,
+      "sha256": "5bf077b600a00f6949f910ae3e69946d0ff1055344a0da5782659c883e2c2231"
+    },
+    {
+      "id": "v1-civic-b49cf9e38703",
+      "term": "반론보도",
+      "grade": "silver",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-b49cf9e38703.webp",
+      "source": "source/v1-civic-b49cf9e38703.png",
+      "instruction": "source/v1-civic-b49cf9e38703.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 96460,
+      "sha256": "fe4010ed91d6bc78be6a74664ae22b552b4c8446098736552c4473792604bd07"
+    },
+    {
+      "id": "v1-civic-6ad0ec9c4028",
+      "term": "오정보",
+      "grade": "gold",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-6ad0ec9c4028.webp",
+      "source": "source/v1-civic-6ad0ec9c4028.png",
+      "instruction": "source/v1-civic-6ad0ec9c4028.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 124244,
+      "sha256": "a4af3523a371c9f58629ac06c01c87e74a91ed52694830de712209ebdc62f852"
+    },
+    {
+      "id": "v1-civic-8c97222c3b7b",
+      "term": "허위조작정보",
+      "grade": "gold",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-8c97222c3b7b.webp",
+      "source": "source/v1-civic-8c97222c3b7b.png",
+      "instruction": "source/v1-civic-8c97222c3b7b.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 98142,
+      "sha256": "b19eb963a4599c5570c84672bb424c2f501de1a287e13e1690d04ce0d6fb92ce"
+    },
+    {
+      "id": "v1-civic-4a421f1e18d0",
+      "term": "확증편향",
+      "grade": "gold",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-4a421f1e18d0.webp",
+      "source": "source/v1-civic-4a421f1e18d0.png",
+      "instruction": "source/v1-civic-4a421f1e18d0.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 117180,
+      "sha256": "2f63815c5a57e6bd34fee1312574afa8dc26ddf467778a82284fcb0eec730561"
+    },
+    {
+      "id": "v1-civic-27c211ce0aaf",
+      "term": "생존편향",
+      "grade": "gold",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-27c211ce0aaf.webp",
+      "source": "source/v1-civic-27c211ce0aaf.png",
+      "instruction": "source/v1-civic-27c211ce0aaf.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 116344,
+      "sha256": "bbff881ef297eab0f22ecd0ffa64af07731248ee653a3cff530a3cf62b312e28"
+    },
+    {
+      "id": "v1-civic-df8608f859fc",
+      "term": "필터버블",
+      "grade": "gold",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-df8608f859fc.webp",
+      "source": "source/v1-civic-df8608f859fc.png",
+      "instruction": "source/v1-civic-df8608f859fc.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 92918,
+      "sha256": "07c920ca3e63bbb4e49805adf79c6d5ab63eaa9ca3d8a0e6d2dbe53dc9dde8c9"
+    },
+    {
+      "id": "v1-civic-e33b86b285f2",
+      "term": "에코체임버",
+      "grade": "gold",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-e33b86b285f2.webp",
+      "source": "source/v1-civic-e33b86b285f2.png",
+      "instruction": "source/v1-civic-e33b86b285f2.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 99788,
+      "sha256": "54d14e34e5a3a878fef4f9f9209b787cfe7f9bc7752e2db1e345c19568efdad9"
+    },
+    {
+      "id": "v1-civic-e055cea75a16",
+      "term": "딥페이크",
+      "grade": "gold",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-e055cea75a16.webp",
+      "source": "source/v1-civic-e055cea75a16.png",
+      "instruction": "source/v1-civic-e055cea75a16.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 102112,
+      "sha256": "51e101ad958050482202d9df7e22aa8cbc9ead49c59545a7a89e2db46d0d7ca0"
+    },
+    {
+      "id": "v1-civic-9c1df3e0e630",
+      "term": "이미지 역검색",
+      "grade": "gold",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-9c1df3e0e630.webp",
+      "source": "source/v1-civic-9c1df3e0e630.png",
+      "instruction": "source/v1-civic-9c1df3e0e630.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 97304,
+      "sha256": "3c9235f8a6c440b21a2a326288f40841bafb05e83d30f6f55b9efc16f44a1cc7"
+    },
+    {
+      "id": "v1-civic-80da1a353635",
+      "term": "생성형AI 환각",
+      "grade": "gold",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-80da1a353635.webp",
+      "source": "source/v1-civic-80da1a353635.png",
+      "instruction": "source/v1-civic-80da1a353635.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 96390,
+      "sha256": "017364201addd1b74c820db0a056ec0abce756cc03323285378bfdc422c0932a"
+    },
+    {
+      "id": "v1-civic-3cb5a3bfac85",
+      "term": "허수아비 오류",
+      "grade": "gold",
+      "region": "civic",
+      "asset": "../../public/assets/illustrated/v1-civic-3cb5a3bfac85.webp",
+      "source": "source/v1-civic-3cb5a3bfac85.png",
+      "instruction": "source/v1-civic-3cb5a3bfac85.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 100466,
+      "sha256": "2a3320cf39af2d00f5c42cfdf7d04840c7b63fad2b3b7abb56635881e5a6d632"
+    },
+    {
+      "id": "v1-science-0438c314e76e",
+      "term": "항성",
+      "grade": "bronze",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-0438c314e76e.webp",
+      "source": "source/v1-science-0438c314e76e.png",
+      "instruction": "source/v1-science-0438c314e76e.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 107618,
+      "sha256": "11d3cc3662ab911ebdc6d5f0efe99e4bd6c6fefd5fc34f10dbd34ff3d0c04eb6"
+    },
+    {
+      "id": "v1-science-ab2e7c0a88f9",
+      "term": "위성",
+      "grade": "bronze",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-ab2e7c0a88f9.webp",
+      "source": "source/v1-science-ab2e7c0a88f9.png",
+      "instruction": "source/v1-science-ab2e7c0a88f9.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 74742,
+      "sha256": "ecd3e2c3f7dbf9158cc4ce1677c1617535a7d97301d0f7c462a2f185c4160c7e"
+    },
+    {
+      "id": "v1-science-257a93163835",
+      "term": "별자리",
+      "grade": "bronze",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-257a93163835.webp",
+      "source": "source/v1-science-257a93163835.png",
+      "instruction": "source/v1-science-257a93163835.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 88382,
+      "sha256": "aed3d853fe499b2e68d4537e7444106e317235ec1991e962d6cb05b43afd176d"
+    },
+    {
+      "id": "v1-science-07b592bd28f9",
+      "term": "유성",
+      "grade": "bronze",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-07b592bd28f9.webp",
+      "source": "source/v1-science-07b592bd28f9.png",
+      "instruction": "source/v1-science-07b592bd28f9.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 59176,
+      "sha256": "c15ab600673153fe0fa781270eac65ae6378e7ba97a1d85e805382e2214f863a"
+    },
+    {
+      "id": "v1-science-0571458d428b",
+      "term": "운석",
+      "grade": "bronze",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-0571458d428b.webp",
+      "source": "source/v1-science-0571458d428b.png",
+      "instruction": "source/v1-science-0571458d428b.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 76370,
+      "sha256": "0607e7d0094bf96aac0cb9e734a7072f6943ecb4c70ddd2e7506a6bef754aafb"
+    },
+    {
+      "id": "v1-science-e4827b8c0d34",
+      "term": "혜성",
+      "grade": "bronze",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-e4827b8c0d34.webp",
+      "source": "source/v1-science-e4827b8c0d34.png",
+      "instruction": "source/v1-science-e4827b8c0d34.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 88820,
+      "sha256": "8c9bbeb9c860c58392eb33c433b2081dd763dbd348e49ffa0838269189b22926"
+    },
+    {
+      "id": "v1-science-102ae9c95bbe",
+      "term": "양력",
+      "grade": "bronze",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-102ae9c95bbe.webp",
+      "source": "source/v1-science-102ae9c95bbe.png",
+      "instruction": "source/v1-science-102ae9c95bbe.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 92712,
+      "sha256": "26bc54f4531569d12955d56a04b9883813eee54252ce9ba299de4de602a4d11e"
+    },
+    {
+      "id": "v1-science-d841e9aa7037",
+      "term": "항력",
+      "grade": "bronze",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-d841e9aa7037.webp",
+      "source": "source/v1-science-d841e9aa7037.png",
+      "instruction": "source/v1-science-d841e9aa7037.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 89624,
+      "sha256": "35f1a5d522c867828e95a89703bc1da1eeeb35cd584af077c04b57a3a23ad9af"
+    },
+    {
+      "id": "v1-science-cd940a7ac4e2",
+      "term": "추력",
+      "grade": "bronze",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-cd940a7ac4e2.webp",
+      "source": "source/v1-science-cd940a7ac4e2.png",
+      "instruction": "source/v1-science-cd940a7ac4e2.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 94142,
+      "sha256": "901ba66543c3afa211c738b7f66633868814553135724af9bcf17e45d1bae3b4"
+    },
+    {
+      "id": "v1-science-cdd27b5caed7",
+      "term": "활주로",
+      "grade": "bronze",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-cdd27b5caed7.webp",
+      "source": "source/v1-science-cdd27b5caed7.png",
+      "instruction": "source/v1-science-cdd27b5caed7.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 71696,
+      "sha256": "7629141dc560f71907992c8924ead9a879df30725ea03115ea6aad299950c4a0"
+    },
+    {
+      "id": "v1-science-432c0ec92bac",
+      "term": "외계행성",
+      "grade": "silver",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-432c0ec92bac.webp",
+      "source": "source/v1-science-432c0ec92bac.png",
+      "instruction": "source/v1-science-432c0ec92bac.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 77610,
+      "sha256": "7c90f62d62e6b5f44382dd839d0182e2bfdde8a4dd2633e9a4a2a0d51d5c1cdd"
+    },
+    {
+      "id": "v1-science-4779ed892eec",
+      "term": "왜행성",
+      "grade": "silver",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-4779ed892eec.webp",
+      "source": "source/v1-science-4779ed892eec.png",
+      "instruction": "source/v1-science-4779ed892eec.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 84480,
+      "sha256": "b870752fe2bb7e71d05d80e865669849ab3941b645b6760bede96ff2dfe56a81"
+    },
+    {
+      "id": "v1-science-556b9bc99181",
+      "term": "성운",
+      "grade": "silver",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-556b9bc99181.webp",
+      "source": "source/v1-science-556b9bc99181.png",
+      "instruction": "source/v1-science-556b9bc99181.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 88328,
+      "sha256": "89ec390966474ab04e72da5ceed626036b71c7788a0a4cb61af7b7e19951b0e3"
+    },
+    {
+      "id": "v1-science-f20b4698cb82",
+      "term": "블랙홀",
+      "grade": "silver",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-f20b4698cb82.webp",
+      "source": "source/v1-science-f20b4698cb82.png",
+      "instruction": "source/v1-science-f20b4698cb82.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 68800,
+      "sha256": "5e640bbc55dc13b1cdf21abc7024e70da8e9b60d9aee8c245ce82416d8ff4dba"
+    },
+    {
+      "id": "v1-science-043570faef22",
+      "term": "우주정거장",
+      "grade": "silver",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-043570faef22.webp",
+      "source": "source/v1-science-043570faef22.png",
+      "instruction": "source/v1-science-043570faef22.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 96868,
+      "sha256": "78b4df6bee6f615f9a426b3e146a66cd5cd429c7976d9762cb877c13e856ecb5"
+    },
+    {
+      "id": "v1-science-11d759f4d97a",
+      "term": "전파망원경",
+      "grade": "silver",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-11d759f4d97a.webp",
+      "source": "source/v1-science-11d759f4d97a.png",
+      "instruction": "source/v1-science-11d759f4d97a.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 100186,
+      "sha256": "ea6f8121406166c1cc92e3327fb5f008fa14f26352ab12df3ee42008a467c800"
+    },
+    {
+      "id": "v1-science-b365c6d5bcae",
+      "term": "플랩",
+      "grade": "silver",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-b365c6d5bcae.webp",
+      "source": "source/v1-science-b365c6d5bcae.png",
+      "instruction": "source/v1-science-b365c6d5bcae.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 102328,
+      "sha256": "5b1a94d5fbc4f625b5259c8d68cb151c13e216d51f57c94df21c1837dcd4bea9"
+    },
+    {
+      "id": "v1-science-2eec3ea90f6d",
+      "term": "받음각",
+      "grade": "silver",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-2eec3ea90f6d.webp",
+      "source": "source/v1-science-2eec3ea90f6d.png",
+      "instruction": "source/v1-science-2eec3ea90f6d.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 86114,
+      "sha256": "ed44fd948079cb2f12a9cb37a06340304dff265c33fc6ab2f9a8cc44425437bc"
+    },
+    {
+      "id": "v1-science-6bb12a478187",
+      "term": "유도로",
+      "grade": "silver",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-6bb12a478187.webp",
+      "source": "source/v1-science-6bb12a478187.png",
+      "instruction": "source/v1-science-6bb12a478187.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 103702,
+      "sha256": "1a3685493b6db869e37981afe76b0b7b4782341950104f653f2ffb377cbfe3ba"
+    },
+    {
+      "id": "v1-science-9c46b10096fb",
+      "term": "복행",
+      "grade": "silver",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-9c46b10096fb.webp",
+      "source": "source/v1-science-9c46b10096fb.png",
+      "instruction": "source/v1-science-9c46b10096fb.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 76542,
+      "sha256": "4c088c04390e995745e86850945b595d7f9239c1b3c6042885176fb9da26ab43"
+    },
+    {
+      "id": "v1-science-849e4eb80e21",
+      "term": "중력렌즈",
+      "grade": "gold",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-849e4eb80e21.webp",
+      "source": "source/v1-science-849e4eb80e21.png",
+      "instruction": "source/v1-science-849e4eb80e21.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 76342,
+      "sha256": "f06e46f408999d539ab506dcfcd51bddbd89c70868ae35b67b739de313207f88"
+    },
+    {
+      "id": "v1-science-15e6d148de1d",
+      "term": "우주의 거리사다리",
+      "grade": "gold",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-15e6d148de1d.webp",
+      "source": "source/v1-science-15e6d148de1d.png",
+      "instruction": "source/v1-science-15e6d148de1d.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 94494,
+      "sha256": "8de954c18aee55f6f95dd6ba6de2b2c4ac7c2770191869da2c4e6fa9ee44192b"
+    },
+    {
+      "id": "v1-science-000edf1e3277",
+      "term": "적색편이",
+      "grade": "gold",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-000edf1e3277.webp",
+      "source": "source/v1-science-000edf1e3277.png",
+      "instruction": "source/v1-science-000edf1e3277.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 79342,
+      "sha256": "7b8d8a44758d187a534f58285717407c9419e7b4a0da6476ac75bcd9e84b1c56"
+    },
+    {
+      "id": "v1-science-d868d9ea930e",
+      "term": "거주가능영역",
+      "grade": "gold",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-d868d9ea930e.webp",
+      "source": "source/v1-science-d868d9ea930e.png",
+      "instruction": "source/v1-science-d868d9ea930e.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 70948,
+      "sha256": "3f87ad8c3a1b54feb7237402be9fde6f85ee4a2eb899ea3e9f99073e2e8111f7"
+    },
+    {
+      "id": "v1-science-e695735fb0b8",
+      "term": "행성대기 탐지",
+      "grade": "gold",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-e695735fb0b8.webp",
+      "source": "source/v1-science-e695735fb0b8.png",
+      "instruction": "source/v1-science-e695735fb0b8.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 92060,
+      "sha256": "05da60d756f385761808eea1ec04c99d94e1d9e3e38a4d09e4be28d960d22fed"
+    },
+    {
+      "id": "v1-science-e28a4de8b55d",
+      "term": "달의 위상",
+      "grade": "gold",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-e28a4de8b55d.webp",
+      "source": "source/v1-science-e28a4de8b55d.png",
+      "instruction": "source/v1-science-e28a4de8b55d.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 72280,
+      "sha256": "7054e506616ce87b89e8cad26c3e49cd59db515fba93bf7a3a006970b8c089f3"
+    },
+    {
+      "id": "v1-science-c72b561c3380",
+      "term": "실속",
+      "grade": "gold",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-c72b561c3380.webp",
+      "source": "source/v1-science-c72b561c3380.png",
+      "instruction": "source/v1-science-c72b561c3380.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 91334,
+      "sha256": "ad74f205040d4b64e9b48cbdbe1c04f9e0768bf9eb6c25f775f514a6a7f4aca4"
+    },
+    {
+      "id": "v1-science-3cdf2a023223",
+      "term": "후류 난기류",
+      "grade": "gold",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-3cdf2a023223.webp",
+      "source": "source/v1-science-3cdf2a023223.png",
+      "instruction": "source/v1-science-3cdf2a023223.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 86906,
+      "sha256": "4c9bd7816a6abba233408316323c6d860fc978bad68eb4346340ec1d6c647521"
+    },
+    {
+      "id": "v1-science-2ba2cb1d6692",
+      "term": "청천난기류",
+      "grade": "gold",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-2ba2cb1d6692.webp",
+      "source": "source/v1-science-2ba2cb1d6692.png",
+      "instruction": "source/v1-science-2ba2cb1d6692.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 61096,
+      "sha256": "49885a6966daaae43f507548be960a9afe650b5f9ec288c59fd17d67edb106ab"
+    },
+    {
+      "id": "v1-science-37b6bf203b5e",
+      "term": "윈드시어",
+      "grade": "gold",
+      "region": "science",
+      "asset": "../../public/assets/illustrated/v1-science-37b6bf203b5e.webp",
+      "source": "source/v1-science-37b6bf203b5e.png",
+      "instruction": "source/v1-science-37b6bf203b5e.json",
+      "pixels": [
+        512,
+        768
+      ],
+      "bytes": 108038,
+      "sha256": "850668f92e339a3af721ec5ff2a44dfc3eca044883e5886394099dc7197449ab"
+    }
+  ],
+  "summary": {
+    "count": 90,
+    "runtimeBytes": 9254944,
+    "totalMB": 9.25,
+    "eachRegion": 30,
+    "eachGradePerRegion": 10
+  },
+  "otherAssets": [
+    "public\\assets\\illustrated\\app-icon-180.png",
+    "public\\assets\\illustrated\\app-icon-192.png",
+    "public\\assets\\illustrated\\app-icon-512.png",
+    "public\\assets\\illustrated\\card-back.webp",
+    "public\\assets\\illustrated\\civic-chapter.webp",
+    "public\\assets\\illustrated\\harbor-chapter.webp",
+    "public\\assets\\illustrated\\science-chapter.webp",
+    "public\\assets\\illustrated\\star-badge.webp"
+  ],
+  "otherAssetDetails": [
+    {
+      "path": "public/assets/illustrated/app-icon-180.png",
+      "pixels": [
+        180,
+        180
+      ],
+      "bytes": 22842,
+      "sha256": "f26dc862fbc5c981f79c3e5c6ecdffaca92702aaebd80ffa259ef1c732bf60d6"
+    },
+    {
+      "path": "public/assets/illustrated/app-icon-192.png",
+      "pixels": [
+        192,
+        192
+      ],
+      "bytes": 26038,
+      "sha256": "3871104259707f6c5763da1d00142fde29bd7a13913331851158007d797f08af"
+    },
+    {
+      "path": "public/assets/illustrated/app-icon-512.png",
+      "pixels": [
+        512,
+        512
+      ],
+      "bytes": 189055,
+      "sha256": "a4ca01f960a4be2126f619c4f81da03fbd3ceed29b50349f99649cc05352594d"
+    },
+    {
+      "path": "public/assets/illustrated/card-back.webp",
+      "pixels": [
+        640,
+        960
+      ],
+      "bytes": 66814,
+      "sha256": "8ea2013664d4e361a9fd9f615ed0bbd8ff5486198aeb65ea344d2bde9af59579"
+    },
+    {
+      "path": "public/assets/illustrated/civic-chapter.webp",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "bytes": 357380,
+      "sha256": "9818755ad5fb8ecca9704b5b017e3ae7da0fd8c968e12c844b44a22c69ec56ca"
+    },
+    {
+      "path": "public/assets/illustrated/harbor-chapter.webp",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "bytes": 279900,
+      "sha256": "d3e2b4585765d7cceda502a4e12007482b585a4d576890a14d008174337af4d9"
+    },
+    {
+      "path": "public/assets/illustrated/science-chapter.webp",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "bytes": 299726,
+      "sha256": "1e8e1293b2a73e3c1fb043f992c3c0b2bbf11ed7f94df60537aa93032a613192"
+    },
+    {
+      "path": "public/assets/illustrated/star-badge.webp",
+      "pixels": [
+        256,
+        256
+      ],
+      "bytes": 11150,
+      "sha256": "055ae784dc2bbc116465f52ffa63cf11e7a67ecff3c249e258c80cddecf4eb51"
+    }
+  ],
+  "font": {
+    "family": "Cormorant Garamond",
+    "source": "https://github.com/google/fonts/tree/6d210fd3550b7358ca62d6ba3e354ec1ec940813/ofl/cormorantgaramond",
+    "license": "licenses/CormorantGaramond-OFL.txt",
+    "runtime": "public/assets/fonts/cormorant-garamond.woff",
+    "sha256": "8a93b9d742028efd5fb7b6b1c627f78b9dd8ddcd5e747fd1ec712af662671f65"
+  }
+}

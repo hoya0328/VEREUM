@@ -1,0 +1,64 @@
+{
+  "createdOn": "2026-11-26",
+  "timezone": "Asia/Seoul",
+  "status": "art-direction-proposal-awaiting-founder",
+  "method": "built-in ImageGen; three independent successful calls",
+  "targetBoard": [
+    1536,
+    1024
+  ],
+  "samplesPerBoard": 3,
+  "sampleConcepts": [
+    {
+      "term": "매몰비용",
+      "region": "harbor",
+      "grade": "silver"
+    },
+    {
+      "term": "피싱",
+      "region": "civic",
+      "grade": "bronze"
+    },
+    {
+      "term": "중력렌즈",
+      "region": "science",
+      "grade": "gold"
+    }
+  ],
+  "displayOrder": [
+    {
+      "number": 1,
+      "file": "01-nocturne-engraving.png",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "sha256": "1f1145e0317493a923b1ac26c5979a75d68ad1c91f7cd1e95531ae210f2e06cb"
+    },
+    {
+      "number": 2,
+      "file": "02-painted-story-deck.png",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "sha256": "ea132904eebd2de5b231ba8f2c90671dc95280d40913a881d3fac8aef765eb9c"
+    },
+    {
+      "number": 3,
+      "file": "03-modern-nouveau.png",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "sha256": "31c7586ffe4ae26d769a50a625c0f7bb6ac49df4e1c91f1c9de5d298b1c2a8a1"
+    }
+  ],
+  "attachedReferences": [
+    "references/va-symbolic-cards.jpg",
+    "../black-brand-20261126/03-black-edition.png"
+  ],
+  "researchOnlyCapture": "references/uusi-product-page.jpg",
+  "appModified": false,
+  "knownEditorialFollowup": "Gravitational-lensing motif should not imply a planet orbit; redraw mass/background-source relationship before publishing."
+}

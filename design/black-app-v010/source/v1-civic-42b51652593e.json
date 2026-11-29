@@ -1,0 +1,19 @@
+{
+  "id": "v1-civic-42b51652593e",
+  "title": "랜섬웨어",
+  "method": "built-in ImageGen",
+  "reference": "design/illustrated-cards-20261126/03-modern-nouveau.png",
+  "prompt": "Use case: stylized-concept. Make ONE original illustration asset for VEREUM's premium adult knowledge tarot-like cards. A single full-bleed 2:3 portrait illustration, no card framing, no text band, NO TEXT of any kind, no title, no numerals, no logo, no watermark, no border. No mockup or multiple panels. The provided reference is a STYLE reference only: match its modern art-nouveau screenprint/engraved-ink language, bold fluid silhouettes, subtly grainy flat pigments, deliberate negative space, restrained detail. Deep charcoal, midnight teal, burgundy, warm ivory and antique ochre, with small semantic color accents. It must be a DRAWN ILLUSTRATION, not a photo, 3D render, stock icon, diagram, school worksheet, generic game loot, kawaii or occult prophecy. Original symbols grounded in the knowledge concept; do not copy existing cards. Make the focal subject readable at 160px width but rich at full size. Important objects stay comfortably inside 8% safe margins while background extends edge to edge. No repeated scene from prior images. This is symbolic editorial art, not a factual diagram or real photograph. Read the concept carefully and distinguish its meaning from neighboring concepts.\nConcept: 랜섬웨어. Meaning: 자료를 잠그는 등의 피해를 주고 복구 대가를 요구하는 악성코드. Everyday context: 컴퓨터 파일이 잠기더니 화면에 ‘돈을 보내야 파일을 돌려준다’는 요구가 떠요. 파일을 인질처럼 잡는 악성 프로그램의 이름은?.\nSymbolic scene: A closed document chest with several visible paper folders trapped behind a heavy ornamental padlock; an angular red demand ribbon extends from the lock toward a few coin shapes held outside. No readable ransom note, active malware instructions, skulls or glamorized hacker.",
+  "symbolism": "A closed document chest with several visible paper folders trapped behind a heavy ornamental padlock; an angular red demand ribbon extends from the lock toward a few coin shapes held outside. No readable ransom note, active malware instructions, skulls or glamorized hacker.",
+  "limitation": "Symbolic editorial art, not an independently verified diagram.",
+  "source": "design/black-app-v010/source/v1-civic-42b51652593e.png",
+  "asset": "public/assets/illustrated/v1-civic-42b51652593e.webp",
+  "assetDimensions": [
+    512,
+    768
+  ],
+  "sourceSha256": "d02d99cf9394d634a388f94f7cb5a9be19c843c19d59e67a2fbd0595b452fc1c",
+  "assetSha256": "f84dee5bb3ed8978c76e5be3c88b3f25f5bc38291f938a6a7f88408dbf0511ba",
+  "assetBytes": 93238,
+  "visualReview": "Viewed full compressed asset: consistent drawn style, no readable lettering, unique metaphor composition; not a formal expert factual validation."
+}

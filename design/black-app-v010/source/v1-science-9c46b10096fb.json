@@ -1,0 +1,21 @@
+{
+  "id": "v1-science-9c46b10096fb",
+  "title": "복행",
+  "grade": "silver",
+  "prompt": "Create a single original artwork for a VEREUM collectible knowledge card. Portrait 2:3, 1024x1536 intended. One full-bleed ILLUSTRATION only, NO card frame, NO border, NO text, lettering, symbols-as-labels, logos, numbers, caption, title band or metadata. Modern Art Nouveau silkscreen/engraved ink illustration: decisive drawn contours, textured flat ink fields, restrained hatching, flowing curves, mature adult collectible quality. Deep charcoal-black and midnight petrol-teal with muted ivory, oxblood, soft ochre and dusky plum accents. Visually warm and authored, not stock icons, not diagram clipart, no photographs or photo collage, no realistic render/3D/glass. Primary concept silhouette legible when small. The supplied reference is ONLY an illustration-language guide; do not reproduce its frame, text, layout or specific image. Invent a unique symbolic scene for this concept. Full image used inside the existing app's card; keep main focal objects away from the outer 8% for crop safety. Art is a metaphor but must not contradict the given science. No astrology/zodiac, spells, fantasy gods or magic symbols.\nConcept: 복행\nMeaning: 착륙 접근을 중단하고 다시 상승하는 기동\nCONCEPT: go-around. A stylized aircraft approaching a runway but then climbing away along one elegant curved flight-path ribbon above it, landing gear visible, clear calm dusk sky. The runway remains below/in distance and airplane nose angles gently up, no crash, fire, storm or engine failure. One aircraft only, no before/after duplicated airplanes. A safe discontinued landing approach, dynamic upward composition.",
+  "reference": "design/illustrated-cards-20261126/03-modern-nouveau.png",
+  "symbolism": "CONCEPT: go-around. A stylized aircraft approaching a runway but then climbing away along one elegant curved flight-path ribbon above it, landing gear visible, clear calm dusk sky. The runway remains below/in distance and airplane nose angles gently up, no crash, fire, storm or engine failure. One aircraft only, no before/after duplicated airplanes. A safe discontinued landing approach, dynamic upward composition.",
+  "limitations": "Original generated symbolic illustration; not a scientifically validated diagram or actual observation.",
+  "method": "built-in ImageGen",
+  "source": "design\\black-app-v010\\source\\v1-science-9c46b10096fb.png",
+  "asset": "public\\assets\\illustrated\\v1-science-9c46b10096fb.webp",
+  "sourceSize": [
+    1024,
+    1536
+  ],
+  "assetSize": [
+    512,
+    768
+  ],
+  "sha256": "4c088c04390e995745e86850945b595d7f9239c1b3c6042885176fb9da26ab43"
+}

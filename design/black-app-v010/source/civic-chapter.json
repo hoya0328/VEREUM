@@ -1,0 +1,11 @@
+{
+  "method": "built-in ImageGen",
+  "prompt": "Edit the FIRST reference image (the existing VEREUM civic island) into the SECOND reference's original modern-nouveau screenprint/etched illustration style while preserving its square layout, isometric perspective, full island silhouette, pathway and bridge center positions EXACTLY. Navigable map: same main circular plaza at center, town hall at top center, printing press/archive buildings on left and right, two curved bridges leading to lower arrival pier at bottom-right. Mature adult illustrated atlas, not pixel game/3D. Square1024x1024, opaque ink black #100D0C surrounding water, dark forest greens, burgundy/copper roofs, warm ivory architectural lines, muted ochre lamps, clear broad pale walkable paths. Quiet atmosphere with strong illustration silhouettes and confident hand-drawn ink texture, not photorealistic shading or dense miniature ornament. Keep existing landmark shapes/location so markers and paths remain aligned. No text, numbers, labels, people, avatars, '?' marks, UI, frame, radiating sun decoration, photo, glassy3D or pixels. Different theme from a space observatory or trading port. This is a black editorial knowledge app's civic-world background and chapter art.",
+  "output": "public/assets/illustrated/civic-chapter.webp",
+  "scope": "presentation only; no content or data changes",
+  "references": [
+    "public/assets/civic-world-v2.webp",
+    "design/illustrated-cards-20261126/03-modern-nouveau.png"
+  ],
+  "sha256": "9818755ad5fb8ecca9704b5b017e3ae7da0fd8c968e12c844b44a22c69ec56ca"
+}

@@ -4,4 +4,6 @@
 *.jpg binary
 *.jpeg binary
 *.webp binary
+*.woff binary
 *.woff2 binary
+licenses/CormorantGaramond-OFL.txt whitespace=-blank-at-eol

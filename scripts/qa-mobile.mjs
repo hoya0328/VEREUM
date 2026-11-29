@@ -5,6 +5,7 @@ import { join, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { randomBytes } from 'node:crypto';
 import { createApp } from '../server.mjs';
+import { inspectVisualAccessibility } from './visual-accessibility.mjs';
 
 const out = resolve('.tmp/mobile-qa');
 const motion = process.env.QA_MOTION === 'full' ? 'no-preference' : 'reduce';
@@ -112,6 +113,20 @@ async function evaluate(expression) {
 }
 const exists = (selector) =>
   until(() => evaluate('!!document.querySelector(' + JSON.stringify(selector) + ')'), selector);
+async function reloadPage() {
+  const previous = await evaluate('performance.timeOrigin');
+  await command('Page.reload');
+  await until(async () => {
+    try {
+      return await evaluate(
+        `performance.timeOrigin!==${previous}&&document.readyState==='complete'&&!!document.querySelector('.mobile-app')`,
+      );
+    } catch (error) {
+      if (/context.*(?:destroyed|find)|cannot find.*context/i.test(error.message)) return false;
+      throw error;
+    }
+  }, 'new document renders app');
+}
 async function tap(selector, touch = true) {
   const s = JSON.stringify(selector);
   const point = await until(
@@ -153,12 +168,26 @@ const screen = (width, height, mobile) =>
     screenWidth: width,
     screenHeight: height,
   });
-async function shot(name) {
+async function shot(name, { app = true } = {}) {
   const bounds = await evaluate(
     '({viewport:innerWidth,document:document.documentElement.scrollWidth,app:document.querySelector(".mobile-app")?.getBoundingClientRect().width})',
   );
   assert(bounds.document <= bounds.viewport, name + ' horizontal overflow');
-  assert(bounds.app <= 480, name + ' app exceeds phone width');
+  if (app) assert(bounds.app <= 480, name + ' app exceeds phone width');
+  if (app) {
+    (report.accessibility ??= {})[name] = await evaluate(
+      '(' + inspectVisualAccessibility.toString() + ')()',
+    );
+    const tree = await command('Accessibility.getFullAXTree');
+    report.accessibility[name].unnamedControls = tree.nodes
+      .filter(
+        (node) =>
+          !node.ignored &&
+          ['button', 'textbox', 'combobox', 'link'].includes(node.role?.value) &&
+          !node.name?.value?.trim(),
+      )
+      .map((node) => ({ role: node.role.value, node: node.nodeId }));
+  }
   await delay(700);
   if (name.startsWith('map-')) {
     (report.mapCharacters ??= {})[name] = await evaluate(
@@ -250,6 +279,7 @@ try {
   // Own the target explicitly; Chrome may replace its startup about:blank target.
   const { targetId } = await command('Target.createTarget', { url: 'about:blank' }, false);
   ({ sessionId } = await command('Target.attachToTarget', { targetId, flatten: true }, false));
+  report.browser = (await command('Browser.getVersion', {}, false)).product;
   await command('Page.enable');
   await command('Runtime.enable');
   await command('Network.enable');
@@ -276,10 +306,21 @@ try {
   await exists('.avatar-options');
   await evaluate('document.fonts.ready.then(() => true)');
   report.fonts = await evaluate(`({
-    title: document.fonts.check('25px NeoDunggeunmo'),
+    title: document.fonts.check('600 32px "Vereum Editorial"'),
     body: document.fonts.check('16px Pretendard')
   })`);
   assert(report.fonts.title && report.fonts.body, 'self-hosted app fonts loaded');
+  report.fontPayload = await evaluate(
+    '(()=>{const fonts=performance.getEntriesByType("resource").filter(entry=>/\\.woff2?(?:$|\\?)/.test(entry.name));return {files:fonts.map(entry=>new URL(entry.name).pathname),bytes:fonts.reduce((sum,entry)=>sum+entry.decodedBodySize,0),loadedFaces:[...document.fonts].filter(face=>face.status==="loaded").map(face=>face.family)};})()',
+  );
+  assert(
+    report.fontPayload.loadedFaces.some((name) => name.includes('Pretendard')),
+    'actual Korean font faces loaded',
+  );
+  assert(
+    !report.fontPayload.files.includes('/assets/fonts/pretendard-variable.woff2'),
+    'full Korean font is not downloaded',
+  );
   await screen(1280, 800, false);
   const welcome = await evaluate(`(() => {
     const rect = s => document.querySelector(s).getBoundingClientRect();
@@ -294,7 +335,7 @@ try {
   await shot('00-onboarding-1280');
   await screen(320, 740, true);
   await shot('00-onboarding-320');
-  await geometry(320, 740, 'onboarding scrollable start', '[data-action=begin]', { fit: false });
+  await geometry(320, 740, 'onboarding start on short phone', '[data-action=begin]');
   await screen(390, 844, true);
   const manifest = await command('Page.getAppManifest');
   assert.equal(manifest.errors.length, 0, 'browser manifest errors');
@@ -308,7 +349,30 @@ try {
   };
   await shot('01-onboarding-390');
   await geometry(390, 844, 'onboarding start', '[data-action=begin]');
+  try {
+    await command('Emulation.setSafeAreaInsetsOverride', {
+      insets: { top: 47, bottom: 34, left: 0, right: 0 },
+    });
+    report.safeArea = { supported: true, top: 47, bottom: 34 };
+  } catch (error) {
+    if (!/wasn't found|not supported/i.test(error.message)) throw error;
+    report.safeArea = { supported: false };
+  }
+  if (report.safeArea.supported) {
+    await shot('30-onboarding-safe-area-390');
+    const safeStart = await evaluate(
+      '({top:document.querySelector(".welcome-brand").getBoundingClientRect().top+parseFloat(getComputedStyle(document.querySelector(".welcome-brand")).paddingTop),bottom:document.querySelector("[data-action=begin]").getBoundingClientRect().bottom})',
+    );
+    assert(
+      safeStart.top >= 47 && safeStart.bottom <= 810,
+      'onboarding main action respects simulated notch/home indicator',
+    );
+    await command('Emulation.setSafeAreaInsetsOverride', {
+      insets: { top: 0, bottom: 0, left: 0, right: 0 },
+    });
+  }
   await tap('[data-action=choose-avatar][data-avatar=female]');
+  await tap('.initial-difficulty summary');
   await tap('[data-action=initial-difficulty][data-difficulty=silver]');
   assert(
     (await evaluate('document.querySelector(".difficulty-guide").textContent')).includes('실버'),
@@ -335,7 +399,7 @@ try {
     'first visit: visible CTA, difficulty meaning, female appearance confirmed once',
   );
   await switchUser(a);
-  await command('Page.reload');
+  await reloadPage();
   await exists('.village-hero');
   await shot('02-home-390');
   await tap('.village-hero [data-action=daily]');
@@ -383,6 +447,127 @@ try {
     () => evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),
     'card detail ready',
   );
+  assert.equal(
+    await evaluate('document.querySelector("#detail > form button").textContent'),
+    '닫기',
+  );
+  assert.equal(
+    await evaluate('document.querySelector("[data-card-note] button[type=submit]").textContent'),
+    '메모 저장',
+  );
+  assert(
+    await evaluate(
+      'document.querySelector(".reader-definition").getBoundingClientRect().bottom<innerHeight',
+    ),
+    'definition visible before scrolling',
+  );
+  if (report.safeArea.supported) {
+    await command('Emulation.setSafeAreaInsetsOverride', {
+      insets: { top: 47, bottom: 34, left: 0, right: 0 },
+    });
+    await shot('31-reader-safe-area-390');
+    assert(
+      await evaluate(
+        'document.querySelector("#detail > form button").getBoundingClientRect().top>=47',
+      ),
+      'reader close clears simulated notch',
+    );
+    await command('Emulation.setSafeAreaInsetsOverride', {
+      insets: { top: 0, bottom: 0, left: 0, right: 0 },
+    });
+  }
+  await tap('[data-action=save-card]');
+  await until(
+    () =>
+      evaluate(
+        'document.querySelector("[data-action=save-card]").getAttribute("aria-pressed")==="true"',
+      ),
+    'card saved',
+  );
+  assert.equal(game.collectedDetail(a.player, q.id).journal.saved, true);
+  await tap('#card-note-input');
+  await command('Input.insertText', { text: '장볼 때 같은 양의 가격을 비교하기.' });
+  await tap('[data-card-note] button[type=submit]');
+  await until(
+    () =>
+      game.collectedDetail(a.player, q.id).journal.note === '장볼 때 같은 양의 가격을 비교하기.',
+    'private note saved',
+  );
+  await until(
+    () => evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),
+    'note save controls released',
+  );
+  assert(
+    await evaluate('document.activeElement?.matches("[data-card-note] button[type=submit]")'),
+    'note save keeps keyboard focus',
+  );
+  await screen(390, 520, true);
+  await tap('#card-note-input');
+  await geometry(390, 520, 'short screen note input', '#card-note-input');
+  await tap('[data-card-note] button[type=submit]');
+  await until(
+    () => evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),
+    'short-screen save finished',
+  );
+  await geometry(390, 520, 'short screen note save', '[data-card-note] button[type=submit]');
+  await screen(390, 844, true);
+  await shot('24-note-reader-390');
+  await tap('#card-note-input');
+  await command('Input.insertText', { text: ' 이어서 적은 내용' });
+  const draft = await evaluate('document.querySelector("#card-note-input").value');
+  const previousJournal = game.collectedDetail(a.player, q.id).journal;
+  game.updateJournal(a.player, q.id, {
+    note: '다른 기기에서 쓴 메모',
+    revision: previousJournal.revision,
+  });
+  await tap('[data-card-note] button[type=submit]');
+  await exists('.note-conflict');
+  assert.equal(await evaluate('document.querySelector("#card-note-input").value'), draft);
+  assert.equal(game.collectedDetail(a.player, q.id).journal.note, '다른 기기에서 쓴 메모');
+  await tap('[data-action=note-reviewed]');
+  await tap('[data-card-note] button[type=submit]');
+  await until(
+    () => game.collectedDetail(a.player, q.id).journal.note === draft,
+    'reviewed note saved',
+  );
+  await until(
+    () => evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),
+    'reviewed note acknowledged by browser',
+  );
+  await reloadPage();
+  await exists('#detail[open] #card-note-input');
+  assert.equal(await evaluate('document.querySelector("#card-note-input").value'), draft);
+  assert.equal(game.player(a.player).points, initialPoints + 25);
+  await tap('#card-note-input');
+  await command('Input.insertText', { text: ' 버릴 내용' });
+  await tap('[data-action=discard-note]');
+  assert.equal(
+    await evaluate('document.querySelector("#card-note-input").value'),
+    draft,
+    'discard restores saved note',
+  );
+  await tap('.content-feedback summary');
+  await tap('#feedback-message');
+  await command('Input.insertText', { text: '취소할 의견' });
+  await shot('29-feedback-form-390');
+  await tap('[data-action=discard-feedback]');
+  await tap('.content-feedback summary');
+  assert.equal(
+    await evaluate('document.querySelector("#feedback-message").value'),
+    '',
+    'cancel clears feedback draft',
+  );
+  await tap('#feedback-message');
+  await command('Input.insertText', { text: '개념을 실제로 쓰는 다른 상황도 궁금해요.' });
+  await tap('[data-content-feedback] button[type=submit]');
+  await exists('.feedback-thanks');
+  await reloadPage();
+  await exists('.feedback-thanks');
+  assert.equal(game.all('SELECT id FROM content_feedback WHERE player_id=?', a.player).length, 1);
+  await shot('25-reader-feedback-390');
+  report.completed.push(
+    'owned card save/private note, short-screen controls and focus, two-device edit conflict, feedback and reload preserve rewards',
+  );
   await command('Input.dispatchKeyEvent', {
     type: 'keyDown',
     key: 'Escape',
@@ -414,6 +599,17 @@ try {
   report.completed.push(
     'daily wrong → protected hint → card; direct collection, Back and repeated reads preserve reward',
   );
+  await tap('[data-collection-search] input');
+  await evaluate('document.querySelector("[data-collection-search] input").select()');
+  await command('Input.insertText', { text: '장볼' });
+  await tap('[data-collection-search] button');
+  assert.equal(
+    await evaluate('document.querySelectorAll(".card-button").length'),
+    1,
+    'own note searchable',
+  );
+  await evaluate('document.querySelector("[data-collection-search] input").value=""');
+  await tap('[data-collection-search] button');
   if (!(await evaluate('document.querySelector(".collection-filters").open')))
     await tap('.collection-filters summary');
   await tap('[data-action=collection-clear][data-reset-filters=true]');
@@ -451,6 +647,9 @@ try {
   assert.equal(await evaluate('document.activeElement.dataset.card'), secondCard);
   await shot('07-collection-390');
   await tap('.sidebar .nav-item[data-view=wardrobe]');
+  await exists('.profile-tabs');
+  assert(await evaluate('!!document.querySelector(".weekly-journal")'));
+  await tap('[data-action=profile-tab][data-tab=wardrobe]');
   await exists('.wardrobe-layout');
   await geometry(390, 844, 'first shop price', '[data-action=purchase][data-item=ocean-cape]', {
     fit: true,
@@ -581,6 +780,16 @@ try {
   await shot('13-mobile-hint');
   await tap('.learning-screen [data-action=reveal]');
   await exists('.outcome-screen');
+  const resultPoints = game.player(a.player).points;
+  await tap('.outcome-screen .content-feedback summary');
+  await tap('.outcome-screen [data-content-feedback] button[type=submit]');
+  await exists('.outcome-screen .feedback-thanks');
+  assert.equal(
+    await evaluate('document.querySelector("#detail").open'),
+    false,
+    'result feedback does not unexpectedly reopen an old reader',
+  );
+  assert.equal(game.player(a.player).points, resultPoints);
   await tap('.outcome-screen [data-action=finish][data-next=islands]');
   await exists('.walking-map');
   assert.equal(await evaluate('document.querySelectorAll(".app-tabbar .nav-item").length'), 4);
@@ -689,6 +898,7 @@ try {
     'settings closed',
   );
   await tap('.sidebar .nav-item[data-view=wardrobe]');
+  await tap('[data-action=profile-tab][data-tab=wardrobe]');
   await exists('.wardrobe-layout');
   await tap('[data-action=preview][data-item=star-badge]');
   await exists('#detail [data-action=purchase]');
@@ -840,7 +1050,7 @@ try {
   await command('Page.navigate', { url: base + '/?qa=complete#home' });
   await until(
     () =>
-      evaluate('document.querySelector(".today-panel h2")?.textContent.includes("모두 모았어요")'),
+      evaluate('document.querySelector(".today-panel h1")?.textContent.includes("모두 모았어요")'),
     'difficulty completed home',
   );
   assert.equal(await evaluate('document.querySelector(".today-primary").dataset.view'), 'cards');
@@ -874,7 +1084,7 @@ try {
   await switchUser({ token: recoverToken });
   await command('Page.navigate', { url: base + '/?qa=recovery#home' });
   await until(
-    () => evaluate('document.querySelector(".today-panel h2")?.textContent.includes("기다리는")'),
+    () => evaluate('document.querySelector(".today-panel h1")?.textContent.includes("기다리는")'),
     'recovery waiting home',
   );
   await shot('21-recovery-wait-390');
@@ -886,7 +1096,197 @@ try {
   report.completed.push(
     'home re-reads server state once recovery becomes ready; complete and waiting states stay distinct',
   );
+  await switchUser(a);
+  await command('Page.navigate', { url: base + '/?qa=record-key#wardrobe' });
+  await exists('.sidebar .nav-item[data-view=cards]');
+  await tap('.sidebar .nav-item[data-view=cards]');
+  const privateHistory = await command('Page.getNavigationHistory');
+  const privateEntryId = privateHistory.entries[privateHistory.currentIndex].id;
+  await tap('.card-button[data-card="' + q.id + '"]');
+  await exists('#card-note-input');
+  await tap('#card-note-input');
+  const privateDraft = '이전 기록에서 쓰던 비공개 초안';
+  await command('Input.insertText', { text: privateDraft });
+  const initialScope = await evaluate('history.state.recordScope');
+  game.run(
+    'INSERT OR IGNORE INTO explore_cards(player_id,card_id,acquired_at,assisted) VALUES(?,?,?,0)',
+    b.player,
+    q.id,
+    Date.now(),
+  );
+  game.updateJournal(b.player, q.id, { note: '다른 기록의 메모', revision: 0 });
+  await switchUser(b);
+  await evaluate('document.dispatchEvent(new Event("visibilitychange"))');
+  await until(
+    () =>
+      evaluate(
+        '!document.querySelector("#detail").open && !document.querySelector("#app").hasAttribute("aria-busy")',
+      ),
+    'changed identity drops stale detail',
+  );
+  assert.notEqual(await evaluate('history.state.recordScope'), initialScope);
+  assert.equal(
+    await evaluate('document.body.textContent.includes(' + JSON.stringify(privateDraft) + ')'),
+    false,
+  );
+  await tap('.sidebar .nav-item[data-view=cards]');
+  await tap('.card-button[data-card="' + q.id + '"]');
+  await exists('#card-note-input');
+  assert.equal(
+    await evaluate('document.querySelector("#card-note-input").value'),
+    '다른 기록의 메모',
+    'old draft never enters another player with the same card',
+  );
+  await tap('#detail > form button');
+  await until(() => evaluate('!history.state?.modal'), 'other record reader closed');
+  await command('Page.navigateToHistoryEntry', { entryId: privateEntryId });
+  await until(
+    () =>
+      evaluate(
+        'location.hash==="#home" && !document.querySelector("#app").hasAttribute("aria-busy")',
+      ),
+    'history from previous record is discarded',
+  );
+  assert.equal(
+    await evaluate('document.body.textContent.includes(' + JSON.stringify(privateDraft) + ')'),
+    false,
+  );
+  await command('Page.navigate', { url: base + '/?qa=stale#encounter/' + e.id });
+  await exists('.village-hero');
+  assert.equal(
+    await evaluate('location.hash'),
+    '#home',
+    'stale private encounter route recovers to home',
+  );
+  await switchUser(a);
+  await command('Page.navigate', { url: base + '/?qa=record-key#wardrobe' });
+  report.completed.push(
+    'shared-browser record changes discard former private drafts, isolate the same owned card and recover stale private routes without exposing old content',
+  );
+  await exists('.record-settings [data-action=service-info]');
+  await tap('.record-settings [data-action=service-info]');
+  await exists('.service-information');
+  assert(
+    (await evaluate('document.querySelector(".service-information").textContent')).includes(
+      '인증하는 등급은 아니에요',
+    ),
+  );
+  await shot('28-service-guide-390');
+  await tap('#detail > form button');
+  await until(() => evaluate('!history.state?.modal'), 'guide closed');
+  await exists('.record-settings [data-action=about]');
+  await tap('.record-settings [data-action=about]');
+  await tap('[data-action=recovery-issue]');
+  await tap('[data-action=confirm-recovery-issue]');
+  await exists('[data-recovery-value]');
+  const recordKey = await evaluate('document.querySelector("[data-recovery-value]").value');
+  assert.match(recordKey, /^VRM1-[A-Za-z0-9_-]{43}$/);
+  assert.equal(
+    await evaluate(
+      'JSON.stringify(history.state).includes(document.querySelector("[data-recovery-value]").value)',
+    ),
+    false,
+    'recovery key never enters history',
+  );
+  await tap('[data-action=recovery-kept]');
+  await until(
+    () =>
+      evaluate(
+        '!document.querySelector("#detail").open && !history.state?.modal && !document.querySelector("#app").hasAttribute("aria-busy")',
+      ),
+    'key view and its history closed',
+  );
+  assert.equal(
+    await evaluate('document.body.textContent.includes(' + JSON.stringify(recordKey) + ')'),
+    false,
+    'key removed from document after close',
+  );
+  await switchUser(b);
+  await command('Page.navigate', { url: base + '/?qa=restore#wardrobe' });
+  await exists('.record-settings [data-action=about]');
+  await tap('.record-settings [data-action=about]');
+  await tap('[data-action=restore-records]');
+  await tap('#record-recovery-key');
+  await command('Input.insertText', { text: recordKey });
+  await tap('[data-record-recovery] input[name=confirm]');
+  const protectedPoints = game.player(a.player).points;
+  dropResponse = true;
+  await command('Fetch.enable', {
+    patterns: [{ urlPattern: base + '/api/records/recover', requestStage: 'Response' }],
+  });
+  await tap('[data-record-recovery] button[type=submit]');
+  await until(
+    () => evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),
+    'lost recovery response settled',
+  );
+  await command('Fetch.disable');
+  if (await evaluate('!!document.querySelector("[data-record-recovery]")'))
+    await tap('[data-record-recovery] button[type=submit]');
+  await exists('.village-hero');
+  const cookies = await command('Network.getCookies', { urls: [base] });
+  const recoveredCookie = cookies.cookies.find((cookie) => cookie.name === 'aneun_guest');
+  assert.equal(
+    game.identify(recoveredCookie.value, { create: false }),
+    a.player,
+    'same player restored after lost response',
+  );
+  assert.equal(
+    game.identify(a.token, { create: false }),
+    null,
+    'old connection revoked only after proven new cookie',
+  );
+  assert.equal(game.player(a.player).points, protectedPoints);
+  assert.equal(game.collectedDetail(a.player, q.id).journal.note, draft);
+  await tap('.sidebar .nav-item[data-view=wardrobe]');
+  await exists('.library-passport');
+  await shot('26-records-restored-390');
+  report.completed.push(
+    'one-time key created without history leakage; lost restore response can reconcile or retry; same notes, cards and points; prior cookie revoked',
+  );
+
+  await until(
+    () => evaluate('!!navigator.serviceWorker.controller'),
+    'offline notice service worker controls page',
+  );
+  const cached = await evaluate(
+    '(async()=>{const result={};for(const name of await caches.keys()){const cache=await caches.open(name);result[name]=(await cache.keys()).map(r=>new URL(r.url).pathname).sort();}return result;})()',
+  );
+  assert.deepEqual(Object.values(cached).flat().sort(), [
+    '/assets/illustrated/app-icon-192.png',
+    '/offline.css',
+    '/offline.html',
+    '/offline.js',
+  ]);
+  const normalHandlers = server.listeners('request');
+  server.removeAllListeners('request');
+  const disconnected = (_request, response) => response.destroy();
+  server.on('request', disconnected);
+  try {
+    await command('Page.navigate', { url: base + '/?qa=offline#home' });
+    await exists('#offline-reconnect');
+    assert.equal(
+      await evaluate('document.querySelector("h1").textContent'),
+      '지금은 연결이 없어요',
+    );
+    await shot('27-offline-fallback-390', { app: false });
+    assert.equal(game.player(a.player).points, protectedPoints);
+  } finally {
+    server.removeListener('request', disconnected);
+    for (const handler of normalHandlers) server.on('request', handler);
+  }
+  await tap('#offline-reconnect');
+  await exists('.village-hero');
+  assert.equal(game.player(a.player).points, protectedPoints);
+  assert.equal(game.collectedDetail(a.player, q.id).journal.note, draft);
+  report.completed.push(
+    'real network failure shows public-only offline notice; cache contains no API or learning records; reconnect preserves identity and rewards',
+  );
   assert.equal(report.jsErrors.length, 0);
+  for (const [name, audit] of Object.entries(report.accessibility)) {
+    assert.deepEqual(audit.targets, [], name + ' custom controls at least 44 by 44');
+    assert.deepEqual(audit.contrast, [], name + ' solid text contrast');
+    assert.deepEqual(audit.unnamedControls, [], name + ' accessible control names');
+  }
   assert.equal(report.unexpectedRequests.length, 0);
   assert.deepEqual(report.failedAssets, [], 'all requested local design assets load');
   report.status = 'PASS';

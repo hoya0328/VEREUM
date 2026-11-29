@@ -1,3 +1,4 @@
+import { illustratedCardIds } from './illustrated-cards.js';
 // Presentation only: travelling never starts a question or spends a life.
 export const islandWorlds = Object.freeze({
   harbor: {
@@ -17,13 +18,19 @@ export const islandWorlds = Object.freeze({
   },
 });
 export function cardImage(card) {
-  return /^[a-z0-9-]+$/.test(card.id) ? `/assets/cards/${card.id}.svg` : null;
+  if (typeof card?.id !== 'string' || !/^[a-z0-9-]+$/.test(card.id)) return null;
+  return illustratedCardIds.has(card.id)
+    ? `/assets/illustrated/${card.id}.webp`
+    : `/assets/cards/${card.id}.svg`;
+}
+export function worldImage(region) {
+  return islandWorlds[region?.id] ? `/assets/illustrated/${region.id}-chapter.webp` : region?.image;
 }
 export function travelIsland({ dialog, region, esc, signal }) {
   if (signal.aborted || !islandWorlds[region.id]) return Promise.resolve(false);
   const world = islandWorlds[region.id];
   dialog.className = `island-transit world-${region.id}`;
-  dialog.innerHTML = `<div class="transit-window"><p class="transit-route">${esc(world.route)}</p><div class="transit-portal" aria-hidden="true"><span></span><img src="${esc(region.image)}" alt=""></div><h2 id="transit-title">${esc(region.name)}으로 이동해요</h2><p>${esc(world.subtitle)}</p><p class="transit-status" role="status">목적지의 풍경을 준비하고 있어요…</p><div class="transit-actions"><button class="button primary" data-transit-enter disabled>도착하기</button><button class="text-button" data-transit-cancel>이동 취소</button></div></div>`;
+  dialog.innerHTML = `<div class="transit-window"><p class="transit-route">${esc(world.route)}</p><div class="transit-portal" aria-hidden="true"><span></span><img src="${esc(worldImage(region))}" alt=""></div><h2 id="transit-title">${esc(region.name)}</h2><p>${esc(world.subtitle)}</p><p class="transit-status" role="status">섬을 준비하고 있어요…</p><div class="transit-actions"><button class="button primary" data-transit-enter disabled>도착하기</button><button class="text-button" data-transit-cancel>이동 취소</button></div></div>`;
   return new Promise((resolve) => {
     const enter = dialog.querySelector('[data-transit-enter]');
     const cancelButton = dialog.querySelector('[data-transit-cancel]');

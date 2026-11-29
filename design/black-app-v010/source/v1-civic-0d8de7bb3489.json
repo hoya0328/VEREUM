@@ -1,0 +1,19 @@
+{
+  "id": "v1-civic-0d8de7bb3489",
+  "title": "피싱",
+  "method": "built-in ImageGen",
+  "reference": "design/illustrated-cards-20261126/03-modern-nouveau.png",
+  "prompt": "Use case: stylized-concept. Make ONE original illustration asset for VEREUM's premium adult knowledge tarot-like cards. A single full-bleed 2:3 portrait illustration, no card framing, no text band, NO TEXT of any kind, no title, no numerals, no logo, no watermark, no border. No mockup or multiple panels. The provided reference is a STYLE reference only: match its modern art-nouveau screenprint/engraved-ink language, bold fluid silhouettes, subtly grainy flat pigments, deliberate negative space, restrained detail. Deep charcoal, midnight teal, burgundy, warm ivory and antique ochre, with small semantic color accents. It must be a DRAWN ILLUSTRATION, not a photo, 3D render, stock icon, diagram, school worksheet, generic game loot, kawaii or occult prophecy. Original symbols grounded in the knowledge concept; do not copy existing cards. Make the focal subject readable at 160px width but rich at full size. Important objects stay comfortably inside 8% safe margins while background extends edge to edge. No repeated scene from prior images. This is symbolic editorial art, not a factual diagram or real photograph. Read the concept carefully and distinguish its meaning from neighboring concepts.\nConcept: 피싱. Meaning: 신뢰할 만한 상대를 사칭해 정보나 금전 등을 속여 얻는 수법. Everyday example (context only, do not draw text): 은행인 척 만든 가짜 로그인 화면으로 보내 비밀번호를 받아내려는 연락을 받았어요. 연락 수단을 한정하지 않고 이 사칭 수법을 뭐라고 할까요?.\nArt direction: A large curved fishing hook suspends a seemingly trustworthy cream envelope with muted red sealing wax and a flowing ribbon above a drawn human hand holding a small dark phone. The threatening hook-envelope relation is the clear hero. No actual fish, skull, criminal hood or written interface.",
+  "symbolism": "A large curved fishing hook suspends a seemingly trustworthy cream envelope with muted red sealing wax and a flowing ribbon above a drawn human hand holding a small dark phone. The threatening hook-envelope relation is the clear hero. No actual fish, skull, criminal hood or written interface.",
+  "limitation": "Symbolic editorial illustration; not an independently fact-verified diagram.",
+  "source": "design/black-app-v010/source/v1-civic-0d8de7bb3489.png",
+  "asset": "public/assets/illustrated/v1-civic-0d8de7bb3489.webp",
+  "assetDimensions": [
+    512,
+    768
+  ],
+  "sourceSha256": "0ae94ce80d408f941cd606112452526b2cc57bb3ee2b68feb0d1fc2811ee35f5",
+  "assetSha256": "a8841c2705fd0a6a43507f6835fa695dd62da3fad94df0ca4e1d05ba2696e5e3",
+  "assetBytes": 80158,
+  "visualReview": "Viewed full compressed asset: consistent drawn style, no readable lettering, unique metaphor composition; not a formal expert factual validation."
+}

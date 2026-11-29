@@ -1,0 +1,19 @@
+{
+  "id": "v1-civic-f54b028062a1",
+  "title": "익명정보",
+  "method": "built-in ImageGen",
+  "reference": "design/illustrated-cards-20261126/03-modern-nouveau.png",
+  "prompt": "Use case: stylized-concept. Make ONE original illustration asset for VEREUM's premium adult knowledge tarot-like cards. A single full-bleed 2:3 portrait illustration, no card framing, no text band, NO TEXT of any kind, no title, no numerals, no logo, no watermark, no border. No mockup or multiple panels. The provided reference is a STYLE reference only: match its modern art-nouveau screenprint/engraved-ink language, bold fluid silhouettes, subtly grainy flat pigments, deliberate negative space, restrained detail. Deep charcoal, midnight teal, burgundy, warm ivory and antique ochre, with small semantic color accents. It must be a DRAWN ILLUSTRATION, not a photo, 3D render, stock icon, diagram, school worksheet, generic game loot, kawaii or occult prophecy. Original symbols grounded in the knowledge concept; do not copy existing cards. Make the focal subject readable at 160px width but rich at full size. Important objects stay comfortably inside 8% safe margins while background extends edge to edge. No repeated scene from prior images. This is symbolic editorial art, not a factual diagram or real photograph. Read the concept carefully and distinguish its meaning from neighboring concepts.\nConcept: 익명정보. Meaning: 합리적 수단 등을 고려해 더는 개인을 알아볼 수 없게 된 정보. Everyday context: 누가 응답했는지 다시 알아낼 수 없도록, 시간·비용·기술과 다른 정보와의 결합 가능성까지 합리적으로 고려해 자료를 처리했어요. 이런 정보는?.\nSymbolic scene: Several unique adult silhouette portraits softly merge into an unidentifiable mosaic of equal anonymous fragments, flowing into a wide calm river that has no return path or correspondence key. Calm dark teal and ivory. No lock/key/table joining records, distinguishing anonymization from pseudonyms.",
+  "symbolism": "Several unique adult silhouette portraits softly merge into an unidentifiable mosaic of equal anonymous fragments, flowing into a wide calm river that has no return path or correspondence key. Calm dark teal and ivory. No lock/key/table joining records, distinguishing anonymization from pseudonyms.",
+  "limitation": "Symbolic editorial art, not an independently verified diagram.",
+  "source": "design/black-app-v010/source/v1-civic-f54b028062a1.png",
+  "asset": "public/assets/illustrated/v1-civic-f54b028062a1.webp",
+  "assetDimensions": [
+    512,
+    768
+  ],
+  "sourceSha256": "440056fae42b0339121af09f049edb3169022970dca58f9520ed87165a06f376",
+  "assetSha256": "b31ef35abf3ed3e920c261673d17002f9f04db4eb768e9216804f2715c83caa7",
+  "assetBytes": 94686,
+  "visualReview": "Viewed full compressed asset: consistent drawn style, no readable lettering, unique metaphor composition; not a formal expert factual validation."
+}

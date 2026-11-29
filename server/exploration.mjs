@@ -1,4 +1,4 @@
-import { randomUUID, randomInt } from 'node:crypto';
+import { randomUUID, randomInt, createHash } from 'node:crypto';
 import { Game, GameError } from './game.mjs';
 import { regions, regionById, serviceDay } from './content.mjs';
 import { difficulties } from './question-bank.mjs';
@@ -6,6 +6,21 @@ import { cardMetadata, EXPLORE_RULES as RULES, EXPLORE_VERSION } from './explora
 import { defaultExplorationCatalog } from './exploration-catalog.mjs';
 import { encounterCard, concealsCardIdentity } from './encounter-visibility.mjs';
 import { levelProgress } from './progression.mjs';
+import {
+  installPersonalLibrary,
+  personalCards,
+  cardJournal,
+  updateCardJournal,
+} from './personal-library.mjs';
+import { personalSummary } from './personal-summary.mjs';
+import {
+  installRecordRecovery,
+  recoveryStatus,
+  issueRecoveryKey,
+  recoverRecords,
+  acceptRecoveryClaim,
+} from './record-recovery.mjs';
+import { installContentFeedback, submitContentFeedback } from './content-feedback.mjs';
 
 const fail = (code, message, status = 409) => {
   throw new GameError(code, message, status);
@@ -37,12 +52,22 @@ export class ExplorationGame extends Game {
             'CREATE TABLE IF NOT EXISTS explore_daily(player_id TEXT NOT NULL REFERENCES players(id), day TEXT NOT NULL, encounter_id TEXT NOT NULL REFERENCES explore_encounters(id), PRIMARY KEY(player_id,day))',
           ].join(';') + ';',
         );
+        installPersonalLibrary(this);
+        installRecordRecovery(this);
+        installContentFeedback(this);
         this.db.exec('PRAGMA user_version=3');
       });
     } catch (error) {
       this.close();
       throw error;
     }
+  }
+  identify(token, options = {}) {
+    const existing = super.identify(token, { create: false });
+    if (existing) return existing;
+    return (
+      acceptRecoveryClaim(this, token) ?? (options.create === false ? null : super.identify(token))
+    );
   }
   lives(id) {
     const day = serviceDay(this.now());
@@ -161,6 +186,7 @@ export class ExplorationGame extends Game {
     // Legacy API shape remains unchanged for old records and regression tests.
     const legacy = super.state(id);
     const known = this.discoverySets(id);
+    const library = personalCards(this, id);
     const presentCard = (c) => {
       const own = known.owned.get(c.id);
       return {
@@ -168,6 +194,20 @@ export class ExplorationGame extends Game {
         owned: Boolean(own),
         acquiredAt: own?.acquired_at ?? null,
         assisted: own ? Boolean(own.assisted) : null,
+        saved: Boolean(own && library.get(c.id)?.saved),
+        ...(own
+          ? {
+              searchText: [
+                c.learning?.oneLine,
+                c.learning?.why,
+                c.learning?.example,
+                c.learning?.limit,
+                library.get(c.id)?.note,
+              ]
+                .filter(Boolean)
+                .join(' '),
+            }
+          : {}),
       };
     };
     const collection = this.explorationCatalog.active.map(presentCard);
@@ -177,21 +217,25 @@ export class ExplorationGame extends Game {
     const current = this.currentEncounter(id);
     const dayEncounter = this.dailyEncounter(id);
     const dailyQuestion = dayEncounter ? JSON.parse(dayEncounter.question_json) : null;
-    const dailyCard = dayEncounter
-      ? encounterCard(dailyQuestion, dayEncounter)
-      : null;
+    const dailyCard = dayEncounter ? encounterCard(dailyQuestion, dayEncounter) : null;
     return {
       version: EXPLORE_VERSION,
+      recordScope: createHash('sha256')
+        .update('vereum-viewer:' + id)
+        .digest('base64url')
+        .slice(0, 22),
       serverTime: this.now(),
       rules: RULES,
       difficulties,
       player: legacy.player,
       growth: levelProgress(legacy.player.xp),
+      personal: personalSummary(this, id),
+      recordSafety: recoveryStatus(this, id),
       catalog: legacy.catalog,
       settings: this.settings(id),
       lives: this.lives(id),
       collection,
-      cards: [...collection.filter((c) => c.owned), ...archiveCards],
+      cards: [...collection.filter((c) => c.owned), ...archiveCards].map(({searchText,...metadata})=>metadata),
       archiveCards,
       contentEdition: this.explorationCatalog.edition,
       legacyCards: legacy.cards,
@@ -256,8 +300,20 @@ export class ExplorationGame extends Game {
             source: q.source,
             learning: q.learning,
             evidence: q.evidence,
+            feedbackToday: Boolean(
+              this.one(
+                'SELECT 1 FROM content_feedback WHERE player_id=? AND card_id=? AND day=? LIMIT 1',
+                e.player_id,
+                e.card_id,
+                serviceDay(this.now()),
+              ),
+            ),
             ...(answers.length && answers[0] !== q.correct
-              ? { confusion: q.distractorNotes?.find((note) => note.choice === q.choices[answers[0]])?.reason ?? null }
+              ? {
+                  confusion:
+                    q.distractorNotes?.find((note) => note.choice === q.choices[answers[0]])
+                      ?.reason ?? null,
+                }
               : {}),
             reward: JSON.parse(e.reward_json ?? '{}'),
           }
@@ -550,6 +606,7 @@ export class ExplorationGame extends Game {
       ...cardMetadata(q),
       owned: Boolean(own),
       assisted: own ? Boolean(own.assisted) : false,
+      ...(own ? { journal: cardJournal(this, id, cardId) } : {}),
       ...(visible
         ? {
             summary: q.summary,
@@ -561,7 +618,34 @@ export class ExplorationGame extends Game {
         : {}),
       ...(last?.retry_at ? { retryAt: last.retry_at } : {}),
       seen: Boolean(last) && !concealsCardIdentity(q, last.phase),
+      ...(visible
+        ? {
+            feedbackToday: Boolean(
+              this.one(
+                'SELECT 1 FROM content_feedback WHERE player_id=? AND card_id=? AND day=?',
+                id,
+                cardId,
+                serviceDay(this.now()),
+              ),
+            ),
+          }
+        : {}),
     };
+  }
+  issueRecordKey(id, body) {
+    return issueRecoveryKey(this, id, body);
+  }
+  submitFeedback(id, cardId, body) {
+    this.player(id);
+    return submitContentFeedback(this, id, cardId, body);
+  }
+  recoverRecordKey(body) {
+    return recoverRecords(this, body);
+  }
+  updateJournal(id, cardId, body) {
+    this.player(id);
+    if (!this.explorationCatalog.byId.has(cardId)) fail('NOT_FOUND', '카드를 찾을 수 없어요.', 404);
+    return updateCardJournal(this, id, cardId, body);
   }
   export(id) {
     const history = this.all(
@@ -588,6 +672,13 @@ export class ExplorationGame extends Game {
         hidden.has(row.concept_id) ? { ...row, concept_id: null } : row,
       ),
       exploration: this.explorationState(id),
+      personalLibrary: [...personalCards(this, id).values()].map(
+        ({ player_id, ...entry }) => entry,
+      ),
+      contentFeedback: this.all(
+        'SELECT id,card_id,reason,message,created_at FROM content_feedback WHERE player_id=? ORDER BY created_at DESC',
+        id,
+      ),
       explorationHistory: history.map(({ id: encounterId, ...row }) =>
         hidden.has(row.card_id) && !terminalPhase(row.phase)
           ? { ...row, card_id: null, pendingEncounterId: encounterId }

@@ -1,0 +1,19 @@
+{
+  "id": "v1-civic-f82863b913c4",
+  "title": "엠바고",
+  "method": "built-in ImageGen",
+  "reference": "design/illustrated-cards-20261126/03-modern-nouveau.png",
+  "prompt": "Use case: stylized-concept. Make ONE original illustration asset for VEREUM's premium adult knowledge tarot-like cards. A single full-bleed 2:3 portrait illustration, no card framing, no text band, NO TEXT of any kind, no title, no numerals, no logo, no watermark, no border. No mockup or multiple panels. The provided reference is a STYLE reference only: match its modern art-nouveau screenprint/engraved-ink language, bold fluid silhouettes, subtly grainy flat pigments, deliberate negative space, restrained detail. Deep charcoal, midnight teal, burgundy, warm ivory and antique ochre, with small semantic color accents. It must be a DRAWN ILLUSTRATION, not a photo, 3D render, stock icon, diagram, school worksheet, generic game loot, kawaii or occult prophecy. Original symbols grounded in the knowledge concept; do not copy existing cards. Make the focal subject readable at 160px width but rich at full size. Important objects stay comfortably inside 8% safe margins while background extends edge to edge. No repeated scene from prior images. This is symbolic editorial art, not a factual diagram or real photograph. Read the concept carefully and distinguish its meaning from neighboring concepts.\nConcept: 엠바고. Meaning: 정한 시점까지 보도를 미루기로 하는 관행적 약속. Everyday context: 자료를 미리 받은 기자들이 발표 당일 오전 10시까지 보도를 미루기로 약속했어요. 이 보도 시점 약속의 이름은?.\nSymbolic scene: A rolled news scroll rests behind a half-closed clock-shaped gate, held by a simple tied ribbon; dawn light approaches the gate from the horizon, suggesting an agreed release moment. No clock digits, text or permanent censorship lock. The scroll is waiting, not destroyed.",
+  "symbolism": "A rolled news scroll rests behind a half-closed clock-shaped gate, held by a simple tied ribbon; dawn light approaches the gate from the horizon, suggesting an agreed release moment. No clock digits, text or permanent censorship lock. The scroll is waiting, not destroyed.",
+  "limitation": "Symbolic editorial art, not an independently verified diagram.",
+  "source": "design/black-app-v010/source/v1-civic-f82863b913c4.png",
+  "asset": "public/assets/illustrated/v1-civic-f82863b913c4.webp",
+  "assetDimensions": [
+    512,
+    768
+  ],
+  "sourceSha256": "165b947bbfdbbf12a017b0dda8e52063264390b061675eb7914dd279d99d060b",
+  "assetSha256": "5bf077b600a00f6949f910ae3e69946d0ff1055344a0da5782659c883e2c2231",
+  "assetBytes": 85782,
+  "visualReview": "Viewed full compressed asset: consistent drawn style, no readable lettering, unique metaphor composition; not a formal expert factual validation."
+}

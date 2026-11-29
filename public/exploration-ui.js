@@ -1,12 +1,13 @@
 import { badge } from './adventure-ui.js';
-import { cardImage, islandWorlds } from './island-world.js';
+import { cardImage, islandWorlds, worldImage } from './island-world.js';
 import { learningScreen } from './learning-screen.js';
 import { retryStatus, islandProgress } from './experience-state.js';
-import { knowledgeReveal, sourceLinks } from './knowledge-reveal.js';
 import { renderCollection } from './collection-ui.js';
+import { cardReader } from './personal-library.js';
 const reg = (ctx, id) => ctx.state.regions.find((r) => r.id === id);
 export function collectible(ctx, c, { large = false, missing = false } = {}) {
-  return `<div class="collectible grade-${c.difficulty} ${large ? 'large-card' : ''} ${missing ? 'sealed-card' : ''}"><div class="collectible-top"><span>VEREUM</span><span>No.${String(c.number).padStart(3, '0')}</span></div><div class="collectible-art"><img class="unique-card-art" src="${ctx.esc(cardImage(c) ?? reg(ctx, c.regionId).image)}" alt="${ctx.esc(c.title)}의 카드 일러스트" loading="lazy"></div><div class="collectible-bottom"><span class="eyebrow">${ctx.esc(reg(ctx, c.regionId).domain)}</span><h2>${ctx.esc(c.title)}</h2>${badge(c.difficulty)}<span class="card-status">${missing ? '아직 모으지 않은 카드' : '모은 카드'}</span></div>${missing ? '<span class="card-sealed-mark" aria-hidden="true">✦</span>' : ''}</div>`;
+  const image = missing ? '/assets/illustrated/card-back.webp' : cardImage(c);
+  return `<div class="collectible grade-${c.difficulty} ${large ? 'large-card' : ''} ${missing ? 'sealed-card' : ''}"><div class="collectible-top"><span>VEREUM</span>${!missing && c.number != null ? `<span>No.${String(c.number).padStart(3, '0')}</span>` : ''}</div><div class="collectible-art"><img class="unique-card-art" src="${ctx.esc(image ?? '/assets/illustrated/card-back.webp')}" alt="${missing ? '아직 모으지 않은 카드 뒷면' : ctx.esc(c.title) + ' 일러스트'}" loading="${large ? 'eager' : 'lazy'}"></div><div class="collectible-bottom"><span class="card-domain">${ctx.esc(reg(ctx, c.regionId)?.domain ?? '이전 탐험')}</span><h2>${ctx.esc(c.title)}</h2>${badge(c.difficulty)}<span class="card-status">${missing ? '아직 모으지 않은 카드' : '모은 카드'}</span></div></div>`;
 }
 const difficultyGuides = {
   bronze: '브론즈: 익숙한 용어의 뜻',
@@ -17,7 +18,17 @@ function difficultyPicker(ctx, action, current) {
   return `<div class="difficulty-choice"><div class="filters" role="group" aria-label="오늘의 카드 난도">${ctx.state.difficulties.map((d) => `<button class="filter ${current === d.id ? 'selected' : ''}" aria-pressed="${current === d.id}" data-action="${action}" data-difficulty="${d.id}">${d.label}</button>`).join('')}</div><p class="difficulty-guide" role="status">${difficultyGuides[current] ?? difficultyGuides.bronze}<small>난도는 나중에도 바꿀 수 있어요.</small></p></div>`;
 }
 export function onboarding(ctx) {
-  return `<main class="onboarding"><header class="welcome-brand">VEREUM</header><div class="welcome-art"><img class="welcome-world" src="/assets/village.webp" alt="바람길 마을의 책방과 부두"></div><section class="welcome-form"><h1 tabindex="-1">탐험가를 골라주세요</h1><p class="muted">외형은 처음 한 번만 선택해요. 옷과 소품은 바꿀 수 있어요.</p><div class="avatar-options">${['male', 'female'].map((a) => `<button class="avatar-option ${ctx.selectedAvatar === a ? 'selected' : ''}" aria-pressed="${ctx.selectedAvatar === a}" data-action="choose-avatar" data-avatar="${a}">${ctx.character({ avatar: a, outfit: 'base', accessory: null, size: 'selection' })}<span>${a === 'male' ? '남성형' : '여성형'}</span>${ctx.selectedAvatar === a ? ctx.icon('check') : ''}</button>`).join('')}</div><p class="label">시작 난도</p>${difficultyPicker(ctx, 'initial-difficulty', ctx.selectedDifficulty)}<button class="button primary wide" data-action="begin">이 탐험가로 시작하기</button><p class="welcome-note">하루 라이프 3개. 정답이면 줄어들지 않아요.</p><button class="text-button" data-action="about">게스트 기록 안내</button></section></main>`;
+  const difficulty =
+    ctx.state.difficulties.find((item) => item.id === ctx.selectedDifficulty)?.label ?? '브론즈';
+  return `<main class="onboarding"><header class="welcome-brand">VEREUM</header>
+    <div class="welcome-art"><img class="welcome-world" src="/assets/illustrated/card-back.webp" alt="VEREUM 지식 카드 뒷면"></div>
+    <section class="welcome-form"><h1 tabindex="-1">하루 한 질문, 나의 지식 한 장</h1><p class="muted">뉴스와 대화 속 낯선 말을 알아가요.<br>정답을 맞히면 카드로 소장해요.</p>
+      <div class="avatar-options" aria-label="함께할 탐험가 모습">${['male', 'female'].map((avatar) => `<button class="avatar-option ${ctx.selectedAvatar === avatar ? 'selected' : ''}" aria-pressed="${ctx.selectedAvatar === avatar}" data-action="choose-avatar" data-avatar="${avatar}">${ctx.character({ avatar, outfit: 'base', accessory: null, size: 'selection' })}<span>${avatar === 'male' ? '남성형' : '여성형'}</span>${ctx.selectedAvatar === avatar ? ctx.icon('check') : ''}</button>`).join('')}</div>
+      <p class="avatar-choice-note small muted">외형은 처음 한 번만 정해요. 옷과 소품은 바꿀 수 있어요.</p>
+      <details class="initial-difficulty"><summary>처음 만날 질문 <strong>${difficulty}</strong><span>난도 바꾸기</span></summary>${difficultyPicker(ctx, 'initial-difficulty', ctx.selectedDifficulty)}</details>
+      <button class="button primary wide" data-action="begin">첫 질문 만나기</button><p class="welcome-note">매일 라이프 3개. 맞힌 문제에는 쓰지 않아요.</p>
+      <button class="text-button" data-action="restore-records">복구키로 이어서 사용하기</button><button class="text-button" data-action="about">내 기록은 어떻게 보관되나요?</button>
+    </section></main>`;
 }
 export function recovery(ctx) {
   const items = [...ctx.state.recovery].sort(
@@ -66,7 +77,7 @@ export function islands(ctx) {
     <div class="exploration-layout"><section class="explore-map walking-map ${r.id}" aria-label="${r.name} 탐험">
       <div class="map-heading"><div><span class="eyebrow">${r.domain}</span><h2>${r.name}</h2></div><p>체험 카드 ${r.owned}/${r.total}${progress.complete ? '<br><span class="small">수집 완료</span>' : ''}</p></div>
       <p class="walk-status" data-walk-status role="status">${status}</p>
-      <div class="island-playfield"><img class="map-island-art" src="${r.image}" alt="${world.landmarks.join(', ')}이 있는 ${r.name}" width="900" height="900">
+      <div class="island-playfield"><img class="map-island-art" src="${worldImage(r)}" alt="${world.landmarks.join(', ')}이 있는 ${r.name}" width="900" height="900">
         <div class="map-explorer" aria-hidden="true">${ctx.character({ size: 'map-avatar' })}<span class="walking-shadow"></span></div>
         ${positions
           .map(({ d, node }) => {
@@ -94,5 +105,13 @@ export function cards(ctx) {
 export function cardDetail(ctx, c) {
   const pending = ctx.state.recovery.find((x) => x.id === c.id),
     ready = pending?.ready;
-  return `<p class="eyebrow">수집 카드</p><h2>${ctx.esc(c.title)}</h2>${collectible(ctx, c, { missing: !c.owned })}<p class="small muted">${c.owned ? (c.assisted ? '힌트와 함께 얻은 나의 카드예요.' : '정답으로 얻은 나의 카드예요.') : '정답을 맞히면 이 카드를 모을 수 있어요.'}</p>${c.explanation ? `${knowledgeReveal(ctx, c)}${sourceLinks(ctx, c)}` : '<p class="small muted">문제를 마치면 정답과 해설을 볼 수 있어요.</p>'}${pending ? `<p data-countdown="${pending.retryAt}">${retryStatus({ retryAt: pending.retryAt, now: ctx.state.serverTime, lives: ctx.state.lives.available, active: Boolean(ctx.state.activeEncounter) }).text}</p><button class="button primary wide" data-action="recover" data-card="${c.id}" data-encounter="${c.recoveryEncounterId ?? ''}" data-ready-at="${pending.retryAt}" ${!ready || !ctx.state.lives.available || ctx.state.activeEncounter ? 'disabled' : ''}>같은 카드 다시 도전</button>` : !c.owned ? `<button class="button secondary wide" data-action="map-region" data-region="${c.regionId}">이 섬 탐험하기</button>` : ''}`;
+  return cardReader(
+    ctx,
+    c,
+    pending
+      ? `<p data-countdown="${pending.retryAt}">${retryStatus({ retryAt: pending.retryAt, now: ctx.state.serverTime, lives: ctx.state.lives.available, active: Boolean(ctx.state.activeEncounter) }).text}</p><button class="button primary wide" data-action="recover" data-card="${c.id}" data-encounter="${c.recoveryEncounterId ?? ''}" data-ready-at="${pending.retryAt}" ${!ready || !ctx.state.lives.available || ctx.state.activeEncounter ? 'disabled' : ''}>같은 카드 다시 도전</button>`
+      : !c.owned
+        ? `<button class="button secondary wide" data-action="map-region" data-region="${c.regionId}">이 섬 탐험하기</button>`
+        : '',
+  );
 }

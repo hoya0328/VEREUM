@@ -41,6 +41,7 @@ const privateFile = (name) =>
   /(?:\.sqlite(?:-.*)?|\.db(?:-.*)?|\.pem|\.key)$/.test(name) ||
   (/(^|\/)\.env(?:\..+)?$/.test(name) && !name.endsWith('.env.example'));
 const rules = [
+  ['vereum-recovery-key', /\bVRM1-[A-Za-z0-9_-]{43}\b/g],
   ['private-key', /-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/g],
   ['aws-access-key', /\b(?:AKIA|ASIA)[A-Z0-9]{16}\b/g],
   ['github-token', /\b(?:gh[pousr]_[A-Za-z0-9]{30,255}|github_pat_[A-Za-z0-9_]{40,255})\b/g],

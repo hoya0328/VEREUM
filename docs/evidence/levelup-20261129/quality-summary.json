@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "regressionTests": 104,
+  "browserGroups": {
+    "reducedMotion": 19,
+    "normalMotion": 19
+  },
+  "browser": "Chrome/158.0.8127.37",
+  "checkedSolidTextAndControlStates": 36,
+  "screenshotsPerMotion": 37,
+  "renderedAccessibilityFindings": 0,
+  "safeAreaSimulation": {
+    "supported": true,
+    "top": 47,
+    "bottom": 34
+  },
+  "initialFontFileBytes": 585768,
+  "initialFontFiles": 11,
+  "sourcePreservation": {
+    "checkedFiles": 107,
+    "canonicalContentAndExistingIllustrationsPreserved": true,
+    "status": "PASS"
+  },
+  "actualDatabasePreservation": {
+    "checkedAt": "2026-11-29T11:30:39.635Z",
+    "sourceOpenedReadOnly": true,
+    "originalTables": 18,
+    "currentTables": 22,
+    "originalRows": 137,
+    "allOriginalValuesIdentical": true,
+    "schema": 3,
+    "integrity": "ok",
+    "foreignKeys": "ok",
+    "status": "PASS"
+  },
+  "humanParticipants": 0,
+  "nativeAppTested": false,
+  "productionReleaseApproved": false
+}

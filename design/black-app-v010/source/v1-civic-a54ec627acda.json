@@ -1,0 +1,19 @@
+{
+  "id": "v1-civic-a54ec627acda",
+  "title": "정보공개청구",
+  "method": "built-in ImageGen",
+  "reference": "design/illustrated-cards-20261126/03-modern-nouveau.png",
+  "prompt": "Use case: stylized-concept. Make ONE original illustration asset for VEREUM's premium adult knowledge tarot-like cards. A single full-bleed 2:3 portrait illustration, no card framing, no text band, NO TEXT of any kind, no title, no numerals, no logo, no watermark, no border. No mockup or multiple panels. The provided reference is a STYLE reference only: match its modern art-nouveau screenprint/engraved-ink language, bold fluid silhouettes, subtly grainy flat pigments, deliberate negative space, restrained detail. Deep charcoal, midnight teal, burgundy, warm ivory and antique ochre, with small semantic color accents. It must be a DRAWN ILLUSTRATION, not a photo, 3D render, stock icon, diagram, school worksheet, generic game loot, kawaii or occult prophecy. Original symbols grounded in the knowledge concept; do not copy existing cards. Make the focal subject readable at 160px width but rich at full size. Important objects stay comfortably inside 8% safe margins while background extends edge to edge. No repeated scene from prior images. This is symbolic editorial art, not a factual diagram or real photograph. Read the concept carefully and distinguish its meaning from neighboring concepts.\nConcept: 정보공개청구. Meaning: 공공기관이 보유한 정보의 공개를 정해진 절차로 요청하는 제도. Everyday context: 시청이 보관하는 공사 계약 자료를 보고 싶어서 정해진 절차로 공개해 달라고 요청했어요. 무엇을 한 걸까요?.\nSymbolic scene: A hand presents a small blank request slip to an open arched archive window. Inside, shelves of orderly folders and a sunlit original contract scroll become visible; a narrow path connects the request to the document. No padlock forced open, hacking or leaked secret; formal access request.",
+  "symbolism": "A hand presents a small blank request slip to an open arched archive window. Inside, shelves of orderly folders and a sunlit original contract scroll become visible; a narrow path connects the request to the document. No padlock forced open, hacking or leaked secret; formal access request.",
+  "limitation": "Symbolic editorial art, not an independently verified diagram.",
+  "source": "design/black-app-v010/source/v1-civic-a54ec627acda.png",
+  "asset": "public/assets/illustrated/v1-civic-a54ec627acda.webp",
+  "assetDimensions": [
+    512,
+    768
+  ],
+  "sourceSha256": "7dcffb52d6e3f8f06c4b12f0b1adefd865036cf9cb446bc28a3a6819b5dc43f0",
+  "assetSha256": "935ab789fb955f95d55a16d6a2069c8930132293f97e8015a6c91eff74fd7c5a",
+  "assetBytes": 96730,
+  "visualReview": "Viewed full compressed asset: consistent drawn style, no readable lettering, unique metaphor composition; not a formal expert factual validation."
+}

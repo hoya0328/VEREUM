@@ -53,10 +53,10 @@ for (const match of worldText.matchAll(/\.world-(harbor|civic|science)\s*\{([^}]
     contrastResults.push({ pair: match[1] + '/' + label, ratio: Number(ratio.toFixed(2)) });
   }
 }
-// Validate the sheet that index.html actually loads, rather than the retired v0.8 cascade.
-const renewal = await readFile('public/renewal.css', 'utf8');
+// Validate the current black journal rather than the retired pixel cascades.
+const runtimeStyle = await readFile('public/journal.css', 'utf8');
 const liveTokens = Object.fromEntries(
-  [...renewal.matchAll(/--v-([\w-]+):\s*(#[0-9a-f]{6})\s*;/gi)].map((m) => [m[1], m[2]]),
+  [...runtimeStyle.matchAll(/--v-([\w-]+):\s*(#[0-9a-f]{6})\s*;/gi)].map((m) => [m[1], m[2]]),
 );
 const livePairs = [
   ['ink', 'paper'],
@@ -77,15 +77,16 @@ const livePairs = [
 for (const [fg, bg] of livePairs) {
   assert(liveTokens[fg] && liveTokens[bg], `live token ${fg}/${bg}`);
   const ratio = contrast(liveTokens[fg], liveTokens[bg]);
-  assert(ratio >= 4.5, `v0.9 ${fg}/${bg} ${ratio}`);
-  contrastResults.push({ pair: `v0.9 ${fg}/${bg}`, ratio: Number(ratio.toFixed(2)) });
+  assert(ratio >= 4.5, `journal ${fg}/${bg} ${ratio}`);
+  contrastResults.push({ pair: `journal ${fg}/${bg}`, ratio: Number(ratio.toFixed(2)) });
 }
 const entry = await readFile('public/index.html', 'utf8');
-assert(entry.includes('href="/renewal.css"'), 'v0.9 runtime stylesheet is active');
-assert(!entry.includes('href="/mobile-app.css"'), 'retired cascade must not run');
+assert(entry.includes('href="/journal.css"'), 'current journal runtime stylesheet is active');
+for (const retired of ['renewal.css', 'mobile-app.css', 'styles.css'])
+  assert(!entry.includes(`href="/${retired}"`), 'retired cascade must not run: ' + retired);
 assert(
   /\.button\.primary\s*\{[^}]*color:\s*var\(--v-paper\)[^}]*background:\s*var\(--v-action\)/.test(
-    renewal,
+    runtimeStyle,
   ),
   'live primary uses verified tokens',
 );
@@ -115,6 +116,9 @@ const source = JSON.parse(
   await readFile('design/vendor-skills/frontend-design/SOURCE.json', 'utf8'),
 );
 const liveAssets = JSON.parse(await readFile('design/ASSETS_V09.json', 'utf8'));
+const addedAssets = JSON.parse(await readFile('design/ASSETS_V011.json', 'utf8'));
+liveAssets.files.push(...addedAssets.files);
+liveAssets.sources.push(...addedAssets.sources);
 for (const asset of liveAssets.files) {
   const bytes = await readFile(asset.path);
   assert.equal(bytes.length, asset.bytes, asset.path + ' size');

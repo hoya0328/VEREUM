@@ -2,11 +2,13 @@ import http from 'node:http';
 import { readFile, mkdir, realpath } from 'node:fs/promises';
 import { basename, dirname, extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { randomBytes } from 'node:crypto';
+import { randomBytes, createHash } from 'node:crypto';
+import { gzipSync } from 'node:zlib';
 import { GameError } from './server/game.mjs';
 import { ExplorationGame } from './server/exploration.mjs';
 import { requireSupportedNode } from './server/runtime.mjs';
 import { parseRequestUrl, readJsonBody } from './server/http-input.mjs';
+import { recoveryLimiter } from './server/record-recovery.mjs';
 
 requireSupportedNode();
 
@@ -21,6 +23,7 @@ const MIME = {
   '.png': 'image/png',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
   '.ico': 'image/x-icon',
 };
 
@@ -36,13 +39,31 @@ export async function createApp({
     throw new Error('The public directory must not redirect to another location');
   if (database !== ':memory:') await mkdir(dirname(database), { recursive: true });
   const game = new ExplorationGame(database, now, undefined, explorationCatalog);
+  const allowRecovery = recoveryLimiter(now);
+  const setGuestCookie = (res, token) =>
+    res.setHeader(
+      'Set-Cookie',
+      `aneun_guest=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=31536000`,
+    );
   const server = http.createServer(async (req, res) => {
     const send = (status, value) => {
+      const json = Buffer.from(JSON.stringify(value));
+      const gzipAccepted = (req.headers['accept-encoding'] ?? '').split(',').some((value) => {
+        const [encoding, quality = 'q=1'] = value
+          .trim()
+          .toLowerCase()
+          .split(/\s*;\s*/);
+        const weight = /^q=(0(?:\.\d{1,3})?|1(?:\.0{1,3})?)$/.exec(quality)?.[1];
+        return encoding === 'gzip' && Number(weight) > 0;
+      });
+      const compress = json.length >= 1024 && gzipAccepted && !req.url.startsWith('/api/records/');
       res.writeHead(status, {
         'Content-Type': 'application/json; charset=utf-8',
         'Cache-Control': 'no-store',
+        Vary: 'Accept-Encoding',
+        ...(compress ? { 'Content-Encoding': 'gzip' } : {}),
       });
-      res.end(JSON.stringify(value));
+      res.end(compress ? gzipSync(json) : json);
     };
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'no-referrer');
@@ -70,6 +91,24 @@ export async function createApp({
         )
           throw new GameError('INVALID_ORIGIN', '앱 화면에서 다시 시도해주세요.', 403);
         const body = req.method === 'POST' ? await readJsonBody(req) : {};
+        if (req.method === 'POST' && url.pathname === '/api/records/recover') {
+          if (!allowRecovery(req.socket.remoteAddress)) {
+            res.setHeader('Retry-After', '60');
+            throw new GameError('RECOVERY_LIMIT', '시도가 많아요. 1분 뒤 다시 확인해주세요.', 429);
+          }
+          const started = Date.now();
+          let recovered;
+          try {
+            recovered = game.recoverRecordKey(body);
+          } finally {
+            // A failed lookup should not expose whether a matching account exists.
+            await new Promise((resolve) =>
+              setTimeout(resolve, Math.max(0, 150 - (Date.now() - started))),
+            );
+          }
+          setGuestCookie(res, recovered.token);
+          return send(200, { recovered: true });
+        }
         // Keep existing records and in-flight legacy sessions readable/finishable,
         // but never create a second learning economy outside exploration lives.
         if (
@@ -95,14 +134,13 @@ export async function createApp({
         if (!id && bootstrap) {
           const token = randomBytes(32).toString('hex');
           id = game.identify(token);
-          res.setHeader(
-            'Set-Cookie',
-            `aneun_guest=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=31536000`,
-          );
+          setGuestCookie(res, token);
         }
         if (!id) throw new GameError('NOT_FOUND', '이 기록을 찾을 수 없어요.', 404);
         let value;
-        if (req.method === 'GET' && path === '/api/explore/state')
+        if (req.method === 'POST' && path === '/api/records/key')
+          value = game.issueRecordKey(id, body);
+        else if (req.method === 'GET' && path === '/api/explore/state')
           value = game.explorationState(id);
         else if (req.method === 'POST' && path === '/api/explore/settings')
           value = game.configure(id, body.difficulty);
@@ -114,6 +152,16 @@ export async function createApp({
             body.encounterId !== undefined
               ? game.reopenPending(id, body.encounterId)
               : game.reopen(id, body.cardId);
+        else if (
+          req.method === 'POST' &&
+          /^\/api\/explore\/cards\/[a-z][a-z0-9-]{0,79}\/journal$/.test(path)
+        )
+          value = game.updateJournal(id, path.split('/')[4], body);
+        else if (
+          req.method === 'POST' &&
+          /^\/api\/explore\/cards\/[a-z][a-z0-9-]{0,79}\/feedback$/.test(path)
+        )
+          value = game.submitFeedback(id, path.split('/')[4], body);
         else if (req.method === 'GET' && /^\/api\/explore\/cards\/[a-z][a-z0-9-]{0,79}$/.test(path))
           value = game.collectedDetail(id, path.split('/').at(-1));
         else if (
@@ -179,7 +227,17 @@ export async function createApp({
           throw new GameError('NOT_FOUND', '페이지를 찾을 수 없어요.', 404);
         throw error;
       }
-      res.writeHead(200, { 'Content-Type': MIME[extname(target)], 'Cache-Control': 'no-cache' });
+      const etag = '"' + createHash('sha256').update(data).digest('base64url') + '"';
+      res.setHeader('ETag', etag);
+      res.setHeader('Cache-Control', 'no-cache');
+      const matches = req.headers['if-none-match']
+        ?.split(',')
+        .map((value) => value.trim().replace(/^W\//, ''));
+      if (matches?.includes(etag) || matches?.includes('*')) {
+        res.writeHead(304);
+        return res.end();
+      }
+      res.writeHead(200, { 'Content-Type': MIME[extname(target)] });
       res.end(req.method === 'HEAD' ? undefined : data);
     } catch (error) {
       if (!(error instanceof GameError)) logger.error(error);

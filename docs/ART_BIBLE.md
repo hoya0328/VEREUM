@@ -1,3 +1,11 @@
+# 현재 미술/서체 기준 — v0.11 / 2026-11-29
+
+[DESIGN](../DESIGN.md)과 최신 [디자인 QA](../design-qa.md)를 우선한다. 블랙/아이보리/세이지·현대 아르누보풍 개별90카드·기존 탐험가/보행은 보존했다. 원본/기준 보드/무수정 런타임 원화는 v0.10의 ASSETS와 source를 유지한다. 사진이나 동일 카드의 금속색 복제에 되돌아가지 않는다. 미수집 원화/배정 정답은 공개하지 않는다.
+
+글꼴은 Cormorant Garamond/Pretendard다. v0.11은 공식 Pretendard 동적 서브셋92개를 같은 호스트에서 제공하며, CSS 가족명/경로만 맞추고 바이너리는 바꾸지 않았다. Lucide 추가8개와 글꼴의 출처/라이선스/해시는 [ASSETS_V011](../design/ASSETS_V011.json)에 있다. 화면 CSS는 journal.css, font CSS는 선언만 담당한다. 실물 출력/전환/구도가 평가 대상이며 단순 파일 수로 디자인 완성을 판정하지 않는다.
+
+---
+
 # 2026-11-25 v0.9 디자인 기준
 
 현행 앱의 색상·타이포·구성·버튼·카피·모션은 [DESIGN](../DESIGN.md)을 우선한다. 원래 마을·섬·탐험가와 카드 그림은 보존했다. Neo둥근모/Pretendard·Lucide의 출처와 무수정 파일 해시는 [자산 명세](../design/ASSETS_V09.json), 라이선스 원문은 design/licenses 및 앱 /licenses.html에 있다. 옛 CSS는 기록으로 보관하지만 public/index.html은 renewal.css 한 개의 화면 스타일을 사용한다. 아래 내용은 날짜별 이력이다.

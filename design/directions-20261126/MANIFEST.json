@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-26",
+  "kind": "generated visual direction concepts; not implemented app screenshots",
+  "tool": "built-in Image Gen",
+  "logicalTarget": {
+    "width": 390,
+    "height": 844
+  },
+  "displayOrder": [
+    {
+      "file": "01-daily-journal.png",
+      "width": 852,
+      "height": 1846,
+      "sha256": "ee22cabf1ffaa5b611445cc1cc636ab86a4b826ab69ea7428ca626524935855c"
+    },
+    {
+      "file": "02-clear-discovery.png",
+      "width": 852,
+      "height": 1846,
+      "sha256": "5521680979307a7d5842dbe53e0216390c44dd00b3865d3618e7ed918c4d014c"
+    },
+    {
+      "file": "03-collectors-folio.png",
+      "width": 852,
+      "height": 1846,
+      "sha256": "41aaa44ec6325f45b1e4b3c5fa059eb6c6ad591cd4dba0647aa3fff0fc0f7db1"
+    }
+  ],
+  "recommendation": "03-collectors-folio.png composition, pending founder choice",
+  "references": [
+    "docs/evidence/product-review-20261126/01-start.jpg",
+    "docs/evidence/product-review-20261126/10-album.jpg"
+  ]
+}

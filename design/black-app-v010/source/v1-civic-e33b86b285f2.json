@@ -1,0 +1,19 @@
+{
+  "id": "v1-civic-e33b86b285f2",
+  "title": "에코체임버",
+  "method": "built-in ImageGen",
+  "reference": "design/illustrated-cards-20261126/03-modern-nouveau.png",
+  "prompt": "Use case: stylized-concept. Make ONE original illustration asset for VEREUM's premium adult knowledge tarot-like cards. A single full-bleed 2:3 portrait illustration, no card framing, no text band, NO TEXT of any kind, no title, no numerals, no logo, no watermark, no border. No mockup or multiple panels. The provided reference is a STYLE reference only: match its modern art-nouveau screenprint/engraved-ink language, bold fluid silhouettes, subtly grainy flat pigments, deliberate negative space, restrained detail. Deep charcoal, midnight teal, burgundy, warm ivory and antique ochre, with small semantic color accents. It must be a DRAWN ILLUSTRATION, not a photo, 3D render, stock icon, diagram, school worksheet, generic game loot, kawaii or occult prophecy. Original symbols grounded in the knowledge concept; do not copy existing cards. Make the focal subject readable at 160px width but rich at full size. Important objects stay comfortably inside 8% safe margins while background extends edge to edge. No repeated scene from prior images. This is symbolic editorial art, not a factual diagram or real photograph. Read the concept carefully and distinguish its meaning from neighboring concepts.\nConcept: 에코체임버. Meaning: 비슷한 의견 집단 안에서 같은 생각이 되풀이되어 강화되는 환경. Everyday context: 같은 의견을 가진 단체 채팅방에서 한 주장이 서로 인용되고 되풀이되면서, 밖에서도 다들 그렇게 믿는 것처럼 느꼈어요. 이런 환경은?.\nSymbolic scene: Three adult silhouettes stand within a circular chamber of inward-facing curved walls; one speech ribbon repeats and grows through mirrored openings around them. Outside voices remain faintly visible beyond the open boundary. No personalized feed machinery; the reinforcing social group is the hero.",
+  "symbolism": "Three adult silhouettes stand within a circular chamber of inward-facing curved walls; one speech ribbon repeats and grows through mirrored openings around them. Outside voices remain faintly visible beyond the open boundary. No personalized feed machinery; the reinforcing social group is the hero.",
+  "limitation": "Symbolic editorial art, not an independently verified diagram.",
+  "source": "design/black-app-v010/source/v1-civic-e33b86b285f2.png",
+  "asset": "public/assets/illustrated/v1-civic-e33b86b285f2.webp",
+  "assetDimensions": [
+    512,
+    768
+  ],
+  "sourceSha256": "580865c1e179845d93e566d27e77a35a9f3c68af427566f860eed56d524ef213",
+  "assetSha256": "54d14e34e5a3a878fef4f9f9209b787cfe7f9bc7752e2db1e345c19568efdad9",
+  "assetBytes": 99788,
+  "visualReview": "Viewed full compressed asset: consistent drawn style, no readable lettering, unique metaphor composition; not a formal expert factual validation."
+}

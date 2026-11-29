@@ -1,0 +1,59 @@
+{
+  "checkedAt": "2026-11-26T05:56:36.311Z",
+  "environment": "in-memory SQLite only; three correct fixture answers, not user behavior",
+  "active": 90,
+  "archived": 849,
+  "gradeCounts": {
+    "bronze": 30,
+    "silver": 30,
+    "gold": 30
+  },
+  "islandGradeCounts": {
+    "harbor": {
+      "bronze": 10,
+      "silver": 10,
+      "gold": 10
+    },
+    "civic": {
+      "bronze": 10,
+      "silver": 10,
+      "gold": 10
+    },
+    "science": {
+      "bronze": 10,
+      "silver": 10,
+      "gold": 10
+    }
+  },
+  "catalog": [
+    {
+      "id": "ocean-cape",
+      "slot": "outfit",
+      "price": 40
+    },
+    {
+      "id": "star-badge",
+      "slot": "accessory",
+      "price": 30
+    }
+  ],
+  "actions": [
+    {
+      "correctCards": 1,
+      "points": 25,
+      "lives": 3
+    },
+    {
+      "correctCards": 2,
+      "points": 50,
+      "lives": 3
+    },
+    {
+      "correctCards": 3,
+      "points": 75,
+      "lives": 3
+    }
+  ],
+  "beforePurchases": 75,
+  "afterPurchases": 5
+}

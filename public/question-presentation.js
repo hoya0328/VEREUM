@@ -1,4 +1,11 @@
 // A collectible's name/art can reveal a recognition answer. Keep them for results.
+export function questionParts(prompt) {
+  const text = String(prompt ?? '').trim();
+  const match = /^([\s\S]*[.。!])\s+([^?。!]+\?)$/u.exec(text);
+  return match && match[1].length >= 25 && match[2].length >= 8
+    ? { scene: match[1], ask: match[2] }
+    : { scene: '', ask: text };
+}
 // Older immutable snapshots do not have quizTitle and use the same safe fallback.
 export function questionTitle(card) {
   if (card?.quizTitle === '이 장면의 이름') return card.quizTitle;
@@ -14,6 +21,6 @@ export function questionPreview(card, region) {
     title: questionTitle(card),
     // Bronze SVGs contain the answer as visible text, not just an image alt.
     hideCollectibleArt: true,
-    fallbackImage: region.image,
+    fallbackImage: `/assets/illustrated/${region.id}-chapter.webp`,
   };
 }

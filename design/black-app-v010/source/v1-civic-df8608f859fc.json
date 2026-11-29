@@ -1,0 +1,19 @@
+{
+  "id": "v1-civic-df8608f859fc",
+  "title": "필터버블",
+  "method": "built-in ImageGen",
+  "reference": "design/illustrated-cards-20261126/03-modern-nouveau.png",
+  "prompt": "Use case: stylized-concept. Make ONE original illustration asset for VEREUM's premium adult knowledge tarot-like cards. A single full-bleed 2:3 portrait illustration, no card framing, no text band, NO TEXT of any kind, no title, no numerals, no logo, no watermark, no border. No mockup or multiple panels. The provided reference is a STYLE reference only: match its modern art-nouveau screenprint/engraved-ink language, bold fluid silhouettes, subtly grainy flat pigments, deliberate negative space, restrained detail. Deep charcoal, midnight teal, burgundy, warm ivory and antique ochre, with small semantic color accents. It must be a DRAWN ILLUSTRATION, not a photo, 3D render, stock icon, diagram, school worksheet, generic game loot, kawaii or occult prophecy. Original symbols grounded in the knowledge concept; do not copy existing cards. Make the focal subject readable at 160px width but rich at full size. Important objects stay comfortably inside 8% safe margins while background extends edge to edge. No repeated scene from prior images. This is symbolic editorial art, not a factual diagram or real photograph. Read the concept carefully and distinguish its meaning from neighboring concepts.\nConcept: 필터버블. Meaning: 개인화된 정보 환경에서 비슷한 관점만 접하기 쉬워지는 현상. Everyday example (context only, do not draw text): 내가 오래 본 영상과 비슷한 것만 앱이 계속 추천해 줘요. 덕분에 반대 관점은 내가 일부러 찾기 전엔 잘 보이지 않아요. 개인화가 만든 이 정보 환경은?.\nArt direction: One adult silhouette inside a softly drawn transparent bell-shaped bubble. Inside, several identical pale birds and small rectangular message shapes circle the figure; outside, varied coral, teal and ivory birds move in different directions. A small branching mechanism below suggests personalization. It is a filter limiting perspectives, not a literal glass rendered photo.",
+  "symbolism": "One adult silhouette inside a softly drawn transparent bell-shaped bubble. Inside, several identical pale birds and small rectangular message shapes circle the figure; outside, varied coral, teal and ivory birds move in different directions. A small branching mechanism below suggests personalization. It is a filter limiting perspectives, not a literal glass rendered photo.",
+  "limitation": "Symbolic editorial illustration; not an independently fact-verified diagram.",
+  "source": "design/black-app-v010/source/v1-civic-df8608f859fc.png",
+  "asset": "public/assets/illustrated/v1-civic-df8608f859fc.webp",
+  "assetDimensions": [
+    512,
+    768
+  ],
+  "sourceSha256": "cf2b3b4121d122cabcc2af3dbc3b8eecf96fe55b8ca351037dc7b56ecd94a670",
+  "assetSha256": "07c920ca3e63bbb4e49805adf79c6d5ab63eaa9ca3d8a0e6d2dbe53dc9dde8c9",
+  "assetBytes": 92918,
+  "visualReview": "Viewed full compressed asset: consistent drawn style, no readable lettering, unique metaphor composition; not a formal expert factual validation."
+}

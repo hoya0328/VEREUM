@@ -1,0 +1,19 @@
+{
+  "id": "v1-civic-3cb5a3bfac85",
+  "title": "허수아비 오류",
+  "method": "built-in ImageGen",
+  "reference": "design/illustrated-cards-20261126/03-modern-nouveau.png",
+  "prompt": "Use case: stylized-concept. Make ONE original illustration asset for VEREUM's premium adult knowledge tarot-like cards. A single full-bleed 2:3 portrait illustration, no card framing, no text band, NO TEXT of any kind, no title, no numerals, no logo, no watermark, no border. No mockup or multiple panels. The provided reference is a STYLE reference only: match its modern art-nouveau screenprint/engraved-ink language, bold fluid silhouettes, subtly grainy flat pigments, deliberate negative space, restrained detail. Deep charcoal, midnight teal, burgundy, warm ivory and antique ochre, with small semantic color accents. It must be a DRAWN ILLUSTRATION, not a photo, 3D render, stock icon, diagram, school worksheet, generic game loot, kawaii or occult prophecy. Original symbols grounded in the knowledge concept; do not copy existing cards. Make the focal subject readable at 160px width but rich at full size. Important objects stay comfortably inside 8% safe margins while background extends edge to edge. No repeated scene from prior images. This is symbolic editorial art, not a factual diagram or real photograph. Read the concept carefully and distinguish its meaning from neighboring concepts.\nConcept: 허수아비 오류. Meaning: 상대 주장을 왜곡해 더 공격하기 쉬운 주장으로 바꾸는 오류. Everyday context: 친구가 ‘회의를 10분 줄이자’고 했는데 상대가 ‘그럼 팀 소통을 아예 하지 말자는 거야?’라고 바꿔 공격해요. 논리에서 이런 방식은?.\nSymbolic scene: Two blank speech banners cross a debating table: a modest small original twig is transformed by a distorting mirror into an enormous straw figure that receives an opponent's arrow-shaped pointing gesture. The original remains small and visible. No violent weapon impact, politics or actual people.",
+  "symbolism": "Two blank speech banners cross a debating table: a modest small original twig is transformed by a distorting mirror into an enormous straw figure that receives an opponent's arrow-shaped pointing gesture. The original remains small and visible. No violent weapon impact, politics or actual people.",
+  "limitation": "Symbolic editorial art, not an independently verified diagram.",
+  "source": "design/black-app-v010/source/v1-civic-3cb5a3bfac85.png",
+  "asset": "public/assets/illustrated/v1-civic-3cb5a3bfac85.webp",
+  "assetDimensions": [
+    512,
+    768
+  ],
+  "sourceSha256": "422bf58a0097dab33ccaa527dfce7564ea850e756f6e905bb797e12116c928e5",
+  "assetSha256": "2a3320cf39af2d00f5c42cfdf7d04840c7b63fad2b3b7abb56635881e5a6d632",
+  "assetBytes": 100466,
+  "visualReview": "Viewed full compressed asset: consistent drawn style, no readable lettering, unique metaphor composition; not a formal expert factual validation."
+}

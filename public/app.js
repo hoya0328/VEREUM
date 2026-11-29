@@ -6,9 +6,21 @@ import { drawDailyCard } from './daily-draw.js';
 import { discoverDaily } from './daily-discovery.js';
 import { createApiClient } from './api-client.js';
 import { islandWorlds, travelIsland } from './island-world.js';
-import { renderWardrobe } from './wardrobe-ui.js';
+import { personalSpace } from './personal-space.js';
+import {
+  recordSafetyPanel,
+  recoveryConsent,
+  recoveryKeyView,
+  recoveryForm,
+} from './record-recovery.js';
 import { mobileHome, preferences } from './mobile-home.js';
 import { learningScreen } from './learning-screen.js';
+import { installHelp, promptInstall, registerOfflineNotice } from './app-install.js';
+import { serviceInformation } from './service-information.js';
+const noteDrafts = new Map();
+const feedbackDrafts = new Map(),
+  sentFeedback = new Set();
+let readerCard = null;
 const app = document.querySelector('#app'),
   dialog = document.querySelector('#detail'),
   detail = document.querySelector('#detail-content'),
@@ -21,6 +33,7 @@ let state,
   selectedInterest = 'harbor',
   selectedDifficulty = 'bronze',
   selectedIsland = 'harbor',
+  profileTab = 'records',
   gradeFilter = 'all',
   ownershipFilter = 'all',
   collectionScope = 'current',
@@ -39,6 +52,19 @@ let journey = null,
   dailyOpening = null,
   islandTravel = null;
 const mapPositions = {};
+function sizeDialogViewport() {
+  const viewport = window.visualViewport;
+  const height = viewport?.height ?? innerHeight,
+    top = viewport?.offsetTop ?? 0;
+  const style = document.documentElement.style;
+  style.setProperty('--visual-height', `${height}px`);
+  style.setProperty('--visual-top', `${top}px`);
+  style.setProperty('--keyboard-inset', `${Math.max(0, innerHeight - height - top)}px`);
+}
+window.visualViewport?.addEventListener('resize', sizeDialogViewport);
+window.visualViewport?.addEventListener('scroll', sizeDialogViewport);
+window.addEventListener('resize', sizeDialogViewport);
+sizeDialogViewport();
 const navigationObserver = new ResizeObserver(([entry]) => {
   document.documentElement.style.setProperty(
     '--navigation-height',
@@ -72,6 +98,13 @@ const iconFiles = {
   settings: 'settings-2',
   down: 'chevron-down',
   close: 'x',
+  bookmark: 'bookmark',
+  notebook: 'notebook-pen',
+  calendar: 'calendar-days',
+  key: 'key-round',
+  shield: 'shield-check',
+  download: 'download',
+  message: 'message-square',
 };
 const icon = (name) =>
   `<img class="icon" src="/assets/icons/${iconFiles[name] ?? 'sparkles'}.svg" width="22" height="22" alt="" aria-hidden="true" draggable="false">`;
@@ -103,6 +136,10 @@ const context = () => ({
   selectedInterest,
   selectedDifficulty,
   selectedIsland,
+  noteDrafts,
+  feedbackDrafts,
+  sentFeedback,
+  profileTab,
 });
 const legacyContext = () => ({ ...context(), state: state.legacyState });
 function character({
@@ -112,7 +149,7 @@ function character({
   size = '',
   decorative = true,
 } = {}) {
-  return `<span class="character ${size}"><img src="/assets/${avatar}-${outfit === 'ocean-cape' ? 'ocean' : 'base'}.webp" alt="${decorative ? '' : `${avatar === 'male' ? '남성형' : '여성형'} 바람길 탐험가${outfit === 'ocean-cape' ? ', 바다빛 망토 착용' : ''}`}" draggable="false">${accessory === 'star-badge' ? '<img class="badge" src="/assets/star-badge.svg" alt="별빛 배지 착용">' : ''}</span>`;
+  return `<span class="character ${size}"><img src="/assets/${avatar}-${outfit === 'ocean-cape' ? 'ocean' : 'base'}.webp" alt="${decorative ? '' : `${avatar === 'male' ? '남성형' : '여성형'} 바람길 탐험가${outfit === 'ocean-cape' ? ', 바다빛 망토 착용' : ''}`}" draggable="false">${accessory === 'star-badge' ? '<img class="badge" src="/assets/illustrated/star-badge.webp" alt="별빛 배지 착용">' : ''}</span>`;
 }
 
 function toast(message, error = false) {
@@ -140,15 +177,41 @@ function requestMessage(message, error = false, kind = 'busy') {
 }
 const api = createApiClient();
 async function refresh() {
-  state = await api('/explore/state');
+  const next = await api('/explore/state');
+  if (state?.recordScope && state.recordScope !== next.recordScope) {
+    cancelWalk();
+    islandTravel?.abort();
+    dailyOpening?.abort();
+    closeDetail();
+    detail.replaceChildren();
+    noteDrafts.clear();
+    feedbackDrafts.clear();
+    sentFeedback.clear();
+    readerCard = encounter = session = null;
+    for (const key of Object.keys(mapPositions)) delete mapPositions[key];
+    state = next;
+    serverOffset = next.serverTime - Date.now();
+    view = 'home';
+    profileTab = 'records';
+    collectionSearch = collectionDraft = '';
+    filter = gradeFilter = ownershipFilter = 'all';
+    collectionScope = 'current';
+    collectionPage = 0;
+    selectedIsland = next.player.preferredRegion;
+    history.replaceState(navigationState(), '', '/#home');
+    const error = new Error('연결된 기록이 바뀌었어요. 현재 기록으로 돌아왔어요.');
+    error.code = 'RECORD_CHANGED';
+    throw error;
+  }
+  state = next;
   serverOffset = state.serverTime - Date.now();
 }
 function nav() {
   return `<nav class="nav" aria-label="주 메뉴">${[
-    ['home', '마을'],
+    ['home', '오늘'],
     ['islands', '탐험'],
     ['cards', '도감'],
-    ['wardrobe', '옷장'],
+    ['wardrobe', '내 공간'],
   ]
     .map(
       ([id, name]) =>
@@ -165,13 +228,13 @@ function shell(content) {
   const region = state.regions.find((item) => item.id === regionId);
   const daily = encounter?.mode.startsWith('daily');
   const header = learning
-    ? `<button class="app-back" data-action="learning-back" aria-label="${daily ? '마을로' : '지도로'}">${icon('back')}</button><div class="app-location"><strong>${daily ? '오늘의 카드' : esc(region?.short ?? '이전 탐험')}</strong><span>${encounter?.archived ? '보관한 발견' : esc(region?.domain ?? '')}</span></div>`
+    ? `<button class="app-back" data-action="learning-back" aria-label="${daily ? '오늘로' : '지도로'}">${icon('back')}</button><div class="app-location"><strong>${daily ? '오늘의 카드' : esc(region?.short ?? '이전 탐험')}</strong><span>${encounter?.archived ? '보관한 발견' : esc(region?.domain ?? '')}</span></div>`
     : '<a class="mobile-brand" href="#home" data-action="nav" data-view="home">VEREUM</a>';
-  return `<div class="mobile-app app-view-${view} ${['islands', 'encounter'].includes(view) ? `world-${regionId}` : ''}"><header class="topbar app-topbar">${header}<button class="token-wallet" data-action="token-info" aria-label="남은 라이프 ${state.lives.available}개">${icon('heart')}<strong>${state.lives.available}</strong></button>${learning ? '' : `<div class="wallet" aria-label="보유 포인트"><span class="point-icon">P</span><strong>${state.player.points.toLocaleString()}</strong></div><button class="profile" data-action="nav" data-view="wardrobe" aria-label="내 탐험가 꾸미기">${character({ size: 'tiny' })}</button>`}</header><main id="main">${content}</main>${learning ? '' : `<aside class="sidebar app-tabbar">${nav()}</aside>`}</div>`;
+  return `<div class="mobile-app app-view-${view} ${['islands', 'encounter'].includes(view) ? `world-${regionId}` : ''}"><header class="topbar app-topbar">${header}<button class="token-wallet" data-action="token-info" aria-label="남은 라이프 ${state.lives.available}개">${icon('heart')}<strong>${state.lives.available}</strong></button>${learning || view !== 'wardrobe' || profileTab !== 'wardrobe' ? '' : `<div class="wallet" aria-label="보유 포인트"><span class="point-icon">P</span><strong>${state.player.points.toLocaleString()}</strong></div>`}</header><div class="offline-banner" data-network-banner role="status" ${navigator.onLine ? 'hidden' : ''}><span>연결이 끊겼어요. 저장한 기록은 그대로예요.</span><button data-action="reload">다시 확인</button></div><main id="main">${content}</main>${learning ? '' : `<aside class="sidebar app-tabbar">${nav()}</aside>`}</div>`;
 }
 
 function wardrobe() {
-  return renderWardrobe(context());
+  return personalSpace(context());
 }
 
 function legacyView() {
@@ -209,6 +272,7 @@ function render(focus = false) {
           'view',
           'region',
           'node',
+          'tab',
         ]
           .filter((k) => active.dataset[k] !== undefined)
           .map((k) => [k, active.dataset[k]]),
@@ -234,7 +298,7 @@ function render(focus = false) {
   if (view === 'cards' && !focus && filtersOpen)
     app.querySelector('.collection-filters').open = true;
   if (view === 'islands') positionScene(app, selectedIsland, mapPositions[selectedIsland]);
-  document.title = `VEREUM · ${!state.player.avatar ? '모험의 시작' : ({ home: '내 마을', islands: '물음표 탐험', cards: '카드 도감', encounter: '퀴즈', lesson: '이전 탐험', wardrobe: '탐험가 꾸미기' }[view] ?? '작은 발견')}`;
+  document.title = `VEREUM · ${!state.player.avatar ? '모험의 시작' : ({ home: '오늘의 카드', islands: '물음표 탐험', cards: '카드 도감', encounter: '퀴즈', lesson: '이전 탐험', wardrobe: '내 공간' }[view] ?? '작은 발견')}`;
   if (focus) {
     window.scrollTo({ top: 0, behavior: 'instant' });
     const h = app.querySelector('h1') ?? app.querySelector('h2');
@@ -256,6 +320,7 @@ function render(focus = false) {
 function navigationState() {
   return {
     vereum: true,
+    recordScope: state?.recordScope,
     view,
     selectedIsland,
     mapPoint: mapPositions[selectedIsland]?.point ?? null,
@@ -266,6 +331,7 @@ function navigationState() {
     collectionScope,
     collectionPage,
     collectionSearch,
+    profileTab,
     scrollY: window.scrollY,
   };
 }
@@ -301,7 +367,14 @@ function rememberFilters() {
       '',
     );
 }
+function forgetRecoverySecret() {
+  for (const input of detail.querySelectorAll('[data-recovery-value],#record-recovery-key')) {
+    input.value = '';
+    input.textContent = '';
+  }
+}
 function closeDetail() {
+  forgetRecoverySecret();
   if (dialog.open) {
     programmaticCloses++;
     dialog.close();
@@ -352,11 +425,29 @@ function go(next, focus = true, arrived = false) {
   render(focus);
 }
 async function loadRoute(entry) {
+  if (entry?.recordScope && entry.recordScope !== state.recordScope) {
+    entry = null;
+    view = 'home';
+    history.replaceState(navigationState(), '', '/#home');
+  }
   const route = parseRoute(location.hash);
-  const nextEncounter =
-    route.view === 'encounter' ? await api('/explore/encounters/' + route.id) : null;
-  const nextSession = route.view === 'lesson' ? await api('/sessions/' + route.id) : null;
+  let nextEncounter = null,
+    nextSession = null;
+  try {
+    if (route.view === 'encounter') nextEncounter = await api('/explore/encounters/' + route.id);
+    if (route.view === 'lesson') nextSession = await api('/sessions/' + route.id);
+  } catch (error) {
+    if (error.status !== 404) throw error;
+    view = 'home';
+    encounter = session = null;
+    history.replaceState(navigationState(), '', '/#home');
+    toast(
+      '이 화면의 기록을 열 수 없어 오늘로 돌아왔어요. 복구키가 있다면 기록을 가져올 수 있어요.',
+    );
+    return;
+  }
   view = route.view;
+  profileTab = entry?.profileTab === 'wardrobe' ? 'wardrobe' : 'records';
   encounter = nextEncounter;
   session = nextSession;
   selectedIsland =
@@ -377,7 +468,7 @@ async function loadRoute(entry) {
   filter = ['all', ...state.regions.map((r) => r.id)].includes(entry?.filter)
     ? entry.filter
     : 'all';
-  ownershipFilter = ['all', 'owned', 'missing'].includes(entry?.ownershipFilter)
+  ownershipFilter = ['all', 'owned', 'missing', 'saved'].includes(entry?.ownershipFilter)
     ? entry.ownershipFilter
     : ['owned', 'missing'].includes(entry?.gradeFilter)
       ? entry.gradeFilter
@@ -396,10 +487,13 @@ async function loadRoute(entry) {
 }
 function displayDetail(html) {
   dialog.classList.toggle('question-sheet', history.state?.modal?.kind === 'question');
+  dialog.classList.toggle('reader-sheet', history.state?.modal?.kind === 'card');
   detail.innerHTML = html;
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
-  dialog.querySelector('form button').textContent = detail.querySelector('.avatar-confirmation')
+  dialog.querySelector(':scope > form button').textContent = detail.querySelector(
+    '.avatar-confirmation',
+  )
     ? '다시 고르기'
     : '닫기';
   const h = detail.querySelector('h1') ?? detail.querySelector('h2');
@@ -412,13 +506,17 @@ function displayDetail(html) {
   updateCountdowns();
 }
 const detailInfo = {
-  about:
-    '<p class="eyebrow">모험 기록</p><h2>이 기기의 게스트 기록</h2><p>같은 주소·브라우저로 접속하면 연결된 서버에 저장된 기록을 이어가요. 쿠키를 지우면 접근할 수 없어 계정 연결과 복구는 후속 과제예요.</p><p>새 문제은행에서도 이전에 모은 카드와 보유품을 그대로 보관해요. 난도는 편집자의 초기 분류이며 지식 수준 인증이 아니에요.</p><p>내보내기는 열람·보관용이며 로그인이나 기록 복구 수단은 아니에요.</p><a class="button secondary" href="/api/export" download>내 기록 JSON 내보내기</a><p class="small"><a href="/licenses.html" target="_blank" rel="noopener">오픈소스 라이선스</a></p>',
   'token-info':
     '<h2>라이프 안내</h2><ul class="rules-list"><li>매일 한국 시간 0시에 3개로 충전돼요.</li><li>정답이면 줄지 않아요. 오답은 같은 카드에서 하루 최대 1개만 차감돼요.</li><li>힌트를 받은 뒤 한 번 더 답할 수 있어요. 추가 라이프는 쓰지 않아요.</li><li>카드를 못 모았으면 문제를 마친 뒤 10분 후 재도전할 수 있어요.</li><li>라이프가 없어도 열린 힌트와 해설은 마칠 수 있어요. 새 문제는 충전 뒤 풀 수 있어요.</li></ul><p class="small muted">추가 라이프와 이용권 결제는 아직 제공하지 않아요.</p>',
 };
 function currentNavigationEntry() {
   const entry = history.state;
+  if (entry?.recordScope && state?.recordScope && entry.recordScope !== state.recordScope) {
+    view = 'home';
+    const clean = navigationState();
+    history.replaceState(clean, '', '/#home');
+    return clean;
+  }
   if (!entry?.modal || !Object.hasOwn(entry.modal, 'html')) return entry;
   const modal = { ...entry.modal };
   delete modal.html;
@@ -439,8 +537,15 @@ function showDetail(html, meta) {
 }
 async function restoreModal(modal) {
   let html = Object.hasOwn(detailInfo, modal.kind) ? detailInfo[modal.kind] : null;
-  if (modal.kind === 'card')
-    html = explorer.cardDetail(context(), await api('/explore/cards/' + modal.cardId));
+  if (modal.kind === 'about' || modal.kind === 'recovery-key') html = recordSafetyPanel(context());
+  if (modal.kind === 'recovery-consent') html = recoveryConsent(context());
+  if (modal.kind === 'recovery-restore') html = recoveryForm(context());
+  if (modal.kind === 'service-info') html = serviceInformation(context());
+  if (modal.kind === 'install-help') html = installHelp();
+  if (modal.kind === 'card') {
+    readerCard = await api('/explore/cards/' + modal.cardId);
+    html = explorer.cardDetail(context(), readerCard);
+  }
   if (modal.kind === 'preview') html = outfitPreview(modal.itemId);
   if (modal.kind === 'preferences') html = preferences(context());
   if (
@@ -527,6 +632,11 @@ async function run(fn) {
   } catch (error) {
     failed = true;
     clearTimeout(waiting);
+    if (error.code === 'RECORD_CHANGED') {
+      render(true);
+      toast(error.message);
+      return;
+    }
     const message =
       error instanceof TypeError ? '다시 연결한 뒤 풀던 문제를 이어주세요.' : error.message;
     requestMessage(message + ' 저장된 기록을 확인하고 있어요…', true, 'feedback');
@@ -556,6 +666,20 @@ async function run(fn) {
     if (restorePending) void run(restoreHistory);
   }
 }
+function syncNoteDraft(cardId, journal) {
+  const draft = noteDrafts.get(cardId);
+  if (!draft) return;
+  if (draft.text === journal.note) noteDrafts.delete(cardId);
+  else if (draft.baseRevision === journal.revision) return;
+  else if (draft.baseNote === journal.note) draft.baseRevision = journal.revision;
+  else draft.conflict = true;
+}
+async function showCard(cardId) {
+  const next = await api('/explore/cards/' + cardId);
+  if (next.journal) syncNoteDraft(cardId, next.journal);
+  readerCard = next;
+  showDetail(explorer.cardDetail(context(), next), { kind: 'card', cardId });
+}
 function outfitPreview(itemId) {
   const item = state.catalog.find((i) => i.id === itemId);
   if (!item) return '<h2>소유품을 찾을 수 없어요.</h2>';
@@ -577,6 +701,11 @@ function detailPosition() {
     scroll: dialog.scrollTop,
     focus: active?.dataset.action ? Object.entries(active.dataset) : null,
     closeButton: active?.matches('#detail > form button') ?? false,
+    editable:
+      active?.id && active.matches('input,textarea,select')
+        ? { id: active.id, start: active.selectionStart, end: active.selectionEnd }
+        : null,
+    noteSubmit: Boolean(active?.matches('[data-card-note] button[type=submit]')),
   };
 }
 function restoreControl(root, focus) {
@@ -587,7 +716,18 @@ function restoreControl(root, focus) {
 function restoreDetailPosition(position) {
   if (!position || !dialog.open || position.modal !== JSON.stringify(history.state?.modal)) return;
   restoreControl(detail, position.focus);
-  if (position.closeButton) dialog.querySelector('form button')?.focus({ preventScroll: true });
+  if (position.closeButton)
+    dialog.querySelector(':scope > form button')?.focus({ preventScroll: true });
+  if (position.noteSubmit)
+    detail.querySelector('[data-card-note] button[type=submit]')?.focus({ preventScroll: true });
+  if (position.editable) {
+    const input = detail.querySelector('#' + CSS.escape(position.editable.id));
+    if (input) {
+      input.focus({ preventScroll: true });
+      if (typeof input.setSelectionRange === 'function' && position.editable.start !== null)
+        input.setSelectionRange(position.editable.start, position.editable.end);
+    }
+  }
   dialog.scrollTop = position.scroll;
 }
 function avatarConfirmation(avatar, difficulty) {
@@ -729,6 +869,75 @@ document.addEventListener('click', (event) => {
   event.preventDefault();
   rememberCurrent();
   const action = el.dataset.action;
+  if (action === 'install-help') return showDetail(installHelp(), { kind: 'install-help' });
+  if (action === 'install-app') {
+    void promptInstall()
+      .then((accepted) => {
+        if (accepted) toast('브라우저의 설치 안내를 확인해주세요.');
+        showDetail(installHelp(), { kind: 'install-help' });
+      })
+      .catch(() => toast('브라우저 메뉴의 홈 화면 추가를 이용해주세요.', true));
+    return;
+  }
+  if (action === 'about') return showDetail(recordSafetyPanel(context()), { kind: 'about' });
+  if (action === 'service-info')
+    return showDetail(serviceInformation(context()), { kind: 'service-info' });
+  if (action === 'recovery-issue')
+    return showDetail(recoveryConsent(context()), { kind: 'recovery-consent' });
+  if (action === 'restore-records')
+    return showDetail(recoveryForm(context()), { kind: 'recovery-restore' });
+  if (action === 'discard-note') {
+    noteDrafts.delete(el.dataset.card);
+    const position = detailPosition();
+    showDetail(explorer.cardDetail(context(), readerCard), {
+      kind: 'card',
+      cardId: el.dataset.card,
+    });
+    restoreDetailPosition(position);
+    detail.querySelector('#card-note-input')?.focus({ preventScroll: true });
+    return;
+  }
+  if (action === 'discard-feedback') {
+    feedbackDrafts.delete(el.dataset.card);
+    const form = el.closest('[data-content-feedback]');
+    form.reset();
+    form.elements.message.value = '';
+    form.elements.message.defaultValue = '';
+    form.elements.reason.value = 'unclear';
+    form.dataset.request = crypto.randomUUID();
+    const disclosure = form.closest('details');
+    disclosure.open = false;
+    disclosure.querySelector('summary').focus({ preventScroll: true });
+    return;
+  }
+  if (action === 'recovery-kept') {
+    forgetRecoverySecret();
+    return dialog.close();
+  }
+  if (action === 'show-recovery-key') {
+    const input = detail.querySelector('#record-recovery-key');
+    if (!input) return;
+    const visible = input.type === 'password';
+    input.type = visible ? 'text' : 'password';
+    el.setAttribute('aria-pressed', String(visible));
+    el.textContent = visible ? '숨기기' : '보기';
+    return;
+  }
+  if (action === 'copy-recovery') {
+    const input = detail.querySelector('[data-recovery-value]');
+    if (!input) return;
+    const fallback = () => {
+      input.focus();
+      input.select();
+      toast('키를 선택했어요. 직접 복사해 안전한 곳에 보관해주세요.');
+    };
+    if (!navigator.clipboard?.writeText) return fallback();
+    void navigator.clipboard
+      .writeText(input.value)
+      .then(() => toast('복사했어요. 안전한 곳에 보관해주세요.'))
+      .catch(fallback);
+    return;
+  }
   if (action === 'learning-back')
     return go(
       view === 'lesson' || encounter?.mode.startsWith('daily') ? 'home' : 'islands',
@@ -736,8 +945,31 @@ document.addEventListener('click', (event) => {
       true,
     );
   if (action === 'preferences') return showDetail(preferences(context()), { kind: 'preferences' });
+  if (action === 'note-reviewed') {
+    const draft = noteDrafts.get(el.dataset.card);
+    if (draft) {
+      draft.baseRevision = Number(el.dataset.revision);
+      draft.baseNote = readerCard?.journal?.note ?? '';
+      draft.conflict = false;
+    }
+    if (readerCard)
+      showDetail(explorer.cardDetail(context(), readerCard), {
+        kind: 'card',
+        cardId: readerCard.id,
+      });
+    return;
+  }
   if (action === 'node' && journey) return;
   if (action === 'nav') return go(el.dataset.view);
+  if (action === 'profile-tab') {
+    profileTab = el.dataset.tab === 'wardrobe' ? 'wardrobe' : 'records';
+    history.replaceState(navigationState(), '', routeUrl());
+    return render();
+  }
+  if (action === 'profile-records') {
+    profileTab = 'records';
+    return go('wardrobe');
+  }
   if (action === 'choose-avatar') {
     selectedAvatar = el.dataset.avatar;
     return render();
@@ -799,7 +1031,12 @@ document.addEventListener('click', (event) => {
     });
   if (['daily', 'resume', 'recover', 'node', 'confirm-begin'].includes(action)) closeDetail();
   run(async () => {
-    if (action === 'confirm-begin') {
+    if (action === 'confirm-recovery-issue') {
+      const result = await api('/records/key', { confirm: true });
+      await refresh();
+      render();
+      showDetail(recoveryKeyView(context(), result), { kind: 'recovery-key' });
+    } else if (action === 'confirm-begin') {
       await api('/avatar', { variant: el.dataset.avatar, regionId: selectedInterest });
       await api('/explore/settings', { difficulty: el.dataset.difficulty });
       await openDaily();
@@ -886,12 +1123,27 @@ document.addEventListener('click', (event) => {
       await refresh();
       go('islands', true, true);
       toast('문제를 재도전할 카드에 보관했어요.');
-    } else if (action === 'explore-card')
-      showDetail(explorer.cardDetail(context(), await api('/explore/cards/' + el.dataset.card)), {
-        kind: 'card',
-        cardId: el.dataset.card,
+    } else if (action === 'explore-card') await showCard(el.dataset.card);
+    else if (action === 'save-card') {
+      const cardId = el.dataset.card,
+        position = detailPosition();
+      const current =
+        readerCard?.id === cardId ? readerCard : await api('/explore/cards/' + cardId);
+      const journal = await api('/explore/cards/' + cardId + '/journal', {
+        saved: !current.journal.saved,
       });
-    else if (action === 'legacy-card') {
+      syncNoteDraft(cardId, journal);
+      readerCard = { ...current, journal };
+      await refresh();
+      render();
+      showDetail(explorer.cardDetail(context(), readerCard), { kind: 'card', cardId });
+      restoreDetailPosition(position);
+      toast(
+        journal.saved
+          ? '저장한 카드에 추가했어요.'
+          : '따로 저장한 목록에서 뺐어요. 도감에는 그대로 있어요.',
+      );
+    } else if (action === 'legacy-card') {
       const c = await api('/cards/' + el.dataset.card + '/read', {});
       showDetail(
         `<p class="eyebrow">이전 도감</p><h2>${esc(c.title)}</h2>${adventure.badge(c.grade)}<p>${esc(c.explanation)}</p><a class="source" href="${esc(c.source.url)}" target="_blank" rel="noopener noreferrer">${esc(c.source.label)} ↗</a><p class="small muted">업데이트 전 도감과 획득 등급을 보존한 카드예요.</p>`,
@@ -933,13 +1185,158 @@ document.addEventListener('click', (event) => {
   });
 });
 document.addEventListener('submit', (event) => {
+  const feedback = event.target.closest('[data-content-feedback]');
+  if (feedback) {
+    event.preventDefault();
+    if (busy) return;
+    const values = new FormData(feedback),
+      cardId = feedback.dataset.card;
+    const body = {
+      reason: String(values.get('reason')),
+      message: String(values.get('message') ?? ''),
+      requestId: feedback.dataset.request,
+    };
+    if ([...body.message].length > 600) return toast('의견은 600자까지 남길 수 있어요.', true);
+    feedbackDrafts.set(cardId, body);
+    const position = detailPosition();
+    run(async () => {
+      await api('/explore/cards/' + cardId + '/feedback', body);
+      feedbackDrafts.delete(cardId);
+      sentFeedback.add(cardId);
+      if (dialog.open && history.state?.modal?.kind === 'card' && readerCard?.id === cardId)
+        showDetail(explorer.cardDetail(context(), readerCard), { kind: 'card', cardId });
+      else {
+        const scroll = window.scrollY;
+        render();
+        window.scrollTo({ top: scroll, behavior: 'instant' });
+      }
+      restoreDetailPosition(position);
+      toast('의견을 남겼어요. 콘텐츠 검토에 참고할게요.');
+    });
+    return;
+  }
+  const recovery = event.target.closest('[data-record-recovery]');
+  if (recovery) {
+    event.preventDefault();
+    if (busy) return;
+    if (noteDrafts.size || feedbackDrafts.size)
+      return toast('작성 중인 내용을 먼저 저장하거나 의견을 남긴 뒤 기록을 가져와주세요.', true);
+    const data = new FormData(recovery);
+    run(async () => {
+      const requestedAt = state.serverTime;
+      try {
+        await api('/records/recover', {
+          key: String(data.get('key') ?? ''),
+          confirm: data.get('confirm') === 'on',
+        });
+      } catch (error) {
+        await refresh();
+        if (!state.recordSafety.lastRecoveredAt || state.recordSafety.lastRecoveredAt < requestedAt)
+          throw error;
+      }
+      location.replace('/#home');
+    });
+    return;
+  }
+  const noteForm = event.target.closest('[data-card-note]');
+  if (noteForm) {
+    event.preventDefault();
+    if (busy) return;
+    const cardId = noteForm.dataset.card;
+    const text = noteForm.querySelector('textarea').value;
+    if ([...text].length > 600) return toast('메모는 600자까지 저장할 수 있어요.', true);
+    const baseRevision = Number(noteForm.dataset.revision);
+    const position = detailPosition();
+    run(async () => {
+      try {
+        const journal = await api('/explore/cards/' + cardId + '/journal', {
+          note: text,
+          revision: baseRevision,
+        });
+        const draft = noteDrafts.get(cardId);
+        if (draft?.text === text) noteDrafts.delete(cardId);
+        else if (draft) {
+          draft.baseRevision = journal.revision;
+          draft.baseNote = journal.note;
+        }
+        readerCard = { ...readerCard, journal };
+        const currentPosition = detailPosition();
+        showDetail(explorer.cardDetail(context(), readerCard), { kind: 'card', cardId });
+        restoreDetailPosition(currentPosition?.editable ? currentPosition : position);
+        toast('메모를 저장했어요.');
+      } catch (error) {
+        if (error.code === 'JOURNAL_CHANGED') {
+          const draft = noteDrafts.get(cardId) ?? {
+            text,
+            baseRevision,
+            baseNote: readerCard?.journal?.note ?? '',
+          };
+          draft.conflict = true;
+          noteDrafts.set(cardId, draft);
+          readerCard = await api('/explore/cards/' + cardId);
+          showDetail(explorer.cardDetail(context(), readerCard), { kind: 'card', cardId });
+          toast(error.message, true);
+        } else throw error;
+      }
+    });
+    return;
+  }
   if (event.target.id !== 'short-answer-form') return;
   event.preventDefault();
   if (!busy) run(() => answerLegacy(document.querySelector('#short-answer').value));
 });
-window.addEventListener('offline', () =>
-  toast('연결이 끊겼어요. 다시 연결한 뒤 풀던 문제를 이어주세요.', true),
-);
+function syncNetworkBanner() {
+  const banner = document.querySelector('[data-network-banner]');
+  if (banner) banner.hidden = navigator.onLine;
+}
+window.addEventListener('offline', () => {
+  syncNetworkBanner();
+  toast('연결이 끊겼어요. 다시 연결한 뒤 풀던 문제를 이어주세요.', true);
+});
+window.addEventListener('online', () => {
+  syncNetworkBanner();
+  if (state && !busy)
+    void run(async () => {
+      await reconcile();
+      render();
+      toast('다시 연결했어요. 기록을 확인했어요.');
+    });
+});
+document.addEventListener('input', (event) => {
+  const feedback = event.target.closest('[data-content-feedback]');
+  if (feedback) {
+    const values = new FormData(feedback);
+    feedbackDrafts.set(feedback.dataset.card, {
+      reason: String(values.get('reason')),
+      message: String(values.get('message') ?? ''),
+      requestId: feedback.dataset.request,
+    });
+    return;
+  }
+  if (!event.target.matches('[data-note-input]')) return;
+  const form = event.target.closest('[data-card-note]'),
+    cardId = form.dataset.card;
+  const text = event.target.value,
+    baseRevision = Number(form.dataset.revision);
+  if (text === (readerCard?.journal?.note ?? '')) noteDrafts.delete(cardId);
+  else
+    noteDrafts.set(cardId, {
+      baseNote: readerCard?.journal?.note ?? '',
+      ...noteDrafts.get(cardId),
+      text,
+      baseRevision,
+    });
+  form.querySelector('[data-note-count]').textContent = `${[...text].length}/600자`;
+  form.querySelector('[data-note-status]').textContent = noteDrafts.has(cardId)
+    ? '작성 중인 내용이에요. 아직 저장하지 않았어요.'
+    : '저장된 메모와 같아요.';
+  form.querySelector('[data-action=discard-note]').hidden = !noteDrafts.has(cardId);
+});
+window.addEventListener('beforeunload', (event) => {
+  if (!noteDrafts.size && !feedbackDrafts.size) return;
+  event.preventDefault();
+  event.returnValue = '';
+});
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && state && !busy) {
     const position = detailPosition();
@@ -956,11 +1353,7 @@ document.addEventListener('visibilitychange', () => {
       else render();
       refreshPreview();
       const modal = history.state?.modal;
-      if (dialog.open && modal?.kind === 'card')
-        showDetail(
-          explorer.cardDetail(context(), await api('/explore/cards/' + modal.cardId)),
-          modal,
-        );
+      if (dialog.open && modal?.kind === 'card') await showCard(modal.cardId);
     }).then(() => {
       if (history.state?.modal?.kind !== 'question' || encounterRevision(encounter) === previous)
         restoreDetailPosition(position);
@@ -1001,7 +1394,12 @@ window.addEventListener('popstate', () => {
   restorePending = true;
   if (!busy) void run(restoreHistory);
 });
+dialog.addEventListener('cancel', forgetRecoverySecret);
+dialog.addEventListener('submit', (event) => {
+  if (event.target === dialog.querySelector(':scope > form[method=dialog]')) forgetRecoverySecret();
+});
 dialog.addEventListener('close', () => {
+  forgetRecoverySecret();
   clearRequestStatus(true);
   if (!dialog.open) detail.replaceChildren();
   if (programmaticCloses) {
@@ -1014,8 +1412,8 @@ dialog.addEventListener('close', () => {
   }
 });
 try {
-  const entry = currentNavigationEntry();
   await refresh();
+  const entry = currentNavigationEntry();
   selectedIsland = state.player.preferredRegion;
   await loadRoute(entry);
   history.replaceState(
@@ -1027,7 +1425,8 @@ try {
   if (entry?.modal) await restoreModal(entry.modal);
 } catch (error) {
   app.innerHTML =
-    '<main class="boot"><span class="brand">VEREUM ✦</span><h1>모험 기록을 불러오지 못했어요.</h1><p>VEREUM 서버가 켜져 있는지 확인해주세요.</p><button class="button primary" id="retry-boot">다시 연결하기</button></main>';
+    '<main class="boot"><span class="brand">VEREUM</span><h1>지금 연결할 수 없어요</h1><p>연결을 확인한 뒤 다시 시도해주세요. 저장된 기록은 바뀌지 않아요.</p><button class="button primary" id="retry-boot">다시 연결하기</button></main>';
   document.querySelector('#retry-boot').addEventListener('click', () => location.reload());
   toast(error.message, true);
 }
+void registerOfflineNotice();

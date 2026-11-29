@@ -1,0 +1,23 @@
+{
+  "id": "v1-harbor-6d50bbcb3013",
+  "title": "동적가격제",
+  "grade": "silver",
+  "region": "harbor",
+  "generatedOn": "2026-11-26",
+  "method": "built-in ImageGen",
+  "prompt": "Create ONE original illustration raster asset for VEREUM adult knowledge cards. Portrait 2:3 composition, single full-bleed artwork, not a card mockup or a sheet. Use the supplied reference ONLY for its modern Art Nouveau screenprint / engraved ink visual language. Restrained rich ink black, deep petrol teal, oxblood, muted coral, warm ivory and antique ochre. Confident flowing curves, flat painted/printed shapes, delicate visible hatching and grain, a strong memorable silhouette, subtle narrative depth, mature and collectible. Each concept must have its own composition and object story. Absolutely NO text, lettering, numerals, logo, card border/frame, title band, metadata, labels, glyphs, existing artwork replicas, photo, photorealistic shading, 3D, clipart icons, UI, neon, gemstones, occult spells or decorative zodiac. The image must extend to every edge, with important subjects safely inside a 7% margin, and retain clarity at 160px display width. This is an editorial metaphor illustrating a real knowledge concept, not a literal factual diagram or investment advice. Do not copy the exact scene or objects from the reference cards. Create the scene below freshly.\n\nConcept: 동적가격제. Meaning: 수요나 시간 등 조건에 맞춰 가격을 바꾸는 방식.\nA scene for DYNAMIC PRICING: a small hotel tower sits beneath changing cloud-and-festival-lantern conditions; three identical blank room-key tags hang from a slow rotating mobile at different heights. Visual movement tied to time/demand, not random discounts. No price numbers, clock labels, data chart, or assumption every price varies always.",
+  "references": [
+    "C:/Users/letsh/Documents/ChatGPT/VEREUM/design/illustrated-cards-20261126/03-modern-nouveau.png"
+  ],
+  "symbolism": "A scene for DYNAMIC PRICING: a small hotel tower sits beneath changing cloud-and-festival-lantern conditions; three identical blank room-key tags hang from a slow rotating mobile at different heights. Visual movement tied to time/demand, not random discounts. No price numbers, clock labels, data chart, or assumption every price varies always.",
+  "status": "generated-editorial-provisional",
+  "meaningLimit": "Symbolic editorial metaphor, not a factual diagram, legal ruling, price claim or advice.",
+  "sourceFile": "C:\\Users\\letsh\\Documents\\ChatGPT\\VEREUM\\design\\black-app-v010\\source\\v1-harbor-6d50bbcb3013.png",
+  "runtimeFile": "C:\\Users\\letsh\\Documents\\ChatGPT\\VEREUM\\public\\assets\\illustrated\\v1-harbor-6d50bbcb3013.webp",
+  "sourceSha256": "0cbb607c4ed3428fc83a597fa9af9bb5af5a78b07cf93671c9a0983975f4b296",
+  "runtimeSha256": "361b375f6dcf2af4e2d62c46fc03aa305b04b3baa53dbc65c3c8290996714fab",
+  "runtimePixels": [
+    512,
+    768
+  ]
+}

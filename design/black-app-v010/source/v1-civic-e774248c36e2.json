@@ -1,0 +1,19 @@
+{
+  "id": "v1-civic-e774248c36e2",
+  "title": "공약",
+  "method": "built-in ImageGen",
+  "reference": "design/illustrated-cards-20261126/03-modern-nouveau.png",
+  "prompt": "Use case: stylized-concept. Make ONE original illustration asset for VEREUM's premium adult knowledge tarot-like cards. A single full-bleed 2:3 portrait illustration, no card framing, no text band, NO TEXT of any kind, no title, no numerals, no logo, no watermark, no border. No mockup or multiple panels. The provided reference is a STYLE reference only: match its modern art-nouveau screenprint/engraved-ink language, bold fluid silhouettes, subtly grainy flat pigments, deliberate negative space, restrained detail. Deep charcoal, midnight teal, burgundy, warm ivory and antique ochre, with small semantic color accents. It must be a DRAWN ILLUSTRATION, not a photo, 3D render, stock icon, diagram, school worksheet, generic game loot, kawaii or occult prophecy. Original symbols grounded in the knowledge concept; do not copy existing cards. Make the focal subject readable at 160px width but rich at full size. Important objects stay comfortably inside 8% safe margins while background extends edge to edge. No repeated scene from prior images. This is symbolic editorial art, not a factual diagram or real photograph. Read the concept carefully and distinguish its meaning from neighboring concepts.\nConcept: 공약. Meaning: 후보자나 정당이 유권자에게 제시하는 정책 약속. Everyday context: 선거에 나온 사람이 ‘당선되면 심야 버스를 늘리겠습니다’라고 발표했어요. 아직 시행되지 않은 이 정책 약속은?.\nSymbolic scene: A candidate-like unidentifiable adult silhouette offers a loosely unfurled blank ribbon-scroll across a bridge toward several listening townspeople. At the far end, a clearly unfinished small night bus and streetlamp are only outlined, expressing future policy promises rather than accomplished results. No political logos or raised-fist propaganda.",
+  "symbolism": "A candidate-like unidentifiable adult silhouette offers a loosely unfurled blank ribbon-scroll across a bridge toward several listening townspeople. At the far end, a clearly unfinished small night bus and streetlamp are only outlined, expressing future policy promises rather than accomplished results. No political logos or raised-fist propaganda.",
+  "limitation": "Symbolic editorial art, not an independently verified diagram.",
+  "source": "design/black-app-v010/source/v1-civic-e774248c36e2.png",
+  "asset": "public/assets/illustrated/v1-civic-e774248c36e2.webp",
+  "assetDimensions": [
+    512,
+    768
+  ],
+  "sourceSha256": "778b8545795ade075dbfba8273e46a2a649d9a5f529fcc89b92895bf8ae03790",
+  "assetSha256": "9439e50e1ffc4b8b061aaf9f2b13fa69c794cb9b0e152f9895f223499b8b6623",
+  "assetBytes": 93340,
+  "visualReview": "Viewed full compressed asset: consistent drawn style, no readable lettering, unique metaphor composition; not a formal expert factual validation."
+}

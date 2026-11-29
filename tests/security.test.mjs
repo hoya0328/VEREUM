@@ -144,7 +144,7 @@ test('보안: 오늘의 배움과 혼동 설명은 종료 후 소유자에게만
     settings: { ...completed.settings, difficulty: 'gold' },
   };
   const homeHtml = home(changedPreference);
-  assert(homeHtml.includes(`/assets/cards/${q.id}.svg`), 'won daily card is displayed');
+  assert(homeHtml.includes(`/assets/illustrated/${q.id}.webp`), 'won daily card is displayed');
   assert(
     homeHtml.match(/class="difficulty-link"[^>]*>.*?grade-bronze/s),
     'fixed daily grade overrides next-day setting',

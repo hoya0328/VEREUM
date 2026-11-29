@@ -1,0 +1,21 @@
+{
+  "id": "v1-science-0438c314e76e",
+  "title": "항성",
+  "grade": "bronze",
+  "prompt": "Create a single original artwork for a VEREUM collectible knowledge card. Portrait 2:3, 1024x1536 intended. One full-bleed ILLUSTRATION only, NO card frame, NO border, NO text, lettering, symbols-as-labels, logos, numbers, caption, title band or metadata. Modern Art Nouveau silkscreen/engraved ink illustration: decisive drawn contours, textured flat ink fields, restrained hatching, flowing curves, mature adult collectible quality. Deep charcoal-black and midnight petrol-teal with muted ivory, oxblood, soft ochre and dusky plum accents. Visually warm and authored, not stock icons, not diagram clipart, no photographs or photo collage, no realistic render/3D/glass. Primary concept silhouette legible when small. The supplied reference is ONLY an illustration-language guide; do not reproduce its frame, text, layout or specific image. Invent a unique symbolic scene for this concept. Full image used inside the existing app's card; keep main focal objects away from the outer 8% for crop safety. Art is a metaphor but must not contradict the given science. No astrology/zodiac, spells, fantasy gods or magic symbols.\nConcept: 항성\nMeaning: 중심의 핵융합 등으로 에너지를 내는 별\nCONCEPT: a self-luminous star powered by internal energy production. A bold large ivory-ochre star cross-section, its central luminous core a dense warm flower-like fusion pattern inside drawn concentric gas layers, with flame-like radiating light filaments extending outward. Not a happy sun face, not a pentagram, not an electric light bulb, not a planet lit from outside. An elegant nonliteral nuclear-fusion core symbol in a dark midnight field.",
+  "reference": "design/illustrated-cards-20261126/03-modern-nouveau.png",
+  "symbolism": "CONCEPT: a self-luminous star powered by internal energy production. A bold large ivory-ochre star cross-section, its central luminous core a dense warm flower-like fusion pattern inside drawn concentric gas layers, with flame-like radiating light filaments extending outward. Not a happy sun face, not a pentagram, not an electric light bulb, not a planet lit from outside. An elegant nonliteral nuclear-fusion core symbol in a dark midnight field.",
+  "limitations": "Original generated symbolic illustration; not a scientifically validated diagram or actual observation.",
+  "method": "built-in ImageGen",
+  "source": "design\\black-app-v010\\source\\v1-science-0438c314e76e.png",
+  "asset": "public\\assets\\illustrated\\v1-science-0438c314e76e.webp",
+  "sourceSize": [
+    1024,
+    1536
+  ],
+  "assetSize": [
+    512,
+    768
+  ],
+  "sha256": "11d3cc3662ab911ebdc6d5f0efe99e4bd6c6fefd5fc34f10dbd34ff3d0c04eb6"
+}

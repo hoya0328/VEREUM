@@ -1,0 +1,23 @@
+{
+  "id": "v1-harbor-7fc27e508213",
+  "title": "관세",
+  "grade": "bronze",
+  "region": "harbor",
+  "generatedOn": "2026-11-26",
+  "method": "built-in ImageGen",
+  "prompt": "Create ONE original illustration raster asset for VEREUM adult knowledge cards. Portrait 2:3 composition, single full-bleed artwork, not a card mockup or a sheet. Use the supplied reference ONLY for its modern Art Nouveau screenprint / engraved ink visual language. Restrained rich ink black, deep petrol teal, oxblood, muted coral, warm ivory and antique ochre. Confident flowing curves, flat painted/printed shapes, delicate visible hatching and grain, a strong memorable silhouette, subtle narrative depth, mature and collectible. Each concept must have its own composition and object story. Absolutely NO text, lettering, numerals, logo, card border/frame, title band, metadata, labels, glyphs, existing artwork replicas, photo, photorealistic shading, 3D, clipart icons, UI, neon, gemstones, occult spells or decorative zodiac. The image must extend to every edge, with important subjects safely inside a 7% margin, and retain clarity at 160px display width. This is an editorial metaphor illustrating a real knowledge concept, not a literal factual diagram or investment advice. Do not copy the exact scene or objects from the reference cards. Create the scene below freshly.\n\nConcept: 관세. Meaning: 국경을 넘는 상품에 대해 부과하는 세금.\nA symbolic scene for TARIFF: cargo crates and coffee sacks cross a dignified customs arch between two shorelines; a small copper coin is placed at the gate's separate collection dish as goods cross the boundary. Neither cargo nor ships carry flags or logos. No impression all cross-border shipping charges are tariffs; no giant coin wall.",
+  "references": [
+    "C:/Users/letsh/Documents/ChatGPT/VEREUM/design/illustrated-cards-20261126/03-modern-nouveau.png"
+  ],
+  "symbolism": "A symbolic scene for TARIFF: cargo crates and coffee sacks cross a dignified customs arch between two shorelines; a small copper coin is placed at the gate's separate collection dish as goods cross the boundary. Neither cargo nor ships carry flags or logos. No impression all cross-border shipping charges are tariffs; no giant coin wall.",
+  "status": "generated-editorial-provisional",
+  "meaningLimit": "Symbolic editorial metaphor, not a factual diagram, legal ruling, price claim or advice.",
+  "sourceFile": "C:\\Users\\letsh\\Documents\\ChatGPT\\VEREUM\\design\\black-app-v010\\source\\v1-harbor-7fc27e508213.png",
+  "runtimeFile": "C:\\Users\\letsh\\Documents\\ChatGPT\\VEREUM\\public\\assets\\illustrated\\v1-harbor-7fc27e508213.webp",
+  "sourceSha256": "e12b204e201a01243ea383688ee990cc3350c0aa681237644162cf3bde40e980",
+  "runtimeSha256": "b5f45016c80c630840a039afec5204c0a03eb000c0ab0badcb85f878862cbf3b",
+  "runtimePixels": [
+    512,
+    768
+  ]
+}

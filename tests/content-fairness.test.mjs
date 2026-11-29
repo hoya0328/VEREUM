@@ -146,7 +146,8 @@ test('오늘 카드 뒤집기도 브론즈 이름·SVG·접근성 이름을 노�
     });
     assert(!dialog.innerHTML.includes(card.title));
     assert(!dialog.innerHTML.includes('/assets/cards/'));
-    assert(dialog.innerHTML.includes(region.image));
+    assert(dialog.innerHTML.includes(`/assets/illustrated/${region.id}-chapter.webp`));
+    assert(!dialog.innerHTML.includes(`/assets/illustrated/${card.id}.webp`));
     dialog.querySelector('.draw-card').dispatchEvent(new Event('click'));
     assert(!dialog.querySelector('.draw-card').attrs['aria-label'].includes(card.title));
     assert.equal(dialog.querySelector('[data-draw-next]').textContent, '문제 펼치기');

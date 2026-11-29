@@ -1,0 +1,23 @@
+{
+  "id": "v1-harbor-6e87c5a64cc0",
+  "title": "청약철회",
+  "grade": "bronze",
+  "region": "harbor",
+  "generatedOn": "2026-11-26",
+  "method": "built-in ImageGen",
+  "prompt": "Create ONE original illustration raster asset for VEREUM adult knowledge cards. Portrait 2:3 composition, single full-bleed artwork, not a card mockup or a sheet. Use the supplied reference ONLY for its modern Art Nouveau screenprint / engraved ink visual language. Restrained rich ink black, deep petrol teal, oxblood, muted coral, warm ivory and antique ochre. Confident flowing curves, flat painted/printed shapes, delicate visible hatching and grain, a strong memorable silhouette, subtle narrative depth, mature and collectible. Each concept must have its own composition and object story. Absolutely NO text, lettering, numerals, logo, card border/frame, title band, metadata, labels, glyphs, existing artwork replicas, photo, photorealistic shading, 3D, clipart icons, UI, neon, gemstones, occult spells or decorative zodiac. The image must extend to every edge, with important subjects safely inside a 7% margin, and retain clarity at 160px display width. This is an editorial metaphor illustrating a real knowledge concept, not a literal factual diagram or investment advice. Do not copy the exact scene or objects from the reference cards. Create the scene below freshly.\n\nConcept: 청약철회. Meaning: 법이나 약정이 정한 조건 아래 구매 의사표시를 거두는 제도.\nA scene for CANCELLATION / WITHDRAWAL OF PURCHASE DECLARATION: a hand gently draws an unsealed blank order scroll back through an open doorway before a parcel crosses a boundary. A subtle reversible ribbon path. Show a conditional opportunity to withdraw, not an absolute guaranteed refund; no money flying back, no legal seals, no written contract.",
+  "references": [
+    "C:/Users/letsh/Documents/ChatGPT/VEREUM/design/illustrated-cards-20261126/03-modern-nouveau.png"
+  ],
+  "symbolism": "A scene for CANCELLATION / WITHDRAWAL OF PURCHASE DECLARATION: a hand gently draws an unsealed blank order scroll back through an open doorway before a parcel crosses a boundary. A subtle reversible ribbon path. Show a conditional opportunity to withdraw, not an absolute guaranteed refund; no money flying back, no legal seals, no written contract.",
+  "status": "generated-editorial-provisional",
+  "meaningLimit": "Symbolic editorial metaphor, not a factual diagram, legal ruling, price claim or advice.",
+  "sourceFile": "C:\\Users\\letsh\\Documents\\ChatGPT\\VEREUM\\design\\black-app-v010\\source\\v1-harbor-6e87c5a64cc0.png",
+  "runtimeFile": "C:\\Users\\letsh\\Documents\\ChatGPT\\VEREUM\\public\\assets\\illustrated\\v1-harbor-6e87c5a64cc0.webp",
+  "sourceSha256": "dc6312fb8aea793cd07a6c1933c27bd85be41dbc4a4449c28b513300d6b1afc8",
+  "runtimeSha256": "ed7b2044c27db5101cce714ec0f6ae88072d095cd3b96f021674c28c94805927",
+  "runtimePixels": [
+    512,
+    768
+  ]
+}
