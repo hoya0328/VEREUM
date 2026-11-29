@@ -11,7 +11,7 @@
 - 공식 Pretendard 동적 서브셋 자체 제공, 공개 파일 ETag와 개인 API no-store gzip(복구 제외). 날짜 포맷 재사용으로 대형 수집 성능 수정.
 - 104회귀/verify,90×10 및900×10 합성 엔진 검사,19개 모바일 흐름·노치/홈 인디케이터/200% 글자·연결 단절·기록 복구 확인. 최종 최신 근거는 아래 문서를 우선.
 
-[실제 범위](docs/PERSONAL_KNOWLEDGE_V011.md) · [진행/평가/한계](docs/LEVELUP_20261129.md) · [보안](docs/SECURITY_REVIEW_20261129.md).
+[실제 범위](docs/PERSONAL_KNOWLEDGE_V011.md) · [진행/평가/한계](docs/LEVELUP_20261129.md) · [보안](docs/SECURITY_REVIEW_20261129.md) · [GitHub 저장·자동 검사](docs/GITHUB_SYNC_20261129.md).
 
 ## 2026-11-26 — v0.10.0 블랙 일러스트 앱
 
