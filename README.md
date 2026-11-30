@@ -24,7 +24,7 @@
   <img src="docs/evidence/expansion-v012-20261130/full/48-postcard-ready-390.jpg" width="225" alt="생성한 지식 엽서와 저장 버튼">
 </p>
 
-현재는 로컬 모바일 웹/PWA 기반 프로토타입입니다. 네이티브 스토어 출시, 실결제, 실제 이용자의 학습효과·재방문 검증은 후속입니다. [GitHub 저장·자동 검사 확인](docs/GITHUB_SYNC_20261129.md).
+현재는 로컬 모바일 웹/PWA 기반 프로토타입입니다. 네이티브 스토어 출시, 실결제, 실제 이용자의 학습효과·재방문 검증은 후속입니다. [GitHub 저장·자동 검사 확인](docs/GITHUB_SYNC_V012_20261130.md).
 
 <details>
 <summary>이전 버전과 디자인 이력</summary>
