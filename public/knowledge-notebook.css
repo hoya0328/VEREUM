@@ -118,6 +118,81 @@
 .kn-card-link > span {
   color: var(--v-focus);
 }
+.kn-entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin-top: 12px;
+}
+.kn-entry-actions .kn-card-link {
+  margin-top: 0;
+}
+.kn-entry-actions .text-button {
+  min-height: 44px;
+}
+.kn-editor form > label {
+  display: block;
+  margin: 24px 0 12px;
+  font-size: 15px;
+}
+.kn-editor textarea {
+  width: 100%;
+  min-height: 180px;
+  resize: vertical;
+  padding: 14px;
+  border: 1px solid var(--v-control-line);
+  border-radius: 6px;
+  background: var(--v-canvas);
+  color: var(--v-ink);
+  font: inherit;
+  line-height: 1.8;
+}
+.kn-editor-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--v-muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 10px 0 20px;
+}
+.kn-editor form > .button,
+.kn-editor-actions > .button {
+  width: 100%;
+  min-height: 48px;
+  white-space: normal;
+  line-height: 1.7;
+}
+.kn-editor-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+.kn-editor-actions .text-button {
+  min-height: 44px;
+  white-space: normal;
+}
+.kn-conflict {
+  padding: 16px;
+  border: 1px solid var(--v-control-line);
+  margin: 20px 0;
+}
+.kn-conflict h3 {
+  font-size: 18px;
+  line-height: 1.6;
+}
+.kn-conflict p {
+  font-size: 15px;
+  line-height: 1.8;
+}
+.kn-conflict .button {
+  width: 100%;
+  min-height: 48px;
+  white-space: normal;
+  line-height: 1.7;
+}
 .kn-empty {
   padding: 30px 0;
 }

@@ -2,6 +2,7 @@ const domainLabels = Object.freeze({
   harbor: '생활경제',
   civic: '사회와 미디어',
   science: '우주와 항공',
+  history: '한국사 · 조선',
 });
 const gradeLabels = Object.freeze({ bronze: '브론즈', silver: '실버', gold: '골드' });
 const dateFormatter = new Intl.DateTimeFormat('ko-KR', {
@@ -58,8 +59,15 @@ export function renderNotebook(ctx, data, query = '') {
     <div class="kn-results"><p role="status">${searching ? '검색한 메모' : '저장한 메모'} <strong>${entries.length}개</strong></p><span>최근 저장한 순서</span></div>`
         : ''
     }
-    <div class="kn-entries">${entries.length ? entries.map((entry) => `<article class="kn-entry"><header><span>${esc(domainLabels[entry.regionId] ?? '이전 탐험')}${entry.archived ? ' · 이전 카드' : ''}</span><time datetime="${Number.isFinite(entry.updatedAt) && Math.abs(entry.updatedAt) <= 8640000000000000 ? new Date(entry.updatedAt).toISOString() : ''}">${esc(noteDate(entry.updatedAt))}</time></header><h3>${esc(entry.title)}</h3>${entry.summary ? `<p class="kn-summary">${esc(entry.summary)}</p>` : ''}<div class="kn-memo"><p class="kn-note-copy">${esc(entry.note)}</p></div><button class="text-button kn-card-link" data-action="explore-card" data-card="${esc(entry.id)}">카드 열기<span aria-hidden="true">↗</span></button></article>`).join('') : `<div class="kn-empty"><h3>${all.length ? '이 검색어의 메모는 없어요' : '나만의 뜻을 남겨보세요'}</h3><p>${all.length ? '검색어를 짧게 바꾸거나 비워서 다시 찾아보세요.' : '모은 카드에서 떠오른 생각을 적으면, 이 노트에서 한 번에 읽을 수 있어요.'}</p>${all.length ? '' : '<button class="button secondary" data-action="nav" data-view="cards">모은 카드 보러 가기</button>'}</div>`}</div>
+    <div class="kn-entries">${entries.length ? entries.map((entry) => `<article class="kn-entry"><header><span>${esc(domainLabels[entry.regionId] ?? '이전 탐험')}${entry.archived ? ' · 이전 카드' : ''}</span><time datetime="${Number.isFinite(entry.updatedAt) && Math.abs(entry.updatedAt) <= 8640000000000000 ? new Date(entry.updatedAt).toISOString() : ''}">${esc(noteDate(entry.updatedAt))}</time></header><h3>${esc(entry.title)}</h3>${entry.summary ? `<p class="kn-summary">${esc(entry.summary)}</p>` : ''}<div class="kn-memo"><p class="kn-note-copy">${esc(entry.note)}</p></div><div class="kn-entry-actions"><button class="text-button kn-card-link" data-action="explore-card" data-card="${esc(entry.id)}">카드 열기<span aria-hidden="true">↗</span></button><button class="text-button" data-action="notebook-edit" data-card="${esc(entry.id)}">메모 수정</button></div></article>`).join('') : `<div class="kn-empty"><h3>${all.length ? '이 검색어의 메모는 없어요' : '나만의 뜻을 남겨보세요'}</h3><p>${all.length ? '검색어를 짧게 바꾸거나 비워서 다시 찾아보세요.' : '모은 카드에서 떠오른 생각을 적으면, 이 노트에서 한 번에 읽을 수 있어요.'}</p>${all.length ? '' : '<button class="button secondary" data-action="nav" data-view="cards">모은 카드 보러 가기</button>'}</div>`}</div>
     ${all.length ? `<section class="kn-export"><h3>내 노트를 기기에 보관하기</h3><p>개인 메모가 포함된 텍스트 파일이에요. ${searching ? '지금 검색한 결과만' : '카드에 저장한 메모 전체를'} 기기에 저장해요.</p><button class="button secondary" data-action="notebook-download" ${entries.length ? '' : 'disabled'}>${searching ? '검색 결과' : '전체 메모'} ${entries.length}개 저장</button><small>공유하거나 외부 서비스에 보내지 않아요.</small></section>` : ''}</section>`;
+}
+
+export function renderNotebookEditor(ctx, card, draft) {
+  const { esc } = ctx;
+  const text = draft?.text ?? card.journal.note;
+  const dirty = text !== card.journal.note;
+  return `<section class="kn-notebook kn-editor"><header class="kn-heading"><p>나의 지식 노트</p><h2>${esc(card.title)}에 남긴 생각</h2><span>공개 카드의 뜻과 내 메모는 따로 보관해요.</span></header><p class="kn-summary">${esc(card.learning?.oneLine ?? card.summary ?? '')}</p><form data-notebook-note data-card="${esc(card.id)}"><label for="notebook-note-input">나의 메모</label><textarea id="notebook-note-input" data-notebook-note-input name="note" rows="7" maxlength="1200">${esc(text)}</textarea><div class="kn-editor-status"><span data-notebook-note-count>${[...text].length}/600자</span><span data-notebook-note-status role="status">${dirty ? '작성 중이에요. 아직 저장하지 않았어요.' : '저장된 메모와 같아요.'}</span></div>${draft?.conflict ? `<section class="kn-conflict" role="alert"><h3>다른 화면에서 메모가 바뀌었어요</h3><p>내 초안은 그대로 남겨뒀어요. 최신 메모를 확인한 뒤 저장할 내용을 정해주세요.</p><h4>현재 저장된 메모</h4><p class="kn-note-copy">${esc(card.journal.note || '저장된 메모가 없어요.')}</p><button class="button secondary" type="button" data-action="notebook-accept-latest">최신 메모를 확인했어요. 내 초안으로 저장 준비</button></section>` : ''}<button class="button primary" type="submit" ${draft?.conflict ? 'disabled' : ''}>메모 저장</button></form><div class="kn-editor-actions"><button class="button secondary" data-action="notebook-cancel-edit">초안 남기고 노트로</button><button class="text-button" data-action="notebook-discard-edit">작성 중인 내용 버리고 노트로</button></div><p class="small muted">초안은 이 브라우저 화면의 메모리에만 남아요. 새로고침하거나 창을 닫으면 사라질 수 있어요.</p></section>`;
 }
 
 /** Plain text only: deliberately exclude IDs, answers, private account fields and raw objects. */

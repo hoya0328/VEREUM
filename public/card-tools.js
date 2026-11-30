@@ -6,6 +6,7 @@ const domains = Object.freeze({
   harbor: '생활경제',
   civic: '사회와 미디어',
   science: '우주와 항공',
+  history: '한국사 · 조선',
 });
 const ink = '#f2f0eb',
   paper = '#101214',
