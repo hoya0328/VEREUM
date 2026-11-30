@@ -14,6 +14,12 @@ import {
 } from './personal-library.mjs';
 import { personalSummary } from './personal-summary.mjs';
 import {
+  knowledgeTrails,
+  installTrailPreferences,
+  trailPreference,
+  selectTrailPreference,
+} from './knowledge-trails.mjs';
+import {
   installRecordRecovery,
   recoveryStatus,
   issueRecoveryKey,
@@ -55,6 +61,7 @@ export class ExplorationGame extends Game {
         installPersonalLibrary(this);
         installRecordRecovery(this);
         installContentFeedback(this);
+        installTrailPreferences(this);
         this.db.exec('PRAGMA user_version=3');
       });
     } catch (error) {
@@ -195,8 +202,10 @@ export class ExplorationGame extends Game {
         acquiredAt: own?.acquired_at ?? null,
         assisted: own ? Boolean(own.assisted) : null,
         saved: Boolean(own && library.get(c.id)?.saved),
+        noted: Boolean(own && library.get(c.id)?.note?.trim()),
         ...(own
           ? {
+              summary: c.learning?.oneLine ?? c.summary ?? '',
               searchText: [
                 c.learning?.oneLine,
                 c.learning?.why,
@@ -226,6 +235,8 @@ export class ExplorationGame extends Game {
         .slice(0, 22),
       serverTime: this.now(),
       rules: RULES,
+      trails: knowledgeTrails(this, id, known),
+      trailPreference: trailPreference(this, id),
       difficulties,
       player: legacy.player,
       growth: levelProgress(legacy.player.xp),
@@ -235,7 +246,9 @@ export class ExplorationGame extends Game {
       settings: this.settings(id),
       lives: this.lives(id),
       collection,
-      cards: [...collection.filter((c) => c.owned), ...archiveCards].map(({searchText,...metadata})=>metadata),
+      cards: [...collection.filter((c) => c.owned), ...archiveCards].map(
+        ({ searchText, summary, ...metadata }) => metadata,
+      ),
       archiveCards,
       contentEdition: this.explorationCatalog.edition,
       legacyCards: legacy.cards,
@@ -646,6 +659,10 @@ export class ExplorationGame extends Game {
     this.player(id);
     if (!this.explorationCatalog.byId.has(cardId)) fail('NOT_FOUND', '카드를 찾을 수 없어요.', 404);
     return updateCardJournal(this, id, cardId, body);
+  }
+  selectTrail(id, body) {
+    selectTrailPreference(this, id, body);
+    return this.explorationState(id);
   }
   export(id) {
     const history = this.all(

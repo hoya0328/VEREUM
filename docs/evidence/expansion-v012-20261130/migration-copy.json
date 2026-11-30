@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-11-30T14:40:01.922Z",
+  "sourceOpenedReadOnly": true,
+  "testedIsolatedCopy": true,
+  "tablesPreserved": 22,
+  "rowsPreserved": 139,
+  "originalRowsHash": "6ea091b527c4cf76d566a1f1d0e62e22f4b44ba6fe0aba558a8d8488b508b729",
+  "integrity": "ok",
+  "foreignKeys": "ok",
+  "status": "PASS"
+}

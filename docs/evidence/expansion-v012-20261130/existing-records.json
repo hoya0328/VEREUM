@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-11-30T14:56:48.926Z",
+  "sourceReadOnly": true,
+  "existingTables": 22,
+  "preservedRows": 139,
+  "allOriginalValuesIdentical": true,
+  "currentTables": 23,
+  "schema": 3,
+  "integrity": "ok",
+  "foreignKeys": "ok",
+  "status": "PASS"
+}

@@ -17,6 +17,11 @@ import { mobileHome, preferences } from './mobile-home.js';
 import { learningScreen } from './learning-screen.js';
 import { installHelp, promptInstall, registerOfflineNotice } from './app-install.js';
 import { serviceInformation } from './service-information.js';
+import { loadReadingSize, applyReadingSize } from './reading-preferences.js';
+import { createKnowledgeTools } from './knowledge-tools-controller.js';
+import { renderTrailHome, renderTrailLibrary, renderTrailDetail } from './knowledge-trails.js';
+let readingSize = loadReadingSize();
+applyReadingSize(readingSize);
 const noteDrafts = new Map();
 const feedbackDrafts = new Map(),
   sentFeedback = new Set();
@@ -140,6 +145,8 @@ const context = () => ({
   feedbackDrafts,
   sentFeedback,
   profileTab,
+  readingSize,
+  renderTrailHome: () => renderTrailHome(context()),
 });
 const legacyContext = () => ({ ...context(), state: state.legacyState });
 function character({
@@ -176,6 +183,14 @@ function requestMessage(message, error = false, kind = 'busy') {
   area.hidden = false;
 }
 const api = createApiClient();
+const knowledgeTools = createKnowledgeTools({
+  api,
+  context,
+  show: showKnowledgeDetail,
+  current: (kind, cardId) =>
+    dialog.open && history.state?.modal?.kind === kind && history.state?.modal?.cardId === cardId,
+  notify: toast,
+});
 async function refresh() {
   const next = await api('/explore/state');
   if (state?.recordScope && state.recordScope !== next.recordScope) {
@@ -374,15 +389,20 @@ function forgetRecoverySecret() {
   }
 }
 function closeDetail() {
+  knowledgeTools.dispose();
   forgetRecoverySecret();
   if (dialog.open) {
     programmaticCloses++;
     dialog.close();
+    detail.replaceChildren();
   }
 }
 async function visitIsland(regionId) {
   if (restorePending || !state.regions.some((r) => r.id === regionId)) return;
-  if (view === 'islands' && selectedIsland === regionId) return;
+  if (view === 'islands' && selectedIsland === regionId) {
+    closeDetail();
+    return;
+  }
   islandTravel?.abort();
   cancelWalk();
   closeDetail();
@@ -468,7 +488,7 @@ async function loadRoute(entry) {
   filter = ['all', ...state.regions.map((r) => r.id)].includes(entry?.filter)
     ? entry.filter
     : 'all';
-  ownershipFilter = ['all', 'owned', 'missing', 'saved'].includes(entry?.ownershipFilter)
+  ownershipFilter = ['all', 'owned', 'missing', 'saved', 'noted'].includes(entry?.ownershipFilter)
     ? entry.ownershipFilter
     : ['owned', 'missing'].includes(entry?.gradeFilter)
       ? entry.gradeFilter
@@ -487,7 +507,12 @@ async function loadRoute(entry) {
 }
 function displayDetail(html) {
   dialog.classList.toggle('question-sheet', history.state?.modal?.kind === 'question');
-  dialog.classList.toggle('reader-sheet', history.state?.modal?.kind === 'card');
+  dialog.classList.toggle(
+    'reader-sheet',
+    ['card', 'compare-picker', 'card-comparison', 'postcard', 'trails', 'trail'].includes(
+      history.state?.modal?.kind,
+    ),
+  );
   detail.innerHTML = html;
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
@@ -535,6 +560,17 @@ function showDetail(html, meta) {
   );
   displayDetail(html);
 }
+function showKnowledgeDetail(html, meta) {
+  if (restorePending) return;
+  const previous = history.state?.modal?.kind;
+  const nested =
+    (previous === 'card' && ['compare-picker', 'postcard'].includes(meta.kind)) ||
+    (previous === 'compare-picker' && meta.kind === 'card-comparison') ||
+    (previous === 'trails' && meta.kind === 'trail');
+  if (!nested) return showDetail(html, meta);
+  history.pushState({ ...navigationState(), modal: meta }, '', routeUrl());
+  displayDetail(html);
+}
 async function restoreModal(modal) {
   let html = Object.hasOwn(detailInfo, modal.kind) ? detailInfo[modal.kind] : null;
   if (modal.kind === 'about' || modal.kind === 'recovery-key') html = recordSafetyPanel(context());
@@ -542,6 +578,12 @@ async function restoreModal(modal) {
   if (modal.kind === 'recovery-restore') html = recoveryForm(context());
   if (modal.kind === 'service-info') html = serviceInformation(context());
   if (modal.kind === 'install-help') html = installHelp();
+  if (['compare-picker', 'card-comparison', 'postcard'].includes(modal.kind)) {
+    await knowledgeTools.open(modal);
+    return;
+  }
+  if (modal.kind === 'trails') html = renderTrailLibrary(context());
+  if (modal.kind === 'trail') html = renderTrailDetail(context(), modal.trailId);
   if (modal.kind === 'card') {
     readerCard = await api('/explore/cards/' + modal.cardId);
     html = explorer.cardDetail(context(), readerCard);
@@ -675,6 +717,7 @@ function syncNoteDraft(cardId, journal) {
   else draft.conflict = true;
 }
 async function showCard(cardId) {
+  knowledgeTools.dispose();
   const next = await api('/explore/cards/' + cardId);
   if (next.journal) syncNoteDraft(cardId, next.journal);
   readerCard = next;
@@ -869,6 +912,85 @@ document.addEventListener('click', (event) => {
   event.preventDefault();
   rememberCurrent();
   const action = el.dataset.action;
+  if (action === 'reading-size') {
+    readingSize = el.dataset.size;
+    const stored = applyReadingSize(readingSize);
+    for (const button of detail.querySelectorAll('[data-action=reading-size]'))
+      button.setAttribute('aria-pressed', String(button.dataset.size === readingSize));
+    if (!stored) toast('글자 크기를 적용했어요. 이 브라우저에서는 설정을 보관할 수 없어요.');
+    return;
+  }
+  if (action === 'trails-open')
+    return showDetail(renderTrailLibrary(context()), { kind: 'trails' });
+  if (action === 'trail-open')
+    return showKnowledgeDetail(renderTrailDetail(context(), el.dataset.trail), {
+      kind: 'trail',
+      trailId: el.dataset.trail,
+    });
+  if (action === 'trail-select') {
+    const trailId = history.state?.modal?.trailId;
+    if (!state.trails?.some((trail) => trail.id === trailId)) return;
+    return void run(async () => {
+      state = await api('/explore/trails/preference', { trailId: el.dataset.trail || null });
+      serverOffset = state.serverTime - Date.now();
+      render();
+      showKnowledgeDetail(renderTrailDetail(context(), trailId), { kind: 'trail', trailId });
+      toast(
+        state.trailPreference
+          ? '홈에서 이 여정을 먼저 보여드려요.'
+          : '나의 여정 선택을 해제했어요.',
+      );
+    });
+  }
+  if (action === 'trail-map') {
+    const trail = state.trails?.find(
+      (item) =>
+        item.next?.regionId === el.dataset.region &&
+        item.next?.difficulty === el.dataset.difficulty,
+    );
+    if (!trail) return toast('이 여정의 다음 탐험을 다시 확인해주세요.', true);
+    return void run(async () => {
+      await visitIsland(el.dataset.region);
+      const node = app.querySelector(
+        `[data-action=node][data-difficulty="${el.dataset.difficulty}"]`,
+      );
+      node?.focus({ preventScroll: true });
+      node?.scrollIntoView({ block: 'center', behavior: 'instant' });
+      toast('추천 난도의 물음표를 골라보세요. 문제는 무작위로 만나요.');
+    });
+  }
+  if (['card-compare', 'compare-with', 'card-postcard'].includes(action)) {
+    return void run(async () => {
+      await refresh();
+      await knowledgeTools.open({
+        kind:
+          action === 'card-postcard'
+            ? 'postcard'
+            : action === 'compare-with'
+              ? 'card-comparison'
+              : 'compare-picker',
+        cardId: el.dataset.card,
+        otherId: el.dataset.other,
+      });
+    });
+  }
+  if (action === 'postcard-generate') return void knowledgeTools.generate();
+  if (action === 'postcard-download') {
+    try {
+      if (!knowledgeTools.download()) {
+        const cardId = history.state?.modal?.cardId;
+        void run(async () => {
+          await refresh();
+          await knowledgeTools.open({ kind: 'postcard', cardId });
+          toast('이미지를 다시 만들어 저장해주세요.');
+        });
+      }
+    } catch {
+      toast('이미지를 저장하지 못했어요. 다시 시도해주세요.', true);
+    }
+    return;
+  }
+  if (action === 'postcard-share') return void knowledgeTools.share();
   if (action === 'install-help') return showDetail(installHelp(), { kind: 'install-help' });
   if (action === 'install-app') {
     void promptInstall()
@@ -1185,6 +1307,19 @@ document.addEventListener('click', (event) => {
   });
 });
 document.addEventListener('submit', (event) => {
+  const compare = event.target.closest('[data-compare-search]');
+  if (compare) {
+    event.preventDefault();
+    if (busy || restorePending) return;
+    const modal = history.state?.modal;
+    const query = String(new FormData(compare).get('query') ?? '')
+      .trim()
+      .slice(0, 80);
+    return void run(async () => {
+      await refresh();
+      await knowledgeTools.open({ kind: 'compare-picker', cardId: modal?.cardId, query });
+    });
+  }
   const feedback = event.target.closest('[data-content-feedback]');
   if (feedback) {
     event.preventDefault();
@@ -1399,13 +1534,19 @@ dialog.addEventListener('submit', (event) => {
   if (event.target === dialog.querySelector(':scope > form[method=dialog]')) forgetRecoverySecret();
 });
 dialog.addEventListener('close', () => {
-  forgetRecoverySecret();
-  clearRequestStatus(true);
-  if (!dialog.open) detail.replaceChildren();
-  if (programmaticCloses) {
+  const programmatic = programmaticCloses > 0;
+  if (programmatic) {
     programmaticCloses--;
     return;
   }
+  // Programmatic closes are cleaned synchronously in closeDetail, before a
+  // history restore starts its next private request. A queued event must not
+  // invalidate that new request or clear an already reopened reader.
+  if (dialog.open) return;
+  knowledgeTools.dispose();
+  forgetRecoverySecret();
+  clearRequestStatus(true);
+  if (!dialog.open) detail.replaceChildren();
   if (history.state?.vereum && history.state.modal) {
     restorePending = true;
     history.back();

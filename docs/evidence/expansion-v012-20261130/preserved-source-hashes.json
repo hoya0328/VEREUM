@@ -1,0 +1,1257 @@
+{
+  "baselineCommit": "729db5689c1ced7177715cac0676a36055026476",
+  "normalization": "LF for UTF-8 text; exact bytes for binary images",
+  "checkedFiles": 312,
+  "changedFiles": [],
+  "status": "PASS",
+  "files": [
+    {
+      "file": "content/editorial/civic.json",
+      "sha256": "cd99c12fea5016d7f7f4ed771d34d1600c2188cb5382e91e44e40a4f01a08fbb"
+    },
+    {
+      "file": "content/editorial/discovery.json",
+      "sha256": "7d349bdb1e63e99fdb719dcef27b0195046333aad0c4a00477a32908ec790294"
+    },
+    {
+      "file": "content/editorial/flight-discoveries.json",
+      "sha256": "2aa84f830dc44885af6758fbb1e35ea29b49e80fd0818554086d2b2edfc891a6"
+    },
+    {
+      "file": "content/editorial/harbor.json",
+      "sha256": "d96121eca568e4917dd8cfb60714cf4efeb042f39554af1931617f611ef71fec"
+    },
+    {
+      "file": "content/editorial/manifest.json",
+      "sha256": "844e7df61811e4941132592b8d6d4f64cba303c59d0f16ed7e15eaa5ff00f5d6"
+    },
+    {
+      "file": "content/editorial/science.json",
+      "sha256": "df21442ed4ebec9baec09a6ea13daa7aadc09990c1685c3a13d233ae452f1710"
+    },
+    {
+      "file": "content/editorial/reviews/civic-notes.md",
+      "sha256": "733f78c647c5b32d1777ad57da9340daf12ecfb3b294ff6ebc3427eab2b36749"
+    },
+    {
+      "file": "content/editorial/reviews/cross-review-notes.md",
+      "sha256": "decbbcc073a51c684baa4dbf00617f5ddec00e275103d63ed8c7041f69a4bdb9"
+    },
+    {
+      "file": "content/editorial/reviews/harbor-notes.md",
+      "sha256": "871ce37609082f64bd018c51fe65fd2993c5c5fabbbdf5c26a6aac64385fc0ea"
+    },
+    {
+      "file": "content/editorial/reviews/README.md",
+      "sha256": "274895ff283d08523ddff13a26094d9c20ecea8589d57c89f3a8a0a939686fd3"
+    },
+    {
+      "file": "content/editorial/reviews/science-notes.md",
+      "sha256": "5501b30de0b80bb194f3938432c8ed3d620e741673aaf1bc34e596493b453a44"
+    },
+    {
+      "file": "content/reviewed/bank.json",
+      "sha256": "70077cf418e42c43bbbf47252910bf6d1aefe91a64e45d85f414c0f2aefc752c"
+    },
+    {
+      "file": "content/reviewed/discovery.json",
+      "sha256": "a551838c7c1780a62698c15b0a0791f7576acfc8ea609f5c1d523fb17b74c1c3"
+    },
+    {
+      "file": "public/assets/illustrated/app-icon-180.png",
+      "sha256": "f26dc862fbc5c981f79c3e5c6ecdffaca92702aaebd80ffa259ef1c732bf60d6"
+    },
+    {
+      "file": "public/assets/illustrated/app-icon-192.png",
+      "sha256": "3871104259707f6c5763da1d00142fde29bd7a13913331851158007d797f08af"
+    },
+    {
+      "file": "public/assets/illustrated/app-icon-512.png",
+      "sha256": "a4ca01f960a4be2126f619c4f81da03fbd3ceed29b50349f99649cc05352594d"
+    },
+    {
+      "file": "public/assets/illustrated/card-back.webp",
+      "sha256": "8ea2013664d4e361a9fd9f615ed0bbd8ff5486198aeb65ea344d2bde9af59579"
+    },
+    {
+      "file": "public/assets/illustrated/civic-chapter.webp",
+      "sha256": "9818755ad5fb8ecca9704b5b017e3ae7da0fd8c968e12c844b44a22c69ec56ca"
+    },
+    {
+      "file": "public/assets/illustrated/harbor-chapter.webp",
+      "sha256": "d3e2b4585765d7cceda502a4e12007482b585a4d576890a14d008174337af4d9"
+    },
+    {
+      "file": "public/assets/illustrated/science-chapter.webp",
+      "sha256": "1e8e1293b2a73e3c1fb043f992c3c0b2bbf11ed7f94df60537aa93032a613192"
+    },
+    {
+      "file": "public/assets/illustrated/star-badge.webp",
+      "sha256": "055ae784dc2bbc116465f52ffa63cf11e7a67ecff3c249e258c80cddecf4eb51"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-0d8de7bb3489.webp",
+      "sha256": "a8841c2705fd0a6a43507f6835fa695dd62da3fad94df0ca4e1d05ba2696e5e3"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-1e10f1a2b2fd.webp",
+      "sha256": "b228f03a873f2a17362296696b6266aebb602c92f3b3c657ddfffdfebc0c73c3"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-27c211ce0aaf.webp",
+      "sha256": "bbff881ef297eab0f22ecd0ffa64af07731248ee653a3cff530a3cf62b312e28"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-286f576850bb.webp",
+      "sha256": "40cbe3327a020e60bd3828e74c9dd8f90f373d157bf366c83f255ff84597edc5"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-2abad38d068e.webp",
+      "sha256": "8ba26ffc1d287067200e33cc0c8674a4e3a4c42be418b041763450309d9a9998"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-331d93470bf8.webp",
+      "sha256": "b7080d8d7f0a619728f29cab0a7131934e8b12fb774ba5acb7d2328825f502b0"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-398f52b885ef.webp",
+      "sha256": "be6f0d72e052609d3a76151eff0c63246cd8b23890aaa70768985613c512ffe3"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-3cb5a3bfac85.webp",
+      "sha256": "2a3320cf39af2d00f5c42cfdf7d04840c7b63fad2b3b7abb56635881e5a6d632"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-42b51652593e.webp",
+      "sha256": "f84dee5bb3ed8978c76e5be3c88b3f25f5bc38291f938a6a7f88408dbf0511ba"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-4a421f1e18d0.webp",
+      "sha256": "2f63815c5a57e6bd34fee1312574afa8dc26ddf467778a82284fcb0eec730561"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-6488535a6ee0.webp",
+      "sha256": "17c3321f9f3f59a24252e5f2d5b92849b916a65de892410c9ad188f2b3421d12"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-6ad0ec9c4028.webp",
+      "sha256": "a4af3523a371c9f58629ac06c01c87e74a91ed52694830de712209ebdc62f852"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-80da1a353635.webp",
+      "sha256": "017364201addd1b74c820db0a056ec0abce756cc03323285378bfdc422c0932a"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-8c97222c3b7b.webp",
+      "sha256": "b19eb963a4599c5570c84672bb424c2f501de1a287e13e1690d04ce0d6fb92ce"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-9018b765e7fd.webp",
+      "sha256": "1185dd79a5d8829297561653c68ee1abb151746154330899b8550261792d6d81"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-9c1df3e0e630.webp",
+      "sha256": "3c9235f8a6c440b21a2a326288f40841bafb05e83d30f6f55b9efc16f44a1cc7"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-a54ec627acda.webp",
+      "sha256": "935ab789fb955f95d55a16d6a2069c8930132293f97e8015a6c91eff74fd7c5a"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-ac0a1b7fb901.webp",
+      "sha256": "5603749fd758e2454130dcbefe9b5b8516b0875c7de7d18342476857bfe0c845"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-b49cf9e38703.webp",
+      "sha256": "fe4010ed91d6bc78be6a74664ae22b552b4c8446098736552c4473792604bd07"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-c770ea97c585.webp",
+      "sha256": "5e836ed9d44fbd8b9ee24aab91564eace72c9db2ace5150b37d64f813579d38a"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-df8608f859fc.webp",
+      "sha256": "07c920ca3e63bbb4e49805adf79c6d5ab63eaa9ca3d8a0e6d2dbe53dc9dde8c9"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-e036824f43a2.webp",
+      "sha256": "28d840a166d6566228d1451386ecbb91151f4964b92f84f1f3a98fb4a27beff6"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-e055cea75a16.webp",
+      "sha256": "51e101ad958050482202d9df7e22aa8cbc9ead49c59545a7a89e2db46d0d7ca0"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-e33b86b285f2.webp",
+      "sha256": "54d14e34e5a3a878fef4f9f9209b787cfe7f9bc7752e2db1e345c19568efdad9"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-e774248c36e2.webp",
+      "sha256": "9439e50e1ffc4b8b061aaf9f2b13fa69c794cb9b0e152f9895f223499b8b6623"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-e82bcd326bcd.webp",
+      "sha256": "1d79b4eddb481fc9828d60b15db4cddb8b54ba26017e5a3038408c42547c3dc7"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-f10893450307.webp",
+      "sha256": "432c3215956c5df0fa0b604a5bfc7acd88b74f5b76d5a960b348ff05153872ad"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-f54b028062a1.webp",
+      "sha256": "b31ef35abf3ed3e920c261673d17002f9f04db4eb768e9216804f2715c83caa7"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-f6adabd612af.webp",
+      "sha256": "62c8e5f2055d5f9e4c91480cd8127ca48ecf4ae1df0c7461592c25a527bde7bc"
+    },
+    {
+      "file": "public/assets/illustrated/v1-civic-f82863b913c4.webp",
+      "sha256": "5bf077b600a00f6949f910ae3e69946d0ff1055344a0da5782659c883e2c2231"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-069a42d1b06b.webp",
+      "sha256": "21e22ecdcd394bd2c537c29817d0db9b434922c42e18c2c799f5fee13a34c8a7"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-0870b30d28ad.webp",
+      "sha256": "d69a63a895e93d75a526b63d75faabbba0d54f0ac28ab4058e4489ba9deb991f"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-0c07e7b5e876.webp",
+      "sha256": "168885b2654a3b8cd9a7c2ad9f45430903f02c6190d95b29b30891993ec2ac1b"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-1ab1b2f77834.webp",
+      "sha256": "5a21dd8d3cfaf1db39321b0454fc0c2be78bbf5072199efd58d0f847f04f2e6b"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-20f6bda5e8bb.webp",
+      "sha256": "535eea7a7ea83d848888180049defeea91bd4ea168c6cdbab95f00c0c9b20809"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-2b9965e5d94c.webp",
+      "sha256": "4a6cb2675973635cc03fa4627b880c9fb834298939d8ed2d8f93c841a2fe8929"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-3526bd93cee0.webp",
+      "sha256": "31b7d5b0e3b1757b45f501fedfb22ceb30e5548cd4aab33aceb95841d8092d77"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-36bfa1fd7ec5.webp",
+      "sha256": "7b732c8686e6158c71d0f37a7bde9ff1f7cbbff8c8b5a2db7070055fcbe161bb"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-440f9e61496d.webp",
+      "sha256": "f6b2ab9aa74c964fda6dd5ca02221c34f9ae4e17be0a1d5842f05a2cb4d6bebe"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-5825d547c043.webp",
+      "sha256": "3a93ae41cc03df18b5e05a571f150430895c08b5c3a8bd4607df8aca8c85c556"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-5f6dd12989be.webp",
+      "sha256": "d3fcec8b6738e89f96b738ddf3ae526a036ec94776e6958bcd4335fbb2a1ef29"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-6d50bbcb3013.webp",
+      "sha256": "361b375f6dcf2af4e2d62c46fc03aa305b04b3baa53dbc65c3c8290996714fab"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-6e87c5a64cc0.webp",
+      "sha256": "ed7b2044c27db5101cce714ec0f6ae88072d095cd3b96f021674c28c94805927"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-783de88e83fd.webp",
+      "sha256": "34d74525b1ce7cf38fd802166ff7e820d38233d1cebb27e72411bbd052bf25f4"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-7fc27e508213.webp",
+      "sha256": "b5f45016c80c630840a039afec5204c0a03eb000c0ab0badcb85f878862cbf3b"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-818c094690a1.webp",
+      "sha256": "34fd1019314da5fa9503834a6c21c131f42149aa2bc2c5dda10ab2a9b918c95f"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-8e1926390949.webp",
+      "sha256": "e15825dd092b21d37c5c996e8b2db82575b3fb5bcbc1b868790c8e7ff0a2255a"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-8e7f80de59f7.webp",
+      "sha256": "abff8909c001ed8b6bbb2943a0f999a23eeb80ff46c9fa37fcd99424df2ff3f0"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-922e33334410.webp",
+      "sha256": "875197b46a9fd2e852acc276027a46cd5925714491a19027643d5050908bbb3c"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-9324316b3ecc.webp",
+      "sha256": "b23a7c052a3e338e596d515c0d8363c09baf6c5be3e1777151ffb99dda449a96"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-aa3900cc718d.webp",
+      "sha256": "3818806b97605fb028cb46fa0846ea8b2ad6f95d40a52855ba4a819d2b266fc8"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-bada97d0c3f1.webp",
+      "sha256": "cb870ae37900b6197e3b04bef0bf378ea75b4f06c61cef5a372e00f988acb2ac"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-c6abb0b9254c.webp",
+      "sha256": "4f5aa222275dc290468d340efc0ae71e1622a5481e1ada96933eb03943e572df"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-d328542e5ff3.webp",
+      "sha256": "b3b9e75e1d8a13aacbae1631e275ef2f9deaf74b9f70de067862c15c49bb4cd0"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-da0688bfa2ab.webp",
+      "sha256": "67800f0095a9cabb0482c8ec74103ccf30c64a87895e779c399333ca943a7366"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-e932e1bfc191.webp",
+      "sha256": "d8b6fe96a2baa47d9ef0cef5b0e10136303bd2041c7e043d831b1431d3820f76"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-f693aa97cf18.webp",
+      "sha256": "cca30d9b770ba6c5078e39d27d4400a1aefc7fa23d9aff53c65646f74137ba9e"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-f7797ed7e4e3.webp",
+      "sha256": "ef6cca0ec27f84ec082d73879eef17f961071ac11a92e030279366cd4deadfeb"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-f7cffee3ee30.webp",
+      "sha256": "1dbb3c5279966b920e24349caf08e14f06827f3fccb160f80288ef019dd02b8c"
+    },
+    {
+      "file": "public/assets/illustrated/v1-harbor-fb0dd4cf22df.webp",
+      "sha256": "2d27baa003e579183ffb2b6370debeebfa0a730da2f3cf1d5d2f675e0354b392"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-000edf1e3277.webp",
+      "sha256": "7b8d8a44758d187a534f58285717407c9419e7b4a0da6476ac75bcd9e84b1c56"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-043570faef22.webp",
+      "sha256": "78b4df6bee6f615f9a426b3e146a66cd5cd429c7976d9762cb877c13e856ecb5"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-0438c314e76e.webp",
+      "sha256": "11d3cc3662ab911ebdc6d5f0efe99e4bd6c6fefd5fc34f10dbd34ff3d0c04eb6"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-0571458d428b.webp",
+      "sha256": "0607e7d0094bf96aac0cb9e734a7072f6943ecb4c70ddd2e7506a6bef754aafb"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-07b592bd28f9.webp",
+      "sha256": "c15ab600673153fe0fa781270eac65ae6378e7ba97a1d85e805382e2214f863a"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-102ae9c95bbe.webp",
+      "sha256": "26bc54f4531569d12955d56a04b9883813eee54252ce9ba299de4de602a4d11e"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-11d759f4d97a.webp",
+      "sha256": "ea6f8121406166c1cc92e3327fb5f008fa14f26352ab12df3ee42008a467c800"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-15e6d148de1d.webp",
+      "sha256": "8de954c18aee55f6f95dd6ba6de2b2c4ac7c2770191869da2c4e6fa9ee44192b"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-257a93163835.webp",
+      "sha256": "aed3d853fe499b2e68d4537e7444106e317235ec1991e962d6cb05b43afd176d"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-2ba2cb1d6692.webp",
+      "sha256": "49885a6966daaae43f507548be960a9afe650b5f9ec288c59fd17d67edb106ab"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-2eec3ea90f6d.webp",
+      "sha256": "ed44fd948079cb2f12a9cb37a06340304dff265c33fc6ab2f9a8cc44425437bc"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-37b6bf203b5e.webp",
+      "sha256": "850668f92e339a3af721ec5ff2a44dfc3eca044883e5886394099dc7197449ab"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-3cdf2a023223.webp",
+      "sha256": "4c9bd7816a6abba233408316323c6d860fc978bad68eb4346340ec1d6c647521"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-432c0ec92bac.webp",
+      "sha256": "7c90f62d62e6b5f44382dd839d0182e2bfdde8a4dd2633e9a4a2a0d51d5c1cdd"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-4779ed892eec.webp",
+      "sha256": "b870752fe2bb7e71d05d80e865669849ab3941b645b6760bede96ff2dfe56a81"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-556b9bc99181.webp",
+      "sha256": "89ec390966474ab04e72da5ceed626036b71c7788a0a4cb61af7b7e19951b0e3"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-6bb12a478187.webp",
+      "sha256": "1a3685493b6db869e37981afe76b0b7b4782341950104f653f2ffb377cbfe3ba"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-849e4eb80e21.webp",
+      "sha256": "f06e46f408999d539ab506dcfcd51bddbd89c70868ae35b67b739de313207f88"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-9c46b10096fb.webp",
+      "sha256": "4c088c04390e995745e86850945b595d7f9239c1b3c6042885176fb9da26ab43"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-ab2e7c0a88f9.webp",
+      "sha256": "ecd3e2c3f7dbf9158cc4ce1677c1617535a7d97301d0f7c462a2f185c4160c7e"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-b365c6d5bcae.webp",
+      "sha256": "5b1a94d5fbc4f625b5259c8d68cb151c13e216d51f57c94df21c1837dcd4bea9"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-c72b561c3380.webp",
+      "sha256": "ad74f205040d4b64e9b48cbdbe1c04f9e0768bf9eb6c25f775f514a6a7f4aca4"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-cd940a7ac4e2.webp",
+      "sha256": "901ba66543c3afa211c738b7f66633868814553135724af9bcf17e45d1bae3b4"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-cdd27b5caed7.webp",
+      "sha256": "7629141dc560f71907992c8924ead9a879df30725ea03115ea6aad299950c4a0"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-d841e9aa7037.webp",
+      "sha256": "35f1a5d522c867828e95a89703bc1da1eeeb35cd584af077c04b57a3a23ad9af"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-d868d9ea930e.webp",
+      "sha256": "3f87ad8c3a1b54feb7237402be9fde6f85ee4a2eb899ea3e9f99073e2e8111f7"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-e28a4de8b55d.webp",
+      "sha256": "7054e506616ce87b89e8cad26c3e49cd59db515fba93bf7a3a006970b8c089f3"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-e4827b8c0d34.webp",
+      "sha256": "8c9bbeb9c860c58392eb33c433b2081dd763dbd348e49ffa0838269189b22926"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-e695735fb0b8.webp",
+      "sha256": "05da60d756f385761808eea1ec04c99d94e1d9e3e38a4d09e4be28d960d22fed"
+    },
+    {
+      "file": "public/assets/illustrated/v1-science-f20b4698cb82.webp",
+      "sha256": "5e640bbc55dc13b1cdf21abc7024e70da8e9b60d9aee8c245ce82416d8ff4dba"
+    },
+    {
+      "file": "design/black-app-v010/ASSETS.json",
+      "sha256": "5baa71ebe38bd91fa547da84f7a2e69c9e4377c640797e2c44555a72a32d98de"
+    },
+    {
+      "file": "design/black-app-v010/civic-jobs.json",
+      "sha256": "9dc97245b1330229a60dd14f50d38fa829af93cd6f330d98a6f05f75884c5430"
+    },
+    {
+      "file": "design/black-app-v010/harbor-jobs.json",
+      "sha256": "2b3fb849807ce9d784dfca8e768e4768171ca2be9693ada28d07595d90f5c757"
+    },
+    {
+      "file": "design/black-app-v010/science-jobs.json",
+      "sha256": "78daecbce6f47ee620e3446be9f4e5e73fa1743c8e01febd93c55e563d5aed72"
+    },
+    {
+      "file": "design/black-app-v010/source/app-icon-initial.png",
+      "sha256": "13768420d73c08a6f065b4bfa20da3caac720eedd58c73506596d814c9552a01"
+    },
+    {
+      "file": "design/black-app-v010/source/app-icon-refinement.json",
+      "sha256": "0f0d9e2eaa627e30407a8a6c756b25ac2977961b4e41778735fdf220f4f53511"
+    },
+    {
+      "file": "design/black-app-v010/source/app-icon.json",
+      "sha256": "82e97113d95cf204de82bf7c87ca330a4cdbdda79365767810df3481c655d828"
+    },
+    {
+      "file": "design/black-app-v010/source/app-icon.png",
+      "sha256": "254531afad6081f884802b7fc80c50a6b734d993ffb2bee7769a5a8bdd24ab95"
+    },
+    {
+      "file": "design/black-app-v010/source/card-back.json",
+      "sha256": "618a389418913d41891b38ea045bb03cf96fb05390b3c4af287cab0760d6c93b"
+    },
+    {
+      "file": "design/black-app-v010/source/card-back.png",
+      "sha256": "f25ce4fddc2f2afbc12b79eabb79bcff114d5c1cb3f5ee731368fc0521c884a2"
+    },
+    {
+      "file": "design/black-app-v010/source/civic-chapter.json",
+      "sha256": "01521a7675ac5353805acf82d7c43a7d45bcecba8fe6c501109d7d318fe1d0a4"
+    },
+    {
+      "file": "design/black-app-v010/source/civic-chapter.png",
+      "sha256": "761f30eae1bfc699f886b1f9a3a7a79773299c3970419b688b0d9ca2ce8c2642"
+    },
+    {
+      "file": "design/black-app-v010/source/CormorantGaramond.ttf",
+      "sha256": "b20b7d9626dd956b2c5e558692ad328b1f19e3275e2782db4fa07670d83f35e0"
+    },
+    {
+      "file": "design/black-app-v010/source/harbor-chapter.json",
+      "sha256": "b0b9aeb94042e4fd06b651cd272e4651dcf6afc5097fe19094094af33c701d00"
+    },
+    {
+      "file": "design/black-app-v010/source/harbor-chapter.png",
+      "sha256": "b80c840491dc662be9dee16eead13fd84bd91cad0992d6b9e7a67302d6b0fcdb"
+    },
+    {
+      "file": "design/black-app-v010/source/science-chapter.json",
+      "sha256": "3afeba40f5d3a1001d13b06561a6fc9a0ad1e82dce712d6cddfab442064357da"
+    },
+    {
+      "file": "design/black-app-v010/source/science-chapter.png",
+      "sha256": "c4db4c3edda58fe5987aa1f45836db19da09ff56cc6d39ac4d60884c28e6f44c"
+    },
+    {
+      "file": "design/black-app-v010/source/star-badge.json",
+      "sha256": "86b03bfb311aba683abc74ffca27ca598077eaa07a2bc0ed2d698f1f15dde7ec"
+    },
+    {
+      "file": "design/black-app-v010/source/star-badge.png",
+      "sha256": "cda0e834884a107a46e3dcba8f3bbe124f177d6b026b1099339a3dca93dc6337"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-0d8de7bb3489.json",
+      "sha256": "5f7ca9f50de120d39d34c4a1e9b24d9fdb54124ed02e66d8c401162b29a154f8"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-0d8de7bb3489.png",
+      "sha256": "0ae94ce80d408f941cd606112452526b2cc57bb3ee2b68feb0d1fc2811ee35f5"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-1e10f1a2b2fd.json",
+      "sha256": "85ea5330ce5d71b82b1b26e150d757ec6f7ffac8615b877bc932b4115b0a8472"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-1e10f1a2b2fd.png",
+      "sha256": "11b38171e984c7b0537868fbe3783cd3e76a3ad5fb9514c17d73793c279ee0f1"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-27c211ce0aaf.json",
+      "sha256": "3631e6feade26282c703717aabb78ba92de714ebe27ea6958c67cb745b0e4470"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-27c211ce0aaf.png",
+      "sha256": "5cf4f1a118e1705da56f5a9f2aceb7345322242d81a0ee6bbb79c8884db6b366"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-286f576850bb.json",
+      "sha256": "92cc23b20aa13e81a24d8786f33feebcf74c9d3495a1026886507f99d307da6d"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-286f576850bb.png",
+      "sha256": "07ec08a00b72cc36abe94122827a36580b2c82743e5d550e1c7066ab971b7d6c"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-2abad38d068e.json",
+      "sha256": "f4847841b80d6a3181a29d8ecf023fe442b20598df469b1a25aa987f4b64e23e"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-2abad38d068e.png",
+      "sha256": "d4d67c9124ac2d62dfd6d81c058a04fd0fffb8ec1e905d656f6866c2e11d1ccf"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-331d93470bf8.json",
+      "sha256": "8f702f3035116d084df45cddb0090158f7cf4c213a5249f34114500fc5df67c0"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-331d93470bf8.png",
+      "sha256": "8b33fd4a1b82e8c7fd2738e81344830ada987065c8d81c2b4b0f306243da3f51"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-398f52b885ef.json",
+      "sha256": "cb3b6e24ea43edf5ac736f16dc3175d04ab8a1d67f1e595e562cc22240950174"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-398f52b885ef.png",
+      "sha256": "9ae2524a6e85640094f0157b5d0516b8cf4aeb07274015665b5e83fedf09daac"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-3cb5a3bfac85.json",
+      "sha256": "a092901e147b455deb4af58e7d25c49b832ed394ccc98cf685c9215ea91652b3"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-3cb5a3bfac85.png",
+      "sha256": "422bf58a0097dab33ccaa527dfce7564ea850e756f6e905bb797e12116c928e5"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-42b51652593e.json",
+      "sha256": "81b0094c6124ad9b7e899d98e3c603ad5ff7b69138412dff90ae573085c99e37"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-42b51652593e.png",
+      "sha256": "d02d99cf9394d634a388f94f7cb5a9be19c843c19d59e67a2fbd0595b452fc1c"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-4a421f1e18d0.json",
+      "sha256": "aacc8e4451203f5e84cb864f9ab52fe32b343e1c0105db7c4851877b839e2704"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-4a421f1e18d0.png",
+      "sha256": "3465e32b056369fa30a2aa97bf262a013ed2133ef1379de7751278ccc083d98d"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-6488535a6ee0.json",
+      "sha256": "cc47f0ef2f4816a804969126b13d940077fe33be0ada6f8ec73590ee1952306e"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-6488535a6ee0.png",
+      "sha256": "9f5f0d908b7e82a116971510e77254cdfb68601526de1b2e09c604a4e93d9376"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-6ad0ec9c4028.json",
+      "sha256": "1052afa5cc53fa4daefda0ab046a86531da8596ae9c57dc529e787c8ec30f800"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-6ad0ec9c4028.png",
+      "sha256": "92c356832204f85df29a8104c8b74ec3a564a2128dbe2690c18118567b2ad81e"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-80da1a353635.json",
+      "sha256": "f1d918946ac72562c6ca2e1464f6e820704640d7087ee4b8856eaf125819714d"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-80da1a353635.png",
+      "sha256": "f2c3812d394c7da94743bf7c8e88b0715111b0b2300442d63b2048229895c805"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-8c97222c3b7b.json",
+      "sha256": "32bc0ce90b514ffb6bdac0cea60e050f53daa07dda772f9169d2621126435fcb"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-8c97222c3b7b.png",
+      "sha256": "e824b4342c435fc70064c39265b19a000ceec1207f8ee739ca33285aea6dbc5e"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-9018b765e7fd.json",
+      "sha256": "c32755f02e42999c30e0b22754150e522391bdff17ab9db0be81b4d98b55f8a9"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-9018b765e7fd.png",
+      "sha256": "fa93827f9c06c65b3754de59e3f9ae5d1b5cd3a98de20655fb5949919b1b8597"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-9c1df3e0e630.json",
+      "sha256": "c2aabeb419eff6b88d6a457670be7276db05468050d56a13a53e848f5edc71e1"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-9c1df3e0e630.png",
+      "sha256": "961698bd0bc7519b29fad72c3b1067dd03ff7e74b3c24a7d4b837c25ec3fa59a"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-a54ec627acda.json",
+      "sha256": "5ab76f13d273860342f84c22b46e6c9a72bf8ff91f87bbe029a1f1baf57583cb"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-a54ec627acda.png",
+      "sha256": "7dcffb52d6e3f8f06c4b12f0b1adefd865036cf9cb446bc28a3a6819b5dc43f0"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-ac0a1b7fb901.json",
+      "sha256": "b79f4d89c7907b035deb7d99e8c04837847ba1d3cfecfbfd8920e11ebb52ff29"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-ac0a1b7fb901.png",
+      "sha256": "3cb239cae6814dd553d87bc36faeaaff8d607bb450040db14e00d8619f3ca3b4"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-b49cf9e38703.json",
+      "sha256": "29ddbd75ddd3ef498e52413e7f5f353b1b42e0c44283947290a2bcbe4369db3d"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-b49cf9e38703.png",
+      "sha256": "45a3aaa710de7bae9ac79b6783379c94af1a3737dab1ed985035d98b75994e8a"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-c770ea97c585.json",
+      "sha256": "e3479510469e8fe8d20dcd4f483e3229e74150264443da2b5adc51eb4c219d25"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-c770ea97c585.png",
+      "sha256": "c68c0787ed5bc725374b194d462e2453e2dcc08ac3e62c11a7f470acab7e055b"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-df8608f859fc.json",
+      "sha256": "5a50a5cb59f1dd0ee51ed4217ed5cf73d737ad6b93e39311e2c8fd9e65fce2af"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-df8608f859fc.png",
+      "sha256": "cf2b3b4121d122cabcc2af3dbc3b8eecf96fe55b8ca351037dc7b56ecd94a670"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-e036824f43a2.json",
+      "sha256": "585d378fd7a08d4ef50015e69ebadaac69ae65c7720f16c90efb30da1ce7cbec"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-e036824f43a2.png",
+      "sha256": "a76035121cf4acbae71c9bc11d7505560eeee15f0d0b462e2b720ce5ed148660"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-e055cea75a16.json",
+      "sha256": "cd0881a91601b769406bfc71b0234036a4bd53b87fbc7bb0280d217675670d37"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-e055cea75a16.png",
+      "sha256": "bc78bbc5ccf3eae4ab011cca5e5f32f6fadd9a16feefb2f26ccc382792fbdeef"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-e33b86b285f2.json",
+      "sha256": "cd242fcc24ba1d5a6af6cd6b04b6d02427ea2edf74ddc86c13bac476c41d4192"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-e33b86b285f2.png",
+      "sha256": "580865c1e179845d93e566d27e77a35a9f3c68af427566f860eed56d524ef213"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-e774248c36e2.json",
+      "sha256": "56102bb36a6ebd9fe1d7e3b1d6268fcf2e34e52e606974c2631db945ebfd12f9"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-e774248c36e2.png",
+      "sha256": "778b8545795ade075dbfba8273e46a2a649d9a5f529fcc89b92895bf8ae03790"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-e82bcd326bcd.json",
+      "sha256": "18ac280ba360691e60db5de05e1f6751c37050a58b3c1fb773395d846eb910f0"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-e82bcd326bcd.png",
+      "sha256": "34b5059489e4b13f4480c07f44e61f773701758921fcb2a8c540ebe9894c6bca"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-f10893450307.json",
+      "sha256": "a5678a0deff3e4d58c61b479a57577ab5567a514a900278729ea67e150bea864"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-f10893450307.png",
+      "sha256": "b7aef29892f8862fcabff2aeb85daa2bf499fb0d7b4a4296e04e225e3068fba4"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-f54b028062a1.json",
+      "sha256": "547527ab2af76e3f767cb4bc2798b7fab8c90097fa0af43caa4fd8444ab043da"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-f54b028062a1.png",
+      "sha256": "440056fae42b0339121af09f049edb3169022970dca58f9520ed87165a06f376"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-f6adabd612af.json",
+      "sha256": "3d9ad97c62fac4ad3b6a9b28cee4e483696534e939fc80b215b247473ef4ce91"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-f6adabd612af.png",
+      "sha256": "65e4e2b7ed8b351f918c9146f8682230ceedbc0527f25280883150dd4d3d5768"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-f82863b913c4.json",
+      "sha256": "70c9f7c9103d8c2ec81c4f943a40d73f7f6491b24ec1cb948c4b1ecc93704892"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-civic-f82863b913c4.png",
+      "sha256": "165b947bbfdbbf12a017b0dda8e52063264390b061675eb7914dd279d99d060b"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-069a42d1b06b.json",
+      "sha256": "41b557c38fa2732aec29643786999c0fbd6bd0d0e19f6ba52b648a88a23affd8"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-069a42d1b06b.png",
+      "sha256": "86c9e0b7e1c502dd1aa616930360a9e5b7e7daa98660b55e76694a3049fa1ca0"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-0870b30d28ad.json",
+      "sha256": "a2c399d3a08e64321049ee0ea4bc1955dc19191dbe27a94bcd1d78ff4cba4c3c"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-0870b30d28ad.png",
+      "sha256": "2a3dc11818e9250ce77468fe7f2e08811ebf33d613d8ce6daf1b7f79fc29e3ff"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-0c07e7b5e876.json",
+      "sha256": "55caf7e941348b2bb53f34bf61852ee2d8ac22d449fa439618ba74543c618dc2"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-0c07e7b5e876.png",
+      "sha256": "39a440f989bb191b4bbcaad0b1cb22d7f52cded2e3f209fa3837ec834104de47"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-1ab1b2f77834.json",
+      "sha256": "860194b02d72dee296f086f23b3eff5aedf4c5637f2177a01ca1e1c8cd2c4b07"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-1ab1b2f77834.png",
+      "sha256": "d6349282213864c20dc079bb2a7f4df16a2c076fdf6b485e28c9608bf8b4908c"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-20f6bda5e8bb.json",
+      "sha256": "eae1dd1c9c1117e3ff4a2a1cec8577a70484f11d9f35a42929187951380d79b9"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-20f6bda5e8bb.png",
+      "sha256": "2da06c405838ca1e9facee992d7bf58a33584bf628f1877bbe34ff055cf5a8d5"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-2b9965e5d94c.json",
+      "sha256": "434ec4c49bc09bdc2c8f515532393c3f5805a266ad0a458dc5cceef30bb73f1e"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-2b9965e5d94c.png",
+      "sha256": "766f4529780ef27863386d1ea41e8297432e1503a2ca1f8be108d011008361a5"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-3526bd93cee0.json",
+      "sha256": "f47d2067abc648ab7fca483ab5be3ec43fbfbbcf1d8545f327bfbfc6b2bf0d7f"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-3526bd93cee0.png",
+      "sha256": "b9b07e300b523aba72a7a17a114a5a8fdd29c8d441104e1cfefcaaf37ef13bd8"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-36bfa1fd7ec5.json",
+      "sha256": "34936360ff77e84668be9c615c6a14fe293bb3163652b1adf47e96ca9279fb4c"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-36bfa1fd7ec5.png",
+      "sha256": "b4e2fbe72fd8309fcb7376b961abb34a017d8bde4c60b9740db795dbf1928e1b"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-440f9e61496d.json",
+      "sha256": "fb982fc7d2e88c1efae583d7e3a968f3db373e881fa9447bdfa1322393485d3c"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-440f9e61496d.png",
+      "sha256": "be34b21eb59a747d86f34c9ac56508d14446e75e801badcc8b74a5a04a9086d8"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-5825d547c043.json",
+      "sha256": "2ef89853edbec270e71a64e4a2065d8135d659d323b7d7e6f1bd39e47977eee0"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-5825d547c043.png",
+      "sha256": "dbda9c4594054aedd329fd8dbd2abe89a3f989d245df0b5aa13647529a9b288d"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-5f6dd12989be.json",
+      "sha256": "7ed261bb8735ac895c32a9f924756cb87d3e3d5b71edc5e1a0c02e639d1e1405"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-5f6dd12989be.png",
+      "sha256": "53ffbacb5e0c6f32b81c4cc3bccdf391dbe245f1cb996d6c15911f68ee3a0af2"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-6d50bbcb3013.json",
+      "sha256": "3333ca7dfeab1b30a6ccba288502fffef2cc56bc817188d8f19138dee8e7b0c7"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-6d50bbcb3013.png",
+      "sha256": "0cbb607c4ed3428fc83a597fa9af9bb5af5a78b07cf93671c9a0983975f4b296"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-6e87c5a64cc0.json",
+      "sha256": "46b9277d2b8d7864e6321d032c05cdece2694159627ff2f4b46e8fef5db9c6da"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-6e87c5a64cc0.png",
+      "sha256": "dc6312fb8aea793cd07a6c1933c27bd85be41dbc4a4449c28b513300d6b1afc8"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-783de88e83fd.json",
+      "sha256": "0fc869225551dcee022ffdbf25fe0ae62dbfa884f005707597d395e6cb8cd852"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-783de88e83fd.png",
+      "sha256": "136bf5ee18336164b22864f6b4fdf3d0b681af9dd956bfa1db91f7710035be21"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-7fc27e508213.json",
+      "sha256": "c5136031d78d58ab27ab358d9ed773f44271dc9bd0e44ee1a168693fde9ab0c2"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-7fc27e508213.png",
+      "sha256": "e12b204e201a01243ea383688ee990cc3350c0aa681237644162cf3bde40e980"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-818c094690a1.json",
+      "sha256": "58280017f61da708326e936312257f3364e9031b4bce7a2d1308ecf9718a4f7d"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-818c094690a1.png",
+      "sha256": "9501499cbd5319fd324f37df263fe6c4c180e5635ee6bf980b2ae38eb6c23b80"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-8e1926390949.json",
+      "sha256": "ea7e6e7ce7840f28922e69be31823fea65c27243c3a01bddf55c3d1d5030964b"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-8e1926390949.png",
+      "sha256": "6610fa7282592e3d9a90aa5618a2d10b13d60e0a202e43d264d1ac35d3b999bb"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-8e7f80de59f7.json",
+      "sha256": "8ffd21d00d4373740bb9248948ab1f93dd48966b159c67a3beff719002c01d9c"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-8e7f80de59f7.png",
+      "sha256": "6154cfaad75822987e30e19c11ae5d9042a609be192010c88ed5c411a2eef787"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-922e33334410.json",
+      "sha256": "a9443a06571edadd57ece07b99a3b89486eb5fc86138934009ac6984a822ad9c"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-922e33334410.png",
+      "sha256": "a1c256d65e4eb912eab2772c9bda9dbafbf4cf733585a8cf5a36a04febdc6bfa"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-9324316b3ecc.json",
+      "sha256": "c92bf0a9867bf785773b76c5b2c34ce939b6308531312e896b48c831547d37da"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-9324316b3ecc.png",
+      "sha256": "3a75310708cd3cc6098c8fb71257bbe8aeae7bb9f508a7f5732e953f0fff897c"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-aa3900cc718d.json",
+      "sha256": "07a045a549e622b54acba28daea330ce20f81158053fddb870983ab3975cec26"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-aa3900cc718d.png",
+      "sha256": "760f50f018c019733fe9409851759fb08679b2a039f3489510e2c01f8e5490de"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-bada97d0c3f1.json",
+      "sha256": "73864e6765bd24e3e79d841f67b80ec7b1d449ec61ffbff274d97bb7a25ef40c"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-bada97d0c3f1.png",
+      "sha256": "aef5e51f71aa50b9373b73ef2c4a60d4e52beef84a8ff17efeedda601da4a28e"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-c6abb0b9254c.json",
+      "sha256": "d864d6be7c65b80ae2b4138cd2f572cf1cc3dad36c1c623d375d85368a2f8fca"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-c6abb0b9254c.png",
+      "sha256": "1fe42fbf354388eb76ced97e70b04054267d924796a2a5d0dab3440481890679"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-d328542e5ff3.json",
+      "sha256": "3d785b56a8387fbad0d713470bff07519e913d20c26a95b231acab65b2e017c7"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-d328542e5ff3.png",
+      "sha256": "154a12f054d961d7908e8b09d4350abdbfc2731e8790e37984df4046ae1ba522"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-da0688bfa2ab.json",
+      "sha256": "8a1c820265657a67f3bda1e059a82684f446fcfd3693031c96790dfcab3ef898"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-da0688bfa2ab.png",
+      "sha256": "a66cf1e60eec90269b0957da0edcf1d65499e17276761666cd0f8fb1e6a07dc7"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-e932e1bfc191.json",
+      "sha256": "24fa59498fc5f7c80bd5d203c1fdc700c0ee3cf7bc07197f4f69c5bee4c9d286"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-e932e1bfc191.png",
+      "sha256": "eed6af4f816f64af86921d0fe17e109a208104f89f5e3a4eae3c9addb752dd41"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-f693aa97cf18.json",
+      "sha256": "3b79682144dfd34868f8b618fcd814cd4b48bff9edac6aef9bba8679814d7632"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-f693aa97cf18.png",
+      "sha256": "a2812481504a80e4f913f509a0635f1f4d08fac21e48d8ccc475e03823b79ba7"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-f7797ed7e4e3.json",
+      "sha256": "c8368ebe2a397af42fa4024611eb54431bdf3ec9999c8f3e821e66cce47ecccf"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-f7797ed7e4e3.png",
+      "sha256": "6eb20f3923b4341361941c9717b084f22b51d220f801c6c37ca31d456dba7736"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-f7cffee3ee30.json",
+      "sha256": "8195dbfa42caf4c6fe0585c866b7c242211b886b3bc3203527b888de39255ac5"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-f7cffee3ee30.png",
+      "sha256": "0f20237d4e0567946e8de9ffafcf0f0671c78ab92dff79992f0bdbb291df44d6"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-fb0dd4cf22df.json",
+      "sha256": "98ce0d810df4ee710ca9d6bda20b504961c81cd8a0ac765a2bda0873d8cdb96c"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-harbor-fb0dd4cf22df.png",
+      "sha256": "103f4721f98831df60663e322ec005effcc2dfade88357bda2715bd652bbd7ee"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-000edf1e3277.json",
+      "sha256": "0b84f3e95c87e60c52d44ba75ce3aa8dc5cae43251ac3b2ef2e2c65ba68b8f7e"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-000edf1e3277.png",
+      "sha256": "29cd18f4f7ddc412fcc06a9cfedf1cbf828db528fc3cccd987198a2cb69bc54f"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-043570faef22.json",
+      "sha256": "d0770edc0490e4c3be66ea44e92dd3344e80591d75c2021c59daf99b7228d12f"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-043570faef22.png",
+      "sha256": "2b5636dbdd350990963c34308125f94adb0ee975c63a8d650df1a68c12c7c95c"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-0438c314e76e.json",
+      "sha256": "3300374e3aa31d32de664a633056392f9ee1c7e0ccbd2dbb64e9f235baf87fc5"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-0438c314e76e.png",
+      "sha256": "728f45da7aca31dacf3175a78c4d5a100bc5b173aa63ba842961830d4658790f"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-0571458d428b.json",
+      "sha256": "fa9f094e37825796c8490feddcf99c7c1ad9905ab9ae954fc11bb2fd1feb7893"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-0571458d428b.png",
+      "sha256": "8a9cfcba4a0f7962bf70a8d1c152430d980f501a241df71b55e14b1588342591"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-07b592bd28f9.json",
+      "sha256": "25b04ebbeef0674a94de3d3bb0c56c0cb114ce6ec2304abf140617e9c620a99e"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-07b592bd28f9.png",
+      "sha256": "bf93cad6ab3b01c4f88b4dcbb239ce7b57d13983937589853a693d45e0131a60"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-102ae9c95bbe.json",
+      "sha256": "ec9b465763cd703105debdef0e097618c4c035125ee17accb3c772688ee9f23c"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-102ae9c95bbe.png",
+      "sha256": "0bf1e603dc639da84c6af13e47afb7755602dff065bb98f1d1a8adc426c37865"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-11d759f4d97a.json",
+      "sha256": "8ff806ec518ef6e7a2b8e51629cf6a0bd982d036f749c603f30140c4947113c8"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-11d759f4d97a.png",
+      "sha256": "095770be606e2a7483a75647cc5770f60c424dc29f92f71934687ff40215bd8c"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-15e6d148de1d.json",
+      "sha256": "db8a521423b430a68e846f9a77ecba7f01b4480f5132cf1b27ee05fe9b155686"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-15e6d148de1d.png",
+      "sha256": "15b6be3e14dfe73fc2d74c4cd65da200fea2870c999db89c0af2ea8d661b155d"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-257a93163835.json",
+      "sha256": "2de20e8e68abd12e9942a1f2292478589e4fab7dc240efe7d92ce768ed1e25d3"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-257a93163835.png",
+      "sha256": "0b0f12f413851e8ce92066af751a58bc2348dbb3aacdb44a5bd3755219f15a8c"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-2ba2cb1d6692.json",
+      "sha256": "4ec5b6bead74e8456b7b56eb7a5621713ce1308921c07313a4fb1f8e3d2f8f21"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-2ba2cb1d6692.png",
+      "sha256": "770f7b021bd63c3aa1d003854ecb9155403f66e00378dbdb9a89f3406646ed11"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-2eec3ea90f6d.json",
+      "sha256": "f96beddd44dd167771e494eb2882c1b3fc61de06816c2fdbd9a6eb60808221e5"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-2eec3ea90f6d.png",
+      "sha256": "28b1cd032a2f2e994e5aad4e7be4d34eee3bd0d5a668e2b91360b57ae7dd9466"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-37b6bf203b5e.json",
+      "sha256": "ae85e4a8fe0a9d3a86e62007422df23ad6bb51cec08c0dce1bcc72b3ab04cda8"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-37b6bf203b5e.png",
+      "sha256": "f7844da5efa91c47382c77fdbb628883262ca7f7d89c38df06b1f3b4ad14f6ea"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-3cdf2a023223.json",
+      "sha256": "bd2326e55ab6672574e81303ecb8d1c8f62533235a934437350cea6bbcdcc5c7"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-3cdf2a023223.png",
+      "sha256": "36d89f3d6c068bcbf650d505ff135ea5030302b10c71372d989bf0a10326822a"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-432c0ec92bac.json",
+      "sha256": "34204f103e6cdf3a5a63eab78fc9d9701706436d2b0dd145342a6e6d28b36e72"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-432c0ec92bac.png",
+      "sha256": "03692e771940a49d0fa624bbd87133e2efc01de95da7b791ff8eb333a67cacf9"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-4779ed892eec.json",
+      "sha256": "1ccb6765f078e966fbce166bdeb0d195e4af15df118ff006f9d5abd2e9ea62ef"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-4779ed892eec.png",
+      "sha256": "5ab3c5e600f76ba711b171fbe27c6e81322c91984a3869e8145fa4e65c291465"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-556b9bc99181.json",
+      "sha256": "4cdf6bed8ea389534b1c027e45a9648d3e136ab6bc0ee5d3b1211aed65d75a6a"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-556b9bc99181.png",
+      "sha256": "42630e1ad6a33988e44d60a21895336ade122181be0adc0f45cac8df225eef55"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-6bb12a478187.json",
+      "sha256": "a5968603d859fdd3cca87432232ea310fdad8a1e17ad8284210d7a82e71bb242"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-6bb12a478187.png",
+      "sha256": "d1b854df48f110777bed2065a49d5dc5a5be50be86c64ae1eedaffbf9d54be90"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-849e4eb80e21.json",
+      "sha256": "dec515a818bef3bec75953effc3fa775be4f0664d026342b55ca53497d6fcc6e"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-849e4eb80e21.png",
+      "sha256": "fb20e31ed3ffa057645774fbaf8e049f49f0873ec6541fd0596c7601ae3d4931"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-9c46b10096fb.json",
+      "sha256": "2170f894cdee1a4c19441edfb76347b98158b9a2ee392e2b1569260fdaa9533b"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-9c46b10096fb.png",
+      "sha256": "64fd7eac45cd6dd2f1b7bc9422fbad54ba8a1fc3fb0213e03bcea6ec70b42c09"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-ab2e7c0a88f9.json",
+      "sha256": "d74377d9624de27f3de13064588348d39ebdcdb4f987c1af5d071c4f025f9ee5"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-ab2e7c0a88f9.png",
+      "sha256": "6c0018133673154b39b9cf0f9324df32b13f7fd9abbe7dc29df7945b97b8af71"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-b365c6d5bcae.json",
+      "sha256": "b12b6fdb4b9a69dc8bf37f79146926370e5b6b184b4f5ace50a83c0688f01731"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-b365c6d5bcae.png",
+      "sha256": "ffe9be5ac9c9bc3048202508bf57d58beb5ee6019add2ff2244276b2241941a1"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-c72b561c3380.json",
+      "sha256": "504e46cc50a53f7428ea70214de859963fa329f6cb9ca7e749aab3ad2057844a"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-c72b561c3380.png",
+      "sha256": "6491a54def380f84b638887c9f11dca37ebc0b860bcd8f7f80bdb89215fb3776"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-cd940a7ac4e2.json",
+      "sha256": "85bc023ad27f6120f9a94390060bd1b3e42cae5dc0312c89cdd16ebbc3b77e75"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-cd940a7ac4e2.png",
+      "sha256": "e65a58f9fc3b16d4b7adc5cd5277cb9e9caa0537b4f4517d94b87937559a6bcc"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-cdd27b5caed7.json",
+      "sha256": "a7b2ae641637dbdbbab4460a58f553de2095663db6b6c529cdefffe967ecace5"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-cdd27b5caed7.png",
+      "sha256": "2a47ed2ebcd84c3f4c512e771c847766aed81a11debf49f5a787db379c375f23"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-d841e9aa7037.json",
+      "sha256": "ccd8a9e02fcf980de1686ef288e062a4582e1e9fad1473ed1161307909001523"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-d841e9aa7037.png",
+      "sha256": "073013c9b7daef89955f9cd57f2332d72bfbc761487111eda2f4ddad1ed42c61"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-d868d9ea930e.json",
+      "sha256": "665661c2a63b4e5d91e1bf584e3f82150831a069579c82fa87b3f112f5ef4f9d"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-d868d9ea930e.png",
+      "sha256": "eb1a69a0f1bcfd98e13bbb10b18b91cfb2e613096b2c57fd296447dbef56d04e"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-e28a4de8b55d.json",
+      "sha256": "8eea12494c42277660acb56a35c268147d128da019ae697717cf07a9da0a9c64"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-e28a4de8b55d.png",
+      "sha256": "2b010c76cbf95c31dca6a88ba91b5b46384bffb30655103ed40e443598bd69d3"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-e4827b8c0d34-first-draft.json",
+      "sha256": "059d9de111f7274217a1689421fc09f4ef02f879eb74cf1ff79393dbfede2264"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-e4827b8c0d34-first-draft.png",
+      "sha256": "042643211f55cd12b509bdda75fd675157ae0b7dca83a48f5b08d16aaa557fdc"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-e4827b8c0d34.json",
+      "sha256": "9ef7e6358a84085b3aeab6176994052427c8299edaef323d2de0a68630082652"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-e4827b8c0d34.png",
+      "sha256": "1b4b6f7d972f6c45c87005c03bc2a4d24aef4fa389db4efca10dbb0c5eee3158"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-e695735fb0b8.json",
+      "sha256": "c3acea8c2ae725049af16ca1874b0f8d51e7bc3043fefeeaaef2a15313e436a1"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-e695735fb0b8.png",
+      "sha256": "ae7c82e781c4b28a401f309627eee282cc36512869d7c9e0374e30ece51fe2c6"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-f20b4698cb82.json",
+      "sha256": "71222b973c3ae4b4c8d69031027ea8008611414e62ea40072834371066bbc023"
+    },
+    {
+      "file": "design/black-app-v010/source/v1-science-f20b4698cb82.png",
+      "sha256": "819b6b9471f44bbbb34b071bd8cc0f2484934ea2495dadad0c4bcf4733d8fbf9"
+    }
+  ]
+}

@@ -1,0 +1,528 @@
+{
+  "startedAt": "2026-11-30T14:57:51.697Z",
+  "environment": "isolated Chromium profile / in-memory SQLite",
+  "runtime": "v24.22.2",
+  "motion": "reduce",
+  "widths": {
+    "320": {
+      "onboarding start on short phone": {
+        "viewport": 320,
+        "document": 320,
+        "bottom": 699,
+        "top": 649,
+        "height": 50
+      }
+    },
+    "390": {
+      "onboarding start": {
+        "viewport": 390,
+        "document": 390,
+        "bottom": 731,
+        "top": 681,
+        "height": 50
+      },
+      "result collection action": {
+        "viewport": 390,
+        "document": 390,
+        "bottom": 823,
+        "top": 779,
+        "height": 44
+      },
+      "short screen note input": {
+        "viewport": 390,
+        "document": 390,
+        "bottom": 317,
+        "top": 203,
+        "height": 114
+      },
+      "short screen note save": {
+        "viewport": 390,
+        "document": 390,
+        "bottom": 373,
+        "top": 328,
+        "height": 45
+      },
+      "first shop price": {
+        "viewport": 390,
+        "document": 390,
+        "bottom": 765,
+        "top": 721,
+        "height": 44
+      }
+    }
+  },
+  "completed": [
+    "first visit: visible CTA, difficulty meaning, female appearance confirmed once",
+    "owned card save/private note, short-screen controls and focus, two-device edit conflict, feedback and reload preserve rewards",
+    "daily wrong → protected hint → card; direct collection, Back and repeated reads preserve reward",
+    "compound filters and unsubmitted search/selection survive app return",
+    "wardrobe inventory preview; other-tab purchase refreshes without duplicate cost",
+    "browser Back restores map, blocks another draw and resumes the exact same question",
+    "walking map → full-screen hint, passive return preserves focus/scroll, free reveal → original map with tab bar",
+    "learning offline and delayed answers show feedback without consuming extra lives",
+    "offline failure releases controls; slow request shows status; reconnect uses server state without extra reward",
+    "lost purchase response reconciles committed inventory and permits equip without duplicate point debit",
+    "240 archived owned cards remain separate and paginated at 24 per page",
+    "844×390 landscape result stays scrollable without a sticky action panel covering the viewport",
+    "zero lives still permits protected hint/card and blocks all new map encounters",
+    "200% text simulation: reflowed header/menu/cards, no horizontal clipping",
+    "completed difficulty gives a truthful home CTA and keeps other grades selectable",
+    "home re-reads server state once recovery becomes ready; complete and waiting states stay distinct",
+    "shared-browser record changes discard former private drafts, isolate the same owned card and recover stale private routes without exposing old content",
+    "knowledge trails: home, six collections, hidden slots, mobile detail, browser back and region/difficulty map handoff without new encounter",
+    "personal knowledge goal selects, clears, survives reload and stays owner-scoped without changing daily assignment or rewards",
+    "personal-note filter and remembered reading size: large text renders, reload preserves size and draft, standard size restores",
+    "owned two-card comparison: 390/320px, browser back to picker/reader, private notes omitted and no reward/life changes",
+    "knowledge postcard: real 1080x1440 canvas PNG preview and completed file download, 390/320px, no private notes or reward changes",
+    "one-time key created without history leakage; lost restore response can reconcile or retry; same notes, cards and points; prior cookie revoked",
+    "real network failure shows public-only offline notice; cache contains no API or learning records; reconnect preserves identity and rewards"
+  ],
+  "jsErrors": [],
+  "unexpectedRequests": [],
+  "failedAssets": [],
+  "screenshots": [
+    "00-onboarding-1280.jpg",
+    "00-onboarding-320.jpg",
+    "01-onboarding-390.jpg",
+    "30-onboarding-safe-area-390.jpg",
+    "02-home-390.jpg",
+    "03-draw-390.jpg",
+    "04-question-390.jpg",
+    "05-hint-390.jpg",
+    "06-result-390.jpg",
+    "07-owned-album-390.jpg",
+    "31-reader-safe-area-390.jpg",
+    "24-note-reader-390.jpg",
+    "29-feedback-form-390.jpg",
+    "25-reader-feedback-390.jpg",
+    "07-collection-390.jpg",
+    "08-wardrobe-390.jpg",
+    "09-map-390.jpg",
+    "18-learning-offline-390.jpg",
+    "19-learning-slow-390.jpg",
+    "13-mobile-hint.jpg",
+    "map-science-390.jpg",
+    "map-civic-390.jpg",
+    "map-harbor-390.jpg",
+    "10-map-320.jpg",
+    "11-map-1280.jpg",
+    "12-home-1280.jpg",
+    "15-slow-connection-390.jpg",
+    "23-purchase-reconciled-390.jpg",
+    "17-landscape-result.jpg",
+    "14-zero-lives-320.jpg",
+    "16-text-200-390.jpg",
+    "20-difficulty-complete-390.jpg",
+    "21-recovery-wait-390.jpg",
+    "22-recovery-ready-390.jpg",
+    "28-service-guide-390.jpg",
+    "40-home-journey-390.jpg",
+    "41-trail-detail-390.jpg",
+    "42-trail-detail-320.jpg",
+    "43-all-trails-390.jpg",
+    "44-reader-large-text-390.jpg",
+    "45-compare-picker-390.jpg",
+    "46-card-comparison-390.jpg",
+    "47-card-comparison-320.jpg",
+    "48-postcard-ready-390.jpg",
+    "49-postcard-ready-320.jpg",
+    "26-records-restored-390.jpg",
+    "27-offline-fallback-390.jpg"
+  ],
+  "browser": "Chrome/158.0.8127.37",
+  "fonts": {
+    "title": true,
+    "body": true
+  },
+  "fontPayload": {
+    "files": [
+      "/assets/fonts/cormorant-garamond.woff",
+      "/assets/fonts/pretendard/PretendardVariable.subset.91.woff2",
+      "/assets/fonts/pretendard/PretendardVariable.subset.90.woff2",
+      "/assets/fonts/pretendard/PretendardVariable.subset.89.woff2",
+      "/assets/fonts/pretendard/PretendardVariable.subset.88.woff2",
+      "/assets/fonts/pretendard/PretendardVariable.subset.86.woff2",
+      "/assets/fonts/pretendard/PretendardVariable.subset.79.woff2",
+      "/assets/fonts/pretendard/PretendardVariable.subset.87.woff2",
+      "/assets/fonts/pretendard/PretendardVariable.subset.84.woff2",
+      "/assets/fonts/pretendard/PretendardVariable.subset.83.woff2",
+      "/assets/fonts/pretendard/PretendardVariable.subset.85.woff2"
+    ],
+    "bytes": 585768,
+    "loadedFaces": [
+      "Pretendard",
+      "Pretendard",
+      "Pretendard",
+      "Pretendard",
+      "Pretendard",
+      "Pretendard",
+      "Pretendard",
+      "Pretendard",
+      "Pretendard",
+      "Pretendard",
+      "Vereum Editorial"
+    ]
+  },
+  "onboardingWide": {
+    "brandBottom": 74,
+    "artTop": 74,
+    "artBottom": 264,
+    "titleTop": 288,
+    "width": 478
+  },
+  "accessibility": {
+    "00-onboarding-1280": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "00-onboarding-320": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "01-onboarding-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "30-onboarding-safe-area-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "02-home-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "03-draw-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "04-question-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "05-hint-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "06-result-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "07-owned-album-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "31-reader-safe-area-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "24-note-reader-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "29-feedback-form-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "25-reader-feedback-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "07-collection-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "08-wardrobe-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "09-map-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "18-learning-offline-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "19-learning-slow-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "13-mobile-hint": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "map-science-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "map-civic-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "map-harbor-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "10-map-320": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "11-map-1280": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "12-home-1280": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "15-slow-connection-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "23-purchase-reconciled-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "17-landscape-result": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "14-zero-lives-320": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "16-text-200-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "20-difficulty-complete-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "21-recovery-wait-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "22-recovery-ready-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "28-service-guide-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "40-home-journey-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "41-trail-detail-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "42-trail-detail-320": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "43-all-trails-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "44-reader-large-text-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "45-compare-picker-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "46-card-comparison-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "47-card-comparison-320": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "48-postcard-ready-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "49-postcard-ready-320": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    },
+    "26-records-restored-390": {
+      "targets": [],
+      "contrast": [],
+      "skippedImageOrOpacityText": 0,
+      "unnamedControls": []
+    }
+  },
+  "manifest": {
+    "status": "parsed",
+    "display": "standalone",
+    "icons": [
+      "192x192",
+      "512x512"
+    ],
+    "installed": false
+  },
+  "safeArea": {
+    "supported": true,
+    "top": 47,
+    "bottom": 34
+  },
+  "mapCharacters": {
+    "map-science-390": {
+      "player": "<div class=\"map-explorer\" aria-hidden=\"true\" style=\"left: 38%; top: 77%;\"><span class=\"character map-avatar\"><img src=\"/assets/female-ocean.webp\" alt=\"\" draggable=\"false\"></span><span class=\"walking-shadow\"></span></div>",
+      "rect": {
+        "x": 135.796875,
+        "y": 529.21875,
+        "width": 32,
+        "height": 40
+      },
+      "display": "block",
+      "opacity": "1",
+      "loaded": true,
+      "natural": 273,
+      "cover": "island-playfield"
+    },
+    "map-civic-390": {
+      "player": "<div class=\"map-explorer\" aria-hidden=\"true\" style=\"left: 78%; top: 80%;\"><span class=\"character map-avatar\"><img src=\"/assets/female-ocean.webp\" alt=\"\" draggable=\"false\"></span><span class=\"walking-shadow\"></span></div>",
+      "rect": {
+        "x": 279.796875,
+        "y": 540.03125,
+        "width": 32,
+        "height": 40
+      },
+      "display": "block",
+      "opacity": "1",
+      "loaded": true,
+      "natural": 273,
+      "cover": "island-playfield"
+    },
+    "map-harbor-390": {
+      "player": "<div class=\"map-explorer\" aria-hidden=\"true\" style=\"left: 43%; top: 75%;\"><span class=\"character map-avatar\"><img src=\"/assets/female-ocean.webp\" alt=\"\" draggable=\"false\"></span><span class=\"walking-shadow\"></span></div>",
+      "rect": {
+        "x": 153.796875,
+        "y": 522.03125,
+        "width": 32,
+        "height": 40
+      },
+      "display": "block",
+      "opacity": "1",
+      "loaded": true,
+      "natural": 273,
+      "cover": ""
+    }
+  },
+  "largeText": {
+    "width": 390,
+    "document": 390,
+    "clipped": [],
+    "outside": []
+  },
+  "postcardDownload": "completed",
+  "exportClick": {
+    "action": "postcard-download",
+    "trusted": true,
+    "busy": false
+  },
+  "postcardImage": {
+    "width": 1080,
+    "height": 1440,
+    "bytes": 785378
+  },
+  "status": "PASS",
+  "finishedAt": "2026-11-30T14:58:50.118Z"
+}

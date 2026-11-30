@@ -1,3 +1,9 @@
+# v0.12 확장
+
+knowledge-trails가서버에서소유별진도를계산하고knowledge_trail_preferences에목표만저장한다. POST /api/explore/trails/preference는현재쿠키신원과엄격한body만사용한다. card-tools는공개카드내용의비교/기기내이미지생성을담당하고knowledge-tools-controller가abort/세대/연결범위와Blob수명을관리한다. reading-preferences는비밀이아닌기기글자크기만보관한다. 기존schema3/학습·보상/HTTP·SQLite경계는유지한다. [상세계약](EXPANSION_V012_20261130.md).
+
+---
+
 # 현재 구조 — v0.11 / schema3
 
 Node24.22.2 기본HTTP·SQLite/WAL·브라우저ESM을 유지한다. `server/personal-library.mjs`는 소유 카드의 저장/메모/revision, `personal-summary.mjs`는 개인7일/수집 요약, `record-recovery.mjs`는 해시 키/준비 쿠키와 수신 증명, `content-feedback.mjs`는 실제 본 해설의 개인 의견을 담당한다.4테이블 추가 방식이며 이전 행/세션/ID/보상은 보존한다. [API·소유권 계약](PERSONAL_KNOWLEDGE_V011.md)·[보안](SECURITY_REVIEW_20261129.md).

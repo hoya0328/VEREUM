@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "version": "0.12.0",
+  "regressionTests": 137,
+  "browserGroups": {
+    "normal": 24,
+    "reduced": 24
+  },
+  "screenshotsPerMode": 47,
+  "browser": "Chrome/158.0.8127.37",
+  "javascriptErrors": 0,
+  "externalRequests": 0,
+  "accessibilityFindings": 0,
+  "postcard": {
+    "width": 1080,
+    "height": 1440,
+    "bytes": 785378
+  },
+  "actualUserRowsPreservedAtStartup": 139,
+  "originalTablesPreserved": 22,
+  "currentTables": 23,
+  "schema": 3,
+  "sourceFilesPreserved": 312,
+  "humanParticipants": 0,
+  "nativeDeviceTested": false,
+  "productionDeployed": false
+}

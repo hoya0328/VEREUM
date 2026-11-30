@@ -69,7 +69,7 @@ export async function createApp({
     res.setHeader('Referrer-Policy', 'no-referrer');
     res.setHeader(
       'Content-Security-Policy',
-      "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+      "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
     );
     try {
       const port = server.address()?.port;
@@ -144,6 +144,8 @@ export async function createApp({
           value = game.explorationState(id);
         else if (req.method === 'POST' && path === '/api/explore/settings')
           value = game.configure(id, body.difficulty);
+        else if (req.method === 'POST' && path === '/api/explore/trails/preference')
+          value = game.selectTrail(id, body);
         else if (req.method === 'POST' && path === '/api/explore/daily') value = game.openDaily(id);
         else if (req.method === 'POST' && path === '/api/explore/nodes')
           value = game.openNode(id, body.regionId, body.difficulty, body.nodeId);

@@ -92,7 +92,7 @@ export function renderComparePicker(ctx, sourceCard, query = '') {
   const { esc } = ctx;
   const candidates = comparisonCandidates(ctx.state, sourceCard.id, query);
   const hasOther = comparisonCandidates(ctx.state, sourceCard.id).length > 0;
-  return `<section class="ct-tools ct-picker"><header><p class="ct-domain">나란히 읽기</p><h2>함께 읽을 카드를 골라보세요</h2><p class="ct-intro">두 개념의 뜻과 쓰임을 한 화면에서 살펴봐요.</p></header>
+  return `<section class="ct-tools ct-picker"><header><p class="ct-domain">나란히 읽기</p><h2>어떤 카드와 비교할까요?</h2><p class="ct-intro">두 개념의 뜻과 쓰임을 한 화면에서 살펴봐요.</p></header>
     <div class="ct-selected"><img src="${esc(cardImage(sourceCard))}" alt=""><span><small>먼저 고른 카드</small><strong>${esc(sourceCard.title)}</strong></span>${badge(sourceCard.difficulty)}</div>
     ${hasOther ? `<form class="ct-search" data-compare-search data-card="${esc(sourceCard.id)}"><label for="compare-card-query">모은 카드에서 찾기</label><div><input id="compare-card-query" name="query" type="search" maxlength="100" value="${esc(query)}" placeholder="단어나 뜻으로 찾기" autocomplete="off"><button class="button secondary" type="submit">찾기</button></div></form>` : ''}
     <div class="ct-picker-list" aria-label="함께 읽을 소유 카드">${
@@ -132,7 +132,7 @@ export function renderCardComparison(ctx, left, right) {
     ['이럴 때 써요', (card) => card.learning?.example],
     ['알아둘 점', (card) => card.learning?.limit],
   ];
-  return `<section class="ct-tools ct-comparison"><header><p class="ct-domain">나란히 읽기</p><h2>비슷한 말도, 다른 쓰임도</h2><p class="ct-intro">실제 뜻과 활용 예를 함께 읽어보세요.</p></header><div class="ct-pair-heads">${[left, right].map((card) => `<article><img src="${esc(cardImage(card))}" alt="${esc(card.title)} 일러스트" loading="lazy"><p>${esc(domain(ctx, card))}</p><h3>${esc(card.title)}</h3>${badge(card.difficulty)}</article>`).join('')}</div>
+  return `<section class="ct-tools ct-comparison"><header><p class="ct-domain">나란히 읽기</p><h2>두 카드의 뜻과 쓰임</h2><p class="ct-intro">뜻과 활용 예를 나란히 읽어보세요.</p></header><div class="ct-pair-heads">${[left, right].map((card) => `<article><img src="${esc(cardImage(card))}" alt="${esc(card.title)} 일러스트" loading="lazy"><p>${esc(domain(ctx, card))}</p><h3>${esc(card.title)}</h3>${badge(card.difficulty)}</article>`).join('')}</div>
     ${fields
       .filter(([, value]) => value(left) || value(right))
       .map(
@@ -407,6 +407,8 @@ export function downloadPostcard(result) {
   try {
     link.href = url;
     link.download = result.fileName;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
     link.hidden = true;
     document.body.appendChild(link);
     link.click();

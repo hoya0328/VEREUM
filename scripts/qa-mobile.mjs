@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { readFile, writeFile, mkdtemp, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdtemp, mkdir, readdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { randomBytes } from 'node:crypto';
 import { createApp } from '../server.mjs';
 import { inspectVisualAccessibility } from './visual-accessibility.mjs';
 
-const out = resolve('.tmp/mobile-qa');
+const out = resolve(process.env.QA_OUTPUT ?? '.tmp/mobile-qa');
 const motion = process.env.QA_MOTION === 'full' ? 'no-preference' : 'reduce';
 await mkdir(out, { recursive: true });
 const profile = await mkdtemp(join(out, 'browser-'));
@@ -141,6 +141,9 @@ async function tap(selector, touch = true) {
   })()`),
     'visible hit ' + selector,
   );
+  // Resizing and scrollIntoView update DOM geometry before compositor hit regions.
+  // Let the rendered frame catch up before dispatching a synthetic finger tap.
+  await evaluate('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))');
   if (touch) {
     await command('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] });
     await command('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
@@ -242,13 +245,18 @@ try {
       commands.delete(item.id);
       if (item.error) handler?.fail(new Error(item.error.message));
       else handler?.done(item.result);
+    } else if (item.method === 'Browser.downloadProgress') {
+      report.postcardDownload = item.params.state;
+    } else if (item.method === 'Page.javascriptDialogOpening') {
+      (report.javascriptDialogs ??= []).push(item.params.type);
     } else if (item.method === 'Runtime.exceptionThrown') {
       report.jsErrors.push(
         item.params.exceptionDetails.exception?.description ?? item.params.exceptionDetails.text,
       );
     } else if (
       item.method === 'Network.requestWillBeSent' &&
-      !item.params.request.url.startsWith(base + '/')
+      !item.params.request.url.startsWith(base + '/') &&
+      !item.params.request.url.startsWith('blob:' + base + '/')
     ) {
       report.unexpectedRequests.push(new URL(item.params.request.url).origin);
     } else if (
@@ -1174,6 +1182,247 @@ try {
   await shot('28-service-guide-390');
   await tap('#detail > form button');
   await until(() => evaluate('!history.state?.modal'), 'guide closed');
+  const featureSnapshot = {
+    player: game.player(a.player),
+    lives: game.lives(a.player),
+    ledger: game.all('SELECT * FROM ledger WHERE player_id=?', a.player),
+    encounters: game.all('SELECT * FROM explore_encounters WHERE player_id=?', a.player),
+  };
+  await tap('.sidebar .nav-item[data-view=home]');
+  await exists('.trail-home [data-action=trail-open]');
+  await shot('40-home-journey-390');
+  await tap('.trail-home [data-action=trail-open]');
+  await exists('.trail-detail');
+  const chosenTrail = await evaluate('history.state.modal.trailId');
+  await tap('[data-action=trail-select]');
+  await until(
+    () =>
+      evaluate(
+        'document.querySelector("[data-action=trail-select]")?.getAttribute("aria-pressed")==="true" && !document.querySelector("#app").hasAttribute("aria-busy")',
+      ),
+    'personal trail saved',
+  );
+  assert.equal(game.explorationState(a.player).trailPreference, chosenTrail);
+  await reloadPage();
+  await exists('.trail-detail [data-action=trail-select][aria-pressed=true]');
+  await tap('[data-action=trail-select]');
+  await until(
+    () =>
+      evaluate(
+        'document.querySelector("[data-action=trail-select]")?.getAttribute("aria-pressed")==="false" && !document.querySelector("#app").hasAttribute("aria-busy")',
+      ),
+    'personal trail cleared',
+  );
+  assert.equal(game.explorationState(a.player).trailPreference, null);
+  await tap('[data-action=trail-select]');
+  await until(
+    () =>
+      evaluate(
+        'document.querySelector("[data-action=trail-select]")?.getAttribute("aria-pressed")==="true" && !document.querySelector("#app").hasAttribute("aria-busy")',
+      ),
+    'personal trail selected again',
+  );
+  assert.equal(
+    await evaluate('document.querySelector(".trail-home [data-action=trail-open]").dataset.trail'),
+    chosenTrail,
+  );
+  const trailIcons = await evaluate(
+    '[...document.querySelectorAll(".trail-owned-card > .icon")].map(i=>({width:i.getBoundingClientRect().width,height:i.getBoundingClientRect().height}))',
+  );
+  assert(
+    trailIcons.every((i) => i.width <= 22 && i.height <= 22),
+    'trail arrows retain icon dimensions',
+  );
+  await shot('41-trail-detail-390');
+  await screen(320, 740, true);
+  await shot('42-trail-detail-320');
+  await screen(390, 844, true);
+  await tap('[data-action=trail-map]');
+  await until(
+    () =>
+      evaluate(
+        '!document.querySelector("#detail").open && !!document.querySelector(".walking-map") && !document.querySelector("#app").hasAttribute("aria-busy")',
+      ),
+    'trail leads to a map, not a new question',
+  );
+  assert.equal(await evaluate('document.activeElement?.dataset.action'), 'node');
+  await tap('.sidebar .nav-item[data-view=cards]');
+  await exists('.collection-trail-link');
+  await tap('[data-action=trails-open]');
+  await exists('.trail-library-grid');
+  assert.equal(await evaluate('document.querySelectorAll(".trail-tile").length'), 6);
+  await shot('43-all-trails-390');
+  await tap('.trail-tile[data-action=trail-open]');
+  await exists('.trail-detail');
+  await command('Runtime.evaluate', { expression: 'history.back()' });
+  await exists('.trail-library-grid');
+  await tap('#detail > form button');
+  await until(
+    () =>
+      evaluate(
+        '!history.state?.modal && !document.querySelector("#app").hasAttribute("aria-busy")',
+      ),
+    'trail library closed',
+  );
+  await tap('[data-action=ownership-filter][data-filter=noted]');
+  await exists('.collection-quick-filters [aria-pressed=true]');
+  assert(await evaluate('document.querySelectorAll(".card-button").length > 0'));
+  await tap('[data-action=explore-card][data-card="' + q.id + '"]');
+  await exists('#card-note-input');
+  await until(
+    () => evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),
+    'reader tools ready',
+  );
+  await tap('.reading-preferences > summary');
+  await tap('[data-action=reading-size][data-size=larger]');
+  assert.equal(await evaluate('document.documentElement.dataset.readingSize'), 'larger');
+  assert(
+    (await evaluate(
+      'parseFloat(getComputedStyle(document.querySelector(".reader-definition")).fontSize)',
+    )) >= 22,
+  );
+  assert(
+    await evaluate(
+      'document.querySelector("#detail > form").getBoundingClientRect().width > document.querySelector("#detail").clientWidth * .8',
+    ),
+    'close toolbar spans the reader instead of floating over one line',
+  );
+  await shot('44-reader-large-text-390');
+  await reloadPage();
+  await exists('.knowledge-reader');
+  assert.equal(await evaluate('document.documentElement.dataset.readingSize'), 'larger');
+  await tap('.reading-preferences > summary');
+  await tap('[data-action=reading-size][data-size=standard]');
+  await tap('#card-note-input');
+  await command('Input.insertText', { text: ' 공유하지 않을 도구 초안' });
+  const toolDraft = await evaluate('document.querySelector("#card-note-input").value');
+  await tap('[data-action=card-compare]');
+  await exists('.ct-picker');
+  await until(
+    () => evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),
+    'comparison picker ready',
+  );
+  await shot('45-compare-picker-390');
+  await tap('[data-action=compare-with]');
+  await exists('.ct-comparison');
+  assert(
+    await evaluate(
+      '[...document.querySelectorAll(".ct-pair-heads img")].every(i=>i.getBoundingClientRect().height<=110)',
+    ),
+    'comparison keeps illustrations secondary to definitions',
+  );
+  await shot('46-card-comparison-390');
+  assert.equal(
+    await evaluate(
+      'document.querySelector(".ct-comparison").textContent.includes(' +
+        JSON.stringify(toolDraft) +
+        ')',
+    ),
+    false,
+    'comparison does not contain personal notes',
+  );
+  await screen(320, 740, true);
+  await shot('47-card-comparison-320');
+  await screen(390, 844, true);
+  await command('Runtime.evaluate', { expression: 'history.back()' });
+  await exists('.ct-picker');
+  await command('Runtime.evaluate', { expression: 'history.back()' });
+  await exists('.knowledge-reader');
+  await until(
+    () => evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),
+    'reader restored from comparison',
+  );
+  assert.equal(await evaluate('document.querySelector("#card-note-input").value'), toolDraft);
+  await tap('[data-action=card-postcard]');
+  await exists('.ct-postcard');
+  await until(
+    () => evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),
+    'postcard view ready',
+  );
+  await tap('[data-action=postcard-generate]');
+  await until(
+    () => evaluate('document.querySelector(".ct-generated-postcard")?.naturalWidth === 1080'),
+    'real generated PNG preview loads with CSP',
+  );
+  assert.equal(
+    await evaluate('document.querySelector(".ct-generated-postcard").naturalHeight'),
+    1440,
+  );
+  assert.equal(
+    await evaluate(
+      'document.querySelector(".ct-postcard").textContent.includes(' +
+        JSON.stringify(toolDraft) +
+        ')',
+    ),
+    false,
+  );
+  await shot('48-postcard-ready-390');
+  await screen(320, 740, true);
+  await shot('49-postcard-ready-320');
+  await screen(390, 844, true);
+  const downloadFolder = join(out, 'downloads');
+  await mkdir(downloadFolder, { recursive: true });
+  await command(
+    'Browser.setDownloadBehavior',
+    { behavior: 'allow', downloadPath: downloadFolder, eventsEnabled: true },
+    false,
+  );
+  await until(
+    () => evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),
+    'postcard is ready for an explicit download click',
+  );
+  const dialogsBeforeDownload = (report.javascriptDialogs ?? []).length;
+  await evaluate(`document.addEventListener('click', event => {
+    const action = event.target.closest('[data-action]')?.dataset.action;
+    if (action) window.__qaExportClick = { action, trusted: event.isTrusted, busy: document.querySelector('#app').hasAttribute('aria-busy') };
+  }, { capture: true, once: true });`);
+  await tap('[data-action=postcard-download]');
+  report.exportClick = await evaluate('window.__qaExportClick ?? null');
+  assert.equal(report.exportClick?.action, 'postcard-download', 'the rendered export control receives the tap');
+  await until(() => report.postcardDownload === 'completed', 'PNG download completes');
+  assert.equal(
+    (report.javascriptDialogs ?? []).length,
+    dialogsBeforeDownload,
+    'image export does not ask to leave the unsaved note',
+  );
+  const pngFile = (await readdir(downloadFolder)).find((name) => name.endsWith('.png'));
+  assert(pngFile, 'PNG file exists');
+  const png = await readFile(join(downloadFolder, pngFile));
+  assert.equal(png.subarray(1, 4).toString(), 'PNG');
+  assert.equal(png.readUInt32BE(16), 1080);
+  assert.equal(png.readUInt32BE(20), 1440);
+  report.postcardImage = { width: 1080, height: 1440, bytes: png.length };
+  await tap('#detail [data-action=explore-card][data-card="' + q.id + '"]');
+  await exists('.knowledge-reader');
+  assert.equal(await evaluate('document.querySelector("#card-note-input").value'), toolDraft);
+  await tap('[data-action=discard-note]');
+  assert.equal(await evaluate('document.querySelector("#card-note-input").value'), draft);
+  assert.deepEqual(
+    {
+      player: game.player(a.player),
+      lives: game.lives(a.player),
+      ledger: game.all('SELECT * FROM ledger WHERE player_id=?', a.player),
+      encounters: game.all('SELECT * FROM explore_encounters WHERE player_id=?', a.player),
+    },
+    featureSnapshot,
+    'trails, reading, comparison and postcard never grant rewards or consume lives',
+  );
+  report.completed.push(
+    'knowledge trails: home, six collections, hidden slots, mobile detail, browser back and region/difficulty map handoff without new encounter',
+  );
+  report.completed.push(
+    'personal knowledge goal selects, clears, survives reload and stays owner-scoped without changing daily assignment or rewards',
+  );
+  report.completed.push(
+    'personal-note filter and remembered reading size: large text renders, reload preserves size and draft, standard size restores',
+  );
+  report.completed.push(
+    'owned two-card comparison: 390/320px, browser back to picker/reader, private notes omitted and no reward/life changes',
+  );
+  report.completed.push(
+    'knowledge postcard: real 1080x1440 canvas PNG preview and completed file download, 390/320px, no private notes or reward changes',
+  );
+  await command('Page.navigate', { url: base + '/?qa=features-finished#wardrobe' });
   await exists('.record-settings [data-action=about]');
   await tap('.record-settings [data-action=about]');
   await tap('[data-action=recovery-issue]');

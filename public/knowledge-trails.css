@@ -237,3 +237,21 @@
     font-size: 16px;
   }
 }
+
+.trail-preference-controls {
+  margin-top: 20px;
+}
+.trail-preference-controls .button {
+  width: 100%;
+  min-height: 48px;
+  white-space: normal;
+}
+.trail-preference-controls .button[aria-pressed='true'] {
+  color: var(--v-paper);
+  background: var(--v-focus);
+  border-color: var(--v-focus);
+}
+.trail-preference-controls p {
+  margin: 10px 0 0;
+  line-height: 1.7;
+}
