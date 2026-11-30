@@ -619,8 +619,14 @@ function showDetail(html, meta) {
 function showKnowledgeDetail(html, meta) {
   if (restorePending) return;
   const previous = history.state?.modal?.kind;
+  if (previous === 'notebook-edit' && meta.kind === 'notebook') {
+    // Return to the existing list entry instead of adding an identical list
+    // behind the saved one; one close should still leave the notebook.
+    history.back();
+    return;
+  }
   const nested =
-    (previous === 'card' && ['compare-picker', 'postcard'].includes(meta.kind)) ||
+    (previous === 'card' && ['compare-picker', 'postcard', 'definition-copy'].includes(meta.kind)) ||
     (previous === 'compare-picker' && meta.kind === 'card-comparison') ||
     (previous === 'trails' && meta.kind === 'trail') ||
     (previous === 'notebook' && ['card', 'notebook-edit'].includes(meta.kind)) ||
