@@ -142,6 +142,13 @@ export async function createApp({
           value = game.issueRecordKey(id, body);
         else if (req.method === 'GET' && path === '/api/explore/state')
           value = game.explorationState(id);
+        else if (req.method === 'GET' && path === '/api/explore/notebook')
+          value = game.notebook(id);
+        else if (
+          req.method === 'GET' &&
+          /^\/api\/explore\/cards\/[a-z][a-z0-9-]{0,79}\/connections$/.test(path)
+        )
+          value = game.connections(id, path.split('/')[4]);
         else if (req.method === 'POST' && path === '/api/explore/settings')
           value = game.configure(id, body.difficulty);
         else if (req.method === 'POST' && path === '/api/explore/trails/preference')

@@ -7,7 +7,7 @@
 하루 한 질문으로 새로운 말을 발견하고, 일러스트 카드와 개인 메모로 지식을 모으는 모바일 중심 학습 앱 프로토타입입니다.
 
 ![Prototype](https://img.shields.io/badge/Stage-Local_Prototype-526E58?style=flat-square)
-![Version](https://img.shields.io/badge/Version-0.12.0-C19A57?style=flat-square)
+![Version](https://img.shields.io/badge/Version-0.13.0-C19A57?style=flat-square)
 ![Node.js](https://img.shields.io/badge/Node.js-24.22.2-417E38?style=flat-square&logo=nodedotjs&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-Server_Owned-3D697C?style=flat-square&logo=sqlite&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/Runtime_Dependencies-0-65735E?style=flat-square)
@@ -16,7 +16,7 @@
 
 </div>
 
-> **v0.12.0 수집한 지식을 꺼내 쓰는 앱:** 지식 여정 6개와 나의 여정 선택, 소유 카드 나란히 읽기, PNG 지식 엽서, 본문 글자 크기와 메모 필터를 추가했습니다. 기존 라이프·학습·보상·사용자 기록을 유지합니다. [기획·구현·한계](docs/EXPANSION_V012_20261130.md) · [보안 경계](docs/SECURITY_REVIEW_20261130.md) · [디자인 기준](docs/V012_DESIGN.md).
+> **v0.13.0 연결해서 읽고, 내 생각을 다시 찾기:** 소유한 관련 개념의 바로 비교, 개인 지식 노트·검색 결과 TXT 저장, 도감 이름순 정렬을 추가했습니다. [구현·권한·검증·한계](docs/EXPANSION_V013_20261201.md).
 
 <p align="center">
   <img src="docs/evidence/expansion-v012-20261130/full/40-home-journey-390.jpg" width="225" alt="VEREUM 모바일 오늘 카드와 지식 여정">
@@ -28,6 +28,8 @@
 
 <details>
 <summary>이전 버전과 디자인 이력</summary>
+
+> **v0.12.0 수집한 지식을 꺼내 쓰는 앱:** 지식 여정 6개와 나의 여정 선택, 소유 카드 나란히 읽기, PNG 지식 엽서, 본문 글자 크기와 메모 필터를 추가했습니다. 기존 라이프·학습·보상·사용자 기록을 유지합니다. [기획·구현·한계](docs/EXPANSION_V012_20261130.md) · [보안 경계](docs/SECURITY_REVIEW_20261130.md) · [디자인 기준](docs/V012_DESIGN.md).
 
 > **v0.11.0 나의 지식 도감:** 뜻부터 읽는 카드 리더, 따로 저장·개인 메모·내용 검색, 최근7일·세 분야 첫 수집, 일회용 기록 복구, 해설 의견과 연결 끊김 안내를 추가했습니다. 블랙/일러스트 디자인과 기존 학습·라이프·보상·사용자 기록을 유지합니다. [기능과 데이터 계약](docs/PERSONAL_KNOWLEDGE_V011.md) · [작업/평가/검증](docs/LEVELUP_20261129.md) · [보안 경계](docs/SECURITY_REVIEW_20261129.md) · [디자인 QA](design-qa.md).
 
@@ -79,7 +81,7 @@
 | 담당 범위     | 문제 정의·모바일 UX·기획/디자인·서버/저장·콘텐츠 검토·회귀/보안 검증     |
 | 핵심 경험     | 오늘의 질문 → 힌트 → 카드 → 읽기/메모·비교/엽서 → 나의 여정과 세 섬 탐험 |
 | 구현 규모     | 3섬 · 활성 90개 4지선다/힌트 · 이전 849개 보관 · 기존 기록 보존          |
-| 검증          | 자동137개 · 90×10/900×10 합성 조합 · 모바일24개 시나리오 그룹            |
+| 검증          | 자동161개 · 90×10/900×10 합성 조합 · 모바일27개 시나리오 그룹            |
 | 다음 과제     | 창업자 직접 체험, 문항 난도 보정, 실제 재방문과 학습효과 관찰            |
 
 기획·구현·검토에 AI 개발 도구를 활용했습니다. 구현한 동작과 실제 이용자에게 검증해야 할 효과를 구분해 기록합니다. 초기 디자인에서 사용한 ‘아는섬’은 이전 시안명이며, 확정 서비스명은 VEREUM입니다.
@@ -142,6 +144,10 @@ VEREUM은 짧은 퀴즈를 새로운 분야로 들어가는 입구로 사용합�
 장보기·경제 뉴스·미디어·온라인 안전·밤하늘·비행기의 여섯 여정에서 주제별로 카드 6장을 모읍니다. ‘나의 여정’으로 정하면 홈에서 먼저 보여줍니다. 미수집 카드는 물음표로 남기고, 다음 섬과 난도만 안내합니다. 문제는 계속 무작위로 만나며 새 보상은 추가하지 않습니다.
 
 모은 두 카드의 뜻·활용 예·한계를 나란히 읽고, 그림과 뜻을 1080×1440 PNG 엽서로 저장할 수 있습니다. 엽서에는 개인 메모와 기록을 넣지 않습니다. 기기 공유가 지원되지 않으면 이미지 저장을 사용합니다. 읽기 본문은 세 가지 크기로 바꾸고 도감에서는 메모한 카드만 모아볼 수 있습니다.
+
+### 7. 연결해 읽고, 나의 메모 다시 찾기
+
+모은 카드에 가까운 개념이 있으면 바로 비교할 수 있습니다. 나의 지식 노트에서는 저장한 메모를 검색하고 현재 결과만 개인 TXT 파일로 보관합니다. 도감은 최근 모은 순과 이름순을 전환하며 두 순서 모두 보유 카드를 먼저 보여줍니다. 개인 노트는 공개 엽서와 분리합니다.
 
 ## 설계에서 중요하게 다룬 점
 
@@ -252,7 +258,7 @@ npm run feedback:review
 npm run benchmark:library
 ```
 
-`verify`는 회귀 137개와 활성 90문항×10개 행동, 콘텐츠·디자인·보안 경계를 검사합니다. `test:9000`은 보관 원본에 9,000개 조합을 적용합니다. `test:mobile`은 별도 Chrome 프로필과 메모리 DB로 24개 시나리오 그룹을 확인하며 사용자 DB에 접속하지 않습니다. 기본 Windows Chrome 외 경로는 `CHROME_PATH`, 일반 애니메이션 검사는 `QA_MOTION=full`로 지정합니다. [최신 검증 기록](docs/EXPANSION_V012_20261130.md) · [화면과 접근성 근거](design-qa.md)
+`verify`는 회귀 161개와 활성 90문항×10개 행동, 콘텐츠·디자인·보안 경계를 검사합니다. `test:9000`은 보관 원본에 9,000개 조합을 적용합니다. `test:mobile`은 별도 Chrome 프로필과 메모리 DB로 27개 시나리오 그룹을 확인하며 사용자 DB에 접속하지 않습니다. 기본 Windows Chrome 외 경로는 `CHROME_PATH`, 일반 애니메이션 검사는 `QA_MOTION=full`로 지정합니다. [최신 검증 기록](docs/EXPANSION_V012_20261130.md) · [화면과 접근성 근거](design-qa.md)
 
 브라우저에서 오늘 퀴즈·힌트·세 난도 카드·새 물음표·꾸미기·재접속/서버 재시작 보존을 확인했습니다. 10분 경계는 주입 시계 자동 검사와 실제 브라우저 대기를 구분해 [검증 기록](docs/TEST_REPORT.md)에 남겼습니다. 장기 학습효과와 실제 재방문을 입증한 결과는 아닙니다.
 

@@ -90,7 +90,7 @@ export function renderCollection(ctx, collectible) {
   const renderCard = (card) =>
     `<button class="card-button" data-action="explore-card" data-card="${ctx.esc(card.id)}" aria-label="${gradeLabel(card.difficulty)} ${ctx.esc(card.title)} ${card.owned ? '보유 카드' : '미수집 카드'}">${collectible(ctx, card, { missing: !card.owned })}${card.owned && card.noted ? '<span class="collection-note-mark">나의 메모</span>' : ''}</button>`;
   return `<header class="collection-heading"><h1 tabindex="-1">도감</h1><p><strong>${owned}</strong> / ${s.collection.length}장 수집</p></header>
-  ${s.trails?.length ? `<button class="collection-trail-link" data-action="trails-open">${ctx.icon?.('islands') ?? ''}<span><strong>지식 여정</strong><span>주제별로 모은 카드를 만나보세요</span></span>${ctx.icon?.('arrow') ?? ''}</button>` : ''}
+  <div class="library-shortcuts"><button data-action="notebook-open">${ctx.icon?.('notebook') ?? ''}나의 지식 노트</button>${s.trails?.length ? `<button class="collection-trail-link" data-action="trails-open">${ctx.icon?.('islands') ?? ''}지식 여정</button>` : ''}</div>
   ${
     archive.length
       ? `<div class="filters collection-scope" role="group" aria-label="도감 선택">${options(

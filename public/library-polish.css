@@ -46,3 +46,26 @@
     border-color: var(--v-control-line);
   }
 }
+
+.library-shortcuts {
+  display: flex;
+  gap: 10px;
+  margin: 14px 0;
+}
+.library-shortcuts > button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  width: auto;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--v-control-line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--v-ink);
+  font: inherit;
+  font-size: 0.8125rem;
+}

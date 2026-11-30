@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "version": "0.13.0",
+  "regressionTests": 161,
+  "mobileGroupsPerMode": 27,
+  "screenshotsPerMode": 51,
+  "normalAndReducedMotion": true,
+  "javascriptErrors": 0,
+  "externalRequests": 0,
+  "sourceContentAndArtworkUnchanged": true,
+  "databaseTablesPreserved": 23,
+  "databaseRowsPreservedAtStartup": 141,
+  "schema": 3,
+  "noNewDatabaseTables": true,
+  "actualUserDatabaseUsedForQa": false,
+  "humanParticipants": 0,
+  "nativeDeviceTested": false
+}

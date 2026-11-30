@@ -3,6 +3,7 @@ import { cardImage } from './island-world.js';
 import { knowledgeReveal, sourceLinks } from './knowledge-reveal.js';
 import { feedbackForm } from './content-feedback.js';
 import { readingPreferences } from './reading-preferences.js';
+import { renderConnections } from './knowledge-connections.js';
 
 export function cardReader(ctx, card, after = '') {
   const { esc, icon } = ctx;
@@ -19,6 +20,7 @@ export function cardReader(ctx, card, after = '') {
     ${hasKnowledge ? readingPreferences(ctx) : ''}
     ${hasKnowledge ? `<section class="reader-knowledge">${knowledgeReveal(ctx, card, { includeOneLine: false })}${sourceLinks(ctx, card)}</section>` : '<p class="small muted">정답을 맞히면 일러스트 카드 한 장이 도감에 남아요.</p>'}
     ${card.owned ? `<form class="card-note" data-card-note data-card="${esc(card.id)}" data-revision="${draft?.baseRevision ?? journal.revision}"><label for="card-note-input">나의 메모</label><p class="small muted">이 말이 떠오른 순간을 적어두세요. 나에게만 보여요.</p><textarea id="card-note-input" name="note" data-note-input rows="3" maxlength="1200" placeholder="다음에 이 지식을 쓰고 싶은 순간은?">${esc(note)}</textarea><div class="note-controls"><span class="small muted" data-note-count>${[...note].length}/600자</span><div class="note-actions"><button class="text-button" type="button" data-action="discard-note" data-card="${esc(card.id)}" ${draft ? '' : 'hidden'}>작성 취소</button><button class="button secondary" type="submit">메모 저장</button></div></div><p class="note-status small" data-note-status role="status">${draft ? '작성 중인 내용이에요. 아직 저장하지 않았어요.' : journal.note ? '저장한 메모예요.' : '저장 전 메모는 앱을 닫으면 사라져요.'}</p>${draft?.conflict ? `<section class="note-conflict" role="status"><h3>다른 화면에서 바뀐 메모</h3><p>${esc(journal.note || '저장된 메모가 없어요.')}</p><p class="small">위 작성 내용은 그대로 남겼어요. 아래 버튼으로 이 변경을 확인한 다음 저장해주세요.</p><button type="button" class="button secondary" data-action="note-reviewed" data-card="${esc(card.id)}" data-revision="${journal.revision}">변경 내용을 확인했어요</button></section>` : ''}</form>` : ''}
+    ${card.owned ? renderConnections(ctx, card.connections) : ''}
     ${feedbackForm(ctx, card)}${after}
   </article>`;
 }

@@ -143,7 +143,9 @@ async function tap(selector, touch = true) {
   );
   // Resizing and scrollIntoView update DOM geometry before compositor hit regions.
   // Let the rendered frame catch up before dispatching a synthetic finger tap.
-  await evaluate('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))');
+  await evaluate(
+    'new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))',
+  );
   if (touch) {
     await command('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] });
     await command('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
@@ -1378,7 +1380,11 @@ try {
   }, { capture: true, once: true });`);
   await tap('[data-action=postcard-download]');
   report.exportClick = await evaluate('window.__qaExportClick ?? null');
-  assert.equal(report.exportClick?.action, 'postcard-download', 'the rendered export control receives the tap');
+  assert.equal(
+    report.exportClick?.action,
+    'postcard-download',
+    'the rendered export control receives the tap',
+  );
   await until(() => report.postcardDownload === 'completed', 'PNG download completes');
   assert.equal(
     (report.javascriptDialogs ?? []).length,
@@ -1422,6 +1428,160 @@ try {
   report.completed.push(
     'knowledge postcard: real 1080x1440 canvas PNG preview and completed file download, 390/320px, no private notes or reward changes',
   );
+  // A separate synthetic owner holds two editorial neighbors and private notes.
+  const notesToken = randomBytes(32).toString('hex');
+  const notesPlayer = game.identify(notesToken);
+  game.setAvatar(notesPlayer, 'female', 'harbor');
+  const linked = ['단위가격', '슈링크플레이션'].map((title) =>
+    game.explorationCatalog.active.find((c) => c.title === title),
+  );
+  for (const card of linked)
+    game.run(
+      'INSERT INTO explore_cards(player_id,card_id,acquired_at,assisted) VALUES(?,?,?,0)',
+      notesPlayer,
+      card.id,
+      game.now(),
+    );
+  const privateNote = '노트에만 남기는 장보기 생각 <img src=x onerror=alert(1)>';
+  game.updateJournal(notesPlayer, linked[0].id, { note: privateNote, revision: 0 });
+  game.updateJournal(notesPlayer, linked[1].id, { note: '포장과 양을 함께 살펴보기', revision: 0 });
+  const noteEconomy = {
+    player: game.player(notesPlayer),
+    ledger: game.all('SELECT * FROM ledger WHERE player_id=?', notesPlayer),
+    lives: game.lives(notesPlayer),
+  };
+  await switchUser({ token: notesToken });
+  await command('Page.navigate', { url: base + '/?qa=notebook#cards' });
+  await exists('[data-action=collection-sort]');
+  await tap('[data-action=collection-sort]');
+  assert.equal(await evaluate('history.state.collectionSort'), 'name');
+  await reloadPage();
+  await exists('[data-action=collection-sort][data-sort=recent]');
+  await shot('50-library-name-order-390');
+  await tap('[data-action=explore-card][data-card="' + linked[0].id + '"]');
+  await exists('.knowledge-connections .kc-card');
+  await evaluate(
+    'document.querySelector(".knowledge-connections").scrollIntoView({block: "center"})',
+  );
+  await shot('51-related-knowledge-390');
+  await until(
+    () => evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),
+    'related reader settled',
+  );
+  await tap('.knowledge-connections [data-action=compare-with]');
+  await exists('.ct-comparison');
+  assert(
+    await evaluate(
+      'document.querySelector(".ct-comparison").textContent.includes("슈링크플레이션")',
+    ),
+  );
+  await tap('#detail > form button');
+  await until(
+    () =>
+      evaluate(
+        '!history.state?.modal && !document.querySelector("#app").hasAttribute("aria-busy")',
+      ),
+    'comparison closed',
+  );
+  await tap('[data-action=notebook-open]');
+  await exists('.kn-notebook');
+  await until(
+    () => evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),
+    'notebook loaded',
+  );
+  assert.equal(await evaluate('document.querySelectorAll(".kn-entry").length'), 2);
+  assert.equal(await evaluate('document.querySelector(".kn-notebook img[src=x]")'), null);
+  await shot('52-private-notebook-390');
+  await tap('#knowledge-note-query');
+  await command('Input.insertText', { text: '노트에만' });
+  await tap('[data-notebook-search] button[type=submit]');
+  await until(
+    () =>
+      evaluate(
+        'document.querySelectorAll(".kn-entry").length===1 && !document.querySelector("#app").hasAttribute("aria-busy")',
+      ),
+    'private note search filters',
+  );
+  assert.equal(await evaluate('JSON.stringify(history.state).includes("노트에만")'), false);
+  await screen(320, 740, true);
+  await shot('53-private-notebook-320');
+  await screen(390, 844, true);
+  await tap('.kn-card-link');
+  await exists('.knowledge-reader');
+  await until(
+    () => evaluate('!document.querySelector("#app").hasAttribute("aria-busy")'),
+    'notebook card ready',
+  );
+  await command('Runtime.evaluate', { expression: 'history.back()' });
+  await exists('.kn-notebook');
+  await until(
+    () =>
+      evaluate(
+        'document.querySelectorAll(".kn-entry").length===1 && !document.querySelector("#app").hasAttribute("aria-busy")',
+      ),
+    'notebook query restored only from memory',
+  );
+  assert.equal(await evaluate('document.querySelector("#knowledge-note-query").value'), '노트에만');
+  report.postcardDownload = null;
+  await tap('[data-action=notebook-download]');
+  await until(() => report.postcardDownload === 'completed', 'private TXT download completes');
+  const txtFile = (await readdir(downloadFolder)).find((name) => name.endsWith('.txt'));
+  assert(txtFile);
+  const notebookText = await readFile(join(downloadFolder, txtFile), 'utf8');
+  assert(notebookText.includes(privateNote));
+  assert(!notebookText.includes('포장과 양을 함께 살펴보기'));
+  assert(!notebookText.includes(notesPlayer));
+  report.notebookExport = {
+    filteredEntries: 1,
+    completed: true,
+    containsOnlySyntheticPrivateNotes: true,
+  };
+  assert.deepEqual(
+    {
+      player: game.player(notesPlayer),
+      ledger: game.all('SELECT * FROM ledger WHERE player_id=?', notesPlayer),
+      lives: game.lives(notesPlayer),
+    },
+    noteEconomy,
+  );
+  await switchUser(b);
+  await evaluate('document.dispatchEvent(new Event("visibilitychange"))');
+  await exists('.village-hero');
+  assert.equal(
+    await evaluate('document.body.textContent.includes("노트에만")'),
+    false,
+    'another record clears old private notebook',
+  );
+  await tap('.sidebar .nav-item[data-view=cards]');
+  await tap('[data-action=notebook-open]');
+  await exists('.kn-notebook');
+  assert.equal(
+    await evaluate('document.querySelectorAll(".kn-entry").length'),
+    game.notebook(b.player).entries.length,
+  );
+  assert.equal(
+    await evaluate('document.querySelector(".kn-notebook").textContent.includes("노트에만")'),
+    false,
+  );
+  const emptyNotebookToken = randomBytes(32).toString('hex');
+  const emptyNotebookPlayer = game.identify(emptyNotebookToken);
+  game.setAvatar(emptyNotebookPlayer, 'male', 'civic');
+  await switchUser({ token: emptyNotebookToken });
+  await command('Page.navigate', { url: base + '/?qa=empty-notebook#cards' });
+  await exists('[data-action=notebook-open]');
+  await tap('[data-action=notebook-open]');
+  await exists('.kn-empty');
+  assert.equal(await evaluate('document.querySelectorAll(".kn-entry").length'), 0);
+  report.completed.push(
+    'library ordering: Korean name toggle, owned-first default, history/reload preserve chosen order',
+  );
+  report.completed.push(
+    'owned knowledge connections lead directly to a meaningful two-card comparison without rewards',
+  );
+  report.completed.push(
+    'private notebook: escaped notes, search never enters history, reader Back preserves search, filtered TXT download and account change isolation',
+  );
+  await switchUser(a);
   await command('Page.navigate', { url: base + '/?qa=features-finished#wardrobe' });
   await exists('.record-settings [data-action=about]');
   await tap('.record-settings [data-action=about]');

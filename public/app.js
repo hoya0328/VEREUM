@@ -19,6 +19,8 @@ import { installHelp, promptInstall, registerOfflineNotice } from './app-install
 import { serviceInformation } from './service-information.js';
 import { loadReadingSize, applyReadingSize } from './reading-preferences.js';
 import { createKnowledgeTools } from './knowledge-tools-controller.js';
+import { createNotebookController } from './notebook-controller.js';
+let notebookQuery = '';
 import { renderTrailHome, renderTrailLibrary, renderTrailDetail } from './knowledge-trails.js';
 let readingSize = loadReadingSize();
 applyReadingSize(readingSize);
@@ -44,6 +46,7 @@ let state,
   collectionScope = 'current',
   filter = 'all',
   collectionPage = 0,
+  collectionSort = 'recent',
   collectionSearch = '',
   collectionDraft = '',
   busy = false,
@@ -137,6 +140,7 @@ const context = () => ({
   collectionPage,
   collectionSearch,
   collectionDraft,
+  collectionSort,
   selectedAvatar,
   selectedInterest,
   selectedDifficulty,
@@ -191,6 +195,13 @@ const knowledgeTools = createKnowledgeTools({
     dialog.open && history.state?.modal?.kind === kind && history.state?.modal?.cardId === cardId,
   notify: toast,
 });
+const notebook = createNotebookController({
+  api,
+  context,
+  show: showKnowledgeDetail,
+  current: () => dialog.open && history.state?.modal?.kind === 'notebook',
+  notify: toast,
+});
 async function refresh() {
   const next = await api('/explore/state');
   if (state?.recordScope && state.recordScope !== next.recordScope) {
@@ -200,6 +211,7 @@ async function refresh() {
     closeDetail();
     detail.replaceChildren();
     noteDrafts.clear();
+    notebookQuery = '';
     feedbackDrafts.clear();
     sentFeedback.clear();
     readerCard = encounter = session = null;
@@ -212,6 +224,7 @@ async function refresh() {
     filter = gradeFilter = ownershipFilter = 'all';
     collectionScope = 'current';
     collectionPage = 0;
+    collectionSort = 'recent';
     selectedIsland = next.player.preferredRegion;
     history.replaceState(navigationState(), '', '/#home');
     const error = new Error('연결된 기록이 바뀌었어요. 현재 기록으로 돌아왔어요.');
@@ -346,6 +359,7 @@ function navigationState() {
     collectionScope,
     collectionPage,
     collectionSearch,
+    collectionSort,
     profileTab,
     scrollY: window.scrollY,
   };
@@ -378,6 +392,7 @@ function rememberFilters() {
         collectionScope,
         collectionPage,
         collectionSearch,
+        collectionSort,
       },
       '',
     );
@@ -390,6 +405,7 @@ function forgetRecoverySecret() {
 }
 function closeDetail() {
   knowledgeTools.dispose();
+  notebook.dispose();
   forgetRecoverySecret();
   clearRequestStatus(true);
   if (dialog.open) {
@@ -495,6 +511,7 @@ async function loadRoute(entry) {
       ? entry.gradeFilter
       : 'all';
   collectionScope = entry?.collectionScope === 'archive' ? 'archive' : 'current';
+  collectionSort = entry?.collectionSort === 'name' ? 'name' : 'recent';
   gradeFilter = ['all', ...state.difficulties.map((d) => d.id)].includes(entry?.gradeFilter)
     ? entry.gradeFilter
     : 'all';
@@ -510,9 +527,15 @@ function displayDetail(html) {
   dialog.classList.toggle('question-sheet', history.state?.modal?.kind === 'question');
   dialog.classList.toggle(
     'reader-sheet',
-    ['card', 'compare-picker', 'card-comparison', 'postcard', 'trails', 'trail'].includes(
-      history.state?.modal?.kind,
-    ),
+    [
+      'card',
+      'compare-picker',
+      'card-comparison',
+      'postcard',
+      'trails',
+      'trail',
+      'notebook',
+    ].includes(history.state?.modal?.kind),
   );
   detail.innerHTML = html;
   if (!dialog.open) dialog.showModal();
@@ -567,7 +590,8 @@ function showKnowledgeDetail(html, meta) {
   const nested =
     (previous === 'card' && ['compare-picker', 'postcard'].includes(meta.kind)) ||
     (previous === 'compare-picker' && meta.kind === 'card-comparison') ||
-    (previous === 'trails' && meta.kind === 'trail');
+    (previous === 'trails' && meta.kind === 'trail') ||
+    (previous === 'notebook' && meta.kind === 'card');
   if (!nested) return showDetail(html, meta);
   history.pushState({ ...navigationState(), modal: meta }, '', routeUrl());
   displayDetail(html);
@@ -581,6 +605,10 @@ async function restoreModal(modal) {
   if (modal.kind === 'install-help') html = installHelp();
   if (['compare-picker', 'card-comparison', 'postcard'].includes(modal.kind)) {
     await knowledgeTools.open(modal);
+    return;
+  }
+  if (modal.kind === 'notebook') {
+    await notebook.open(notebookQuery);
     return;
   }
   if (modal.kind === 'trails') html = renderTrailLibrary(context());
@@ -722,7 +750,8 @@ async function showCard(cardId) {
   const next = await api('/explore/cards/' + cardId);
   if (next.journal) syncNoteDraft(cardId, next.journal);
   readerCard = next;
-  showDetail(explorer.cardDetail(context(), next), { kind: 'card', cardId });
+  notebook.dispose();
+  showKnowledgeDetail(explorer.cardDetail(context(), next), { kind: 'card', cardId });
 }
 function outfitPreview(itemId) {
   const item = state.catalog.find((i) => i.id === itemId);
@@ -913,6 +942,29 @@ document.addEventListener('click', (event) => {
   event.preventDefault();
   rememberCurrent();
   const action = el.dataset.action;
+  if (action === 'collection-sort') {
+    collectionSort = el.dataset.sort === 'name' ? 'name' : 'recent';
+    collectionPage = 0;
+    rememberFilters();
+    render();
+    app.querySelector('[data-action=collection-sort]')?.focus({ preventScroll: true });
+    return;
+  }
+  if (action === 'notebook-open') {
+    notebookQuery = '';
+    return void run(async () => {
+      await refresh();
+      await notebook.open();
+    });
+  }
+  if (action === 'notebook-download') {
+    try {
+      if (!notebook.download()) toast('노트를 다시 열고 저장해주세요.', true);
+    } catch (error) {
+      toast(error.message, true);
+    }
+    return;
+  }
   if (action === 'reading-size') {
     readingSize = el.dataset.size;
     const stored = applyReadingSize(readingSize);
@@ -1308,6 +1360,18 @@ document.addEventListener('click', (event) => {
   });
 });
 document.addEventListener('submit', (event) => {
+  const noteSearch = event.target.closest('[data-notebook-search]');
+  if (noteSearch) {
+    event.preventDefault();
+    if (busy || restorePending) return;
+    notebookQuery = String(new FormData(noteSearch).get('query') ?? '')
+      .trim()
+      .slice(0, 120);
+    return void run(async () => {
+      await refresh();
+      await notebook.open(notebookQuery);
+    });
+  }
   const compare = event.target.closest('[data-compare-search]');
   if (compare) {
     event.preventDefault();
@@ -1545,6 +1609,7 @@ dialog.addEventListener('close', () => {
   // invalidate that new request or clear an already reopened reader.
   if (dialog.open) return;
   knowledgeTools.dispose();
+  notebook.dispose();
   forgetRecoverySecret();
   clearRequestStatus(true);
   if (!dialog.open) detail.replaceChildren();

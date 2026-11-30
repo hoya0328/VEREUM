@@ -1,4 +1,7 @@
-import { randomUUID, randomInt, createHash } from 'node:crypto';
+import { randomUUID, randomInt } from 'node:crypto';
+import { recordScopeFor } from './record-scope.mjs';
+import { knowledgeConnections } from './knowledge-connections.mjs';
+import { knowledgeNotebook } from './knowledge-notebook.mjs';
 import { Game, GameError } from './game.mjs';
 import { regions, regionById, serviceDay } from './content.mjs';
 import { difficulties } from './question-bank.mjs';
@@ -229,10 +232,7 @@ export class ExplorationGame extends Game {
     const dailyCard = dayEncounter ? encounterCard(dailyQuestion, dayEncounter) : null;
     return {
       version: EXPLORE_VERSION,
-      recordScope: createHash('sha256')
-        .update('vereum-viewer:' + id)
-        .digest('base64url')
-        .slice(0, 22),
+      recordScope: recordScopeFor(id),
       serverTime: this.now(),
       rules: RULES,
       trails: knowledgeTrails(this, id, known),
@@ -619,7 +619,12 @@ export class ExplorationGame extends Game {
       ...cardMetadata(q),
       owned: Boolean(own),
       assisted: own ? Boolean(own.assisted) : false,
-      ...(own ? { journal: cardJournal(this, id, cardId) } : {}),
+      ...(own
+        ? {
+            journal: cardJournal(this, id, cardId),
+            connections: knowledgeConnections(this, id, cardId),
+          }
+        : {}),
       ...(visible
         ? {
             summary: q.summary,
@@ -659,6 +664,12 @@ export class ExplorationGame extends Game {
     this.player(id);
     if (!this.explorationCatalog.byId.has(cardId)) fail('NOT_FOUND', '카드를 찾을 수 없어요.', 404);
     return updateCardJournal(this, id, cardId, body);
+  }
+  notebook(id) {
+    return { ...knowledgeNotebook(this, id), recordScope: recordScopeFor(id) };
+  }
+  connections(id, cardId) {
+    return knowledgeConnections(this, id, cardId);
   }
   selectTrail(id, body) {
     selectTrailPreference(this, id, body);
