@@ -6,7 +6,7 @@
 
 하루 한 질문으로 새로운 말을 발견하고, 일러스트 카드와 개인 메모로 지식을 모으는 모바일 중심 학습 앱 프로토타입입니다.
 
-![Prototype](https://img.shields.io/badge/Stage-Private_Pilot-526E58?style=flat-square)
+![Prototype](https://img.shields.io/badge/Stage-Hosting_On_Hold-526E58?style=flat-square)
 ![Version](https://img.shields.io/badge/Version-0.14.0-C19A57?style=flat-square)
 ![Node.js](https://img.shields.io/badge/Node.js-24.22.2-417E38?style=flat-square&logo=nodedotjs&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-Server_Owned-3D697C?style=flat-square&logo=sqlite&logoColor=white)
@@ -28,7 +28,7 @@
   <img src="docs/evidence/v014-mobile-20261201/full/69-curation-png-390.jpg" width="225" alt="취향 카드 세 장으로 만든 수집 이미지">
 </p>
 
-[온라인 VEREUM]((이전 소유 계정의 중단 예정 사이트 주소))은 소유자 전용 비공개 배포입니다. 연결된 Sites 소유 계정으로 로그인해야 하며 현재 브라우저 계정과의 불일치로 온라인 화면 검증은 미완료입니다. 로컬 모바일 웹/PWA는 기존 기록을 유지하고, 새 온라인 환경은 별도 기록으로 시작합니다. 네이티브 스토어 출시·실결제·실제 학습효과와 공개 운영은 후속입니다. [배포·접근·한계](docs/HOSTING_V014.md) · [구현 커밋 CI](https://github.com/hoya0328/VEREUM/actions/runs/46468840111).
+**온라인 배포 보류:** 소유·배포 계정은 `letshoya@gmail.com`으로 고정했습니다. 이전 다른 계정의 호스팅 연결을 해제하고 소유 확인 전 빌드를 차단했습니다. 실제 클라우드 이전·기존 게시 중지는 아직 완료되지 않았습니다. 로컬은 기존 기록으로 사용할 수 있습니다. [정정 내용·차단 사유](docs/HOSTING_OWNERSHIP_20261201.md).
 
 <details>
 <summary>이전 버전과 디자인 이력</summary>

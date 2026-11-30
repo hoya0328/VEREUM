@@ -25,6 +25,7 @@
     "benchmark:library": "node scripts/run.mjs --expose-gc scripts/benchmark-library.mjs",
     "verify": "node scripts/run.mjs scripts/verify.mjs",
     "build:hosted": "node scripts/run.mjs scripts/build-hosted.mjs --stage .tmp/hosting-v014/site",
+    "hosting:check": "node scripts/run.mjs scripts/check-hosting-owner.mjs",
     "test:hosted": "node scripts/run.mjs deployment/sites/test-hosted.mjs"
   }
 }

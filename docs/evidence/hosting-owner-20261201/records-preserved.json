@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-11-30T17:20:42.896Z",
+  "tables": 23,
+  "rows": 141,
+  "hash": "600405307cd1bd466636f5143053806aba9458f4a0dcba597923c072f42c4fd8",
+  "integrity": "ok",
+  "foreignKeys": 0,
+  "backup": ".data/backups/v014-before-restart-1796058117509.sqlite",
+  "preserved": true
+}

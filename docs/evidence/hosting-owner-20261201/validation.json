@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-11-30T17:21:59.390Z",
+  "status": "PASS",
+  "regressionTests": 207,
+  "ownerBoundaryTests": 15,
+  "activeSyntheticCases": 1080,
+  "verify": "PASS",
+  "secrets": "PASS",
+  "unverifiedBuildRefusal": "PASS",
+  "runtimeUiOrRewardChanged": false,
+  "cloudOwnershipTransferCompleted": false,
+  "oldCloudUnpublished": false,
+  "correctAccountDeploymentCompleted": false
+}

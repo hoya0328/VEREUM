@@ -13,8 +13,11 @@ import { resolve, dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createRequire, builtinModules } from 'node:module';
+import { loadHostingOwnerCheck } from '../deployment/sites/ownership.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+// Account ownership is checked before installing/copying/removing any build output.
+const hostingOwner = loadHostingOwnerCheck(root);
 const require = createRequire(join(root, 'deployment/sites/package.json'));
 const { build } = require('esbuild');
 const args = process.argv.slice(2);
@@ -63,6 +66,8 @@ if (output !== root) {
     'snapshot-store.mjs',
     'package.json',
     'package-lock.json',
+    'ownership.mjs',
+    'ownership.json',
   ])
     cpSync(join(root, 'deployment/sites', name), join(output, 'deployment/sites', name));
   cpSync(join(root, 'deployment/sites/drizzle'), join(output, 'drizzle'), { recursive: true });
@@ -197,6 +202,7 @@ writeFileSync(
   JSON.stringify(
     {
       sourceCommit,
+      hostingOwner,
       assets: assetPaths.length,
       inputs: Object.keys(bundle.metafile.inputs).map((path) => path.replaceAll('\\', '/')),
       mode: 'owner-private-pilot',
