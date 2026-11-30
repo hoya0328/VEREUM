@@ -391,6 +391,7 @@ function forgetRecoverySecret() {
 function closeDetail() {
   knowledgeTools.dispose();
   forgetRecoverySecret();
+  clearRequestStatus(true);
   if (dialog.open) {
     programmaticCloses++;
     dialog.close();
