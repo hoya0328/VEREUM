@@ -260,3 +260,8 @@
     height: 40px;
   }
 }
+.continuity-actions .text-button {
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 8px;
+}
