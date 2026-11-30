@@ -4,7 +4,7 @@
   font-weight: 300 700;
   font-display: swap;
 }
-/* VEREUM v0.11 — an illustrated journal of discoveries. */
+/* VEREUM v0.12 — an illustrated journal of discoveries. */
 /* One black surface, readable Korean, individually authored knowledge cards. */
 :root {
   --v-wordmark: 'Vereum Editorial', Georgia, serif;
@@ -106,6 +106,8 @@ button:disabled {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
 summary:focus-visible {
   outline: 3px solid var(--v-focus);
   outline-offset: 3px;
@@ -123,7 +125,7 @@ a {
 }
 ::selection {
   background: var(--v-gold);
-  color: var(--v-ink);
+  color: var(--v-canvas);
 }
 input {
   caret-color: var(--v-action);
@@ -195,11 +197,13 @@ h2:focus {
   font-size: 15px;
   line-height: 1.45;
   text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 .button.primary {
   color: var(--v-paper);
   background: var(--v-action);
-  box-shadow: var(--v-shadow);
+  box-shadow: inset 0 -2px 0 #0000001f;
 }
 .button.primary .icon {
   filter: brightness(0);
@@ -2158,11 +2162,11 @@ dialog::backdrop {
   border: 0;
 }
 .today-intro {
-  padding-top: 10px;
+  padding-top: 12px;
   text-align: left;
 }
 .today-intro h1 {
-  font-size: 29px;
+  font-size: 28px;
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1.3;
@@ -2170,50 +2174,83 @@ dialog::backdrop {
 .today-intro p {
   color: var(--v-muted);
   font-size: 14px;
-  line-height: 1.65;
-  margin-top: 8px;
+  line-height: 1.75;
+  margin-top: 9px;
+}
+.daily-card-stage {
+  position: relative;
+  isolation: isolate;
+  width: 188px;
+  max-width: 66%;
+  margin: 26px auto 21px;
+}
+.daily-card-stage.has-closed-card::before,
+.daily-card-stage.has-closed-card::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 3px 0;
+  border: 1px solid var(--v-line);
+  border-radius: 12px;
+  background: var(--v-paper);
+  pointer-events: none;
+}
+.daily-card-stage.has-closed-card::before {
+  transform: rotate(-5deg) translateX(-6px);
+}
+.daily-card-stage.has-closed-card::after {
+  transform: rotate(5deg) translateX(6px);
 }
 .daily-art-button {
   display: block;
   position: relative;
-  width: 200px;
-  max-width: 70%;
-  margin: 24px auto 18px;
-  border: 0;
-  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  border: 1px solid var(--v-ticket-line);
+  padding: 3px;
   border-radius: 12px;
   background: var(--v-canvas);
-  box-shadow: 0 16px 48px #0000004d;
+  box-shadow: 0 10px 26px #0000004d;
 }
 .daily-art {
   display: block;
   width: 100%;
   aspect-ratio: 2/3;
   object-fit: cover;
-  border-radius: 12px;
+  border-radius: 9px;
 }
 .daily-art-button.is-owned {
-  border: 1px solid var(--v-ticket-line);
+  padding: 0;
   overflow: hidden;
 }
 .daily-owned-title {
   display: block;
-  padding: 12px 8px;
+  padding: 11px 10px;
   background: var(--v-paper);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
 }
 .daily-reward-note {
   text-align: center;
   color: var(--v-muted);
   font-size: 12px;
-  margin: 0 0 13px;
+  margin: 0 0 16px;
 }
 .today-primary {
   width: 100%;
   min-height: 52px;
   font-size: 16px;
   margin: 0;
+}
+.today-library {
+  width: 100%;
+  margin-top: 10px;
+}
+.home-life-notice {
+  border-color: var(--v-soft-line);
+  border-radius: var(--v-radius);
+  padding: 16px;
 }
 .today-memory {
   display: flex;
@@ -2251,7 +2288,7 @@ dialog::backdrop {
 }
 .recent-collection,
 .home-islands {
-  padding-top: 30px;
+  padding-top: 32px;
   margin: 0;
 }
 .recent-collection .section-top h2,
@@ -2281,12 +2318,12 @@ dialog::backdrop {
   width: 100%;
   aspect-ratio: 2/3;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 7px;
   border: 1px solid var(--v-line);
 }
 .recent-card strong {
   display: block;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
   margin-top: 8px;
 }
@@ -2295,12 +2332,6 @@ dialog::backdrop {
   border: 0;
   padding: 3px 0;
   background: none;
-}
-.empty-collection-note {
-  font-size: 14px;
-  line-height: 1.8;
-  color: var(--v-muted);
-  padding: 18px 0 0;
 }
 .island-destinations {
   display: flex;
@@ -2311,7 +2342,7 @@ dialog::backdrop {
 .island-destination {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 15px;
   width: 100%;
   padding: 15px 0;
   min-height: 100px;
@@ -2321,8 +2352,8 @@ dialog::backdrop {
   text-align: left;
 }
 .island-destination > img {
-  width: 66px;
-  height: 78px;
+  width: 64px;
+  height: 76px;
   object-fit: cover;
   border-radius: 7px;
 }
@@ -2337,6 +2368,7 @@ dialog::backdrop {
 }
 .destination-copy > span {
   font-size: 12px;
+  line-height: 1.7;
   color: var(--v-muted);
 }
 .island-destination > .icon {
@@ -2723,9 +2755,9 @@ dialog::backdrop {
   .today-intro h1 {
     font-size: 27px;
   }
-  .daily-art-button {
-    width: 180px;
-    margin-block: 20px 16px;
+  .daily-card-stage {
+    width: 166px;
+    margin-block: 23px 20px;
   }
   .home-islands {
     margin: 0;
@@ -3043,6 +3075,7 @@ dialog::backdrop {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 18px;
   padding: 10px 0 26px;
   border-bottom: 1px solid var(--v-soft-line);
 }
@@ -3057,29 +3090,43 @@ dialog::backdrop {
 }
 .library-passport h2 strong {
   font-family: var(--v-wordmark);
-  font-size: 54px;
+  font-size: 52px;
   font-weight: 500;
   line-height: 1;
   margin-right: 4px;
 }
 .passport-link {
-  min-height: 60px;
-  min-width: 54px;
+  min-height: 64px;
+  min-width: 64px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 7px;
   justify-content: center;
   align-items: center;
-  border: 0;
-  background: none;
+  padding: 8px;
+  border: 1px solid var(--v-soft-line);
+  border-radius: var(--v-radius);
+  background: var(--v-paper);
 }
 .passport-link .icon:first-child {
   width: 30px;
   height: 30px;
 }
-.passport-link .icon:last-child {
-  width: 18px;
-  height: 18px;
+.passport-link span {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.passport-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  color: var(--v-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.passport-counts strong {
+  color: var(--v-ink);
+  font-weight: 550;
 }
 .weekly-journal {
   padding-block: 26px;
@@ -3118,7 +3165,7 @@ dialog::backdrop {
   width: 34px;
   height: 40px;
   border: 1px solid transparent;
-  border-radius: 7px;
+  border-radius: 50%;
   font-size: 15px;
   font-weight: 500;
 }
@@ -3126,7 +3173,7 @@ dialog::backdrop {
   border-color: var(--v-focus);
 }
 .week-days .has-learning strong {
-  background: var(--v-ink);
+  background: var(--v-focus);
   color: var(--v-canvas);
 }
 .week-days small {
@@ -3192,8 +3239,11 @@ dialog::backdrop {
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
-  border-radius: 7px;
+  border-radius: 8px;
   border: 1px solid var(--v-soft-line);
+}
+.collection-stamps .is-collected img {
+  border-color: var(--v-focus);
 }
 .collection-stamps strong {
   display: block;
@@ -3556,9 +3606,16 @@ dialog::backdrop {
   }
 }
 @media (max-height: 800px) and (max-width: 600px) {
-  .welcome-art {height:110px;}
-  .welcome-world {width:72px;height:108px;}
-  .welcome-form {padding-top:16px;}
+  .welcome-art {
+    height: 110px;
+  }
+  .welcome-world {
+    width: 72px;
+    height: 108px;
+  }
+  .welcome-form {
+    padding-top: 16px;
+  }
 }
 
 .offline-banner {

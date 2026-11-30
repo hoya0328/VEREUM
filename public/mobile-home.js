@@ -15,6 +15,11 @@ export function mobileHome(ctx, recovery) {
   const retry = s.recovery.filter((c) => !c.archived && c.difficulty === s.settings.difficulty);
   const exhausted = !d && !active && !fresh && !retry.some((c) => c.ready);
   const completed = d?.completed && !active;
+  const owned = s.collection
+    .filter((c) => c.owned)
+    .sort((a, b) => (b.acquiredAt ?? 0) - (a.acquiredAt ?? 0));
+  const blocked = !d?.completed && !active && !s.lives.available && !exhausted;
+  let destination = 'islands';
   let title = '오늘의 카드',
     description = '질문 하나에서 새로운 지식을 만나보세요.',
     action = 'daily',
@@ -40,6 +45,13 @@ export function mobileHome(ctx, recovery) {
         : '다른 질문은 탐험에서 만나보세요.';
     action = 'nav';
     label = '다른 카드 찾아보기';
+    if (!s.lives.available) {
+      destination = 'cards';
+      label = owned.length ? '모은 카드 읽기' : '도감 둘러보기';
+      description = owned.length
+        ? '모은 카드의 뜻과 사용 예를 다시 읽을 수 있어요.'
+        : '도감에서 앞으로 모을 카드를 살펴보세요.';
+    }
   } else if (exhausted) {
     title = retry.length ? '재도전을 기다리는 중' : '이 난도의 카드를 모두 모았어요';
     description = retry.length
@@ -47,38 +59,39 @@ export function mobileHome(ctx, recovery) {
       : '난도를 바꾸면 새로운 문제를 만날 수 있어요.';
     action = 'nav';
     label = '도감 보기';
+    destination = 'cards';
   }
   const todayArt = !active && d?.phase === 'won' ? cardImage({ id: d.cardId }) : null;
-  const owned = s.collection
-    .filter((c) => c.owned)
-    .sort((a, b) => (b.acquiredAt ?? 0) - (a.acquiredAt ?? 0));
   const date = new Intl.DateTimeFormat('ko-KR', {
     timeZone: 'Asia/Seoul',
     month: 'long',
     day: 'numeric',
+    weekday: 'short',
   }).format(s.serverTime);
-  return `<div class="village-hero journal-home"><section class="today-panel">
+  return `<div class="village-hero journal-home"><section class="today-panel ${completed ? 'is-completed' : ''}">
     <div class="today-heading"><span>${date}</span><button class="difficulty-link" data-action="preferences" aria-label="난도 설정, 현재 문제 ${ctx.esc(difficulty.label)}">${badge(difficulty.id)}${ctx.icon('down')}</button></div>
     <div class="today-intro"><h1 tabindex="-1">${title}</h1><p>${description}</p></div>
-    <button class="daily-art-button ${todayArt ? 'is-owned' : ''}" data-action="${todayArt ? 'daily' : action}" ${action === 'nav' && !todayArt ? `data-view="${completed ? 'islands' : 'cards'}"` : ''} ${!d?.completed && !active && !s.lives.available && !exhausted ? 'disabled' : ''} aria-label="${todayArt ? `오늘 모은 ${ctx.esc(d.title)} 카드 보기` : label}"><img class="daily-art" src="${todayArt ?? '/assets/illustrated/card-back.webp'}" alt="${todayArt ? ctx.esc(d.title) + ' 일러스트 카드' : 'VEREUM 오늘의 카드 뒷면'}" fetchpriority="high">${todayArt ? `<span class="daily-owned-title">${ctx.esc(d.title)}</span>` : ''}</button>
+    <div class="daily-card-stage ${todayArt ? 'has-owned-card' : 'has-closed-card'}"><button class="daily-art-button ${todayArt ? 'is-owned' : ''}" data-action="${todayArt ? 'daily' : action}" ${action === 'nav' && !todayArt ? `data-view="${destination}"` : ''} ${blocked ? 'disabled' : ''} aria-label="${todayArt ? `오늘 모은 ${ctx.esc(d.title)} 카드 보기` : label}"><img class="daily-art" src="${todayArt ?? '/assets/illustrated/card-back.webp'}" alt="${todayArt ? ctx.esc(d.title) + ' 일러스트 카드' : 'VEREUM 오늘의 카드 뒷면'}" fetchpriority="high">${todayArt ? `<span class="daily-owned-title">${ctx.esc(d.title)}</span>` : ''}</button></div>
     <p class="daily-reward-note">${todayArt ? '도감에서 언제든 다시 읽을 수 있어요.' : '정답을 맞히면 카드 1장을 받아요.'}</p>
-    <button class="button primary today-primary" data-action="${action}" ${action === 'nav' ? `data-view="${completed ? 'islands' : 'cards'}"` : ''} ${!d?.completed && !active && !s.lives.available && !exhausted ? 'disabled' : ''}>${label}</button>
+    <button class="button primary today-primary" data-action="${action}" ${action === 'nav' ? `data-view="${destination}"` : ''} ${blocked ? 'disabled' : ''}>${label}</button>
+    ${blocked ? `<button class="button secondary today-library" data-action="nav" data-view="cards">${ctx.icon('cards')}${owned.length ? '모은 카드 읽기' : '도감 둘러보기'}</button>` : ''}
     ${completed && d.takeaway ? `<button class="today-memory" data-action="daily"><span><small>${d.phase === 'won' ? '오늘 알게 된 말' : '오늘 본 지식'}</small><strong>${ctx.esc(d.title)}</strong><span>${ctx.esc(d.takeaway)}</span></span>${ctx.icon('cards')}</button>` : ''}</section></div>
-    ${!s.lives.available ? '<section class="app-notice"><strong>오늘의 라이프를 다 썼어요</strong><p>한국 시간 0시에 3개가 충전돼요. 열린 힌트와 모은 카드는 볼 수 있어요.</p></section>' : ''}
+    ${!s.lives.available ? '<section class="app-notice home-life-notice"><strong>오늘의 라이프를 다 썼어요</strong><p>한국 시간 0시에 3개가 충전돼요. 열린 힌트와 모은 카드는 계속 볼 수 있어요.</p></section>' : ''}
     ${s.legacyActive ? '<section class="app-notice"><strong>이전 탐험 기록</strong><button class="text-button" data-action="legacy-resume">이어서 보기</button></section>' : ''}
+    ${ctx.renderTrailHome?.() ?? ''}
     ${s.personal?.totalCollected && !completed ? `<button class="home-record-link" data-action="profile-records"><span>${ctx.icon('calendar')}<span>최근 7일 중 <strong>${s.personal.activeDays}일</strong>의 배움</span></span>${ctx.icon('arrow')}</button>` : ''}
     ${completed && s.personal ? firstCollection(ctx, { compact: true }) : ''}
-    <section class="recent-collection"><div class="section-top"><h2>${owned.length ? '최근 모은 카드' : '나의 도감'}</h2><button class="text-button" data-action="nav" data-view="cards">모두 보기</button></div>${
+    ${
       owned.length
-        ? `<div class="recent-card-grid">${owned
+        ? `<section class="recent-collection"><div class="section-top"><h2>최근 모은 카드</h2><button class="text-button" data-action="nav" data-view="cards">모두 보기</button></div><div class="recent-card-grid">${owned
             .slice(0, 3)
             .map(
               (c) =>
                 `<button class="recent-card" data-action="explore-card" data-card="${ctx.esc(c.id)}"><img src="${ctx.esc(cardImage(c))}" alt="" loading="lazy"><strong>${ctx.esc(c.title)}</strong><span>${badge(c.difficulty)}</span></button>`,
             )
-            .join('')}</div>`
-        : '<p class="empty-collection-note">처음 맞힌 질문부터, 이곳에 한 장씩 쌓여요.</p>'
-    }</section>
+            .join('')}</div></section>`
+        : ''
+    }
     <section class="home-islands"><div class="section-top"><h2>더 알아보고 싶은 분야</h2><span class="small muted">세 개의 섬</span></div><div class="island-destinations">${s.regions.map((r) => `<button class="island-destination ${r.id}" data-action="map-region" data-region="${r.id}"><img src="/assets/illustrated/${r.id}-chapter.webp" alt="" loading="lazy"><span class="destination-copy"><strong>${ctx.esc(r.domain)}</strong><span>${ctx.esc(r.short)}</span></span>${ctx.icon('arrow')}</button>`).join('')}</div></section>${recovery(ctx)}`;
 }
 
