@@ -10,112 +10,112 @@
 
 외형 선택은 보이지만 첫 질문 버튼은 아래로 이어짐
 
-![시작](01-start.png)
+![시작](01-start.jpg)
 
 ## 02 — 외형 확정
 
 선택 후 변경 불가와 꾸미기 가능을 설명함
 
-![외형 확정](02-confirm.png)
+![외형 확정](02-confirm.jpg)
 
 ## 03 — 오늘의 카드 뽑기
 
 뒷면과 뒤집기 행동이 명확함
 
-![오늘의 카드 뽑기](03-daily-draw.png)
+![오늘의 카드 뽑기](03-daily-draw.jpg)
 
 ## 04 — 용어 문제
 
 일상 장면과 용어 질문·4개 선택지를 표시함
 
-![용어 문제](04-question.png)
+![용어 문제](04-question.jpg)
 
 ## 05 — 오답 뒤 힌트
 
 라이프2개·틀린 답 비활성·추가 차감 없음 확인
 
-![오답 뒤 힌트](05-hint.png)
+![오답 뒤 힌트](05-hint.jpg)
 
 ## 06 — 카드 획득
 
 카드1장·25P·10XP·뜻과 생활예를 표시함
 
-![카드 획득](06-reward.png)
+![카드 획득](06-reward.jpg)
 
 ## 07 — 완료 홈
 
 수집 완료가 명확함. 기존 뜻 한 줄은 첫 화면 아래임
 
-![완료 홈](07-home-completed.png)
+![완료 홈](07-home-completed.jpg)
 
 ## 09 — 무역항 지도
 
 생활경제 테마와 난도별 물음표·진도를 표시함
 
-![무역항 지도](09-harbor-map.png)
+![무역항 지도](09-harbor-map.jpg)
 
 ## 10 — 별빛 지도
 
 천문/항공 시설과 테마가 일치함
 
-![별빛 지도](10-science-map.png)
+![별빛 지도](10-science-map.jpg)
 
 ## 11 — 도감
 
 7/90장·검색·필터·정렬 작동. 그림 노출 전 도구가 많음
 
-![도감](11-collection.png)
+![도감](11-collection.jpg)
 
 ## 12 — 카드 읽기
 
 뜻을 위에 배치하고 그림 확대·본문 크기를 제공함
 
-![카드 읽기](12-card-reader.png)
+![카드 읽기](12-card-reader.jpg)
 
 ## 13 — 메모와 관련 말
 
 자기 메모와 소유한 관련 개념을 보여줌
 
-![메모와 관련 말](13-connections.png)
+![메모와 관련 말](13-connections.jpg)
 
 ## 14 — 개인 노트
 
 합성 메모2개를 단어·뜻·내 메모로 나눠 표시함
 
-![개인 노트](14-notebook.png)
+![개인 노트](14-notebook.jpg)
 
 ## 15 — 노트 검색
 
 장볼 검색 결과1개. 저장 안내 확인, 다운로드 재수행 안 함
 
-![노트 검색](15-notebook-search.png)
+![노트 검색](15-notebook-search.jpg)
 
 ## 16 — 개인 기록
 
 최근7일과 쉬는 날을 벌하지 않는 안내를 표시함
 
-![개인 기록](16-personal-records.png)
+![개인 기록](16-personal-records.jpg)
 
 ## 17 — 기록 보관 안내
 
 쿠키/서버/복구 제약 설명. 키 생성/복구 완료는 재수행 안 함
 
-![기록 보관 안내](17-record-safety.png)
+![기록 보관 안내](17-record-safety.jpg)
 
 ## 18 — 꾸미기
 
 보유 포인트와 옷·소품 미리보기. 이번 감사는 구매 안 함
 
-![꾸미기](18-wardrobe.png)
+![꾸미기](18-wardrobe.jpg)
 
 ## 19 — 라이프 안내
 
 하루 충전/카드당 손실/힌트/10분 대기를 구분함
 
-![라이프 안내](19-lives-guide.png)
+![라이프 안내](19-lives-guide.jpg)
 
 ## 20 — 지식 여정
 
 기존6여정과 각6장 수집 진도 확인
 
-![지식 여정](20-knowledge-trails.png)
+![지식 여정](20-knowledge-trails.jpg)
