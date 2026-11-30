@@ -617,6 +617,7 @@ export class ExplorationGame extends Game {
     const visible = own || (last && terminalPhase(last.phase));
     return {
       ...cardMetadata(q),
+      recordScope: recordScopeFor(id),
       owned: Boolean(own),
       assisted: own ? Boolean(own.assisted) : false,
       ...(own
@@ -663,7 +664,14 @@ export class ExplorationGame extends Game {
   updateJournal(id, cardId, body) {
     this.player(id);
     if (!this.explorationCatalog.byId.has(cardId)) fail('NOT_FOUND', '카드를 찾을 수 없어요.', 404);
-    return updateCardJournal(this, id, cardId, body);
+    let patch = body;
+    if (body && typeof body === 'object' && !Array.isArray(body) && Object.hasOwn(body, 'expectedRecordScope')) {
+      if (body.expectedRecordScope !== recordScopeFor(id))
+        fail('RECORD_CHANGED', '연결된 기록이 바뀌었어요. 새로 확인한 뒤 저장해주세요.', 409);
+      const { expectedRecordScope, ...fields } = body;
+      patch = fields;
+    }
+    return { ...updateCardJournal(this, id, cardId, patch), recordScope: recordScopeFor(id) };
   }
   notebook(id) {
     return { ...knowledgeNotebook(this, id), recordScope: recordScopeFor(id) };
