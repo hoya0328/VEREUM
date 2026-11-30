@@ -1,6 +1,6 @@
 {
   "name": "vereum",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -23,6 +23,8 @@
     "feedback:review": "node scripts/run.mjs scripts/review-content-feedback.mjs",
     "test:migration": "node scripts/run.mjs scripts/verify-user-migration.mjs",
     "benchmark:library": "node scripts/run.mjs --expose-gc scripts/benchmark-library.mjs",
-    "verify": "node scripts/run.mjs scripts/verify.mjs"
+    "verify": "node scripts/run.mjs scripts/verify.mjs",
+    "build:hosted": "node scripts/run.mjs scripts/build-hosted.mjs --stage .tmp/hosting-v014/site",
+    "test:hosted": "node scripts/run.mjs deployment/sites/test-hosted.mjs"
   }
 }

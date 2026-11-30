@@ -1,3 +1,9 @@
+# 2026-12-01 — v0.14 실행 경계
+
+로컬 Node/SQLite와기존DB를유지한다. 공용server/api-routes.mjs를NativeHTTP와선택적SitesWorker가공유한다. Worker는별도메모리SQLite어댑터/D1 revision CAS/체크섬/최근8백업/실제변경없는읽기무쓰기/용량제한을사용하는owner-private검증환경이다. [설계·한계·복구](HOSTING_V014.md). 기존데이터/권한/보상/schema3와추가조선카드ID는불변이다.
+
+---
+
 # v0.12 확장
 
 knowledge-trails가서버에서소유별진도를계산하고knowledge_trail_preferences에목표만저장한다. POST /api/explore/trails/preference는현재쿠키신원과엄격한body만사용한다. card-tools는공개카드내용의비교/기기내이미지생성을담당하고knowledge-tools-controller가abort/세대/연결범위와Blob수명을관리한다. reading-preferences는비밀이아닌기기글자크기만보관한다. 기존schema3/학습·보상/HTTP·SQLite경계는유지한다. [상세계약](EXPANSION_V012_20261130.md).

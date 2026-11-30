@@ -7,23 +7,25 @@
 하루 한 질문으로 새로운 말을 발견하고, 일러스트 카드와 개인 메모로 지식을 모으는 모바일 중심 학습 앱 프로토타입입니다.
 
 ![Prototype](https://img.shields.io/badge/Stage-Local_Prototype-526E58?style=flat-square)
-![Version](https://img.shields.io/badge/Version-0.13.0-C19A57?style=flat-square)
+![Version](https://img.shields.io/badge/Version-0.14.0-C19A57?style=flat-square)
 ![Node.js](https://img.shields.io/badge/Node.js-24.22.2-417E38?style=flat-square&logo=nodedotjs&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-Server_Owned-3D697C?style=flat-square&logo=sqlite&logoColor=white)
-![Dependencies](https://img.shields.io/badge/Runtime_Dependencies-0-65735E?style=flat-square)
+![Dependencies](https://img.shields.io/badge/Local_Runtime_Dependencies-0-65735E?style=flat-square)
 
 [시작하기](#시작하기) · [핵심 경험](#핵심-경험) · [구현과 검증](#구현과-검증) · [변경 내역](CHANGELOG.md) · [설계 문서](#설계-문서)
 
 </div>
+
+> **v0.14.0 한양 기록섬과 수집 도구:** 공식 근거의 조선18문항·고유카드18장·지도1장, 더 짧은 시작·뜻 우선 결과·도감 정리, 난도 맛보기·노트 바로 수정·취향3장/완주6장 PNG·뜻 복사를 구현했습니다. [구현·검증](docs/RELEASE_V014_20261201.md) · [보안](docs/SECURITY_REVIEW_20261201.md) · [호스팅 상태](docs/HOSTING_V014.md).
 
 > **추가 가상 QA:** [10개 관점의 모의 후기·기능 후보·테마 제안](docs/SIMULATED_USER_REVIEW_V013_20261201.md). 인간 참가자는0명이며 실제 이용 의사나 학습 효과 검증이 아닙니다.
 
 > **v0.13.0 연결해서 읽고, 내 생각을 다시 찾기:** 소유한 관련 개념의 바로 비교, 개인 지식 노트·검색 결과 TXT 저장, 도감 이름순 정렬을 추가했습니다. [구현·권한·검증·한계](docs/EXPANSION_V013_20261201.md).
 
 <p align="center">
-  <img src="docs/evidence/expansion-v012-20261130/full/40-home-journey-390.jpg" width="225" alt="VEREUM 모바일 오늘 카드와 지식 여정">
-  <img src="docs/evidence/expansion-v012-20261130/full/46-card-comparison-390.jpg" width="225" alt="두 지식 카드의 뜻과 쓰임 비교">
-  <img src="docs/evidence/expansion-v012-20261130/full/48-postcard-ready-390.jpg" width="225" alt="생성한 지식 엽서와 저장 버튼">
+  <img src="docs/evidence/v014-mobile-20261201/full/01-onboarding-390.jpg" width="225" alt="VEREUM 모바일 오늘 카드와 지식 여정">
+  <img src="docs/evidence/v014-mobile-20261201/full/68-joseon-card-390.jpg" width="225" alt="두 지식 카드의 뜻과 쓰임 비교">
+  <img src="docs/evidence/v014-mobile-20261201/full/69-curation-png-390.jpg" width="225" alt="생성한 지식 엽서와 저장 버튼">
 </p>
 
 현재는 로컬 모바일 웹/PWA 기반 프로토타입입니다. 네이티브 스토어 출시, 실결제, 실제 이용자의 학습효과·재방문 검증은 후속입니다. [GitHub 저장·자동 검사 확인](docs/EXPANSION_V013_20261201.md).
@@ -81,9 +83,9 @@
 | 서비스명      | **VEREUM** · 이름 확정                                                   |
 | 프로젝트 형태 | HOYA 개인 프로젝트 · 일반 성인용 모바일 지식 수집 앱 프로토타입          |
 | 담당 범위     | 문제 정의·모바일 UX·기획/디자인·서버/저장·콘텐츠 검토·회귀/보안 검증     |
-| 핵심 경험     | 오늘의 질문 → 힌트 → 카드 → 읽기/메모·비교/엽서 → 나의 여정과 세 섬 탐험 |
-| 구현 규모     | 3섬 · 활성 90개 4지선다/힌트 · 이전 849개 보관 · 기존 기록 보존          |
-| 검증          | 자동161개 · 90×10/900×10 합성 조합 · 모바일27개 시나리오 그룹            |
+| 핵심 경험     | 오늘의 질문 → 힌트 → 카드 → 읽기/메모·비교/엽서 → 나의 여정과 네 섬 탐험 |
+| 구현 규모     | 4섬 · 활성 108개 4지선다/힌트 · 이전 849개 보관 · 기존 기록 보존          |
+| 검증          | 자동192개 · 108×10/900×10 합성 조합 · 모바일33개 시나리오 그룹            |
 | 다음 과제     | 창업자 직접 체험, 문항 난도 보정, 실제 재방문과 학습효과 관찰            |
 
 기획·구현·검토에 AI 개발 도구를 활용했습니다. 구현한 동작과 실제 이용자에게 검증해야 할 효과를 구분해 기록합니다. 초기 디자인에서 사용한 ‘아는섬’은 이전 시안명이며, 확정 서비스명은 VEREUM입니다.
@@ -260,13 +262,13 @@ npm run feedback:review
 npm run benchmark:library
 ```
 
-`verify`는 회귀 161개와 활성 90문항×10개 행동, 콘텐츠·디자인·보안 경계를 검사합니다. `test:9000`은 보관 원본에 9,000개 조합을 적용합니다. `test:mobile`은 별도 Chrome 프로필과 메모리 DB로 27개 시나리오 그룹을 확인하며 사용자 DB에 접속하지 않습니다. 기본 Windows Chrome 외 경로는 `CHROME_PATH`, 일반 애니메이션 검사는 `QA_MOTION=full`로 지정합니다. [최신 검증 기록](docs/EXPANSION_V013_20261201.md) · [화면과 접근성 근거](design-qa.md)
+`verify`는 회귀 192개와 활성 108문항×10개 행동, 콘텐츠·디자인·보안 경계를 검사합니다. `test:9000`은 보관 원본에 9,000개 조합을 적용합니다. `test:mobile`은 별도 Chrome 프로필과 메모리 DB로 33개 시나리오 그룹을 확인하며 사용자 DB에 접속하지 않습니다. 기본 Windows Chrome 외 경로는 `CHROME_PATH`, 일반 애니메이션 검사는 `QA_MOTION=full`로 지정합니다. [최신 검증 기록](docs/RELEASE_V014_20261201.md) · [화면과 접근성 근거](design-qa.md)
 
 브라우저에서 오늘 퀴즈·힌트·세 난도 카드·새 물음표·꾸미기·재접속/서버 재시작 보존을 확인했습니다. 10분 경계는 주입 시계 자동 검사와 실제 브라우저 대기를 구분해 [검증 기록](docs/TEST_REPORT.md)에 남겼습니다. 장기 학습효과와 실제 재방문을 입증한 결과는 아닙니다.
 
 ### 보안 검사
 
-이전 신규학습 API 네 경로는 라이프 0에서 410을 반환합니다. Node 24.22.2에서 게스트 접근 격리, 종료 전 정답·요약 비공개, 메모·복구·의견의 소유권, 공개 파일 경계, 비밀정보 스캔과 중복 보상을 재검사했습니다. 개인 API는 캐시하지 않고 복구 응답은 압축하지 않습니다. 자동 검사 통과는 운영 환경의 보안 인증을 뜻하지 않습니다. [최신 보안 보고서](docs/SECURITY_REVIEW_20261130.md)
+이전 신규학습 API 네 경로는 라이프 0에서 410을 반환합니다. Node 24.22.2에서 게스트 접근 격리, 종료 전 정답·요약 비공개, 메모·복구·의견의 소유권, 공개 파일 경계, 비밀정보 스캔과 중복 보상을 재검사했습니다. 개인 API는 캐시하지 않고 복구 응답은 압축하지 않습니다. 자동 검사 통과는 운영 환경의 보안 인증을 뜻하지 않습니다. [최신 보안 보고서](docs/SECURITY_REVIEW_20261201.md)
 
 ```powershell
 npm run security:scan

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "environment": "workerd + local D1 only",
+  "realUserDatabaseUsed": false,
+  "owners": 2,
+  "regions": 4,
+  "activeQuestions": 108,
+  "privateBoundaries": "PASS",
+  "staticAssets": "PASS",
+  "staleWrite": "PASS",
+  "elapsedMs": 1171
+}

@@ -27,6 +27,7 @@ const MIME = {
   '.woff2': 'font/woff2',
   '.woff': 'font/woff',
   '.ico': 'image/x-icon',
+  '.txt': 'text/plain; charset=utf-8',
 };
 
 export async function createApp({
@@ -140,8 +141,16 @@ export async function createApp({
         }
         if (!id) throw new GameError('NOT_FOUND', '이 기록을 찾을 수 없어요.', 404);
         const expectedScope = req.headers['x-vereum-record-scope'];
-        if (req.method === 'POST' && expectedScope !== undefined && expectedScope !== recordScopeFor(id))
-          throw new GameError('RECORD_CHANGED', '연결된 기록이 바뀌었어요. 새로 확인한 뒤 저장해주세요.', 409);
+        if (
+          req.method === 'POST' &&
+          expectedScope !== undefined &&
+          expectedScope !== recordScopeFor(id)
+        )
+          throw new GameError(
+            'RECORD_CHANGED',
+            '연결된 기록이 바뀌었어요. 새로 확인한 뒤 저장해주세요.',
+            409,
+          );
         const { value, headers } = dispatchApi({ game, id, method: req.method, path, body });
         for (const [name, value] of Object.entries(headers)) res.setHeader(name, value);
         return send(200, value);

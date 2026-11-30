@@ -5,12 +5,9 @@ export function dispatchApi({ game, id, method, path, body = {} }) {
   const req = { method };
   const headers = {};
   let value;
-  if (req.method === 'POST' && path === '/api/records/key')
-    value = game.issueRecordKey(id, body);
-  else if (req.method === 'GET' && path === '/api/explore/state')
-    value = game.explorationState(id);
-  else if (req.method === 'GET' && path === '/api/explore/notebook')
-    value = game.notebook(id);
+  if (req.method === 'POST' && path === '/api/records/key') value = game.issueRecordKey(id, body);
+  else if (req.method === 'GET' && path === '/api/explore/state') value = game.explorationState(id);
+  else if (req.method === 'GET' && path === '/api/explore/notebook') value = game.notebook(id);
   else if (
     req.method === 'GET' &&
     /^\/api\/explore\/cards\/[a-z][a-z0-9-]{0,79}\/connections$/.test(path)
@@ -45,16 +42,13 @@ export function dispatchApi({ game, id, method, path, body = {} }) {
   ) {
     const parts = path.split('/'),
       eid = parts[4];
-    if (req.method === 'GET' && !parts[5])
-      value = game.presentEncounter(game.encounter(id, eid));
+    if (req.method === 'GET' && !parts[5]) value = game.presentEncounter(game.encounter(id, eid));
     else if (req.method === 'POST' && parts[5] === 'answer')
       value = game.answerEncounter(id, eid, body.sequence, body.choice);
-    else if (req.method === 'POST' && parts[5] === 'reveal')
-      value = game.revealEncounter(id, eid);
+    else if (req.method === 'POST' && parts[5] === 'reveal') value = game.revealEncounter(id, eid);
     else if (req.method === 'POST' && parts[5] === 'finish')
       value = game.acknowledgeEncounter(id, eid);
-    else if (req.method === 'POST' && parts[5] === 'leave')
-      value = game.abandonEncounter(id, eid);
+    else if (req.method === 'POST' && parts[5] === 'leave') value = game.abandonEncounter(id, eid);
     else throw new GameError('NOT_FOUND', '주소를 찾을 수 없어요.', 404);
   } else if (req.method === 'GET' && path === '/api/state') value = game.state(id);
   else if (req.method === 'GET' && path === '/api/export') {

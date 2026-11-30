@@ -6,6 +6,8 @@
 
 문항은 여전히 `published:false`, `gradeReviewMode:editorial-provisional`, `gradeCalibrated:false`다. AI의 원문 대조와 보기 편집을 뜻하며 실제 성인의 난도·흥미·학습 효과 또는 공개 출판 승인이 아니다.
 
+독립 교차검토 뒤 `2026-12-01.joseon1.1`에서 호패의 대상, 통신사 명칭의 범위, 균역법과 탕평책의 한계 설명을 보강했다. 정답·보기·안정 ID·번호는 유지한다. [교차검토 근거](V014_EDITORIAL_CROSS_REVIEW.md).
+
 ## 콘텐츠와 호환 경계
 
 - 정본: `content/editorial/history.json`. `scripts/compile-history.mjs`가 `content/reviewed/history.json`을 재생성하고 `content:build`에서 실행된다.
