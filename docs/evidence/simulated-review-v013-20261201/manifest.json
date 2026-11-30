@@ -1,0 +1,173 @@
+[
+  {
+    "file": "01-start.png",
+    "title": "시작",
+    "note": "외형 선택은 보이지만 첫 질문 버튼은 아래로 이어짐",
+    "width": 65536,
+    "height": 4292542531,
+    "bytes": 34650,
+    "sha256": "1603b2496ba1bfeb80389c601721863d5f288b5caacc7341eaa5d61627f59214"
+  },
+  {
+    "file": "02-confirm.png",
+    "title": "외형 확정",
+    "note": "선택 후 변경 불가와 꾸미기 가능을 설명함",
+    "width": 65536,
+    "height": 4292542531,
+    "bytes": 31244,
+    "sha256": "40aca5446ba9ee0d75d4b0a6ca329b93cdbd8121c5521ba1c9d81e49619192b2"
+  },
+  {
+    "file": "03-daily-draw.png",
+    "title": "오늘의 카드 뽑기",
+    "note": "뒷면과 뒤집기 행동이 명확함",
+    "width": 65536,
+    "height": 4292542531,
+    "bytes": 31797,
+    "sha256": "8d1b90114cae8cbcff4e45a99bb0fac7e25120e1b7424a3a1cbd5fd812d61054"
+  },
+  {
+    "file": "04-question.png",
+    "title": "용어 문제",
+    "note": "일상 장면과 용어 질문·4개 선택지를 표시함",
+    "width": 65536,
+    "height": 4292542531,
+    "bytes": 30349,
+    "sha256": "e0f65bc04fa64a5ef50360a1daa1060f0638369c66d77550d28e58281b1009b1"
+  },
+  {
+    "file": "05-hint.png",
+    "title": "오답 뒤 힌트",
+    "note": "라이프2개·틀린 답 비활성·추가 차감 없음 확인",
+    "width": 65536,
+    "height": 4292542531,
+    "bytes": 37469,
+    "sha256": "92216a60557e0b06a6f0bfbe0bf605eca8117f7b35a3b7d4166f1516d6ddcb99"
+  },
+  {
+    "file": "06-reward.png",
+    "title": "카드 획득",
+    "note": "카드1장·25P·10XP·뜻과 생활예를 표시함",
+    "width": 65536,
+    "height": 4292542531,
+    "bytes": 38647,
+    "sha256": "21c9452214f37f6ee1f3998019744d3d67544ac7f51160f64e032def6173f3ba"
+  },
+  {
+    "file": "07-home-completed.png",
+    "title": "완료 홈",
+    "note": "수집 완료가 명확함. 기존 뜻 한 줄은 첫 화면 아래임",
+    "width": 65536,
+    "height": 4292542531,
+    "bytes": 38138,
+    "sha256": "4e431645024fe32a8f062d180c89d2cffffead97cd0cf284011d2b242e035e80"
+  },
+  {
+    "file": "09-harbor-map.png",
+    "title": "무역항 지도",
+    "note": "생활경제 테마와 난도별 물음표·진도를 표시함",
+    "width": 65536,
+    "height": 4292542531,
+    "bytes": 60664,
+    "sha256": "372e454cccf93cfe92a45d6b81c1ca1856a82804c515cb3c1dfd48a48f277999"
+  },
+  {
+    "file": "10-science-map.png",
+    "title": "별빛 지도",
+    "note": "천문/항공 시설과 테마가 일치함",
+    "width": 65536,
+    "height": 4292542531,
+    "bytes": 62095,
+    "sha256": "10de93f45b550fc633049a4058046d4fd611691d089f4111b78cd6788026dc1a"
+  },
+  {
+    "file": "11-collection.png",
+    "title": "도감",
+    "note": "7/90장·검색·필터·정렬 작동. 그림 노출 전 도구가 많음",
+    "width": 65536,
+    "height": 4292542531,
+    "bytes": 41940,
+    "sha256": "a6dfa1dc06b329d5f7be1886269644ea5810111489e63894be5d2233a44c8c0d"
+  },
+  {
+    "file": "12-card-reader.png",
+    "title": "카드 읽기",
+    "note": "뜻을 위에 배치하고 그림 확대·본문 크기를 제공함",
+    "width": 65536,
+    "height": 4292542531,
+    "bytes": 37803,
+    "sha256": "0574a72c22e4ef6c130cd786be15ded7735b5ea55f9d606bd495f67a7a7074e9"
+  },
+  {
+    "file": "13-connections.png",
+    "title": "메모와 관련 말",
+    "note": "자기 메모와 소유한 관련 개념을 보여줌",
+    "width": 65536,
+    "height": 4292542531,
+    "bytes": 36318,
+    "sha256": "325c9ba2b8c6c5a0b882bcd77f3b9e2fb221780a2bedf681046e2baf39b78fc4"
+  },
+  {
+    "file": "14-notebook.png",
+    "title": "개인 노트",
+    "note": "합성 메모2개를 단어·뜻·내 메모로 나눠 표시함",
+    "width": 65536,
+    "height": 4292542531,
+    "bytes": 33658,
+    "sha256": "5903cb81765b4bc203306d59259f21fade950001cbc9d51ea260fbee8cc1f8a6"
+  },
+  {
+    "file": "15-notebook-search.png",
+    "title": "노트 검색",
+    "note": "장볼 검색 결과1개. 저장 안내 확인, 다운로드 재수행 안 함",
+    "width": 65536,
+    "height": 4292542531,
+    "bytes": 34870,
+    "sha256": "c90c61f0e375524e33c7dfcfee1de8552137a2d726732191425a9fd8a211c784"
+  },
+  {
+    "file": "16-personal-records.png",
+    "title": "개인 기록",
+    "note": "최근7일과 쉬는 날을 벌하지 않는 안내를 표시함",
+    "width": 65536,
+    "height": 4292542531,
+    "bytes": 29249,
+    "sha256": "200a56c89d99116f2274d55f3336ed0b4f6dc570a138e0db127329b51497506d"
+  },
+  {
+    "file": "17-record-safety.png",
+    "title": "기록 보관 안내",
+    "note": "쿠키/서버/복구 제약 설명. 키 생성/복구 완료는 재수행 안 함",
+    "width": 65536,
+    "height": 4292542531,
+    "bytes": 47782,
+    "sha256": "08ca420e9a6fe9eaeb3d3348d3310cfe7fd10d93c07572940a33aedddc072de0"
+  },
+  {
+    "file": "18-wardrobe.png",
+    "title": "꾸미기",
+    "note": "보유 포인트와 옷·소품 미리보기. 이번 감사는 구매 안 함",
+    "width": 65536,
+    "height": 4292542531,
+    "bytes": 31367,
+    "sha256": "55899c9086a8b30e0d107039d053bea77b3294a7c95d8b91868f4d3da40ad3e9"
+  },
+  {
+    "file": "19-lives-guide.png",
+    "title": "라이프 안내",
+    "note": "하루 충전/카드당 손실/힌트/10분 대기를 구분함",
+    "width": 65536,
+    "height": 4292542531,
+    "bytes": 36604,
+    "sha256": "e8d2e14552ee0200e804d994e22e51d6491c9e5c76cbe3ef28c4ed780c0404c8"
+  },
+  {
+    "file": "20-knowledge-trails.png",
+    "title": "지식 여정",
+    "note": "기존6여정과 각6장 수집 진도 확인",
+    "width": 65536,
+    "height": 4292542531,
+    "bytes": 46266,
+    "sha256": "fe979be0820fab83d349c6361ca51bd73e590a07cc6c3bcd96a47582c0fa64c8"
+  }
+]

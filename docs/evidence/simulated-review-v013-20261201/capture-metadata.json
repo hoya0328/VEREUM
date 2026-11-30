@@ -1,0 +1,19 @@
+{
+  "dateKorea": "2026-12-01",
+  "surface": "iab",
+  "viewport": {
+    "height": 720,
+    "width": 1280
+  },
+  "database": ":memory:",
+  "preseededOwnedCards": 6,
+  "preseededNotes": 2,
+  "completedToday": 1,
+  "livesBefore": 3,
+  "livesAfterWrongAndHintSuccess": 2,
+  "earnedPoints": 25,
+  "earnedXp": 10,
+  "realHumanParticipants": 0,
+  "physicalPhoneTested": false,
+  "errors": []
+}
