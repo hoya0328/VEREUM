@@ -27,13 +27,14 @@ export function renderTrailHome(ctx) {
     .filter((trail) => trail.status === 'in-progress')
     .sort((a, b) => b.completed / b.total - a.completed / a.total);
   const trail =
+    trails.find((item) => item.id === ctx.state.trailPreference) ??
     ongoing[0] ??
     trails.find(
       (item) => item.status !== 'complete' && item.regionId === ctx.state.player.preferredRegion,
     ) ??
     trails.find((item) => item.status !== 'complete') ??
     trails[0];
-  return `<section class="knowledge-trails trail-home" aria-labelledby="trail-home-title"><div class="section-top"><h2 id="trail-home-title">${trail.status === 'complete' ? '완성한 지식 여정' : '이어서 모아볼까요?'}</h2></div>${trailTile(ctx, trail)}</section>`;
+  return `<section class="knowledge-trails trail-home" aria-labelledby="trail-home-title"><div class="section-top"><h2 id="trail-home-title">${trail.id === ctx.state.trailPreference ? '나의 지식 여정' : trail.status === 'complete' ? '완성한 지식 여정' : '이어서 모아볼까요?'}</h2><button class="text-button" data-action="trails-open">모든 여정</button></div>${trailTile(ctx, trail)}</section>`;
 }
 
 export function renderTrailDetail(ctx, trailId) {
@@ -41,7 +42,8 @@ export function renderTrailDetail(ctx, trailId) {
   if (!trail)
     return '<section class="trail-empty"><h2>여정을 불러오지 못했어요</h2><p>도감에서 다른 여정을 선택해보세요.</p><button class="button secondary" data-action="nav" data-view="cards">도감으로</button></section>';
   const region = regionFor(ctx, trail);
-  return `<article class="trail-detail trail-${ctx.esc(trail.regionId)}"><header class="trail-detail-heading"><img src="/assets/illustrated/${ctx.esc(trail.regionId)}-chapter.webp" alt="" loading="lazy"><span class="trail-domain">${ctx.esc(region?.domain ?? '')}</span><h2>${ctx.esc(trail.title)}</h2><p>${ctx.esc(trail.description)}</p>${progress(ctx, trail)}</header><section class="trail-collection" aria-label="여정의 카드"><h3>${trail.status === 'complete' ? '여섯 장이 한 이야기가 되었어요' : '탐험하며 한 장씩 발견해요'}</h3><p class="small muted">${trail.status === 'complete' ? '수집 완료는 이 여정의 카드를 모두 모았다는 뜻이에요.' : '미수집 카드의 이름과 그림은 맞힌 뒤 공개돼요.'}</p><ol class="trail-card-list">${trail.cards
+  const selected = trail.id === ctx.state.trailPreference;
+  return `<article class="trail-detail trail-${ctx.esc(trail.regionId)}"><header class="trail-detail-heading"><img src="/assets/illustrated/${ctx.esc(trail.regionId)}-chapter.webp" alt="" loading="lazy"><span class="trail-domain">${ctx.esc(region?.domain ?? '')}</span><h2>${ctx.esc(trail.title)}</h2><p>${ctx.esc(trail.description)}</p>${progress(ctx, trail)}<div class="trail-preference-controls"><button class="button secondary" data-action="trail-select" data-trail="${selected ? '' : ctx.esc(trail.id)}" aria-pressed="${selected}">${selected ? '나의 여정에서 해제' : '나의 여정으로 정하기'}</button><p class="small muted">${selected ? '홈에서 이 여정을 먼저 보여드려요.' : '홈에서 이어서 모을 여정으로 둘 수 있어요.'}</p></div></header><section class="trail-collection" aria-label="여정의 카드"><h3>${trail.status === 'complete' ? '여섯 장이 한 이야기가 되었어요' : '탐험하며 한 장씩 발견해요'}</h3><p class="small muted">${trail.status === 'complete' ? '수집 완료는 이 여정의 카드를 모두 모았다는 뜻이에요.' : '미수집 카드의 이름과 그림은 맞힌 뒤 공개돼요.'}</p><ol class="trail-card-list">${trail.cards
     .map((card) =>
       card.owned
         ? `<li><button class="trail-owned-card" data-action="explore-card" data-card="${ctx.esc(card.id)}"><img src="${ctx.esc(cardImage(card))}" alt="" loading="lazy"><span><strong>${ctx.esc(card.title)}</strong><span>${ctx.esc(card.summary ?? '')}</span>${badge(card.difficulty)}</span>${ctx.icon('arrow')}</button></li>`

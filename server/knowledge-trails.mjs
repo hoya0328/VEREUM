@@ -1,3 +1,5 @@
+import { GameError } from './game.mjs';
+
 // Editorial groupings only. Membership stays server-side so a pending question
 // cannot be identified by matching a public route against collectible titles.
 const TRAILS = Object.freeze([
@@ -86,6 +88,62 @@ const TRAILS = Object.freeze([
     ],
   },
 ]);
+
+export function installTrailPreferences(game) {
+  game.db.exec(`CREATE TABLE IF NOT EXISTS knowledge_trail_preferences(
+    player_id TEXT PRIMARY KEY NOT NULL REFERENCES players(id),
+    trail_id TEXT,
+    updated_at INTEGER NOT NULL
+  )`);
+}
+
+function availableTrail(game, trailId) {
+  const trail = TRAILS.find((item) => item.id === trailId);
+  if (!trail) return false;
+  return trail.cards.every((id) => game.explorationCatalog.activeIds.has(id));
+}
+
+export function trailPreference(game, playerId) {
+  game.player(playerId);
+  const row = game.one(
+    'SELECT trail_id FROM knowledge_trail_preferences WHERE player_id=?',
+    playerId,
+  );
+  // Preserve a preference belonging to another content edition without showing
+  // a broken goal or deleting it. A later compatible edition can use it again.
+  return row?.trail_id && availableTrail(game, row.trail_id) ? row.trail_id : null;
+}
+
+export function selectTrailPreference(game, playerId, body) {
+  game.player(playerId);
+  if (
+    !body ||
+    typeof body !== 'object' ||
+    Array.isArray(body) ||
+    Object.keys(body).length !== 1 ||
+    !Object.hasOwn(body, 'trailId') ||
+    (body.trailId !== null &&
+      (typeof body.trailId !== 'string' || !availableTrail(game, body.trailId)))
+  )
+    throw new GameError('INVALID_TRAIL', '현재 준비된 지식 여정을 선택해주세요.', 400);
+
+  return game.transaction(() => {
+    const current = game.one(
+      'SELECT trail_id FROM knowledge_trail_preferences WHERE player_id=?',
+      playerId,
+    );
+    if ((current?.trail_id ?? null) === body.trailId) return body.trailId;
+    game.run(
+      `INSERT INTO knowledge_trail_preferences(player_id,trail_id,updated_at)
+      VALUES(?,?,?) ON CONFLICT(player_id) DO UPDATE SET
+      trail_id=excluded.trail_id,updated_at=excluded.updated_at`,
+      playerId,
+      body.trailId,
+      game.now(),
+    );
+    return body.trailId;
+  });
+}
 
 export function knowledgeTrails(game, playerId, known) {
   // The caller may reuse the already owner-scoped discovery sets to avoid an
