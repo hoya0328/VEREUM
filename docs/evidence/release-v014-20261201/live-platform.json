@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-11-30T17:08:04.990Z",
+  "siteVersion": 1,
+  "siteSourceCommit": "ea47e99ccdbd15c7cf8bd303de96f385202593d4",
+  "releaseCommit": "7743b66c5358df0c95286c0d305f2328f03b2220",
+  "access": {
+    "ownerOnly": true,
+    "allowedViewers": 1,
+    "groups": 0,
+    "externalVisitors": 0,
+    "unchanged": true,
+    "browserAccountMatchesOwner": false
+  },
+  "liveGate": {
+    "beforeLogin": "sign-in required",
+    "afterExistingBrowserLogin": "403",
+    "applicationUi": "UNVERIFIED"
+  },
+  "workerObservations": {
+    "positiveState200": 1,
+    "canceledState": 3,
+    "exceptions": 0,
+    "warning": "Pinned sql.js asm.js deprecation; see hosting limits"
+  },
+  "githubCi": {
+    "headSha": "7743b66c5358df0c95286c0d305f2328f03b2220",
+    "conclusion": "success",
+    "url": "https://github.com/hoya0328/VEREUM/actions/runs/46468840111"
+  },
+  "realUserDatabaseUploaded": false
+}

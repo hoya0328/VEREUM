@@ -8,5 +8,5 @@
   "privateBoundaries": "PASS",
   "staticAssets": "PASS",
   "staleWrite": "PASS",
-  "elapsedMs": 1171
+  "elapsedMs": 712
 }
