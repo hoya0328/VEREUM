@@ -29,7 +29,7 @@ export function applyReadingSize(
   }
 }
 
-export function readingPreferences(ctx) {
+export function readingPreferences(ctx, { expanded = false } = {}) {
   const selected = valid(ctx.readingSize) ? ctx.readingSize : 'standard';
-  return `<details class="reading-preferences"><summary>읽는 글자 크기</summary><div class="reading-size-options" role="group" aria-label="지식 본문 글자 크기">${READING_SIZES.map(({ id, label, description }) => `<button type="button" data-action="reading-size" data-size="${id}" aria-pressed="${selected === id}" aria-label="${label}, ${description}">${label}</button>`).join('')}</div><p class="small muted">이 기기의 카드 본문에 적용해요. 휴대폰의 글자 확대 설정도 함께 사용할 수 있어요.</p></details>`;
+  return `<details class="reading-preferences" ${expanded ? 'open' : ''}><summary>읽는 글자 크기</summary><div class="reading-size-options" role="group" aria-label="질문과 지식 글자 크기">${READING_SIZES.map(({ id, label, description }) => `<button type="button" data-action="reading-size" data-size="${id}" aria-pressed="${selected === id}" aria-label="${label}, ${description}">${label}</button>`).join('')}</div><p class="small muted">이 기기의 질문·선택지·힌트와 카드 본문에 적용해요. 휴대폰의 글자 확대 설정도 함께 사용할 수 있어요.</p></details>`;
 }

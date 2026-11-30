@@ -90,19 +90,6 @@ export function renderCollection(ctx, collectible) {
   const renderCard = (card) =>
     `<button class="card-button" data-action="explore-card" data-card="${ctx.esc(card.id)}" aria-label="${gradeLabel(card.difficulty)} ${ctx.esc(card.title)} ${card.owned ? '보유 카드' : '미수집 카드'}">${collectible(ctx, card, { missing: !card.owned })}${card.owned && card.noted ? '<span class="collection-note-mark">나의 메모</span>' : ''}</button>`;
   return `<header class="collection-heading"><h1 tabindex="-1">도감</h1><p><strong>${owned}</strong> / ${s.collection.length}장 수집</p></header>
-  <div class="library-shortcuts"><button data-action="notebook-open">${ctx.icon?.('notebook') ?? ''}나의 지식 노트</button>${s.trails?.length ? `<button class="collection-trail-link" data-action="trails-open">${ctx.icon?.('islands') ?? ''}지식 여정</button>` : ''}</div>
-  ${
-    archive.length
-      ? `<div class="filters collection-scope" role="group" aria-label="도감 선택">${options(
-          [
-            ['current', '지금의 탐험'],
-            ['archive', `이전 탐험 ${archive.length}장`],
-          ],
-          archived ? 'archive' : 'current',
-          'collection-scope',
-        )}</div>`
-      : ''
-  }
   <div class="filters collection-ownership" role="group" aria-label="카드 보유 여부">${options(
     [
       ['all', '전체'],
@@ -116,9 +103,22 @@ export function renderCollection(ctx, collectible) {
     <input aria-label="단어, 뜻, 내 메모 찾기" name="query" type="search" maxlength="80" value="${ctx.esc(ctx.collectionDraft ?? ctx.collectionSearch ?? '')}" placeholder="단어·뜻·내 메모 찾기">
     <button class="button secondary" type="submit">찾기</button>
   </form>
-  <div class="collection-quick-filters"><button class="collection-saved-toggle" data-action="ownership-filter" data-filter="${ctx.ownershipFilter === 'saved' ? 'all' : 'saved'}" aria-pressed="${ctx.ownershipFilter === 'saved'}">${ctx.icon?.('bookmark') ?? ''}<span>저장한 카드</span><strong>${(archived ? archive : s.collection).filter((card) => card.owned && card.saved).length}</strong></button><button class="collection-saved-toggle" data-action="ownership-filter" data-filter="${ctx.ownershipFilter === 'noted' ? 'all' : 'noted'}" aria-pressed="${ctx.ownershipFilter === 'noted'}">${ctx.icon?.('notebook') ?? ''}<span>메모한 카드</span><strong>${(archived ? archive : s.collection).filter((card) => card.owned && card.noted).length}</strong></button></div>
   <details class="collection-filters">
-    <summary>분야와 난도${applied ? `<span>${ctx.esc(applied)}</span>` : ''}</summary>
+    <summary>도감 도구<span>${applied ? ctx.esc(applied) : '분야 · 난도 · 노트'}</span></summary>
+    <div class="library-shortcuts"><button data-action="notebook-open">${ctx.icon?.('notebook') ?? ''}나의 지식 노트</button>${s.trails?.length ? `<button class="collection-trail-link" data-action="trails-open">${ctx.icon?.('islands') ?? ''}지식 여정</button>` : ''}<button data-action="qa-curation-open">${ctx.icon?.('cards') ?? ''}나의 취향 3장</button></div>
+    ${
+      archive.length
+        ? `<div class="filters collection-scope" role="group" aria-label="도감 선택">${options(
+            [
+              ['current', '지금의 탐험'],
+              ['archive', `이전 탐험 ${archive.length}장`],
+            ],
+            archived ? 'archive' : 'current',
+            'collection-scope',
+          )}</div>`
+        : ''
+    }
+    <div class="collection-quick-filters"><button class="collection-saved-toggle" data-action="ownership-filter" data-filter="${ctx.ownershipFilter === 'saved' ? 'all' : 'saved'}" aria-pressed="${ctx.ownershipFilter === 'saved'}">${ctx.icon?.('bookmark') ?? ''}<span>저장한 카드</span><strong>${(archived ? archive : s.collection).filter((card) => card.owned && card.saved).length}</strong></button><button class="collection-saved-toggle" data-action="ownership-filter" data-filter="${ctx.ownershipFilter === 'noted' ? 'all' : 'noted'}" aria-pressed="${ctx.ownershipFilter === 'noted'}">${ctx.icon?.('notebook') ?? ''}<span>메모한 카드</span><strong>${(archived ? archive : s.collection).filter((card) => card.owned && card.noted).length}</strong></button></div>
   ${archived ? '<p class="small muted">이전 탐험에서 모은 카드예요. 현재 섬의 수집 진도와 별도로 보관해요.</p>' : `<div class="collection-progress" aria-label="섬별 수집 진도">${s.regions.map((r) => `<button data-action="map-region" data-region="${ctx.esc(r.id)}"><span>${ctx.esc(r.short)}</span><strong>${r.owned}/${r.total}</strong><progress max="${Math.max(1, r.total)}" value="${r.owned}" aria-label="${ctx.esc(r.name)} ${r.total}장 중 ${r.owned}장 수집"></progress></button>`).join('')}</div>`}
     <div class="filters" role="group" aria-label="카드 분야">${options(regions, ctx.filter, 'filter')}</div>
     <div class="filters" role="group" aria-label="카드 난도">${options(grades, ctx.gradeFilter, 'grade-filter')}</div>

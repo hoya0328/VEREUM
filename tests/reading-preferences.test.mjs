@@ -39,5 +39,10 @@ test('브라우저 저장이 차단되어도 읽기 화면에 즉시 적용하�
   assert.equal(root.dataset.readingSize, 'large');
   const html = readingPreferences({ readingSize: 'large' });
   assert.match(html, /data-size="large" aria-pressed="true"/);
-  assert.match(html, /role="group" aria-label="지식 본문 글자 크기"/);
+  assert.match(html, /role="group" aria-label="질문과 지식 글자 크기"/);
+  assert.match(html, /질문·선택지·힌트와 카드 본문/);
+  assert.match(
+    readingPreferences({ readingSize: 'large' }, { expanded: true }),
+    /reading-preferences" open/,
+  );
 });

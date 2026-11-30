@@ -17,11 +17,14 @@ import { mobileHome, preferences } from './mobile-home.js';
 import { learningScreen } from './learning-screen.js';
 import { installHelp, promptInstall, registerOfflineNotice } from './app-install.js';
 import { serviceInformation } from './service-information.js';
-import { loadReadingSize, applyReadingSize } from './reading-preferences.js';
+import { loadReadingSize, applyReadingSize, readingPreferences } from './reading-preferences.js';
+import { createHomeContinuity, mapTrails } from './home-continuity.js';
 import { createKnowledgeTools } from './knowledge-tools-controller.js';
 import { createNotebookController } from './notebook-controller.js';
-let notebookQuery = '';
+import { createQaTools } from './qa-tools-controller.js';
 import { renderTrailHome, renderTrailLibrary, renderTrailDetail } from './knowledge-trails.js';
+const homeContinuity = createHomeContinuity();
+let notebookQuery = '';
 let readingSize = loadReadingSize();
 applyReadingSize(readingSize);
 const noteDrafts = new Map();
@@ -150,7 +153,9 @@ const context = () => ({
   sentFeedback,
   profileTab,
   readingSize,
+  continuity: homeContinuity.snapshot(state),
   renderTrailHome: () => renderTrailHome(context()),
+  renderMapTrails: () => mapTrails(context()),
 });
 const legacyContext = () => ({ ...context(), state: state.legacyState });
 function character({
@@ -186,7 +191,7 @@ function requestMessage(message, error = false, kind = 'busy') {
   area.dataset.kind = kind;
   area.hidden = false;
 }
-const api = createApiClient();
+const api = createApiClient({ getRecordScope: () => state?.recordScope });
 const knowledgeTools = createKnowledgeTools({
   api,
   context,
@@ -199,8 +204,29 @@ const notebook = createNotebookController({
   api,
   context,
   show: showKnowledgeDetail,
-  current: () => dialog.open && history.state?.modal?.kind === 'notebook',
+  current: () => dialog.open && ['notebook', 'notebook-edit'].includes(history.state?.modal?.kind),
   notify: toast,
+});
+const qaTools = createQaTools({
+  api,
+  context,
+  show: showKnowledgeDetail,
+  current: (kind) => dialog.open && history.state?.modal?.kind === kind,
+  notify: toast,
+  applyDifficulty: async (difficulty) => {
+    selectedDifficulty = difficulty;
+    if (state.player.avatar) {
+      await api('/explore/settings', { difficulty });
+      await refresh();
+    }
+    closeDetail();
+    render();
+    toast(
+      state.player.avatar && state.daily
+        ? '오늘 카드는 그대로예요. 다음 날부터 선택한 난도를 적용해요.'
+        : '선택한 난도로 시작할 수 있어요.',
+    );
+  },
 });
 async function refresh() {
   const next = await api('/explore/state');
@@ -406,6 +432,7 @@ function forgetRecoverySecret() {
 function closeDetail() {
   knowledgeTools.dispose();
   notebook.dispose();
+  qaTools.dispose();
   forgetRecoverySecret();
   clearRequestStatus(true);
   if (dialog.open) {
@@ -535,6 +562,11 @@ function displayDetail(html) {
       'trails',
       'trail',
       'notebook',
+      'notebook-edit',
+      'difficulty-taster',
+      'curation',
+      'trail-postcard',
+      'definition-copy',
     ].includes(history.state?.modal?.kind),
   );
   detail.innerHTML = html;
@@ -591,7 +623,8 @@ function showKnowledgeDetail(html, meta) {
     (previous === 'card' && ['compare-picker', 'postcard'].includes(meta.kind)) ||
     (previous === 'compare-picker' && meta.kind === 'card-comparison') ||
     (previous === 'trails' && meta.kind === 'trail') ||
-    (previous === 'notebook' && meta.kind === 'card');
+    (previous === 'notebook' && ['card', 'notebook-edit'].includes(meta.kind)) ||
+    (previous === 'trail' && meta.kind === 'trail-postcard');
   if (!nested) return showDetail(html, meta);
   history.pushState({ ...navigationState(), modal: meta }, '', routeUrl());
   displayDetail(html);
@@ -611,14 +644,24 @@ async function restoreModal(modal) {
     await notebook.open(notebookQuery);
     return;
   }
+  if (modal.kind === 'notebook-edit') {
+    await notebook.edit(modal.cardId, notebookQuery);
+    return;
+  }
+  if (['difficulty-taster', 'curation', 'trail-postcard', 'definition-copy'].includes(modal.kind)) {
+    await qaTools.open(modal);
+    return;
+  }
   if (modal.kind === 'trails') html = renderTrailLibrary(context());
   if (modal.kind === 'trail') html = renderTrailDetail(context(), modal.trailId);
   if (modal.kind === 'card') {
-    readerCard = await api('/explore/cards/' + modal.cardId);
+    readerCard = await readCardForCurrentRecord(modal.cardId);
     html = explorer.cardDetail(context(), readerCard);
   }
   if (modal.kind === 'preview') html = outfitPreview(modal.itemId);
   if (modal.kind === 'preferences') html = preferences(context());
+  if (modal.kind === 'reading-settings')
+    html = `<section class="reading-settings"><h2>읽기 편한 글자 크기</h2>${readingPreferences(context(), { expanded: true })}</section>`;
   if (
     modal.kind === 'avatar' &&
     ['male', 'female'].includes(modal.avatar) &&
@@ -704,6 +747,13 @@ async function run(fn) {
     failed = true;
     clearTimeout(waiting);
     if (error.code === 'RECORD_CHANGED') {
+      closeDetail();
+      try {
+        await refresh();
+      } catch {
+        // refresh clears private state when it observes the new record. A network
+        // failure must not reopen the stale private reader while reconnecting.
+      }
       render(true);
       toast(error.message);
       return;
@@ -745,9 +795,25 @@ function syncNoteDraft(cardId, journal) {
   else if (draft.baseNote === journal.note) draft.baseRevision = journal.revision;
   else draft.conflict = true;
 }
+async function readCardForCurrentRecord(cardId) {
+  const scope = state.recordScope;
+  const next = await api('/explore/cards/' + encodeURIComponent(cardId));
+  if (state.recordScope !== scope || next.recordScope !== scope) {
+    await refresh();
+    throw new Error('연결된 기록이 바뀌었어요. 현재 도감에서 다시 열어주세요.');
+  }
+  return next;
+}
+async function verifyJournalRecord(journal, scope) {
+  if (state.recordScope !== scope || journal.recordScope !== scope) {
+    await refresh();
+    throw new Error('연결된 기록이 바뀌었어요. 현재 기록에서 메모를 다시 확인해주세요.');
+  }
+}
 async function showCard(cardId) {
   knowledgeTools.dispose();
-  const next = await api('/explore/cards/' + cardId);
+  qaTools.dispose();
+  const next = await readCardForCurrentRecord(cardId);
   if (next.journal) syncNoteDraft(cardId, next.journal);
   readerCard = next;
   notebook.dispose();
@@ -942,6 +1008,32 @@ document.addEventListener('click', (event) => {
   event.preventDefault();
   rememberCurrent();
   const action = el.dataset.action;
+  if (action === 'dismiss-backup-reminder' || action === 'dismiss-rediscovery') {
+    if (action === 'dismiss-backup-reminder') homeContinuity.dismissBackup(state);
+    else homeContinuity.dismissRediscovery(state);
+    const scroll = window.scrollY;
+    render();
+    window.scrollTo({ top: scroll, behavior: 'instant' });
+    return;
+  }
+  if (action === 'reading-settings')
+    return showDetail(
+      `<section class="reading-settings"><h2>읽기 편한 글자 크기</h2>${readingPreferences(context(), { expanded: true })}</section>`,
+      { kind: 'reading-settings' },
+    );
+  if (action === 'qa-definition-copy')
+    return void run(() => qaTools.copyDefinition(el.dataset.card));
+  if (action === 'qa-taster-open')
+    return void run(() => qaTools.open({ kind: 'difficulty-taster' }));
+  if (action === 'qa-curation-open') return void run(() => qaTools.open({ kind: 'curation' }));
+  if (action === 'qa-trail-postcard')
+    return void run(() => qaTools.open({ kind: 'trail-postcard', trailId: el.dataset.trail }));
+  if (action.startsWith('qa-')) return void run(() => qaTools.action(action, el.dataset));
+  if (action === 'notebook-edit')
+    return void run(() => notebook.edit(el.dataset.card, notebookQuery));
+  if (action === 'notebook-cancel-edit') return void run(() => notebook.cancelEdit());
+  if (action === 'notebook-discard-edit') return void run(() => notebook.discardEdit());
+  if (action === 'notebook-accept-latest') return void run(() => notebook.acceptLatest());
   if (action === 'collection-sort') {
     collectionSort = el.dataset.sort === 'name' ? 'name' : 'recent';
     collectionPage = 0;
@@ -1301,12 +1393,15 @@ document.addEventListener('click', (event) => {
     } else if (action === 'explore-card') await showCard(el.dataset.card);
     else if (action === 'save-card') {
       const cardId = el.dataset.card,
-        position = detailPosition();
+        position = detailPosition(),
+        scope = state.recordScope;
       const current =
-        readerCard?.id === cardId ? readerCard : await api('/explore/cards/' + cardId);
+        readerCard?.id === cardId ? readerCard : await readCardForCurrentRecord(cardId);
       const journal = await api('/explore/cards/' + cardId + '/journal', {
         saved: !current.journal.saved,
+        expectedRecordScope: scope,
       });
+      await verifyJournalRecord(journal, scope);
       syncNoteDraft(cardId, journal);
       readerCard = { ...current, journal };
       await refresh();
@@ -1360,6 +1455,16 @@ document.addEventListener('click', (event) => {
   });
 });
 document.addEventListener('submit', (event) => {
+  const notebookEdit = event.target.closest('[data-notebook-note]');
+  if (notebookEdit) {
+    event.preventDefault();
+    if (busy || restorePending) return;
+    return void run(async () => {
+      await notebook.save();
+      await refresh();
+      render();
+    });
+  }
   const noteSearch = event.target.closest('[data-notebook-search]');
   if (noteSearch) {
     event.preventDefault();
@@ -1447,12 +1552,15 @@ document.addEventListener('submit', (event) => {
     if ([...text].length > 600) return toast('메모는 600자까지 저장할 수 있어요.', true);
     const baseRevision = Number(noteForm.dataset.revision);
     const position = detailPosition();
+    const scope = state.recordScope;
     run(async () => {
       try {
         const journal = await api('/explore/cards/' + cardId + '/journal', {
           note: text,
           revision: baseRevision,
+          expectedRecordScope: scope,
         });
+        await verifyJournalRecord(journal, scope);
         const draft = noteDrafts.get(cardId);
         if (draft?.text === text) noteDrafts.delete(cardId);
         else if (draft) {
@@ -1473,7 +1581,7 @@ document.addEventListener('submit', (event) => {
           };
           draft.conflict = true;
           noteDrafts.set(cardId, draft);
-          readerCard = await api('/explore/cards/' + cardId);
+          readerCard = await readCardForCurrentRecord(cardId);
           showDetail(explorer.cardDetail(context(), readerCard), { kind: 'card', cardId });
           toast(error.message, true);
         } else throw error;
@@ -1503,6 +1611,18 @@ window.addEventListener('online', () => {
     });
 });
 document.addEventListener('input', (event) => {
+  if (event.target.matches('[data-notebook-note-input]')) {
+    const result = notebook.input(event.target.value);
+    const form = event.target.closest('[data-notebook-note]');
+    const counter = form?.querySelector('[data-notebook-note-count]');
+    const status = form?.querySelector('[data-notebook-note-status]');
+    if (counter) counter.textContent = `${result.count}/600자`;
+    if (status)
+      status.textContent = result.dirty
+        ? '작성 중이에요. 아직 저장하지 않았어요.'
+        : '저장된 메모와 같아요.';
+    return;
+  }
   const feedback = event.target.closest('[data-content-feedback]');
   if (feedback) {
     const values = new FormData(feedback);
@@ -1610,6 +1730,7 @@ dialog.addEventListener('close', () => {
   if (dialog.open) return;
   knowledgeTools.dispose();
   notebook.dispose();
+  qaTools.dispose();
   forgetRecoverySecret();
   clearRequestStatus(true);
   if (!dialog.open) detail.replaceChildren();

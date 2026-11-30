@@ -1,6 +1,7 @@
 import { badge } from './adventure-ui.js';
 import { cardImage } from './island-world.js';
 import { firstCollection } from './personal-space.js';
+import { firstRecordReminder, rediscovery } from './home-continuity.js';
 
 export function mobileHome(ctx, recovery) {
   const s = ctx.state,
@@ -71,16 +72,19 @@ export function mobileHome(ctx, recovery) {
   return `<div class="village-hero journal-home"><section class="today-panel ${completed ? 'is-completed' : ''}">
     <div class="today-heading"><span>${date}</span><button class="difficulty-link" data-action="preferences" aria-label="난도 설정, 현재 문제 ${ctx.esc(difficulty.label)}">${badge(difficulty.id)}${ctx.icon('down')}</button></div>
     <div class="today-intro"><h1 tabindex="-1">${title}</h1><p>${description}</p></div>
+    ${completed && d.takeaway ? `<button class="today-memory" data-action="daily"><span><small>${d.phase === 'won' ? '오늘 알게 된 말' : '오늘 본 지식'}</small><strong>${ctx.esc(d.title)}</strong><span>${ctx.esc(d.takeaway)}</span></span>${ctx.icon('cards')}</button>` : ''}
     <div class="daily-card-stage ${todayArt ? 'has-owned-card' : 'has-closed-card'}"><button class="daily-art-button ${todayArt ? 'is-owned' : ''}" data-action="${todayArt ? 'daily' : action}" ${action === 'nav' && !todayArt ? `data-view="${destination}"` : ''} ${blocked ? 'disabled' : ''} aria-label="${todayArt ? `오늘 모은 ${ctx.esc(d.title)} 카드 보기` : label}"><img class="daily-art" src="${todayArt ?? '/assets/illustrated/card-back.webp'}" alt="${todayArt ? ctx.esc(d.title) + ' 일러스트 카드' : 'VEREUM 오늘의 카드 뒷면'}" fetchpriority="high">${todayArt ? `<span class="daily-owned-title">${ctx.esc(d.title)}</span>` : ''}</button></div>
     <p class="daily-reward-note">${todayArt ? '도감에서 언제든 다시 읽을 수 있어요.' : '정답을 맞히면 카드 1장을 받아요.'}</p>
     <button class="button primary today-primary" data-action="${action}" ${action === 'nav' ? `data-view="${destination}"` : ''} ${blocked ? 'disabled' : ''}>${label}</button>
     ${blocked ? `<button class="button secondary today-library" data-action="nav" data-view="cards">${ctx.icon('cards')}${owned.length ? '모은 카드 읽기' : '도감 둘러보기'}</button>` : ''}
-    ${completed && d.takeaway ? `<button class="today-memory" data-action="daily"><span><small>${d.phase === 'won' ? '오늘 알게 된 말' : '오늘 본 지식'}</small><strong>${ctx.esc(d.title)}</strong><span>${ctx.esc(d.takeaway)}</span></span>${ctx.icon('cards')}</button>` : ''}</section></div>
+    </section></div>
+    ${firstRecordReminder(ctx)}
     ${!s.lives.available ? '<section class="app-notice home-life-notice"><strong>오늘의 라이프를 다 썼어요</strong><p>한국 시간 0시에 3개가 충전돼요. 열린 힌트와 모은 카드는 계속 볼 수 있어요.</p></section>' : ''}
     ${s.legacyActive ? '<section class="app-notice"><strong>이전 탐험 기록</strong><button class="text-button" data-action="legacy-resume">이어서 보기</button></section>' : ''}
     ${ctx.renderTrailHome?.() ?? ''}
     ${s.personal?.totalCollected && !completed ? `<button class="home-record-link" data-action="profile-records"><span>${ctx.icon('calendar')}<span>최근 7일 중 <strong>${s.personal.activeDays}일</strong>의 배움</span></span>${ctx.icon('arrow')}</button>` : ''}
     ${completed && s.personal ? firstCollection(ctx, { compact: true }) : ''}
+    ${rediscovery(ctx)}
     ${
       owned.length
         ? `<section class="recent-collection"><div class="section-top"><h2>최근 모은 카드</h2><button class="text-button" data-action="nav" data-view="cards">모두 보기</button></div><div class="recent-card-grid">${owned
@@ -92,7 +96,7 @@ export function mobileHome(ctx, recovery) {
             .join('')}</div></section>`
         : ''
     }
-    <section class="home-islands"><div class="section-top"><h2>더 알아보고 싶은 분야</h2><span class="small muted">세 개의 섬</span></div><div class="island-destinations">${s.regions.map((r) => `<button class="island-destination ${r.id}" data-action="map-region" data-region="${r.id}"><img src="/assets/illustrated/${r.id}-chapter.webp" alt="" loading="lazy"><span class="destination-copy"><strong>${ctx.esc(r.domain)}</strong><span>${ctx.esc(r.short)}</span></span>${ctx.icon('arrow')}</button>`).join('')}</div></section>${recovery(ctx)}`;
+    <section class="home-islands"><div class="section-top"><h2>더 알아보고 싶은 분야</h2><span class="small muted">${s.regions.length}개의 섬</span></div><div class="island-destinations">${s.regions.map((r) => `<button class="island-destination ${r.id}" data-action="map-region" data-region="${r.id}"><img src="/assets/illustrated/${r.id}-chapter.webp" alt="" loading="lazy"><span class="destination-copy"><strong>${ctx.esc(r.domain)}</strong><span>${ctx.esc(r.short)}</span></span>${ctx.icon('arrow')}</button>`).join('')}</div></section>${recovery(ctx)}`;
 }
 
 export function preferences(ctx) {
@@ -102,5 +106,5 @@ export function preferences(ctx) {
     silver: '비슷한 개념 구별하기',
     gold: '조건과 맥락까지 이해하기',
   };
-  return `<section class="preferences-sheet"><h2>질문의 난도</h2><p>${s.daily ? '오늘 카드는 그대로예요. 다음 날 카드부터 적용돼요.' : '선택한 난도로 세 섬 중 한 곳의 카드를 만나요.'}</p><div class="difficulty-options">${s.difficulties.map((d) => `<button data-action="difficulty" data-difficulty="${d.id}" aria-pressed="${s.settings.difficulty === d.id}">${badge(d.id)}<span>${descriptions[d.id]}</span>${s.settings.difficulty === d.id ? ctx.icon('check') : ''}</button>`).join('')}</div><p class="small muted">난도는 편집상 권장 분류예요. 지식 등급 인증은 아니에요.</p></section>`;
+  return `<section class="preferences-sheet"><h2>질문의 난도</h2><p>${s.daily ? '오늘 카드는 그대로예요. 다음 날 카드부터 적용돼요.' : '선택한 난도로 섬 중 한 곳의 카드를 만나요.'}</p><div class="difficulty-options">${s.difficulties.map((d) => `<button data-action="difficulty" data-difficulty="${d.id}" aria-pressed="${s.settings.difficulty === d.id}">${badge(d.id)}<span>${descriptions[d.id]}</span>${s.settings.difficulty === d.id ? ctx.icon('check') : ''}</button>`).join('')}</div><button class="button secondary wide" data-action="qa-taster-open">예시 문제로 난도 골라보기</button><p class="small muted">난도는 편집상 권장 분류예요. 지식 등급 인증은 아니에요.</p></section>`;
 }

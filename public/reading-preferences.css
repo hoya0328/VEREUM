@@ -1,4 +1,4 @@
-/* Device-only reading preferences. Navigation and answer choices retain their sizes. */
+/* Device-only reading preferences. Question, hint and knowledge copy share the preference. */
 .reading-preferences {
   margin: 20px 0;
   border-block: 1px solid var(--v-soft-line);
@@ -82,6 +82,60 @@ html[data-reading-size='larger']
   margin-top: 6px;
   font-size: 0.75rem;
   color: var(--v-muted);
+}
+html[data-reading-size='large'] .learning-screen .question-panel > .question-scene,
+html[data-reading-size='large'] .learning-screen .choices .choice > span:not(.choice-letter),
+html[data-reading-size='large'] .learning-screen .thinking-hint p {
+  font-size: 1.1875rem;
+  line-height: 1.85;
+}
+html[data-reading-size='larger'] .learning-screen .question-panel > .question-scene,
+html[data-reading-size='larger'] .learning-screen .choices .choice > span:not(.choice-letter),
+html[data-reading-size='larger'] .learning-screen .thinking-hint p {
+  font-size: 1.375rem;
+  line-height: 1.9;
+}
+html[data-reading-size='large'] .learning-screen .question-panel > h1 {
+  font-size: 1.5rem;
+  line-height: 1.65;
+}
+html[data-reading-size='larger'] .learning-screen .question-panel > h1 {
+  font-size: 1.625rem;
+  line-height: 1.7;
+}
+html[data-reading-size='large'] .learning-screen .thinking-hint small,
+html[data-reading-size='large'] .learning-screen .question-life-rule {
+  font-size: 1rem;
+  line-height: 1.8;
+}
+html[data-reading-size='larger'] .learning-screen .thinking-hint small,
+html[data-reading-size='larger'] .learning-screen .question-life-rule {
+  font-size: 1.125rem;
+  line-height: 1.85;
+}
+.learning-screen .choices .choice {
+  min-width: 0;
+  height: auto;
+}
+.learning-screen .choices .choice > span:not(.choice-letter),
+.learning-screen .thinking-hint p,
+.learning-screen .thinking-hint small {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+html[data-reading-size='large']
+  .mobile-app
+  .outcome-screen
+  :is(.result-takeaway p, .result-example p) {
+  font-size: 1.1875rem;
+  line-height: 1.85;
+}
+html[data-reading-size='larger']
+  .mobile-app
+  .outcome-screen
+  :is(.result-takeaway p, .result-example p) {
+  font-size: 1.375rem;
+  line-height: 1.9;
 }
 @media (prefers-reduced-motion: reduce) {
   .reading-size-options button {

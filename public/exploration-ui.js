@@ -25,7 +25,7 @@ export function onboarding(ctx) {
     <section class="welcome-form"><h1 tabindex="-1">하루 한 질문, 나의 지식 한 장</h1><p class="muted">뉴스와 대화 속 낯선 말을 알아가요.<br>정답을 맞히면 카드로 소장해요.</p>
       <div class="avatar-options" aria-label="함께할 탐험가 모습">${['male', 'female'].map((avatar) => `<button class="avatar-option ${ctx.selectedAvatar === avatar ? 'selected' : ''}" aria-pressed="${ctx.selectedAvatar === avatar}" data-action="choose-avatar" data-avatar="${avatar}">${ctx.character({ avatar, outfit: 'base', accessory: null, size: 'selection' })}<span>${avatar === 'male' ? '남성형' : '여성형'}</span>${ctx.selectedAvatar === avatar ? ctx.icon('check') : ''}</button>`).join('')}</div>
       <p class="avatar-choice-note small muted">외형은 처음 한 번만 정해요. 옷과 소품은 바꿀 수 있어요.</p>
-      <details class="initial-difficulty"><summary>처음 만날 질문 <strong>${difficulty}</strong><span>난도 바꾸기</span></summary>${difficultyPicker(ctx, 'initial-difficulty', ctx.selectedDifficulty)}</details>
+      <details class="initial-difficulty"><summary>처음 만날 질문 <strong>${difficulty}</strong><span>난도 바꾸기</span></summary>${difficultyPicker(ctx, 'initial-difficulty', ctx.selectedDifficulty)}<button class="text-button" data-action="qa-taster-open">예시 문제로 난도 골라보기</button></details>
       <button class="button primary wide" data-action="begin">첫 질문 만나기</button><p class="welcome-note">매일 라이프 3개. 맞힌 문제에는 쓰지 않아요.</p>
       <button class="text-button" data-action="restore-records">복구키로 이어서 사용하기</button><button class="text-button" data-action="about">내 기록은 어떻게 보관되나요?</button>
     </section></main>`;
@@ -89,7 +89,7 @@ export function islands(ctx) {
           .join('')}
       </div><div class="world-landmarks" aria-label="섬의 명소">${world.landmarks.map((place) => `<span>${place}</span>`).join('')}</div><div class="walk-instruction">${progress.complete ? '모은 카드는 도감에서 다시 읽을 수 있어요.' : !progress.fresh ? '미수집 카드는 아래의 재도전할 카드에서 확인해요.' : '<span aria-hidden="true">✧</span> 물음표를 고르면 그곳에서 발견을 만나요.'}</div>
     </section>
-    <details class="exploration-journal"><summary>난도별 수집 현황</summary><p class="small muted">${progress.complete ? '이 섬의 체험 카드를 모두 모았어요.' : progress.fresh ? '색은 문제의 난도예요.<br>어느 물음표가 궁금한가요?' : '새 물음표를 모두 만났어요.<br>미수집 카드는 재도전할 카드에서 확인해요.'}</p>
+    ${ctx.renderMapTrails?.() ?? ''}<details class="exploration-journal"><summary>난도별 수집 현황</summary><p class="small muted">${progress.complete ? '이 섬의 체험 카드를 모두 모았어요.' : progress.fresh ? '색은 문제의 난도예요.<br>어느 물음표가 궁금한가요?' : '새 물음표를 모두 만났어요.<br>미수집 카드는 재도전할 카드에서 확인해요.'}</p>
       <div class="map-legend">${r.grades.map((g) => `<div>${badge(g.id)}<span>${g.total > 0 && g.owned >= g.total ? '수집 완료' : `새 문제 ${g.fresh}개`}</span><small>수집 ${g.owned}/${g.total}</small></div>`).join('')}</div>
       <p class="small muted map-note">위치는 문제의 고정 주소가 아니에요. 같은 색은 같은 추첨 조건이며, 이번 체험은 섬마다 ${r.total}장을 준비했어요.</p>
     </details></div>${!s.lives.available ? emptyLife(ctx) : ''}${recovery(ctx)}`;

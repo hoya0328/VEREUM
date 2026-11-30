@@ -4,6 +4,8 @@
 @import url('/knowledge-trails.css');
 @import url('/card-tools.css');
 @import url('/reading-preferences.css');
+@import url('/v014-ux.css');
+@import url('/qa-tools.css');
 
 @font-face {
   font-family: 'Vereum Editorial';
@@ -29,6 +31,9 @@
   --v-ticket: #111513;
   --v-ticket-line: #7c8371;
   --v-focus: #baccc5;
+  --v-history-sky: #110e0b;
+  --v-history-water: #201b14;
+  --v-history-accent: #c9b18b;
   --v-error: #f2ada0;
   --v-error-bg: #2c1b19;
   --v-success: #bfd5bb;
@@ -572,6 +577,12 @@ h2:focus {
   --world-water: var(--v-science-water);
   --world-ink: var(--v-ink);
   --world-accent: var(--v-science-accent);
+}
+.world-history {
+  --world-sky: var(--v-history-sky);
+  --world-water: var(--v-history-water);
+  --world-ink: var(--v-ink);
+  --world-accent: var(--v-history-accent);
 }
 .app-view-islands {
   background: var(--world-sky);

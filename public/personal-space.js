@@ -4,9 +4,14 @@ import { cardImage } from './island-world.js';
 export function firstCollection(ctx, { compact = false } = {}) {
   const { state, esc, icon } = ctx;
   const goal = state.personal?.goal ?? { completed: 0, regionIds: [], target: 3 };
+  // This original milestone still covers the first three domains; a new island must not
+  // rewrite the meaning or denominator of already-earned achievements.
+  const goalRegions = state.regions.filter((region) =>
+    ['harbor', 'civic', 'science'].includes(region.id),
+  );
   if (compact)
     return `<button class="goal-notice" data-action="profile-records"><span><strong>${goal.completed === 3 ? '세 분야의 첫 카드 완성' : '세 분야에서 한 장씩'}</strong><span>${goal.completed === 3 ? '나의 기록에서 모은 지식을 돌아보세요.' : `최근 7일 중 ${state.personal?.activeDays ?? 0}일의 배움 · 나의 기록`}</span></span><span class="goal-notice-count">${goal.completed}/3</span>${icon('arrow')}</button>`;
-  return `<section class="first-collection ${compact ? 'is-compact' : ''}"><div class="section-top"><h2>${goal.completed === 3 ? '세 분야의 첫 카드 완성' : '세 분야에서 한 장씩'}</h2><span>${goal.completed}/3</span></div><p class="muted small">${goal.completed === 3 ? '생활경제, 사회와 미디어, 우주와 항공을 모두 만났어요.' : '익숙한 분야 옆에, 아직 몰랐던 지식도 한 장.'}</p><div class="collection-stamps">${state.regions
+  return `<section class="first-collection ${compact ? 'is-compact' : ''}"><div class="section-top"><h2>${goal.completed === 3 ? '세 분야의 첫 카드 완성' : '세 분야에서 한 장씩'}</h2><span>${goal.completed}/3</span></div><p class="muted small">${goal.completed === 3 ? '생활경제, 사회와 미디어, 우주와 항공을 모두 만났어요.' : '익숙한 분야 옆에, 아직 몰랐던 지식도 한 장.'}</p><div class="collection-stamps">${goalRegions
     .map((region) => {
       const complete = goal.regionIds.includes(region.id);
       return `<button class="${complete ? 'is-collected' : ''}" data-action="map-region" data-region="${region.id}" aria-label="${esc(region.domain)}, ${complete ? '첫 카드 수집 완료' : '아직 모으지 않음'}, 섬 탐험하기"><img src="/assets/illustrated/${region.id}-chapter.webp" alt="" loading="lazy"><strong>${esc(region.domain)}</strong><span class="${complete ? 'stamp-complete' : ''}">${complete ? icon('check') + '첫 카드 수집' : '첫 카드 찾아보기'}</span></button>`;

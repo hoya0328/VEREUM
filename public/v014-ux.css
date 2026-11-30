@@ -1,0 +1,261 @@
+/* v0.14: keep the question and collected knowledge close to the first screen. */
+.mobile-app .welcome-brand {
+  min-height: 0;
+  padding: calc(16px + env(safe-area-inset-top)) 20px 10px;
+  font-size: 30px;
+}
+.mobile-app .welcome-art {
+  height: 56px;
+  margin-inline: 20px;
+}
+.mobile-app .welcome-world {
+  width: 37px;
+  height: 56px;
+  border-radius: 4px;
+}
+.mobile-app .welcome-form {
+  padding: 16px 20px max(20px, env(safe-area-inset-bottom));
+}
+.mobile-app .welcome-form h1 {
+  font-size: 23px;
+  line-height: 1.4;
+}
+.mobile-app .welcome-form > .muted {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.mobile-app .welcome-form .avatar-options {
+  gap: 10px;
+  margin-block: 14px 8px;
+}
+.mobile-app .welcome-form .avatar-option {
+  padding: 8px;
+}
+.mobile-app .welcome-form .avatar-option .character {
+  height: 80px;
+  width: 58px;
+}
+.mobile-app .welcome-form .avatar-choice-note {
+  margin-block: 6px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.mobile-app .initial-difficulty {
+  padding-block: 0;
+  margin-block: 12px;
+}
+.mobile-app .initial-difficulty summary {
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.mobile-app .welcome-form > .button {
+  margin-top: 8px;
+}
+.mobile-app .welcome-note {
+  margin-top: 9px;
+  font-size: 13px;
+}
+#detail .avatar-confirmation .character {
+  height: 124px;
+  margin-block: 8px;
+}
+.mobile-app .journal-home .today-memory {
+  margin-block: 16px 0;
+  padding: 14px 0;
+  border-block: 1px solid var(--v-soft-line);
+}
+.mobile-app .journal-home .today-memory > span > span {
+  color: var(--v-ink);
+  font-size: 16px;
+  line-height: 1.75;
+}
+.mobile-app .journal-home .is-completed .daily-card-stage {
+  width: 150px;
+  margin-block: 18px 14px;
+}
+.mobile-app .collection-heading {
+  margin-bottom: 12px;
+}
+.mobile-app .collection-ownership {
+  margin-block: 8px;
+}
+.mobile-app .collection-tools {
+  margin-block: 10px;
+}
+.mobile-app .collection-filters {
+  margin-block: 8px;
+  padding-block: 0;
+}
+.mobile-app .collection-filters > summary {
+  min-height: 48px;
+  padding-block: 10px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.mobile-app .collection-filters > summary > span {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--v-muted);
+  overflow-wrap: anywhere;
+}
+.mobile-app .collection-filters .library-shortcuts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin: 8px 0;
+}
+.mobile-app .collection-filters .library-shortcuts > button {
+  min-height: 48px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--v-line);
+  font-size: 14px;
+}
+.mobile-app .library-order-line {
+  margin-block: 8px 12px;
+}
+.mobile-app .learning-reading-button {
+  min-width: 70px;
+  min-height: 44px;
+  margin-left: auto;
+  padding: 8px;
+  border: 0;
+  background: none;
+  color: var(--v-muted);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.mobile-app .learning-meta {
+  flex-wrap: wrap;
+}
+.mobile-app .result-reading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mobile-app .result-lead {
+  display: grid;
+  grid-template-columns: minmax(88px, 112px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  margin-block: 18px 16px;
+}
+.mobile-app .result-lead .result-card {
+  width: 100%;
+  margin: 0;
+}
+.mobile-app .result-lead .result-takeaway h2 {
+  font-size: 22px;
+  line-height: 1.5;
+  margin: 0 0 8px;
+}
+.mobile-app .result-lead .result-takeaway p {
+  font-size: 16px;
+  line-height: 1.85;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.first-record-reminder,
+.knowledge-rediscovery,
+.map-knowledge-trails {
+  margin-block: 24px;
+  padding-block: 18px;
+  border-block: 1px solid var(--v-soft-line);
+}
+.first-record-reminder h2,
+.knowledge-rediscovery h2,
+.map-knowledge-trails h2 {
+  font-size: 18px;
+  line-height: 1.6;
+}
+.first-record-reminder p {
+  margin-block: 8px 14px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--v-muted);
+}
+.continuity-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.knowledge-rediscovery .section-top,
+.map-knowledge-trails .section-top {
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.rediscovery-card {
+  display: grid;
+  width: 100%;
+  text-align: left;
+  gap: 8px;
+  padding: 14px 0;
+  color: var(--v-ink);
+  background: none;
+  border: 0;
+  font: inherit;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.rediscovery-card > strong {
+  font-size: 20px;
+}
+.rediscovery-card > small {
+  color: var(--v-muted);
+  font-size: 13px;
+}
+.map-knowledge-trails > div:not(.section-top) > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--v-soft-line);
+  color: var(--v-ink);
+  background: none;
+  text-align: left;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.map-knowledge-trails > div:not(.section-top) > button > small {
+  flex-shrink: 0;
+  color: var(--v-muted);
+  font-size: 13px;
+}
+.mobile-app .island-tabs:has(> button:nth-child(4)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 359px) {
+  .mobile-app .welcome-form {
+    padding-inline: 16px;
+  }
+  .mobile-app .welcome-form h1 {
+    font-size: 22px;
+  }
+  .mobile-app .result-lead {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .mobile-app .result-lead .result-takeaway h2 {
+    font-size: 20px;
+  }
+}
+@media (max-height: 640px) {
+  .mobile-app .welcome-art {
+    height: 40px;
+  }
+  .mobile-app .welcome-world {
+    width: 27px;
+    height: 40px;
+  }
+}
