@@ -220,6 +220,7 @@ const qaTools = createQaTools({
       await refresh();
     }
     closeDetail();
+    history.replaceState(navigationState(), '', routeUrl());
     render();
     toast(
       state.player.avatar && state.daily
