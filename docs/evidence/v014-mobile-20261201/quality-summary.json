@@ -1,0 +1,94 @@
+{
+  "dateKorea": "2026-12-01",
+  "humanParticipants": 0,
+  "actualUserDatabaseUsed": false,
+  "physicalDeviceTested": false,
+  "productFixes": [
+    "09bc4db",
+    "e43829a"
+  ],
+  "modes": {
+    "full": {
+      "status": "PASS",
+      "runtime": "v24.22.2",
+      "browser": "Chrome/158.0.8127.37",
+      "startedAt": "2026-11-30T16:48:01.375Z",
+      "finishedAt": "2026-11-30T16:49:33.555Z",
+      "scenarioGroups": 33,
+      "capturedScreens": 64,
+      "selectedScreens": 19,
+      "jsErrors": 0,
+      "unexpectedRequests": 0,
+      "failedAssets": 0,
+      "measuredA11yFindings": 0,
+      "pngExports": {
+        "threeCards": {
+          "width": 1080,
+          "height": 1440,
+          "bytes": 581319,
+          "file": "curation-public-1080x1440.png"
+        },
+        "completedSixCards": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 1081808,
+          "file": "complete-trail-public-1080x1920.png"
+        },
+        "privateMemoDrawn": false,
+        "previewsRevokedOnClose": true
+      },
+      "writeBoundary": {
+        "oldScopeWriteStatus": 409,
+        "ownerBUnchanged": true,
+        "scopeHeaderPresent": true
+      },
+      "fixtures": {
+        "directlySeededSheetCards": 30,
+        "seededPrivateNotes": 1,
+        "historicalCardsEarnedThroughUi": 1,
+        "actualUserDatabase": false
+      }
+    },
+    "reduce": {
+      "status": "PASS",
+      "runtime": "v24.22.2",
+      "browser": "Chrome/158.0.8127.37",
+      "startedAt": "2026-11-30T16:48:01.363Z",
+      "finishedAt": "2026-11-30T16:49:25.450Z",
+      "scenarioGroups": 33,
+      "capturedScreens": 64,
+      "selectedScreens": 19,
+      "jsErrors": 0,
+      "unexpectedRequests": 0,
+      "failedAssets": 0,
+      "measuredA11yFindings": 0,
+      "pngExports": {
+        "threeCards": {
+          "width": 1080,
+          "height": 1440,
+          "bytes": 581319,
+          "file": "curation-public-1080x1440.png"
+        },
+        "completedSixCards": {
+          "width": 1080,
+          "height": 1920,
+          "bytes": 1081732,
+          "file": "complete-trail-public-1080x1920.png"
+        },
+        "privateMemoDrawn": false,
+        "previewsRevokedOnClose": true
+      },
+      "writeBoundary": {
+        "oldScopeWriteStatus": 409,
+        "ownerBUnchanged": true,
+        "scopeHeaderPresent": true
+      },
+      "fixtures": {
+        "directlySeededSheetCards": 30,
+        "seededPrivateNotes": 1,
+        "historicalCardsEarnedThroughUi": 1,
+        "actualUserDatabase": false
+      }
+    }
+  }
+}

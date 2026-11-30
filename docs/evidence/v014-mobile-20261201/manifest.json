@@ -1,0 +1,262 @@
+[
+  {
+    "file": "full/00-onboarding-320.jpg",
+    "sha256": "ccc5ed260a608c93a9019a0e89fe8137b7ed13891e86b9b04aff2083ab411d57",
+    "bytes": 27098,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "full/01-onboarding-390.jpg",
+    "sha256": "9e94c9ab9520912b1f695b53456f1606ed7f0c7f56b0948af17a3e06eac30daf",
+    "bytes": 29787,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "full/06-result-390.jpg",
+    "sha256": "855376b1fa25d6a25cbcf525efe0a9dc798effd5f19f7806c47686ef746e4313",
+    "bytes": 41745,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "full/07-collection-390.jpg",
+    "sha256": "b0775b349c5ea2ad0e953670ba2af1116645a611bb022836472075b82054a79c",
+    "bytes": 42223,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "full/50-library-name-order-390.jpg",
+    "sha256": "5af47cba0ae226b385d5c4b4040384e4a2027d88cebbdfd43a6c53e4175b0477",
+    "bytes": 48450,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "full/51-related-knowledge-390.jpg",
+    "sha256": "aa3040f23466887b09f81b2ac3e08b64056bbb03fea239efc6d0a9211abb9ff0",
+    "bytes": 33639,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "full/60-difficulty-taster-390.jpg",
+    "sha256": "c672c08947dcd704e3842d9bc770c59d129b451cd0e058ee206fb8c1bd2c14b5",
+    "bytes": 27424,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "full/61-large-question-390.jpg",
+    "sha256": "a18221e7374dbaec0715ac978846d629e1ed2940d8f299be214c40374916d24c",
+    "bytes": 35014,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "full/62-large-hint-390.jpg",
+    "sha256": "d972288dcd0961d4b940631607cbe8191abbeb41024207cb857b156a6de75673",
+    "bytes": 40484,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "full/63-first-record-reminder-390.jpg",
+    "sha256": "bad4a9315050f5fa50677a28116be7640f13677c1510ba73c60d18c49fc1a53a",
+    "bytes": 32797,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "full/64-inline-note-saved-390.jpg",
+    "sha256": "5d70aa504620f82421cba533316fca9d78641cc66fe31619e833c861422422bd",
+    "bytes": 34289,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "full/65-inline-note-conflict-390.jpg",
+    "sha256": "3f119fc5a9229057bb14f4ff46906858d92549ef6c06be240d6005694adac167",
+    "bytes": 36424,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "full/66-joseon-map-320.jpg",
+    "sha256": "fc2c1962f8893370b8e704e889335844bb65d7be2914285cfdaa64990980c6c5",
+    "bytes": 39371,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "full/67-joseon-question-390.jpg",
+    "sha256": "6786c9a41e20a98f88857943f40faae63363876fa48b984d99ff9cb5c6d9eb36",
+    "bytes": 29302,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "full/68-joseon-card-390.jpg",
+    "sha256": "42ef42d1f56c528e4b347067df2c14801c985d61815268988a355d926f96b601",
+    "bytes": 40354,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "full/69-curation-png-390.jpg",
+    "sha256": "c7a8c6272ca9db4a35ac6b072f4d305482bf5b158c08b992151bd67d98f36db9",
+    "bytes": 34830,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "full/70-completed-trail-png-390.jpg",
+    "sha256": "d621e9b400dd5f1f41b2ea0ab5abbd3faa1c001cd56dc017de3d718b11b6ee80",
+    "bytes": 42974,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "full/71-copy-fallback-390.jpg",
+    "sha256": "0a33128ce4dc80d63a5be2563cd3bab2b73ea817ccaf1cc24aa4d0d5959f844c",
+    "bytes": 25079,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "full/72-owned-rediscovery-390.jpg",
+    "sha256": "c62f2f51a017bcbd5942a4e492dc9ae5f93bac27d0be6134abd8760e33f3698e",
+    "bytes": 44017,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "full/curation-public-1080x1440.png",
+    "sha256": "93ea9a353e0e1ac4310e08487cbc1d98be6b092a4d078baf9ba2b0b096d2b645",
+    "bytes": 581319,
+    "mimeType": "image/png",
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "file": "full/complete-trail-public-1080x1920.png",
+    "sha256": "c83c618e8348ef3ee4309fd8503ee0fbc6515a7bcf59c1ba9695f4050feb58bc",
+    "bytes": 1081808,
+    "mimeType": "image/png",
+    "width": 1080,
+    "height": 1920
+  },
+  {
+    "file": "reduce/00-onboarding-320.jpg",
+    "sha256": "ccc5ed260a608c93a9019a0e89fe8137b7ed13891e86b9b04aff2083ab411d57",
+    "bytes": 27098,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "reduce/01-onboarding-390.jpg",
+    "sha256": "9e94c9ab9520912b1f695b53456f1606ed7f0c7f56b0948af17a3e06eac30daf",
+    "bytes": 29787,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "reduce/06-result-390.jpg",
+    "sha256": "855376b1fa25d6a25cbcf525efe0a9dc798effd5f19f7806c47686ef746e4313",
+    "bytes": 41745,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "reduce/07-collection-390.jpg",
+    "sha256": "b0775b349c5ea2ad0e953670ba2af1116645a611bb022836472075b82054a79c",
+    "bytes": 42223,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "reduce/50-library-name-order-390.jpg",
+    "sha256": "5af47cba0ae226b385d5c4b4040384e4a2027d88cebbdfd43a6c53e4175b0477",
+    "bytes": 48450,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "reduce/51-related-knowledge-390.jpg",
+    "sha256": "aa3040f23466887b09f81b2ac3e08b64056bbb03fea239efc6d0a9211abb9ff0",
+    "bytes": 33639,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "reduce/60-difficulty-taster-390.jpg",
+    "sha256": "c672c08947dcd704e3842d9bc770c59d129b451cd0e058ee206fb8c1bd2c14b5",
+    "bytes": 27424,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "reduce/61-large-question-390.jpg",
+    "sha256": "a18221e7374dbaec0715ac978846d629e1ed2940d8f299be214c40374916d24c",
+    "bytes": 35014,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "reduce/62-large-hint-390.jpg",
+    "sha256": "d972288dcd0961d4b940631607cbe8191abbeb41024207cb857b156a6de75673",
+    "bytes": 40484,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "reduce/63-first-record-reminder-390.jpg",
+    "sha256": "bad4a9315050f5fa50677a28116be7640f13677c1510ba73c60d18c49fc1a53a",
+    "bytes": 32797,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "reduce/64-inline-note-saved-390.jpg",
+    "sha256": "5d70aa504620f82421cba533316fca9d78641cc66fe31619e833c861422422bd",
+    "bytes": 34289,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "reduce/65-inline-note-conflict-390.jpg",
+    "sha256": "3f119fc5a9229057bb14f4ff46906858d92549ef6c06be240d6005694adac167",
+    "bytes": 36424,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "reduce/66-joseon-map-320.jpg",
+    "sha256": "fc2c1962f8893370b8e704e889335844bb65d7be2914285cfdaa64990980c6c5",
+    "bytes": 39371,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "reduce/67-joseon-question-390.jpg",
+    "sha256": "6786c9a41e20a98f88857943f40faae63363876fa48b984d99ff9cb5c6d9eb36",
+    "bytes": 29302,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "reduce/68-joseon-card-390.jpg",
+    "sha256": "2142122291b7c3ae07d8fb5506fea2228e65bae391796c8ff35a7276691c0d7e",
+    "bytes": 40424,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "reduce/69-curation-png-390.jpg",
+    "sha256": "c7a8c6272ca9db4a35ac6b072f4d305482bf5b158c08b992151bd67d98f36db9",
+    "bytes": 34830,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "reduce/70-completed-trail-png-390.jpg",
+    "sha256": "d6fd83654ce002a619e35cb20fd19ce983253b1bcbef42250782b0a6d0afe6f8",
+    "bytes": 42993,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "reduce/71-copy-fallback-390.jpg",
+    "sha256": "0a33128ce4dc80d63a5be2563cd3bab2b73ea817ccaf1cc24aa4d0d5959f844c",
+    "bytes": 25079,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "reduce/72-owned-rediscovery-390.jpg",
+    "sha256": "fa39191df359a69bdc8781d91811034ea54fd850bb7a386cf4acde785b17776b",
+    "bytes": 44093,
+    "mimeType": "image/jpeg"
+  },
+  {
+    "file": "reduce/curation-public-1080x1440.png",
+    "sha256": "93ea9a353e0e1ac4310e08487cbc1d98be6b092a4d078baf9ba2b0b096d2b645",
+    "bytes": 581319,
+    "mimeType": "image/png",
+    "width": 1080,
+    "height": 1440
+  },
+  {
+    "file": "reduce/complete-trail-public-1080x1920.png",
+    "sha256": "e340f578626ea041a1d62f1fd9f148ab5d001c352f2f12b2464eeaa17594a5d4",
+    "bytes": 1081732,
+    "mimeType": "image/png",
+    "width": 1080,
+    "height": 1920
+  }
+]

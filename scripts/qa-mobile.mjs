@@ -6,12 +6,23 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { randomBytes } from 'node:crypto';
 import { createApp } from '../server.mjs';
 import { inspectVisualAccessibility } from './visual-accessibility.mjs';
+import { difficultyExamples } from '../public/qa-tools.js';
 
 const out = resolve(process.env.QA_OUTPUT ?? '.tmp/mobile-qa');
 const motion = process.env.QA_MOTION === 'full' ? 'no-preference' : 'reduce';
 await mkdir(out, { recursive: true });
 const profile = await mkdtemp(join(out, 'browser-'));
 const { server, game } = await createApp({ database: ':memory:' });
+const journalResponses = [];
+server.on('request', (request, response) => {
+  if (/^\/api\/explore\/cards\/[a-z0-9-]+\/journal$/.test(request.url ?? ''))
+    response.once('finish', () =>
+      journalResponses.push({
+        status: response.statusCode,
+        scopeHeaderPresent: Boolean(request.headers['x-vereum-record-scope']),
+      }),
+    );
+});
 game.draw = () => 0;
 const users = ['female', 'male'].map((avatar) => {
   const token = randomBytes(32).toString('hex');
@@ -129,6 +140,12 @@ async function reloadPage() {
 }
 async function tap(selector, touch = true) {
   const s = JSON.stringify(selector);
+  if (
+    await evaluate(
+      `(()=>{const element=document.querySelector(${s}),tools=element?.closest('.collection-filters');return Boolean(tools&&!tools.open&&element!==tools.querySelector(':scope > summary'));})()`,
+    )
+  )
+    await tap('.collection-filters > summary', touch);
   const point = await until(
     () =>
       evaluate(`(() => {
@@ -387,6 +404,45 @@ try {
   assert(
     (await evaluate('document.querySelector(".difficulty-guide").textContent')).includes('실버'),
   );
+  const firstVisitor = game.one('SELECT id FROM players WHERE avatar IS NULL').id;
+  const tasterEconomy = {
+    player: game.player(firstVisitor),
+    lives: game.lives(firstVisitor),
+    ledger: game.all('SELECT * FROM ledger WHERE player_id=?', firstVisitor),
+    encounters: game.all('SELECT * FROM explore_encounters WHERE player_id=?', firstVisitor),
+  };
+  if (!(await evaluate('document.querySelector(".initial-difficulty").open')))
+    await tap('.initial-difficulty > summary');
+  await tap('[data-action=qa-taster-open]');
+  await exists('.qa-taster');
+  for (let index = 0; index < difficultyExamples.length; index++) {
+    const answer = index === 2 ? 1 : difficultyExamples[index].correct;
+    await tap('[data-action=qa-taster-answer][data-choice="' + answer + '"]');
+    await exists('[data-action=qa-taster-next]');
+    await tap('[data-action=qa-taster-next]');
+  }
+  await exists('[data-action=qa-taster-apply][data-grade=silver]');
+  await shot('60-difficulty-taster-390');
+  await tap('[data-action=qa-taster-apply]');
+  await until(
+    () =>
+      evaluate(
+        '!history.state?.modal && !document.querySelector("#app").hasAttribute("aria-busy")',
+      ),
+    'taster returned to appearance selection',
+  );
+  assert.deepEqual(
+    {
+      player: game.player(firstVisitor),
+      lives: game.lives(firstVisitor),
+      ledger: game.all('SELECT * FROM ledger WHERE player_id=?', firstVisitor),
+      encounters: game.all('SELECT * FROM explore_encounters WHERE player_id=?', firstVisitor),
+    },
+    tasterEconomy,
+  );
+  report.completed.push(
+    'optional public difficulty examples: three answers and recommendation leave first answers, encounters, lives and reward ledger unchanged',
+  );
   await tap('[data-action=begin]');
   await exists('.avatar-confirmation');
   assert(
@@ -421,9 +477,32 @@ try {
   await shot('04-question-390');
   const e = game.currentEncounter(a.player),
     q = JSON.parse(e.question_json);
+  await tap('[data-action=reading-settings]');
+  await tap('[data-action=reading-size][data-size=larger]');
+  await tap('#detail > form button');
+  await exists('.question-panel .choice');
+  const largeQuestion = await evaluate(
+    '({scene:parseFloat(getComputedStyle(document.querySelector(".question-scene")).fontSize),answer:parseFloat(getComputedStyle(document.querySelector(".choice > span:not(.choice-letter)")).fontSize)})',
+  );
+  assert(
+    largeQuestion.scene >= 22 && largeQuestion.answer >= 22,
+    'large preference applies to question and answer copy',
+  );
+  await shot('61-large-question-390');
   await tap('.choice[data-choice="' + ((q.correct + 1) % 4) + '"]');
   await exists('#feedback-heading');
   assert.equal(game.lives(a.player).available, 2);
+  assert(
+    (await evaluate(
+      'parseFloat(getComputedStyle(document.querySelector(".thinking-hint p")).fontSize)',
+    )) >= 22,
+    'hint shares large preference',
+  );
+  await shot('62-large-hint-390');
+  await tap('[data-action=reading-settings]');
+  await tap('[data-action=reading-size][data-size=standard]');
+  await tap('#detail > form button');
+  await exists('.thinking-hint');
   assert(
     (await evaluate('document.querySelector(".thinking-hint").textContent')).includes(
       '번은 정답이 아니에요',
@@ -442,6 +521,21 @@ try {
   assert(await evaluate('!!document.querySelector(".result-example")'));
   await geometry(390, 844, 'result collection action', '[data-next=cards]');
   await shot('06-result-390');
+  await exists('.first-record-reminder');
+  await evaluate(
+    'document.querySelector(".first-record-reminder").scrollIntoView({block:"center"})',
+  );
+  await shot('63-first-record-reminder-390');
+  await tap('[data-action=dismiss-backup-reminder]');
+  await until(
+    () => evaluate('!document.querySelector(".first-record-reminder")'),
+    'optional backup reminder dismissed',
+  );
+  assert.equal(game.lives(a.player).available, 2);
+  assert.equal(game.player(a.player).points, initialPoints + 25);
+  report.completed.push(
+    'question, answer and hint copy share large text; first collected-card reminder is optional and grants no reward',
+  );
   await tap('[data-action=finish][data-next=cards]');
   await exists('.collection-heading');
   assert.equal(await evaluate('document.querySelectorAll(".card-button").length'), 1);
@@ -1252,7 +1346,10 @@ try {
   await exists('.collection-trail-link');
   await tap('[data-action=trails-open]');
   await exists('.trail-library-grid');
-  assert.equal(await evaluate('document.querySelectorAll(".trail-tile").length'), 6);
+  assert.equal(
+    await evaluate('document.querySelectorAll(".trail-tile").length'),
+    game.explorationState(a.player).trails.length,
+  );
   await shot('43-all-trails-390');
   await tap('.trail-tile[data-action=trail-open]');
   await exists('.trail-detail');
@@ -1362,8 +1459,7 @@ try {
   await screen(320, 740, true);
   await shot('49-postcard-ready-320');
   await screen(390, 844, true);
-  const downloadFolder = join(out, 'downloads');
-  await mkdir(downloadFolder, { recursive: true });
+  const downloadFolder = await mkdtemp(join(out, 'downloads-'));
   await command(
     'Browser.setDownloadBehavior',
     { behavior: 'allow', downloadPath: downloadFolder, eventsEnabled: true },
@@ -1414,7 +1510,7 @@ try {
     'trails, reading, comparison and postcard never grant rewards or consume lives',
   );
   report.completed.push(
-    'knowledge trails: home, six collections, hidden slots, mobile detail, browser back and region/difficulty map handoff without new encounter',
+    'knowledge trails: home, current editorial collections, hidden slots, mobile detail, browser back and region/difficulty map handoff without new encounter',
   );
   report.completed.push(
     'personal knowledge goal selects, clears, survives reload and stays owner-scoped without changing daily assignment or rewards',
@@ -1544,6 +1640,104 @@ try {
     },
     noteEconomy,
   );
+  // Edit the current filtered note without navigating through its card first.
+  await tap('[data-action=notebook-edit][data-card="' + linked[0].id + '"]');
+  await exists('[data-notebook-note-input]');
+  const revisedNote = '노트에만 남긴 생각을 바로 수정했어요.';
+  await tap('[data-notebook-note-input]');
+  await evaluate('document.querySelector("[data-notebook-note-input]").select()');
+  await command('Input.insertText', { text: revisedNote });
+  await tap('[data-notebook-note] button[type=submit]');
+  await until(
+    () =>
+      evaluate(
+        'history.state?.modal?.kind==="notebook" && !document.querySelector("#app").hasAttribute("aria-busy")',
+      ),
+    'inline note save returns to one existing list',
+  );
+  assert.equal(game.collectedDetail(notesPlayer, linked[0].id).journal.note, revisedNote);
+  assert.equal(await evaluate('document.querySelector("#knowledge-note-query").value'), '노트에만');
+  await shot('64-inline-note-saved-390');
+  await tap('#detail > form button');
+  await until(
+    () => evaluate('!history.state?.modal && !document.querySelector("#detail").open'),
+    'one close leaves saved notebook',
+  );
+  await tap('[data-action=notebook-open]');
+  await exists('.kn-entry');
+  await tap('[data-action=notebook-edit][data-card="' + linked[0].id + '"]');
+  await exists('[data-notebook-note-input]');
+  const conflictDraft = '가상 노트 수정 충돌 초안. 노트에만 남겨요.';
+  await tap('[data-notebook-note-input]');
+  await evaluate('document.querySelector("[data-notebook-note-input]").select()');
+  await command('Input.insertText', { text: conflictDraft });
+  const currentInline = game.collectedDetail(notesPlayer, linked[0].id).journal;
+  game.updateJournal(notesPlayer, linked[0].id, {
+    note: '다른 가상 기기의 최신 메모',
+    revision: currentInline.revision,
+  });
+  await tap('[data-notebook-note] button[type=submit]');
+  await exists('.kn-conflict');
+  assert.equal(
+    await evaluate('document.querySelector("[data-notebook-note-input]").value'),
+    conflictDraft,
+  );
+  assert.equal(
+    game.collectedDetail(notesPlayer, linked[0].id).journal.note,
+    '다른 가상 기기의 최신 메모',
+  );
+  await evaluate('document.querySelector(".kn-conflict").scrollIntoView({block:"center"})');
+  await shot('65-inline-note-conflict-390');
+  await tap('[data-action=notebook-accept-latest]');
+  await tap('[data-notebook-note] button[type=submit]');
+  await until(
+    () =>
+      evaluate(
+        'history.state?.modal?.kind==="notebook" && !document.querySelector("#app").hasAttribute("aria-busy")',
+      ),
+    'explicitly reviewed inline conflict saved',
+  );
+  assert.equal(game.collectedDetail(notesPlayer, linked[0].id).journal.note, conflictDraft);
+  await tap('[data-action=notebook-edit][data-card="' + linked[0].id + '"]');
+  await exists('[data-notebook-note-input]');
+  const protectedDraft = '이 초안은 다른 연결에 쓰이면 안 돼요.';
+  await tap('[data-notebook-note-input]');
+  await evaluate('document.querySelector("[data-notebook-note-input]").select()');
+  await command('Input.insertText', { text: protectedDraft });
+  game.run(
+    'INSERT OR IGNORE INTO explore_cards(player_id,card_id,acquired_at,assisted) VALUES(?,?,?,0)',
+    b.player,
+    linked[0].id,
+    game.now(),
+  );
+  const bInline = game.collectedDetail(b.player, linked[0].id).journal;
+  game.updateJournal(b.player, linked[0].id, {
+    note: '다른 소유자의 보호된 합성 메모',
+    revision: bInline.revision,
+  });
+  const bProtected = game.collectedDetail(b.player, linked[0].id).journal;
+  const rejectedBefore = journalResponses.filter((item) => item.status === 409).length;
+  await switchUser(b);
+  await tap('[data-notebook-note] button[type=submit]');
+  await until(
+    () => journalResponses.filter((item) => item.status === 409).length === rejectedBefore + 1,
+    'changed cookie rejects old-scope write with 409',
+  );
+  await exists('.village-hero');
+  assert.deepEqual(game.collectedDetail(b.player, linked[0].id).journal, bProtected);
+  assert.equal(
+    await evaluate('document.body.textContent.includes(' + JSON.stringify(protectedDraft) + ')'),
+    false,
+  );
+  assert(journalResponses.at(-1).scopeHeaderPresent);
+  report.recordWriteBoundary = {
+    oldScopeWriteStatus: 409,
+    ownerBUnchanged: true,
+    scopeHeaderPresent: true,
+  };
+  report.completed.push(
+    'inline notebook: filtered edit saves, single close returns, revision conflict preserves draft, explicit review and changed-cookie 409 prevent cross-record writes',
+  );
   await switchUser(b);
   await evaluate('document.dispatchEvent(new Event("visibilitychange"))');
   await exists('.village-hero');
@@ -1580,6 +1774,236 @@ try {
   );
   report.completed.push(
     'private notebook: escaped notes, search never enters history, reader Back preserves search, filtered TXT download and account change isolation',
+  );
+  // New historical discovery uses a fresh synthetic record and the actual node/answer UI.
+  const historyToken = randomBytes(32).toString('hex');
+  const historyPlayer = game.identify(historyToken);
+  game.setAvatar(historyPlayer, 'female', 'history');
+  await switchUser({ token: historyToken });
+  await command('Page.navigate', { url: base + '/?qa=joseon#islands' });
+  await exists('.walking-map.history');
+  assert.equal(await evaluate('document.querySelectorAll(".island-tabs button").length'), 4);
+  await screen(320, 740, true);
+  await shot('66-joseon-map-320');
+  const islandTabs = await evaluate(
+    '[...document.querySelectorAll(".island-tabs button")].map(button=>{const r=button.getBoundingClientRect();return {width:r.width,height:r.height,top:r.top}})',
+  );
+  assert(islandTabs.every((rect) => rect.width >= 44 && rect.height >= 44));
+  assert.equal(
+    new Set(islandTabs.map((rect) => rect.top)).size,
+    2,
+    'four islands form two readable rows',
+  );
+  await screen(390, 844, true);
+  await tap('.question-node[data-region=history][data-node="0"]');
+  await exists('.question-panel .choice');
+  const historicalEncounter = game.currentEncounter(historyPlayer);
+  const historicalQuestion = JSON.parse(historicalEncounter.question_json);
+  assert.equal(historicalQuestion.regionId, 'history');
+  await shot('67-joseon-question-390');
+  await tap('.choice[data-choice="' + historicalQuestion.correct + '"]');
+  await exists('.single-result');
+  assert.equal(game.player(historyPlayer).points, 25);
+  assert.equal(game.lives(historyPlayer).available, 3);
+  assert(game.ownedCard(historyPlayer, historicalQuestion.id));
+  await shot('68-joseon-card-390');
+  await tap('[data-action=finish][data-next=cards]');
+  await exists('.card-button[data-card="' + historicalQuestion.id + '"]');
+  report.completed.push(
+    'Joseon: four readable island choices, history node walk, themed question, one earned card and unchanged 25P/3-life rule',
+  );
+
+  // Directly-owned fixture cards unlock completed-sheet states. These 30 cards are seeded,
+  // not earned through gameplay, and every memo below is synthetic.
+  const sheetCards = game.explorationCatalog.active.filter((card) => card.regionId === 'harbor');
+  const sheetPrivateNote = 'PRIVATE_CANVAS_NOTE_가상개인메모';
+  for (const card of sheetCards)
+    game.run(
+      'INSERT OR IGNORE INTO explore_cards(player_id,card_id,acquired_at,assisted) VALUES(?,?,?,0)',
+      historyPlayer,
+      card.id,
+      game.now() - 3 * 86_400_000,
+    );
+  game.updateJournal(historyPlayer, sheetCards[0].id, { note: sheetPrivateNote, revision: 0 });
+  const sheetSnapshot = {
+    player: game.player(historyPlayer),
+    lives: game.lives(historyPlayer),
+    ledger: game.all('SELECT * FROM ledger WHERE player_id=?', historyPlayer),
+    encounters: game.all('SELECT * FROM explore_encounters WHERE player_id=?', historyPlayer),
+  };
+  report.syntheticFixtures = {
+    directlySeededSheetCards: sheetCards.length,
+    seededPrivateNotes: 1,
+    historicalCardsEarnedThroughUi: 1,
+    actualUserDatabase: false,
+  };
+  await command('Page.navigate', { url: base + '/?qa=sheets#cards' });
+  await exists('[data-action=qa-curation-open]');
+  await evaluate(`(()=>{
+    window.__qaSheetText=[]; window.__qaSheetUrls={created:[],revoked:[]};
+    const fill=CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText=function(text,...args){window.__qaSheetText.push(String(text));return fill.call(this,text,...args);};
+    const create=URL.createObjectURL.bind(URL),revoke=URL.revokeObjectURL.bind(URL);
+    URL.createObjectURL=blob=>{const value=create(blob);window.__qaSheetUrls.created.push(value);return value;};
+    URL.revokeObjectURL=value=>{window.__qaSheetUrls.revoked.push(value);return revoke(value);};
+  })()`);
+  await tap('[data-action=qa-curation-open]');
+  await exists('.qa-curation-card');
+  for (let index = 0; index < 3; index++) {
+    const cardId = await evaluate(
+      'document.querySelectorAll(".qa-curation-card")[' + index + '].dataset.card',
+    );
+    await tap('.qa-curation-card[data-card="' + cardId + '"]');
+  }
+  await tap('[data-action=qa-image-generate]');
+  await until(
+    () => evaluate('document.querySelector(".qa-sheet-preview img")?.naturalWidth===1080'),
+    'curation real PNG preview',
+  );
+  assert.equal(
+    await evaluate('document.querySelector(".qa-sheet-preview img").naturalHeight'),
+    1440,
+  );
+  await evaluate('document.querySelector(".qa-sheet-preview").scrollIntoView({block:"center"})');
+  await shot('69-curation-png-390');
+  const filesBeforeThree = new Set(await readdir(downloadFolder));
+  report.postcardDownload = null;
+  await tap('[data-action=qa-image-download]');
+  await until(() => report.postcardDownload === 'completed', 'three-card PNG download');
+  const threeFile = (await readdir(downloadFolder)).find(
+    (file) => file.endsWith('.png') && !filesBeforeThree.has(file),
+  );
+  assert(threeFile);
+  const threePng = await readFile(join(downloadFolder, threeFile));
+  assert.equal(threePng.readUInt32BE(16), 1080);
+  assert.equal(threePng.readUInt32BE(20), 1440);
+  await writeFile(join(out, 'curation-public-1080x1440.png'), threePng);
+  const threePreview = await evaluate('document.querySelector(".qa-sheet-preview img").src');
+  await tap('#detail > form button');
+  await until(() => evaluate('!history.state?.modal'), 'curation closed');
+  assert(
+    await evaluate('window.__qaSheetUrls.revoked.includes(' + JSON.stringify(threePreview) + ')'),
+  );
+
+  const completeTrail = game
+    .explorationState(historyPlayer)
+    .trails.find((trail) => trail.status === 'complete');
+  assert(completeTrail && completeTrail.cards.length === 6);
+  await tap('[data-action=trails-open]');
+  await exists('.trail-library-grid');
+  await tap('.trail-tile[data-trail="' + completeTrail.id + '"]');
+  await exists('[data-action=qa-trail-postcard]');
+  await tap('[data-action=qa-trail-postcard]');
+  await exists('.qa-sheet');
+  await tap('[data-action=qa-image-generate]');
+  await until(
+    () => evaluate('document.querySelector(".qa-sheet-preview img")?.naturalHeight===1920'),
+    'completed-trail real PNG preview',
+  );
+  await shot('70-completed-trail-png-390');
+  const filesBeforeSix = new Set(await readdir(downloadFolder));
+  report.postcardDownload = null;
+  await tap('[data-action=qa-image-download]');
+  await until(() => report.postcardDownload === 'completed', 'six-card PNG download');
+  const sixFile = (await readdir(downloadFolder)).find(
+    (file) => file.endsWith('.png') && !filesBeforeSix.has(file),
+  );
+  assert(sixFile);
+  const sixPng = await readFile(join(downloadFolder, sixFile));
+  assert.equal(sixPng.readUInt32BE(16), 1080);
+  assert.equal(sixPng.readUInt32BE(20), 1920);
+  await writeFile(join(out, 'complete-trail-public-1080x1920.png'), sixPng);
+  assert.equal(
+    await evaluate(
+      'window.__qaSheetText.some(text=>text.includes(' + JSON.stringify(sheetPrivateNote) + '))',
+    ),
+    false,
+  );
+  assert.equal(
+    await evaluate(
+      'document.querySelector(".qa-sheet").textContent.includes(' +
+        JSON.stringify(sheetPrivateNote) +
+        ')',
+    ),
+    false,
+  );
+  const sixPreview = await evaluate('document.querySelector(".qa-sheet-preview img").src');
+  await tap('#detail > form button');
+  await exists('.trail-detail');
+  assert(
+    await evaluate('window.__qaSheetUrls.revoked.includes(' + JSON.stringify(sixPreview) + ')'),
+  );
+  await tap('#detail > form button');
+  await exists('.trail-library-grid');
+  await tap('#detail > form button');
+  await until(() => evaluate('!history.state?.modal'), 'completed trail hierarchy closed');
+  report.knowledgeSheets = {
+    threeCards: {
+      width: 1080,
+      height: 1440,
+      bytes: threePng.length,
+      file: 'curation-public-1080x1440.png',
+    },
+    completedSixCards: {
+      width: 1080,
+      height: 1920,
+      bytes: sixPng.length,
+      file: 'complete-trail-public-1080x1920.png',
+    },
+    privateMemoDrawn: false,
+    previewsRevokedOnClose: true,
+  };
+  await tap('.card-button[data-card="' + historicalQuestion.id + '"]');
+  await exists('.knowledge-reader');
+  await evaluate(
+    'Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:()=>Promise.reject(new DOMException("Synthetic permission denial","NotAllowedError"))}})',
+  );
+  await tap('[data-action=qa-definition-copy]');
+  await exists('#qa-definition-copy');
+  assert(
+    (await evaluate('document.querySelector("#qa-definition-copy").value')).includes(
+      historicalQuestion.title,
+    ),
+  );
+  assert.equal(
+    await evaluate(
+      'document.querySelector("#qa-definition-copy").value.includes(' +
+        JSON.stringify(sheetPrivateNote) +
+        ')',
+    ),
+    false,
+  );
+  await shot('71-copy-fallback-390');
+  await tap('#detail > form button');
+  await exists('.knowledge-reader');
+  assert.equal(await evaluate('history.state.modal.cardId'), historicalQuestion.id);
+  await tap('#detail > form button');
+  await until(
+    () => evaluate('!history.state?.modal'),
+    'copy fallback returns to original reader then collection',
+  );
+  await tap('.sidebar .nav-item[data-view=home]');
+  await exists('.knowledge-rediscovery');
+  await evaluate(
+    'document.querySelector(".knowledge-rediscovery").scrollIntoView({block:"center"})',
+  );
+  await shot('72-owned-rediscovery-390');
+  await tap('[data-action=dismiss-rediscovery]');
+  assert.equal(await evaluate('document.querySelector(".knowledge-rediscovery")'), null);
+  assert.deepEqual(
+    {
+      player: game.player(historyPlayer),
+      lives: game.lives(historyPlayer),
+      ledger: game.all('SELECT * FROM ledger WHERE player_id=?', historyPlayer),
+      encounters: game.all('SELECT * FROM explore_encounters WHERE player_id=?', historyPlayer),
+    },
+    sheetSnapshot,
+  );
+  report.completed.push(
+    'real three-card and completed-six-card PNG files have correct dimensions, no private memo draw calls, revoked previews and no life/reward/attempt changes',
+  );
+  report.completed.push(
+    'synthetic clipboard denial offers public-text fallback and Back returns to the original reader; old owned-card rediscovery is optional and unscored',
   );
   await switchUser(a);
   await command('Page.navigate', { url: base + '/?qa=features-finished#wardrobe' });
