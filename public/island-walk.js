@@ -118,6 +118,38 @@ const layouts = {
     ],
     nodes: ['dock', 'stairs', 'center', 'lab', 'tower', 'east'],
   },
+  history: {
+    points: {
+      spawn: [31, 84],
+      gate: [49, 74],
+      market: [29, 71],
+      village: [22, 62],
+      junction: [49, 64],
+      schoolPath: [61, 58],
+      school: [72, 51],
+      schoolCourt: [93, 49],
+      upperBend: [52, 50],
+      bridge: [46, 44],
+      archiveGate: [37, 38],
+      archive: [54, 28],
+      palace: [28, 29],
+    },
+    edges: [
+      ['spawn', 'gate'],
+      ['gate', 'market'],
+      ['market', 'village'],
+      ['gate', 'junction'],
+      ['junction', 'schoolPath'],
+      ['schoolPath', 'school'],
+      ['school', 'schoolCourt'],
+      ['junction', 'upperBend'],
+      ['upperBend', 'bridge'],
+      ['bridge', 'archiveGate'],
+      ['archiveGate', 'archive'],
+      ['archiveGate', 'palace'],
+    ],
+    nodes: ['market', 'gate', 'school', 'schoolCourt', 'palace', 'archive'],
+  },
 };
 export function islandLayout(region) {
   const l = layouts[region];

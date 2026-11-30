@@ -5,7 +5,8 @@ export const RULES = Object.freeze({ newPerDay: 3, questionsPerDay: 5, retryToke
 export const regions = [
   { id: 'harbor', name: '무역항의 섬', short: '무역항', domain: '생활경제', description: '장보기, 거래와 경제 뉴스에서 만나는 말', image: '/assets/harbor-world-v2.webp' },
   { id: 'civic', name: '시민의 섬', short: '시민의 섬', domain: '사회·미디어', description: '동네의 규칙부터 뉴스와 온라인에서 만나는 말', image: '/assets/civic-world-v2.webp' },
-  { id: 'science', name: '별빛 연구섬', short: '별빛 연구섬', domain: '우주·항공', description: '별과 행성, 우주 탐사, 비행기의 말', image: '/assets/science-world-v2.webp' }
+  { id: 'science', name: '별빛 연구섬', short: '별빛 연구섬', domain: '우주·항공', description: '별과 행성, 우주 탐사, 비행기의 말', image: '/assets/science-world-v2.webp' },
+  { id: 'history', name: '한양 기록섬', short: '한양', domain: '한국사 · 조선', description: '기록과 배움, 도성과 제도로 만나는 조선의 말', image: '/assets/illustrated/history-chapter.webp' }
 ];
 
 export const catalog = [

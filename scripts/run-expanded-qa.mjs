@@ -32,8 +32,10 @@ if (draftFixture) {
     explorationCards,
   );
 }
-const perGrade = discovery ? 10 : 100;
-const total = perGrade * 9;
+const total = discovery ? 108 : 900;
+const activeRegions = [...new Set(catalog.active.map((question) => question.regionId))];
+const gradeCount = (regionId, difficulty) =>
+  catalog.active.filter((question) => question.regionId === regionId && question.difficulty === difficulty).length;
 assert.equal(catalog.active.length, total, 'Compile the source-checked bank before final QA');
 const patterns = [
   ['QA01', '첫 정답', 'correct'],
@@ -106,9 +108,9 @@ for (const [index, [profile, name, pattern]] of patterns.entries()) {
       } else nextDay();
       return game.reopen(id, e.card.id);
     }
-    for (const region of ['harbor', 'civic', 'science'])
+    for (const region of activeRegions)
       for (const difficulty of ['bronze', 'silver', 'gold'])
-        for (let slot = 0; slot < perGrade; slot++) {
+        for (let slot = 0; slot < gradeCount(region, difficulty); slot++) {
           openLife();
           const node = { bronze: 0, silver: 2, gold: 4 }[difficulty];
           let e =
@@ -185,11 +187,11 @@ for (const [index, [profile, name, pattern]] of patterns.entries()) {
     assert.equal(state.player.points, (EXPLORE_RULES.learningPoints + EXPLORE_RULES.cardBonus) * total);
     assert.equal(state.player.xp, EXPLORE_RULES.xp * total);
     assert(
-      state.regions.every(
+      state.regions.filter((region) => activeRegions.includes(region.id)).every(
         (region) =>
-          region.total === perGrade * 3 &&
+          region.total === catalog.active.filter((question) => question.regionId === region.id).length &&
           region.owned === region.total &&
-          region.grades.every((grade) => grade.total === perGrade && grade.owned === perGrade),
+          region.grades.every((grade) => grade.total === gradeCount(region.id, grade.id) && grade.owned === grade.total),
       ),
     );
     if (!game.lives(id).available) nextDay();

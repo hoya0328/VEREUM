@@ -49,7 +49,7 @@ function context(game, owner) {
   };
 }
 
-test('편집한18쌍은 현재90개에서 양방향·같은 분야로 연결하고 기존 정의만 재사용한다', (t) => {
+test('편집한23쌍은 현재108개에서 양방향·같은 분야로 연결하고 기존 정의만 재사용한다', (t) => {
   const { game, owner, seedOwned } = fixture(t);
   for (const card of game.explorationCatalog.active) seedOwned(owner, card.id);
   const pairs = new Set();
@@ -77,8 +77,8 @@ test('편집한18쌍은 현재90개에서 양방향·같은 분야로 연결하�
       endpoints.add(source.id);
     }
   }
-  assert.equal(pairs.size, 18);
-  assert.equal(endpoints.size, 36);
+  assert.equal(pairs.size, 23);
+  assert.equal(endpoints.size, 46);
 });
 
 test('이웃을 아직 소유하지 않거나 다른 게스트만 보유하면 후보 식별자·이름·개수를 반환하지 않는다', (t) => {

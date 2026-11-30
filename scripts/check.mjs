@@ -79,7 +79,7 @@ for (const asset of [
   'female-base.webp',
   'male-ocean.webp',
   'female-ocean.webp',
-  ...regions.map((r) => `${r.id}.webp`),
+  ...regions.map((r) => r.image.replace('/assets/', '')),
   'star-badge.svg',
 ])
   await access(`public/assets/${asset}`);

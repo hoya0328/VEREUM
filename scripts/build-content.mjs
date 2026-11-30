@@ -5,12 +5,15 @@ import { illustrateCard } from './card-illustration.mjs';
 import { explorationCards } from '../server/exploration-bank.mjs';
 import { compileReviewedBank } from './compile-reviewed.mjs';
 import { compileDiscoveryBank } from './compile-discovery.mjs';
+import { compileHistoryBank } from './compile-history.mjs';
 const { questions, groups, register, version } = await loadContentDrafts();
 const root = new URL('../', import.meta.url);
 let discovery;
+let history;
 if (questions.every(readyForPrototype)) {
   await compileReviewedBank(root, { questions, version });
   discovery = await compileDiscoveryBank(root, questions);
+  history = await compileHistoryBank(root);
 }
 await mkdir('content/generated', { recursive: true });
 await mkdir('public/assets/cards', { recursive: true });
@@ -74,12 +77,13 @@ const summary = {
   draftQuestions: questions.length,
   approvedQuestions: 0,
   localPrototypeEligible: questions.filter(readyForPrototype).length,
-  configuredPrototypeQuestions: discovery?.active ?? explorationCards.length,
+  configuredPrototypeQuestions: discovery ? discovery.active + history.questions : explorationCards.length,
   archivedPrototypeQuestions: discovery
     ? questions.length + explorationCards.length + discovery.newCardArt - discovery.active
     : 0,
   discoveryEdition: discovery?.version,
   newFlightCards: discovery?.newCardArt,
+  joseonQuestions: history?.questions ?? 0,
   newArtDrafts: questions.length,
   preservedCardArt: explorationCards.length,
   groups: groups.length,

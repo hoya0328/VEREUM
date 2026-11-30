@@ -51,7 +51,7 @@ test('메모 필터는 현재 사용자가 소유하고 메모한 카드만 반�
     collectionPage(game.explorationState(a).collection, { ownershipFilter: 'noted' }).total,
     0,
   );
-  assert.equal(own.trails.length, 6);
+  assert.equal(own.trails.length, 9);
   const progress = own.trails.find((trail) => trail.cards.some((c) => c.id === won.card.id));
   assert(progress.completed >= 1);
 });

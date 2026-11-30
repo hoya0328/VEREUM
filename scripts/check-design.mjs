@@ -117,7 +117,8 @@ const source = JSON.parse(
 );
 const liveAssets = JSON.parse(await readFile('design/ASSETS_V09.json', 'utf8'));
 const addedAssets = JSON.parse(await readFile('design/ASSETS_V011.json', 'utf8'));
-liveAssets.files.push(...addedAssets.files);
+const historyAssets = JSON.parse(await readFile('design/joseon-v014/ASSETS.json', 'utf8'));
+liveAssets.files.push(...addedAssets.files, ...historyAssets.files);
 liveAssets.sources.push(...addedAssets.sources);
 for (const asset of liveAssets.files) {
   const bytes = await readFile(asset.path);

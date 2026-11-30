@@ -13,19 +13,20 @@ export function createExplorationCatalog(active = explorationCards, archived = [
     activeIds: new Set(active.map((q) => q.id)),
     archived,
     byId,
-    edition: edition ?? (
-      active === explorationCards
+    edition:
+      edition ??
+      (active === explorationCards
         ? 'prototype-27'
         : active.length === 900
           ? 'everyday-900'
-          : 'custom'
-    ),
+          : 'custom'),
   };
 }
 
 export const legacyExplorationCatalog = createExplorationCatalog();
 
-const checksum = (questions) => createHash('sha256').update(JSON.stringify(questions)).digest('hex');
+const checksum = (questions) =>
+  createHash('sha256').update(JSON.stringify(questions)).digest('hex');
 
 function reviewedQuestion(question) {
   assert(readyForPrototype(question), 'Unreviewed prototype question: ' + question.id);
@@ -34,7 +35,7 @@ function reviewedQuestion(question) {
   assert(Number.isInteger(question.correct) && question.correct >= 0 && question.correct < 4);
   assert(question.prompt && question.hint && question.explanation && question.quizTitle);
   assert(!question.choices.includes(question.quizTitle), 'A quiz heading cannot reveal an answer');
-  assert(/^v1-(harbor|civic|science)-[a-f0-9]{12}$/.test(question.id));
+  assert(/^v1-(harbor|civic|science|history)-[a-f0-9]{12}$/.test(question.id));
   return {
     ...question,
     summary: question.learning.oneLine,
@@ -57,11 +58,7 @@ export function loadReviewedCatalog() {
     throw error;
   }
   assert.equal(bank.mode, 'local-prototype-editorial');
-  assert.equal(
-    bank.sha256,
-    checksum(bank.questions),
-    'Reviewed bank checksum mismatch',
-  );
+  assert.equal(bank.sha256, checksum(bank.questions), 'Reviewed bank checksum mismatch');
   assert.equal(bank.questions.length, 900);
   for (const region of ['harbor', 'civic', 'science'])
     for (const difficulty of ['bronze', 'silver', 'gold'])
@@ -83,7 +80,11 @@ function loadDiscoveryCatalog(original) {
     readFileSync(new URL('../content/reviewed/discovery.json', import.meta.url), 'utf8'),
   );
   assert.equal(bank.published, false);
-  assert.equal(bank.baseSha256, original.sourceSha256, 'Rebuild discovery questions after base edits');
+  assert.equal(
+    bank.baseSha256,
+    original.sourceSha256,
+    'Rebuild discovery questions after base edits',
+  );
   assert.equal(bank.sha256, checksum(bank.questions), 'Discovery bank checksum mismatch');
   assert.equal(bank.questions.length, 90);
   const active = bank.questions.map(reviewedQuestion);
@@ -92,4 +93,37 @@ function loadDiscoveryCatalog(original) {
   return createExplorationCatalog(active, archived, bank.version);
 }
 
-export const defaultExplorationCatalog = loadDiscoveryCatalog(reviewedExplorationCatalog);
+function appendHistoryCatalog(original) {
+  const bank = JSON.parse(
+    readFileSync(new URL('../content/reviewed/history.json', import.meta.url), 'utf8'),
+  );
+  assert.equal(bank.mode, 'local-prototype-editorial');
+  assert.equal(bank.published, false);
+  assert.equal(bank.sha256, checksum(bank.questions), 'History bank checksum mismatch');
+  assert.equal(bank.questions.length, 18);
+  for (const grade of ['bronze', 'silver', 'gold'])
+    assert.equal(
+      bank.questions.filter(
+        (question) => question.regionId === 'history' && question.difficulty === grade,
+      ).length,
+      6,
+    );
+  const history = bank.questions.map(reviewedQuestion);
+  const serials = new Set(
+    [...original.active, ...original.archived].map((question) => question.number),
+  );
+  for (const question of history) {
+    assert(!original.byId.has(question.id), 'History ID conflict');
+    assert(!serials.has(question.number), 'History serial conflict');
+    serials.add(question.number);
+  }
+  return createExplorationCatalog(
+    [...original.active, ...history],
+    original.archived,
+    original.edition + '+' + bank.version,
+  );
+}
+
+export const defaultExplorationCatalog = appendHistoryCatalog(
+  loadDiscoveryCatalog(reviewedExplorationCatalog),
+);

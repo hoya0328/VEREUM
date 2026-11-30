@@ -21,6 +21,11 @@ const PAIRS = Object.freeze([
   ['v1-science-cdd27b5caed7', 'v1-science-6bb12a478187'], // 활주로 / 유도로
   ['v1-science-3cdf2a023223', 'v1-science-2ba2cb1d6692'], // 후류 난기류 / 청천난기류
   ['v1-science-2eec3ea90f6d', 'v1-science-c72b561c3380'], // 받음각 / 실속
+  ['v1-history-13551eb85187', 'v1-history-cafa052a89ac'], // 실록 / 승정원일기
+  ['v1-history-65f622583ff2', 'v1-history-2025acd2f9ad'], // 사초 / 사고
+  ['v1-history-d2b1adbd9412', 'v1-history-1f5f51c272ac'], // 대동법 / 균역법
+  ['v1-history-742a94f78777', 'v1-history-5bbf3235472f'], // 서당 / 과거
+  ['v1-history-5e8660ec41f6', 'v1-history-5e21e94d663e'], // 의궤 / 경국대전
 ]);
 
 export function knowledgeConnections(game, playerId, cardId) {

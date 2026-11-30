@@ -16,6 +16,11 @@ export const islandWorlds = Object.freeze({
     route: '별의 항로를 따라 천문대로',
     landmarks: ['별빛 천문대', '전파 관측소', '로켓 발사장'],
   },
+  history: {
+    subtitle: '기록과 배움에서 조선의 삶을 발견하는 섬',
+    route: '도성의 문을 지나 한양의 기록 속으로',
+    landmarks: ['궁궐 기록원', '마을 서당', '도성 시장'],
+  },
 });
 export function cardImage(card) {
   if (typeof card?.id !== 'string' || !/^[a-z0-9-]+$/.test(card.id)) return null;

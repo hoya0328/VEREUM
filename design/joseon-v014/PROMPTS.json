@@ -1,0 +1,119 @@
+{
+  "createdAt": "2026-12-01",
+  "tool": "built-in image_gen",
+  "note": "Original generated concept illustrations; not documentary photographs or exact archaeological reconstructions. No external API key or paid third-party asset was used.",
+  "map": {
+    "source": "design/joseon-v014/source/history-chapter.png",
+    "prompt": "Create one square 1024x1024 production illustration for VEREUM's fourth learning island, named Hanyang Archive Island (Korean Joseon dynasty history), NO TEXT anywhere. A coherent premium Art Nouveau woodcut / gouache engraving illustration on an almost-black charcoal background, warm antique gold contour lines, muted sage-green foliage, restrained cinnabar and teal accents, paper-grain shading. Isometric cutaway floating island viewed from 45 degrees, three connected walkable terraces linked by winding ochre stone paths, attractive collectible board-game map composition. Upper-left terrace: unmistakably Korean Joseon hanok royal palace and historical archive with sweeping low grey tiled roofs, simple green-red dancheong and stone wall. Right terrace: a Korean scholar's school pavilion and small courtyard with an open book stand, timber beams, no people. Lower-left terrace: Korean market courtyard, granary and elegant stone gate beside river-edge reeds. The architecture must be Korean Joseon, not Japanese pagodas, not Chinese imperial hall, no torii, no futuristic buildings. Leave broad dark breathable space around landmarks and paths for later UI markers. Fine outer decorative gold rounded rectangular border with sage leaves at corners, polished adult illustrated knowledge collection app quality. No labels, question marks, numbers, icons, lettering, logos or watermarks."
+  },
+  "cards": [
+    {
+      "slug": "hunminjeongeum",
+      "prompt": "Use case: historical-scene. Create ONE polished vertical 2:3 collectible knowledge-card illustration for a premium adult Korean history app. Rich Art Nouveau woodcut/gouache engraving, almost-black forest-teal background, antique gold linework, muted sage foliage and restrained cinnabar ribbon accents, fine paper grain. Korean Joseon dynasty cultural context, carefully Korean objects and grey-tiled hanok silhouettes only where relevant. Elegant composed single scene with decorative flowing leaf corners, not a photo, not pixel art. No letters, words, symbols that resemble writing, numbers, labels, logos, watermark, card UI or text box. The art itself fills the full portrait. Subject: A luminous open Korean stitched manuscript on a scholar's low desk, a writing brush and inkstone nearby, tiny abstract geometric strokes rising like warm fireflies from its blank cream pages. Language creation and accessible writing as a poetic metaphor. Do not paint readable Hangul or Chinese.",
+      "tool": "built-in image_gen",
+      "source": "design/joseon-v014/source/hunminjeongeum.png"
+    },
+    {
+      "slug": "annals",
+      "prompt": "Use case: historical-scene. Create ONE polished vertical 2:3 collectible knowledge-card illustration for a premium adult Korean history app. Rich Art Nouveau woodcut/gouache engraving, almost-black forest-teal background, antique gold linework, muted sage foliage and restrained cinnabar ribbon accents, fine paper grain. Korean Joseon dynasty cultural context, carefully Korean objects and grey-tiled hanok silhouettes only where relevant. Elegant composed single scene with decorative flowing leaf corners, not a photo, not pixel art. No letters, words, symbols that resemble writing, numbers, labels, logos, watermark, card UI or text box. The art itself fills the full portrait. Subject: A carefully preserved tower of ochre stitched historical volumes inside a wooden Joseon archive cabinet; one open book, a scribe's brush and a subtle flowing ribbon of time. No readable writing.",
+      "tool": "built-in image_gen",
+      "source": "design/joseon-v014/source/annals.png"
+    },
+    {
+      "slug": "hanyang",
+      "prompt": "Use case: historical-scene. Create ONE polished vertical 2:3 collectible knowledge-card illustration for a premium adult Korean history app. Rich Art Nouveau woodcut/gouache engraving, almost-black forest-teal background, antique gold linework, muted sage foliage and restrained cinnabar ribbon accents, fine paper grain. Korean Joseon dynasty cultural context, carefully Korean objects and grey-tiled hanok silhouettes only where relevant. Elegant composed single scene with decorative flowing leaf corners, not a photo, not pixel art. No letters, words, symbols that resemble writing, numbers, labels, logos, watermark, card UI or text box. The art itself fills the full portrait. Subject: A poetic bird's eye view of Joseon Hanyang: low grey-roofed hanok neighborhoods, old stone city wall wrapping green hills, a modest palace court and broad river, strong city-plan composition.",
+      "tool": "built-in image_gen",
+      "source": "design/joseon-v014/source/hanyang.png"
+    },
+    {
+      "slug": "gwageo",
+      "prompt": "Use case: historical-scene. Create ONE polished vertical 2:3 collectible knowledge-card illustration for a premium adult Korean history app. Rich Art Nouveau woodcut/gouache engraving, almost-black forest-teal background, antique gold linework, muted sage foliage and restrained cinnabar ribbon accents, fine paper grain. Korean Joseon dynasty cultural context, carefully Korean objects and grey-tiled hanok silhouettes only where relevant. Elegant composed single scene with decorative flowing leaf corners, not a photo, not pixel art. No letters, words, symbols that resemble writing, numbers, labels, logos, watermark, card UI or text box. The art itself fills the full portrait. Subject: A quiet Joseon examination courtyard with several low desks holding blank rolled examination papers, a single black traditional scholar's hat and brush foreground, Korean tiled gates behind. No people or writing.",
+      "tool": "built-in image_gen",
+      "source": "design/joseon-v014/source/gwageo.png"
+    },
+    {
+      "slug": "seodang",
+      "prompt": "Use case: historical-scene. Create ONE polished vertical 2:3 collectible knowledge-card illustration for a premium adult Korean history app. Rich Art Nouveau woodcut/gouache engraving, almost-black forest-teal background, antique gold linework, muted sage foliage and restrained cinnabar ribbon accents, fine paper grain. Korean Joseon dynasty cultural context, carefully Korean objects and grey-tiled hanok silhouettes only where relevant. Elegant composed single scene with decorative flowing leaf corners, not a photo, not pixel art. No letters, words, symbols that resemble writing, numbers, labels, logos, watermark, card UI or text box. The art itself fills the full portrait. Subject: A warmly lit small Joseon village learning room: simple wood floor, low desk and open blank stitched books, a teacher's brush holder, persimmon branches framing the window, humble Korean hanok architecture.",
+      "tool": "built-in image_gen",
+      "source": "design/joseon-v014/source/seodang.png"
+    },
+    {
+      "slug": "hopae",
+      "prompt": "Use case: historical-scene. Create ONE polished vertical 2:3 collectible knowledge-card illustration for a premium adult Korean history app. Rich Art Nouveau woodcut/gouache engraving, almost-black forest-teal background, antique gold linework, muted sage foliage and restrained cinnabar ribbon accents, fine paper grain. Korean Joseon dynasty cultural context, carefully Korean objects and grey-tiled hanok silhouettes only where relevant. Elegant composed single scene with decorative flowing leaf corners, not a photo, not pixel art. No letters, words, symbols that resemble writing, numbers, labels, logos, watermark, card UI or text box. The art itself fills the full portrait. Subject: An elegant close still life of an old wooden identity tag with a cord and small round seal, beside a Joseon scholar's folded cloth pouch; the tag has only abstract non-linguistic engraved dashes, no readable characters.",
+      "tool": "built-in image_gen",
+      "source": "design/joseon-v014/source/hopae.png"
+    },
+    {
+      "slug": "uigwe",
+      "prompt": "Use case: historical-scene. ONE premium adult knowledge-card illustration, vertical portrait 2:3, elegant Art Nouveau woodcut/gouache engraving on deep nearly-black teal. Warm antique gold outlines, muted sage, ochre parchment and controlled cinnabar accents, refined paper texture and flowing leaf-corner framing. Korean Joseon dynasty subject, Korean hanok and Korean artifacts, no Japanese or Chinese costume/architecture. Full artwork fills the portrait. No legible letters, calligraphy, Hangul, Chinese characters, words, number, card title, UI, watermark or logo. Subject: A beautifully opened Korean royal ceremony record book with a tiny pictorial procession and carefully arranged ceremonial objects depicted on its cream pages; miniature palanquin, red canopy, instruments, Korean palace eaves behind. Pages show miniature pictures only, no text.",
+      "tool": "built-in image_gen",
+      "source": "design/joseon-v014/source/uigwe.png"
+    },
+    {
+      "slug": "seungjeongwon",
+      "prompt": "Use case: historical-scene. ONE premium adult knowledge-card illustration, vertical portrait 2:3, elegant Art Nouveau woodcut/gouache engraving on deep nearly-black teal. Warm antique gold outlines, muted sage, ochre parchment and controlled cinnabar accents, refined paper texture and flowing leaf-corner framing. Korean Joseon dynasty subject, Korean hanok and Korean artifacts, no Japanese or Chinese costume/architecture. Full artwork fills the portrait. No legible letters, calligraphy, Hangul, Chinese characters, words, number, card title, UI, watermark or logo. Subject: A Korean royal secretariat desk lit by a small oil lamp: daily stitched journal with ordered blank page columns, brush poised above it, folded royal message and a small round seal, quiet hanok window. Emphasize ongoing daily administration.",
+      "tool": "built-in image_gen",
+      "source": "design/joseon-v014/source/seungjeongwon.png"
+    },
+    {
+      "slug": "amhaengeosa",
+      "prompt": "Use case: historical-scene. ONE premium adult knowledge-card illustration, vertical portrait 2:3, elegant Art Nouveau woodcut/gouache engraving on deep nearly-black teal. Warm antique gold outlines, muted sage, ochre parchment and controlled cinnabar accents, refined paper texture and flowing leaf-corner framing. Korean Joseon dynasty subject, Korean hanok and Korean artifacts, no Japanese or Chinese costume/architecture. Full artwork fills the portrait. No legible letters, calligraphy, Hangul, Chinese characters, words, number, card title, UI, watermark or logo. Subject: An old Korean secret royal inspector's circular bronze horse medallion with three clearly sculpted horses, partially revealed from a dark cloth pouch; simple travel straw hat and wooden walking staff, winding village path in background. No writing on the medallion.",
+      "tool": "built-in image_gen",
+      "source": "design/joseon-v014/source/amhaengeosa.png"
+    },
+    {
+      "slug": "tongsinsa",
+      "prompt": "Use case: historical-scene. ONE premium adult knowledge-card illustration, vertical portrait 2:3, elegant Art Nouveau woodcut/gouache engraving on deep nearly-black teal. Warm antique gold outlines, muted sage, ochre parchment and controlled cinnabar accents, refined paper texture and flowing leaf-corner framing. Korean Joseon dynasty subject, Korean hanok and Korean artifacts, no Japanese or Chinese costume/architecture. Full artwork fills the portrait. No legible letters, calligraphy, Hangul, Chinese characters, words, number, card title, UI, watermark or logo. Subject: A graceful Joseon diplomatic wooden sailing ship crossing dark teal waves with a scroll case and musical instrument secured aboard; distant Korean port and crescent clouds, warm gold sails. No flags with writing or modern telecommunication devices.",
+      "tool": "built-in image_gen",
+      "source": "design/joseon-v014/source/tongsinsa.png"
+    },
+    {
+      "slug": "hyangyak",
+      "prompt": "Use case: historical-scene. ONE premium adult knowledge-card illustration, vertical portrait 2:3, elegant Art Nouveau woodcut/gouache engraving on deep nearly-black teal. Warm antique gold outlines, muted sage, ochre parchment and controlled cinnabar accents, refined paper texture and flowing leaf-corner framing. Korean Joseon dynasty subject, Korean hanok and Korean artifacts, no Japanese or Chinese costume/architecture. Full artwork fills the portrait. No legible letters, calligraphy, Hangul, Chinese characters, words, number, card title, UI, watermark or logo. Subject: A small circular Korean village gathering courtyard under an old tree, empty woven floor cushions surrounding a low table with a tied scroll and shared water bowl, quiet hanok rooftops. Visual metaphor for mutual village agreement and care, no people or lettering.",
+      "tool": "built-in image_gen",
+      "source": "design/joseon-v014/source/hyangyak.png"
+    },
+    {
+      "slug": "sijeon",
+      "prompt": "Use case: historical-scene. ONE premium adult knowledge-card illustration, vertical portrait 2:3, elegant Art Nouveau woodcut/gouache engraving on deep nearly-black teal. Warm antique gold outlines, muted sage, ochre parchment and controlled cinnabar accents, refined paper texture and flowing leaf-corner framing. Korean Joseon dynasty subject, Korean hanok and Korean artifacts, no Japanese or Chinese costume/architecture. Full artwork fills the portrait. No legible letters, calligraphy, Hangul, Chinese characters, words, number, card title, UI, watermark or logo. Subject: An intricate small Joseon Hanyang permanent market shopfront: wooden stall under grey Korean roof, neatly rolled cloth bolts, grain baskets, paper packages and a brass balance; flowing sage leaves frame the shop. No signs or labels.",
+      "tool": "built-in image_gen",
+      "source": "design/joseon-v014/source/sijeon.png"
+    },
+    {
+      "slug": "daedong",
+      "prompt": "Use case: historical-scene. Create ONE 2:3 vertical collectible knowledge-card art, premium adult Korean history edition. Art Nouveau woodcut and gouache engraving, deeply dark teal-black background, softly textured parchment gold contours, muted sage, burnt red ribbons, decorative leafy corners. Korean Joseon dynasty context only, historically plausible objects, no Japanese torii or fantasy Western castles. Single composed symbolic scene, full-bleed art, rich but calm. NO text, labels, readable calligraphy or glyphs, numbers, logos or watermark. Subject: A traditional Korean granary scene: several small baskets of varied tribute objects gently transform along a sweeping ribbon into measured bowls of rice, a wooden grain measure and neatly tied grain sack in foreground. A metaphor for tribute reform, no arithmetic marks.",
+      "tool": "built-in image_gen",
+      "source": "design/joseon-v014/source/daedong.png"
+    },
+    {
+      "slug": "gyunyeok",
+      "prompt": "Use case: historical-scene. Create ONE 2:3 vertical collectible knowledge-card art, premium adult Korean history edition. Art Nouveau woodcut and gouache engraving, deeply dark teal-black background, softly textured parchment gold contours, muted sage, burnt red ribbons, decorative leafy corners. Korean Joseon dynasty context only, historically plausible objects, no Japanese torii or fantasy Western castles. Single composed symbolic scene, full-bleed art, rich but calm. NO text, labels, readable calligraphy or glyphs, numbers, logos or watermark. Subject: A roll of plain cream cotton cloth on a brass balance opposite a small grain bowl and a fishing net with salt crystal dish, all on a Joseon low table; gently balanced composition expresses reducing military cloth burden and alternative revenues.",
+      "tool": "built-in image_gen",
+      "source": "design/joseon-v014/source/gyunyeok.png"
+    },
+    {
+      "slug": "tangpyeong",
+      "prompt": "Use case: historical-scene. Create ONE 2:3 vertical collectible knowledge-card art, premium adult Korean history edition. Art Nouveau woodcut and gouache engraving, deeply dark teal-black background, softly textured parchment gold contours, muted sage, burnt red ribbons, decorative leafy corners. Korean Joseon dynasty context only, historically plausible objects, no Japanese torii or fantasy Western castles. Single composed symbolic scene, full-bleed art, rich but calm. NO text, labels, readable calligraphy or glyphs, numbers, logos or watermark. Subject: Four differently colored ceremonial tassels come together harmoniously around a single understated royal seal on a low wooden table, framed by Korean palace columns and a calm central lantern. Metaphor for balancing political factions, no emblems or writing.",
+      "tool": "built-in image_gen",
+      "source": "design/joseon-v014/source/tangpyeong.png"
+    },
+    {
+      "slug": "gyeongguk",
+      "prompt": "Use case: historical-scene. Create ONE 2:3 vertical collectible knowledge-card art, premium adult Korean history edition. Art Nouveau woodcut and gouache engraving, deeply dark teal-black background, softly textured parchment gold contours, muted sage, burnt red ribbons, decorative leafy corners. Korean Joseon dynasty context only, historically plausible objects, no Japanese torii or fantasy Western castles. Single composed symbolic scene, full-bleed art, rich but calm. NO text, labels, readable calligraphy or glyphs, numbers, logos or watermark. Subject: An authoritative bound Korean legal compendium with six neatly organized cream chapter tabs, a gold clasp and a wooden ruler, framed by symmetrical Korean government-hall roof eaves. No visible writing, not a Western law book or gavel.",
+      "tool": "built-in image_gen",
+      "source": "design/joseon-v014/source/gyeongguk.png"
+    },
+    {
+      "slug": "sacho",
+      "prompt": "Use case: historical-scene. Create ONE 2:3 vertical collectible knowledge-card art, premium adult Korean history edition. Art Nouveau woodcut and gouache engraving, deeply dark teal-black background, softly textured parchment gold contours, muted sage, burnt red ribbons, decorative leafy corners. Korean Joseon dynasty context only, historically plausible objects, no Japanese torii or fantasy Western castles. Single composed symbolic scene, full-bleed art, rich but calm. NO text, labels, readable calligraphy or glyphs, numbers, logos or watermark. Subject: A Joseon historian's private first-draft manuscript scroll with a brush, inkstone and small paperweights, revealing soft abstract ink lines but no actual characters; a larger closed historical volume stands behind, candlelit intimate recording desk.",
+      "tool": "built-in image_gen",
+      "source": "design/joseon-v014/source/sacho.png"
+    },
+    {
+      "slug": "sago",
+      "prompt": "Use case: historical-scene. Create ONE 2:3 vertical collectible knowledge-card art, premium adult Korean history edition. Art Nouveau woodcut and gouache engraving, deeply dark teal-black background, softly textured parchment gold contours, muted sage, burnt red ribbons, decorative leafy corners. Korean Joseon dynasty context only, historically plausible objects, no Japanese torii or fantasy Western castles. Single composed symbolic scene, full-bleed art, rich but calm. NO text, labels, readable calligraphy or glyphs, numbers, logos or watermark. Subject: A secluded Korean tiled-roof archive pavilion high in pine-covered mountains, sturdy stone foundation and visible cabinets of stitched books, small stream and stone path below; preservation of precious historical records, not a temple or palace.",
+      "tool": "built-in image_gen",
+      "source": "design/joseon-v014/source/sago.png"
+    }
+  ]
+}

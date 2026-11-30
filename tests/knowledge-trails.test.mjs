@@ -67,16 +67,16 @@ function context(game, player) {
   };
 }
 
-test('지식 여정은6개 상황으로 구성하고 미수집/진행 카드의 정답 식별 정보를 반환하지 않는다', (t) => {
+test('지식 여정은기존6개와조선3개로구성하고 미수집/진행 카드의 정답 식별 정보를 반환하지 않는다', (t) => {
   const { game, owner } = fixture(t);
   const encounter = game.openDaily(owner);
   const hidden = game.encounter(owner, encounter.id).card_id;
   const before = dbSnapshot(game);
   const trails = knowledgeTrails(game, owner);
-  assert.equal(trails.length, 6);
+  assert.equal(trails.length, 9);
   assert.deepEqual(
     [...new Set(trails.map((trail) => trail.regionId))],
-    ['harbor', 'civic', 'science'],
+    ['harbor', 'civic', 'science', 'history'],
   );
   assert(
     trails.every((trail) => trail.total === 6 && trail.completed === 0 && trail.status === 'new'),

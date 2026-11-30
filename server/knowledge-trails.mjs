@@ -87,6 +87,48 @@ const TRAILS = Object.freeze([
       'v1-science-2ba2cb1d6692',
     ],
   },
+  {
+    id: 'joseon-records',
+    regionId: 'history',
+    title: '궁궐에서 만난 기록',
+    description: '글자를 설명한 책에서 역사를 지킨 서고까지, 조선의 기록 여섯 장.',
+    cards: [
+      'v1-history-e8d7505b60cf',
+      'v1-history-13551eb85187',
+      'v1-history-5e8660ec41f6',
+      'v1-history-cafa052a89ac',
+      'v1-history-65f622583ff2',
+      'v1-history-2025acd2f9ad',
+    ],
+  },
+  {
+    id: 'hanyang-everyday',
+    regionId: 'history',
+    title: '한양 사람들의 하루',
+    description: '도성의 길과 배움터, 상점과 마을의 약속에서 만나는 여섯 장.',
+    cards: [
+      'v1-history-9e338fefaf5b',
+      'v1-history-5bbf3235472f',
+      'v1-history-742a94f78777',
+      'v1-history-2604d274e70b',
+      'v1-history-f53199991223',
+      'v1-history-e79575e037ff',
+    ],
+  },
+  {
+    id: 'joseon-government',
+    regionId: 'history',
+    title: '조선을 움직인 약속',
+    description: '외교와 감찰, 세금과 법전으로 나라의 운영을 읽는 여섯 장.',
+    cards: [
+      'v1-history-a72014cb391b',
+      'v1-history-3bf15d1eecd6',
+      'v1-history-d2b1adbd9412',
+      'v1-history-1f5f51c272ac',
+      'v1-history-2e06070390fc',
+      'v1-history-5e21e94d663e',
+    ],
+  },
 ]);
 
 export function installTrailPreferences(game) {

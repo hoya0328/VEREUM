@@ -5,6 +5,7 @@ import { loadContentDrafts, readyForPublication, readyForPrototype } from './con
 import { defaultExplorationCatalog, reviewedExplorationCatalog } from '../server/exploration-catalog.mjs';
 import { checkCatalogChoiceFairness } from './catalog-choice-fairness.mjs';
 import { buildDiscoveryBank } from './compile-discovery.mjs';
+import { buildHistoryBank } from './compile-history.mjs';
 const { questions, groups, register, version } = await loadContentDrafts();
 const localEditorial = questions.every(readyForPrototype);
 const generated = JSON.parse(await readFile('content/generated/questions.json', 'utf8'));
@@ -153,12 +154,14 @@ if (localEditorial) {
   );
   const bank = JSON.parse(await readFile('content/reviewed/bank.json', 'utf8'));
   assert.deepEqual(bank.questions, questions, 'Bank must match the editorial source exactly');
-  assert.equal(defaultExplorationCatalog.active.length, 90);
+  assert.equal(defaultExplorationCatalog.active.length, 108);
   assert.equal(defaultExplorationCatalog.archived.length, 849);
-  assert.equal(checkCatalogChoiceFairness(defaultExplorationCatalog.active).nameQuestions, 90);
+  assert.equal(checkCatalogChoiceFairness(defaultExplorationCatalog.active).nameQuestions, 108);
   const discovery = JSON.parse(await readFile('content/reviewed/discovery.json', 'utf8'));
   const rebuiltDiscovery = await buildDiscoveryBank(new URL('../', import.meta.url), questions);
   assert.deepEqual(discovery, rebuiltDiscovery.bank, 'Rebuild discovery content after editing source');
+  const history = JSON.parse(await readFile('content/reviewed/history.json', 'utf8'));
+  assert.deepEqual(history, await buildHistoryBank(new URL('../', import.meta.url)), 'Rebuild history content after editing source');
   assert.equal(questions.filter((q) => q.standardSample).length, 90);
   const standards = JSON.parse(await readFile('content/generated/standards.json', 'utf8'));
   assert.equal(standards.version, version);

@@ -6,10 +6,10 @@ import { DAY } from '../server/content.mjs';
 import { defaultExplorationCatalog, reviewedExplorationCatalog } from '../server/exploration-catalog.mjs';
 import { illustrateCard } from '../scripts/card-illustration.mjs';
 
-test('90개 발견의 보기는 같은 섬과 난도의 실제 이름이며 별빛은 우주·항공으로 한정된다', async () => {
+test('108개 발견의 보기는 같은 섬과 난도의 실제 이름이며 기존90개와 조선18개를 함께 제공한다', async () => {
   const catalog = defaultExplorationCatalog;
   const before = reviewedExplorationCatalog;
-  assert.equal(catalog.active.length, 90);
+  assert.equal(catalog.active.length, 108);
   assert.equal(catalog.archived.length, 849);
   assert(before.active.every((q) => catalog.byId.has(q.id)));
   for (const region of ['harbor', 'civic', 'science']) {
