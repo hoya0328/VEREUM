@@ -1,0 +1,48 @@
+/* Collection ordering shares the existing black journal palette and controls. */
+.library-order-line {
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.library-order-line #collection-results {
+  flex: 1 1 110px;
+  min-width: 0;
+  margin: 0;
+}
+.library-order-hint {
+  display: block;
+  margin-top: 3px;
+  color: var(--v-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.library-order-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex: 0 0 auto;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--v-line);
+  border-radius: 6px;
+  background: var(--v-paper);
+  color: var(--v-ink);
+  font: 500 12px/1.6 var(--v-body);
+  text-align: left;
+  word-break: keep-all;
+}
+.library-order-icon {
+  flex: none;
+  color: var(--v-focus);
+  font-size: 17px;
+  line-height: 1;
+}
+.library-order-line > .text-button {
+  margin-left: auto;
+}
+@media (hover: hover) {
+  .library-order-toggle:hover {
+    border-color: var(--v-control-line);
+  }
+}

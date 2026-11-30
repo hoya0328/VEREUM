@@ -1,5 +1,6 @@
 import { gradeLabel } from './adventure-ui.js';
 export const COLLECTION_PAGE_SIZE = 24;
+const collectionTitleOrder = new Intl.Collator('ko-KR', { numeric: true });
 
 export function collectionPage(
   collection,
@@ -9,6 +10,7 @@ export function collectionPage(
     ownershipFilter = 'all',
     collectionSearch = '',
     collectionPage = 0,
+    collectionSort = 'recent',
   } = {},
 ) {
   const query = collectionSearch.trim().normalize('NFC').toLocaleLowerCase('ko-KR');
@@ -36,6 +38,9 @@ export function collectionPage(
   matches.sort(
     (a, b) =>
       Number(Boolean(b.owned)) - Number(Boolean(a.owned)) ||
+      (collectionSort === 'name'
+        ? collectionTitleOrder.compare(String(a.title ?? ''), String(b.title ?? ''))
+        : 0) ||
       (Number(b.acquiredAt) || 0) - (Number(a.acquiredAt) || 0),
   );
   const pages = Math.max(1, Math.ceil(matches.length / COLLECTION_PAGE_SIZE));
@@ -56,6 +61,10 @@ export function renderCollection(ctx, collectible) {
     archive = s.archiveCards ?? [],
     archived = ctx.collectionScope === 'archive' && archive.length > 0,
     result = collectionPage(archived ? archive : s.collection, ctx);
+  const sort = ctx.collectionSort === 'name' ? 'name' : 'recent';
+  const sortLabel = sort === 'name' ? '이름순' : '최근 모은 순';
+  const nextSort = sort === 'name' ? 'recent' : 'name';
+  const nextSortLabel = sort === 'name' ? '최근 모은 순' : '이름순';
   const owned = s.collection.filter((card) => card.owned).length;
   const regions = [['all', '모든 분야'], ...s.regions.map(({ id, domain }) => [id, domain])];
   const grades = [['all', '전체'], ...s.difficulties.map(({ id, label }) => [id, label])];
@@ -115,7 +124,7 @@ export function renderCollection(ctx, collectible) {
     <div class="filters" role="group" aria-label="카드 난도">${options(grades, ctx.gradeFilter, 'grade-filter')}</div>
     <button class="text-button" data-action="collection-clear" data-reset-filters="true">검색과 필터 초기화</button>
   </details>
-  <div class="collection-result-line"><p id="collection-results" class="small muted" role="status" tabindex="-1">${result.total}장 중 ${result.total ? result.page * COLLECTION_PAGE_SIZE + 1 : 0}~${Math.min(result.total, (result.page + 1) * COLLECTION_PAGE_SIZE)}장 / 최근 획득순</p>${ctx.collectionSearch ? '<button class="text-button" data-action="collection-clear">검색 지우기</button>' : ''}</div>
+  <div class="collection-result-line library-order-line"><p id="collection-results" class="small muted" role="status" tabindex="-1">${result.total}장 중 ${result.total ? result.page * COLLECTION_PAGE_SIZE + 1 : 0}~${Math.min(result.total, (result.page + 1) * COLLECTION_PAGE_SIZE)}장<span class="library-order-hint">모은 카드 먼저<span class="sr-only">, ${sortLabel}</span></span></p><button class="library-order-toggle" data-action="collection-sort" data-sort="${nextSort}" aria-label="현재 ${sortLabel}. ${nextSortLabel}으로 바꾸기. 두 순서 모두 모은 카드가 먼저 표시돼요."><span>${sortLabel}</span><span class="library-order-icon" aria-hidden="true">↕</span></button>${ctx.collectionSearch ? '<button class="text-button" data-action="collection-clear">검색 지우기</button>' : ''}</div>
   <div class="collectible-grid">${result.items.map(renderCard).join('')}</div>
   ${!result.total ? '<section class="empty"><h2>이 조건의 카드가 아직 없어요</h2><button class="button secondary" data-action="collection-clear" data-reset-filters="true">검색과 필터 초기화</button></section>' : ''}
   ${result.pages > 1 ? `<nav class="collection-pages" aria-label="카드 도감 페이지"><button class="button secondary" data-action="collection-page" data-page="${result.page - 1}" ${result.page === 0 ? 'disabled' : ''}>이전</button><span aria-live="polite">${result.page + 1} / ${result.pages}</span><button class="button secondary" data-action="collection-page" data-page="${result.page + 1}" ${result.page >= result.pages - 1 ? 'disabled' : ''}>다음</button></nav>` : ''}
