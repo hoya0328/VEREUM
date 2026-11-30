@@ -1650,7 +1650,10 @@ dialog::backdrop {
   position: sticky;
   top: -18px;
   order: -1;
-  align-self: end;
+  align-self: stretch;
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
   z-index: 2;
   flex: none;
   padding: 6px 0;

@@ -149,12 +149,17 @@
   background: transparent;
   border: 0;
 }
-.trail-owned-card > img,
+.trail-owned-card > img:not(.icon),
 .trail-hidden-art {
   width: 46px;
   height: 69px;
   border-radius: 4px;
   object-fit: cover;
+}
+.trail-owned-card > .icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
 }
 .trail-owned-card > span,
 .trail-hidden-card > span:not(.trail-hidden-art) {
