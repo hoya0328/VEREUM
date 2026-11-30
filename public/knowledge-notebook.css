@@ -1,0 +1,176 @@
+/* Private notebook. Reuse the journal palette and keep individual notes as reading, not tiles. */
+.kn-notebook {
+  color: var(--v-ink);
+  min-width: 0;
+}
+.kn-heading {
+  padding: 6px 0 24px;
+}
+.kn-heading > p {
+  color: var(--v-focus);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 8px;
+}
+.kn-heading h2 {
+  font-size: 25px;
+  line-height: 1.5;
+  letter-spacing: -0.04em;
+  margin: 0 0 10px;
+  text-wrap: balance;
+}
+.kn-heading > span {
+  color: var(--v-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.kn-search {
+  padding-bottom: 18px;
+}
+.kn-search label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.kn-search > div {
+  display: flex;
+  gap: 8px;
+}
+.kn-search input {
+  min-width: 0;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--v-control-line);
+  border-radius: 6px;
+  background: var(--v-canvas);
+  color: var(--v-ink);
+  font: inherit;
+  font-size: 16px;
+}
+.kn-search button {
+  flex-shrink: 0;
+  min-height: 48px;
+}
+.kn-results {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--v-line);
+  padding-bottom: 14px;
+}
+.kn-results p {
+  font-size: 14px;
+  margin: 0;
+}
+.kn-results > span {
+  color: var(--v-muted);
+  font-size: 12px;
+}
+.kn-entry {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--v-soft-line);
+}
+.kn-entry > header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  color: var(--v-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.kn-entry h3 {
+  font-size: 21px;
+  margin: 10px 0;
+  line-height: 1.5;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.kn-summary {
+  color: var(--v-muted);
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0 0 18px;
+  overflow-wrap: anywhere;
+}
+.kn-memo {
+  padding: 0 0 0 15px;
+  border-left: 2px solid var(--v-focus);
+}
+.kn-note-copy {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--v-ink);
+  font-size: 16px;
+  line-height: 1.9;
+  margin: 0;
+}
+.kn-card-link {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 0;
+  margin-top: 14px;
+}
+.kn-card-link > span {
+  color: var(--v-focus);
+}
+.kn-empty {
+  padding: 30px 0;
+}
+.kn-empty h3 {
+  font-size: 18px;
+  margin: 0 0 14px;
+}
+.kn-empty p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--v-muted);
+  margin: 0 0 22px;
+}
+.kn-export {
+  padding: 24px 0 8px;
+}
+.kn-export h3 {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+.kn-export p {
+  font-size: 14px;
+  color: var(--v-muted);
+  line-height: 1.8;
+  margin: 0 0 16px;
+}
+.kn-export > button {
+  width: 100%;
+  min-height: 48px;
+  white-space: normal;
+  line-height: 1.6;
+}
+.kn-export small {
+  display: block;
+  color: var(--v-muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 12px;
+}
+[data-reading-size='large'] .kn-note-copy {
+  font-size: 19px;
+}
+[data-reading-size='larger'] .kn-note-copy {
+  font-size: 22px;
+}
+@media (max-width: 350px) {
+  .kn-heading h2 {
+    font-size: 22px;
+  }
+  .kn-results {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+}
