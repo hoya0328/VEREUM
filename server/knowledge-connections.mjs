@@ -1,0 +1,61 @@
+import { GameError } from './game.mjs';
+
+// These pairs are editorial reading suggestions, not new factual explanations.
+// Keep membership private: missing neighbors must not identify an open question.
+const PAIRS = Object.freeze([
+  ['v1-harbor-bada97d0c3f1', 'v1-harbor-818c094690a1'], // 단위가격 / 슈링크플레이션
+  ['v1-harbor-0c07e7b5e876', 'v1-harbor-d328542e5ff3'], // 자동갱신 / 디폴트 효과
+  ['v1-harbor-5f6dd12989be', 'v1-harbor-922e33334410'], // 기회비용 / 매몰비용
+  ['v1-harbor-440f9e61496d', 'v1-harbor-6d50bbcb3013'], // 준거가격 / 동적가격제
+  ['v1-harbor-aa3900cc718d', 'v1-harbor-2b9965e5d94c'], // 정보비대칭 / 도덕적 해이
+  ['v1-harbor-36bfa1fd7ec5', 'v1-harbor-20f6bda5e8bb'], // 인플레이션 / 스태그플레이션
+  ['v1-civic-e036824f43a2', 'v1-civic-f54b028062a1'], // 가명정보 / 익명정보
+  ['v1-civic-6ad0ec9c4028', 'v1-civic-8c97222c3b7b'], // 오정보 / 허위조작정보
+  ['v1-civic-e82bcd326bcd', 'v1-civic-9018b765e7fd'], // 일차자료 / 이차자료
+  ['v1-civic-1e10f1a2b2fd', 'v1-civic-b49cf9e38703'], // 정정보도 / 반론보도
+  ['v1-civic-df8608f859fc', 'v1-civic-e33b86b285f2'], // 필터버블 / 에코체임버
+  ['v1-civic-ac0a1b7fb901', 'v1-civic-9c1df3e0e630'], // 교차검증 / 이미지 역검색
+  ['v1-science-07b592bd28f9', 'v1-science-0571458d428b'], // 유성 / 운석
+  ['v1-science-0438c314e76e', 'v1-science-432c0ec92bac'], // 항성 / 외계행성
+  ['v1-science-102ae9c95bbe', 'v1-science-d841e9aa7037'], // 양력 / 항력
+  ['v1-science-cdd27b5caed7', 'v1-science-6bb12a478187'], // 활주로 / 유도로
+  ['v1-science-3cdf2a023223', 'v1-science-2ba2cb1d6692'], // 후류 난기류 / 청천난기류
+  ['v1-science-2eec3ea90f6d', 'v1-science-c72b561c3380'], // 받음각 / 실속
+]);
+
+export function knowledgeConnections(game, playerId, cardId) {
+  game.player(playerId);
+  const source = game.explorationCatalog.byId.get(cardId);
+  if (!source) throw new GameError('NOT_FOUND', '카드를 찾을 수 없어요.', 404);
+  if (!game.ownedCard(playerId, cardId))
+    throw new GameError('CARD_NOT_OWNED', '모은 카드에서 함께 읽을 말을 찾아주세요.', 403);
+
+  const active = new Map(game.explorationCatalog.active.map((card) => [card.id, card]));
+  const owned = new Set(
+    game
+      .all('SELECT card_id FROM explore_cards WHERE player_id=?', playerId)
+      .map((row) => row.card_id),
+  );
+  const neighbors = active.has(cardId)
+    ? PAIRS.flatMap(([left, right]) => (left === cardId ? [right] : right === cardId ? [left] : []))
+    : [];
+  return {
+    sourceId: source.id,
+    regionId: source.regionId,
+    related: [...new Set(neighbors)].flatMap((id) => {
+      const card = active.get(id);
+      // A missing or other-player-owned neighbor has no placeholder, count,
+      // title, ID, illustration, grade or hidden relation metadata in the reply.
+      if (!card || !owned.has(id) || card.regionId !== source.regionId) return [];
+      return [
+        {
+          id: card.id,
+          title: card.title,
+          summary: card.learning?.oneLine ?? card.summary ?? '',
+          regionId: card.regionId,
+          difficulty: card.difficulty,
+        },
+      ];
+    }),
+  };
+}

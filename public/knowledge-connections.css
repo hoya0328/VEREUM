@@ -1,0 +1,76 @@
+.knowledge-connections {
+  padding-top: 24px;
+  margin-block: 28px;
+  border-top: 1px solid var(--v-line);
+  min-width: 0;
+}
+.knowledge-connections h3 {
+  font-size: 17px;
+  line-height: 1.5;
+  margin: 0;
+}
+.kc-intro,
+.kc-editorial-note {
+  color: var(--v-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.kc-intro {
+  margin: 8px 0 20px;
+}
+.kc-editorial-note {
+  margin: 16px 0 0;
+  font-size: 12px;
+}
+.kc-card-list {
+  display: grid;
+  gap: 24px;
+}
+.kc-card {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+.kc-card > img {
+  width: 48px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.kc-card h4 {
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0 0 6px;
+  word-break: keep-all;
+}
+.kc-card p {
+  margin: 0 0 14px;
+  color: var(--v-muted);
+  font-size: 14px;
+  line-height: 1.75;
+  word-break: keep-all;
+}
+.kc-card-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.kc-card-actions .button {
+  flex: 1 1 108px;
+  min-height: 44px;
+  padding: 10px 12px;
+  font-size: 13px;
+  white-space: normal;
+}
+.kc-empty {
+  padding-top: 6px;
+}
+.kc-empty p {
+  margin: 12px 0;
+  word-break: keep-all;
+}
+.kc-empty .button {
+  min-height: 44px;
+  margin-top: 4px;
+}
