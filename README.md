@@ -16,7 +16,7 @@
 
 [로컬에서 실행하기](#로컬-실행과-검증) · [앱 설계](docs/APP_DESIGN_V2_20261209.md) · [앱 전환 계획](docs/APP_MIGRATION_PLAN_20261209.md) · [아키텍처](docs/ARCHITECTURE.md) · [변경 내역](CHANGELOG.md)
 
-현재 상태와 인수인계는 [PROJECT_STATE.md](PROJECT_STATE.md)와 [docs/HANDOFF.md](docs/HANDOFF.md)에서 확인할 수 있습니다. 이전 README(v0.14.0 기준)는 [docs/history](docs/history/README_V014_20261201.md)에 보존했습니다.
+현재 상태(v0.15.0)와 인수인계는 [PROJECT_STATE.md](PROJECT_STATE.md)와 [docs/HANDOFF.md](docs/HANDOFF.md)에서 확인할 수 있습니다. 이전 README(v0.14.0 기준)는 [docs/history](docs/history/README_V014_20261201.md)에 보존했습니다.
 
 ## Project Snapshot
 
