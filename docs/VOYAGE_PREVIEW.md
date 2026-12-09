@@ -22,7 +22,7 @@
 
 ## 시안 위치와 실행 경계
 
-대화 내 시안 소스: `C:/Users/letsh/.codex/visualizations/2026/10/29/01a1877c-55d2-7fd2-ad5e-ee4a0167d6bc/village-island-voyage.html`
+대화 내 시안 소스: `<home>/.codex/visualizations/2026/10/29/01a1877c-55d2-7fd2-ad5e-ee4a0167d6bc/village-island-voyage.html`
 
 임시 브라우저 검수용 래퍼: 같은 폴더의 `village-island-voyage-qa.html`. 검수 서버는 루프백에서만 실행했고 종료했다. 공개 사이트로 배포하지 않았다. 이전 시안 파일은 보존했다.
 
@@ -38,7 +38,7 @@
 | 시민의 섬 | [civic-island-v1.png](../design/assets/civic-island-v1.png) | [WebP](../design/assets/civic-island-v1.webp) | [prompt](../design/assets/civic-island-v1.prompt.txt) |
 | 별빛 연구섬 | [science-island-v1.png](../design/assets/science-island-v1.png) | [WebP](../design/assets/science-island-v1.webp) | [prompt](../design/assets/science-island-v1.prompt.txt) |
 
-절대 자산 폴더: `C:/Users/letsh/Documents/ChatGPT/VEREUM/design/assets/`.
+절대 자산 폴더: `<repo>/design/assets/`.
 
 기존 `knowledge-island-v1.webp`는 마을 풍경으로 재사용했다. 배·탐험가·소품은 코드로 만든 작은 픽셀 스프라이트다. 새 섬 이미지는 지도 썸네일과 섬 도착/학습 풍경에서 재사용한다. 3종 WebP는 각각 480×480, 알파 채널 유지다.
 

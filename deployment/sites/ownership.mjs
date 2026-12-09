@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { createHash } from 'node:crypto';
 
 export class HostingOwnershipError extends Error {
   constructor(message) {
@@ -9,19 +10,22 @@ export class HostingOwnershipError extends Error {
   }
 }
 
+// 저장소가 공개되어 있어서 소유 계정 이메일은 해시로만 보관해요. 관측한 소유자 이메일의 해시와 비교해요.
+const sha256 = (value) => createHash('sha256').update(value).digest('hex');
+
 /** Operator checkpoint only: this never changes cloud ownership or authenticates a caller. */
 export function assertHostingOwner({ hosting, policy, verification, now = Date.now() }) {
   const fail = (message) => {
     throw new HostingOwnershipError(message);
   };
   const email = (value) => (typeof value === 'string' ? value.trim().toLowerCase() : '');
-  if (policy?.requiredOwnerEmail !== 'letshoya@gmail.com')
-    fail('VEREUM hosting must belong to letshoya@gmail.com.');
+  if (!/^[0-9a-f]{64}$/.test(policy?.requiredOwnerEmailSha256 ?? ''))
+    fail('VEREUM hosting must belong to the founder account recorded in the ownership policy.');
   if (policy.verificationMaxAgeMs !== 1800000 || !Array.isArray(policy.retiredProjectIds))
     fail('The hosting ownership policy is incomplete or invalid.');
   if (!hosting?.project_id || typeof hosting.project_id !== 'string')
     fail(
-      'No approved hosting project. Confirm letshoya@gmail.com ownership before registration/build.',
+      'No approved hosting project. Confirm the founder account owns the project before registration/build.',
     );
   if (policy.retiredProjectIds?.includes(hosting.project_id))
     fail('The previous project is retired because its owner is incorrect.');
@@ -40,14 +44,14 @@ export function assertHostingOwner({ hosting, policy, verification, now = Date.n
     owners.length !== 1 ||
     owners[0].is_external ||
     owners[0].pending ||
-    email(owners[0].email) !== policy.requiredOwnerEmail
+    sha256(email(owners[0].email)) !== policy.requiredOwnerEmailSha256
   )
     fail(
-      'The authenticated Site owner does not match letshoya@gmail.com. Viewer/editor access is insufficient.',
+      'The authenticated Site owner does not match the founder account. Viewer/editor access is insufficient.',
     );
   return {
     projectId: site.id,
-    ownerEmail: policy.requiredOwnerEmail,
+    ownerEmail: email(owners[0].email),
     checkedAt: new Date(checkedAt).toISOString(),
   };
 }

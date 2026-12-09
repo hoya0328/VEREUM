@@ -3,8 +3,8 @@ import { mkdir, copyFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 const require = createRequire(import.meta.url);
-const sharp = require('C:/Users/letsh/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp');
-const source = 'C:/Users/letsh/.codex/generated_images/01a1877c-55d2-7fd2-ad5e-ee4a0167d6bc';
+const sharp = require('<home>/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp');
+const source = '<home>/.codex/generated_images/01a1877c-55d2-7fd2-ad5e-ee4a0167d6bc';
 const generated = { male: 'exec-11e44fce-eb52-4fc0-a42b-b7d6be09e30e.png', female: 'exec-a31f9878-fd8c-4ec7-baef-e4c9bd77480f.png' };
 await mkdir('public/assets', { recursive: true });
 for (const gender of ['male', 'female']) {

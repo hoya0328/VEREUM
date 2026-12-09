@@ -4,12 +4,12 @@
   "method": "built-in ImageGen",
   "prompt": "Create ONE finished raster mobile app icon asset for VEREUM, 1024 x 1024 square canvas, with edge-to-edge solid charcoal black #090A0B background. Use the supplied card-back image only as a brand-motif reference. Extract and simplify its central two opening book-page forms that meet in a slender V. Design a distinctive, bold, calm open-page / opening-knowledge symbol using warm ivory and muted sage ink, with at most one tiny antique-ochre spark above the crease. The two broad flowing page planes are the sole subject, like refined Art Nouveau woodcut/engraved ink but simplified to read crisply at 48 px. A few controlled broad inner lines may express paper layers; NO fine crosshatch noise. The symbol should be flat original drawn illustration, not a photo or 3D. Position the entire indispensable motif inside the central 60% of the square, about 600px wide and 330px tall, with its center near canvas center so every essential part is also inside a circular maskable safe region radius 400px. Keep large black negative space all around. No corner design, no frame or border, no leaf/floral decorations, no text, letter, wordmark, numerals, badges, app-store mockup, phone, rounded-square mask, cast shadow, gradients, extruded materials, neon, glitter, realistic book. No additional symbols. Warm adult editorial brand character, highly recognizable silhouette, clean centered optical balance.",
   "references": [
-    "C:/Users/letsh/Documents/ChatGPT/VEREUM/public/assets/illustrated/card-back.webp"
+    "<repo>/public/assets/illustrated/card-back.webp"
   ],
   "status": "generated-brand-asset",
   "symbolism": "Two opening page planes form the slender V of opening knowledge; ivory/sage on charcoal black.",
   "safeArea": "Prompt requests indispensable motif inside central 60%, also within circle radius 400px on 1024px canvas.",
-  "sourceFile": "C:\\Users\\letsh\\Documents\\ChatGPT\\VEREUM\\design\\black-app-v010\\source\\app-icon.png",
+  "sourceFile": "<repo>\\design\\black-app-v010\\source\\app-icon.png",
   "sourcePixels": [
     1254,
     1254
@@ -17,7 +17,7 @@
   "sourceSha256": "254531afad6081f884802b7fc80c50a6b734d993ffb2bee7769a5a8bdd24ab95",
   "runtimeAssets": [
     {
-      "path": "C:\\Users\\letsh\\Documents\\ChatGPT\\VEREUM\\public\\assets\\illustrated\\app-icon-512.png",
+      "path": "<repo>\\public\\assets\\illustrated\\app-icon-512.png",
       "pixels": [
         512,
         512
@@ -25,7 +25,7 @@
       "sha256": "a4ca01f960a4be2126f619c4f81da03fbd3ceed29b50349f99649cc05352594d"
     },
     {
-      "path": "C:\\Users\\letsh\\Documents\\ChatGPT\\VEREUM\\public\\assets\\illustrated\\app-icon-192.png",
+      "path": "<repo>\\public\\assets\\illustrated\\app-icon-192.png",
       "pixels": [
         192,
         192
@@ -33,7 +33,7 @@
       "sha256": "3871104259707f6c5763da1d00142fde29bd7a13913331851158007d797f08af"
     },
     {
-      "path": "C:\\Users\\letsh\\Documents\\ChatGPT\\VEREUM\\public\\assets\\illustrated\\app-icon-180.png",
+      "path": "<repo>\\public\\assets\\illustrated\\app-icon-180.png",
       "pixels": [
         180,
         180

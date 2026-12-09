@@ -20,9 +20,9 @@
   },
   "source": {
     "project_id": "appgprj_6b0da13843a08191bd44e0dcc35af4d6",
-    "checkout_path": "C:\\Users\\letsh\\Documents\\ChatGPT\\VEREUM\\.tmp\\hosting-v014\\site",
+    "checkout_path": "<repo>\\.tmp\\hosting-v014\\site",
     "commit_sha": "ea47e99ccdbd15c7cf8bd303de96f385202593d4",
-    "archive": "C:\\Users\\letsh\\Documents\\ChatGPT\\VEREUM\\.tmp\\hosting-v014\\vereum-v014.tar.gz"
+    "archive": "<repo>\\.tmp\\hosting-v014\\vereum-v014.tar.gz"
   },
   "access": "owner-private unchanged",
   "liveAppUi": "BLOCKED: authenticated browser identity differs from Site owner; platform 403 before app",

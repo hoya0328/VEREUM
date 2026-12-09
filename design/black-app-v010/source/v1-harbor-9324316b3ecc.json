@@ -7,13 +7,13 @@
   "method": "built-in ImageGen",
   "prompt": "Create ONE original illustration raster asset for VEREUM adult knowledge cards. Portrait 2:3 composition, single full-bleed artwork, not a card mockup or a sheet. Use the supplied reference ONLY for its modern Art Nouveau screenprint / engraved ink visual language. Restrained rich ink black, deep petrol teal, oxblood, muted coral, warm ivory and antique ochre. Confident flowing curves, flat painted/printed shapes, delicate visible hatching and grain, a strong memorable silhouette, subtle narrative depth, mature and collectible. Each concept must have its own composition and object story. Absolutely NO text, lettering, numerals, logo, card border/frame, title band, metadata, labels, glyphs, existing artwork replicas, photo, photorealistic shading, 3D, clipart icons, UI, neon, gemstones, occult spells or decorative zodiac. The image must extend to every edge, with important subjects safely inside a 7% margin, and retain clarity at 160px display width. This is an editorial metaphor illustrating a real knowledge concept, not a literal factual diagram or investment advice. Do not copy the exact scene or objects from the reference cards. Create the scene below freshly.\n\nConcept: 공급충격. Meaning: 원재료나 생산 여건 변화로 공급 조건이 갑자기 바뀌는 일.\nA scene for SUPPLY SHOCK: a once-flowing channel of coffee beans from an orchard into a harbor market is abruptly interrupted by a damaged growing branch and a fallen bridge; ordinary unchanged cups wait at the market side. Sudden supply constraint rather than people increasing demand. No disaster spectacle, no coins/price tags dominating.",
   "references": [
-    "C:/Users/letsh/Documents/ChatGPT/VEREUM/design/illustrated-cards-20261126/03-modern-nouveau.png"
+    "<repo>/design/illustrated-cards-20261126/03-modern-nouveau.png"
   ],
   "symbolism": "A scene for SUPPLY SHOCK: a once-flowing channel of coffee beans from an orchard into a harbor market is abruptly interrupted by a damaged growing branch and a fallen bridge; ordinary unchanged cups wait at the market side. Sudden supply constraint rather than people increasing demand. No disaster spectacle, no coins/price tags dominating.",
   "status": "generated-editorial-provisional",
   "meaningLimit": "Symbolic editorial metaphor, not a factual diagram, legal ruling, price claim or advice.",
-  "sourceFile": "C:\\Users\\letsh\\Documents\\ChatGPT\\VEREUM\\design\\black-app-v010\\source\\v1-harbor-9324316b3ecc.png",
-  "runtimeFile": "C:\\Users\\letsh\\Documents\\ChatGPT\\VEREUM\\public\\assets\\illustrated\\v1-harbor-9324316b3ecc.webp",
+  "sourceFile": "<repo>\\design\\black-app-v010\\source\\v1-harbor-9324316b3ecc.png",
+  "runtimeFile": "<repo>\\public\\assets\\illustrated\\v1-harbor-9324316b3ecc.webp",
   "sourceSha256": "3a75310708cd3cc6098c8fb71257bbe8aeae7bb9f508a7f5732e953f0fff897c",
   "runtimeSha256": "b23a7c052a3e338e596d515c0d8363c09baf6c5be3e1777151ffb99dda449a96",
   "runtimePixels": [

@@ -2,13 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { assertHostingOwner, HostingOwnershipError } from '../deployment/sites/ownership.mjs';
 
+import { createHash } from 'node:crypto';
+
+const OWNER = 'founder@example.test'; // 테스트용 가짜 주소예요
 const now = Date.parse('2026-12-01T00:00:00Z');
 function input() {
   return {
     now,
     hosting: { project_id: 'approved-fixture-project' },
     policy: {
-      requiredOwnerEmail: 'letshoya@gmail.com',
+      requiredOwnerEmailSha256: createHash('sha256').update(OWNER).digest('hex'),
       retiredProjectIds: ['retired-fixture-project'],
       verificationMaxAgeMs: 1800000,
     },
@@ -17,7 +20,7 @@ function input() {
       site: {
         id: 'approved-fixture-project',
         current_user_role: 'owner',
-        access_policy: { allowed_users: [{ role: 'owner', email: 'letshoya@gmail.com' }] },
+        access_policy: { allowed_users: [{ role: 'owner', email: OWNER }] },
       },
     },
   };
@@ -25,7 +28,7 @@ function input() {
 test('verified exact owner and exact project allow a hosting build', () => {
   assert.deepEqual(assertHostingOwner(input()), {
     projectId: 'approved-fixture-project',
-    ownerEmail: 'letshoya@gmail.com',
+    ownerEmail: OWNER,
     checkedAt: new Date(now).toISOString(),
   });
 });
@@ -47,7 +50,7 @@ for (const [name, change] of [
     (x) => {
       x.verification.site.access_policy.allowed_users = [
         { role: 'owner', email: 'other@example.test' },
-        { role: 'viewer', email: 'letshoya@gmail.com' },
+        { role: 'viewer', email: OWNER },
       ];
     },
   ],
@@ -90,7 +93,7 @@ for (const [name, change] of [
   [
     'changed required owner',
     (x) => {
-      x.policy.requiredOwnerEmail = 'other@example.test';
+      x.policy.requiredOwnerEmailSha256 = createHash('sha256').update('other@example.test').digest('hex');
     },
   ],
   [

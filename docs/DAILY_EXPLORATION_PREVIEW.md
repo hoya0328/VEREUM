@@ -30,7 +30,7 @@
 
 ## 시안 위치
 
-최신 대화 시안: `C:/Users/letsh/.codex/visualizations/2026/10/29/01a1877c-55d2-7fd2-ad5e-ee4a0167d6bc/island-daily-exploration.html`
+최신 대화 시안: `<home>/.codex/visualizations/2026/10/29/01a1877c-55d2-7fd2-ad5e-ee4a0167d6bc/island-daily-exploration.html`
 
 로컬 검수 래퍼: 같은 폴더의 `island-daily-exploration-qa.html`. 검수 서버는 루프백에서 실행 후 종료했다. 공개 배포하지 않았다. 기존 `village-island-voyage.html`은 보존했다.
 

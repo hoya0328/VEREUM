@@ -7,13 +7,13 @@
   "method": "built-in ImageGen",
   "prompt": "Create ONE original illustration raster asset for VEREUM adult knowledge cards. Portrait 2:3 composition, single full-bleed artwork, not a card mockup or a sheet. Use the supplied reference ONLY for its modern Art Nouveau screenprint / engraved ink visual language. Restrained rich ink black, deep petrol teal, oxblood, muted coral, warm ivory and antique ochre. Confident flowing curves, flat painted/printed shapes, delicate visible hatching and grain, a strong memorable silhouette, subtle narrative depth, mature and collectible. Each concept must have its own composition and object story. Absolutely NO text, lettering, numerals, logo, card border/frame, title band, metadata, labels, glyphs, existing artwork replicas, photo, photorealistic shading, 3D, clipart icons, UI, neon, gemstones, occult spells or decorative zodiac. The image must extend to every edge, with important subjects safely inside a 7% margin, and retain clarity at 160px display width. This is an editorial metaphor illustrating a real knowledge concept, not a literal factual diagram or investment advice. Do not copy the exact scene or objects from the reference cards. Create the scene below freshly.\n\nConcept: 단위가격. Meaning: 무게나 용량 한 단위를 기준으로 비교하는 가격.\nA striking symbolic still life for UNIT PRICE: two different-sized muted teal coffee sacks stand behind two precisely equal-sized small measuring bowls, each bowl filled to the same level with coffee beans. A few plain copper coins sit by each equal portion; neither side implies cheapness by bag size. A finely curved balance beam connects the equal portions visually. Different package sizes, equal measurement portions. No scales markings, numbers, words, price signs or arithmetic.",
   "references": [
-    "C:/Users/letsh/Documents/ChatGPT/VEREUM/design/illustrated-cards-20261126/03-modern-nouveau.png"
+    "<repo>/design/illustrated-cards-20261126/03-modern-nouveau.png"
   ],
   "symbolism": "A striking symbolic still life for UNIT PRICE: two different-sized muted teal coffee sacks stand behind two precisely equal-sized small measuring bowls, each bowl filled to the same level with coffee beans. A few plain copper coins sit by each equal portion; neither side implies cheapness by bag size. A finely curved balance beam connects the equal portions visually. Different package sizes, equal measurement portions. No scales markings, numbers, words, price signs or arithmetic.",
   "status": "generated-editorial-provisional",
   "meaningLimit": "Symbolic editorial metaphor, not a factual diagram, legal ruling, price claim or advice.",
-  "sourceFile": "C:\\Users\\letsh\\Documents\\ChatGPT\\VEREUM\\design\\black-app-v010\\source\\v1-harbor-bada97d0c3f1.png",
-  "runtimeFile": "C:\\Users\\letsh\\Documents\\ChatGPT\\VEREUM\\public\\assets\\illustrated\\v1-harbor-bada97d0c3f1.webp",
+  "sourceFile": "<repo>\\design\\black-app-v010\\source\\v1-harbor-bada97d0c3f1.png",
+  "runtimeFile": "<repo>\\public\\assets\\illustrated\\v1-harbor-bada97d0c3f1.webp",
   "sourceSha256": "aef5e51f71aa50b9373b73ef2c4a60d4e52beef84a8ff17efeedda601da4a28e",
   "runtimeSha256": "cb870ae37900b6197e3b04bef0bf378ea75b4f06c61cef5a372e00f988acb2ac",
   "runtimePixels": [
