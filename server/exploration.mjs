@@ -30,6 +30,18 @@ import {
   acceptRecoveryClaim,
 } from './record-recovery.mjs';
 import { installContentFeedback, submitContentFeedback } from './content-feedback.mjs';
+import {
+  installEdition,
+  isEditionMode,
+  openEditionDaily,
+  openRound,
+  roundStatus,
+  nextInRound,
+  editionHome,
+  editionShelf,
+  editionWeek,
+  markRecall,
+} from './edition.mjs';
 
 const fail = (code, message, status = 409) => {
   throw new GameError(code, message, status);
@@ -65,6 +77,7 @@ export class ExplorationGame extends Game {
         installRecordRecovery(this);
         installContentFeedback(this);
         installTrailPreferences(this);
+        installEdition(this);
         this.db.exec('PRAGMA user_version=3');
       });
     } catch (error) {
@@ -481,6 +494,7 @@ export class ExplorationGame extends Game {
     });
   }
   chargeLoss(id, e) {
+    if (isEditionMode(e.mode)) return; // founder decision 2026-12-09: no lives in edition mode
     const day = serviceDay(this.now());
     if (e.charged_day) return;
     if (
@@ -537,7 +551,7 @@ export class ExplorationGame extends Game {
       'UPDATE explore_encounters SET phase=?,finished_at=?,retry_at=?,reward_json=? WHERE id=?',
       phase,
       this.now(),
-      phase === 'won' ? null : this.now() + RULES.cooldownMs,
+      phase === 'won' || isEditionMode(e.mode) ? null : this.now() + RULES.cooldownMs,
       JSON.stringify(reward),
       e.id,
     );
@@ -616,7 +630,8 @@ export class ExplorationGame extends Game {
       last = this.lastEncounter(id, cardId);
     const visible = own || (last && terminalPhase(last.phase));
     return {
-      ...cardMetadata(q),
+      // A card that was neither earned nor finished is an open or untouched question: its word is the answer.
+      ...(visible ? cardMetadata(q) : { regionId: q.regionId, difficulty: q.difficulty }),
       recordScope: recordScopeFor(id),
       owned: Boolean(own),
       assisted: own ? Boolean(own.assisted) : false,
@@ -650,6 +665,30 @@ export class ExplorationGame extends Game {
           }
         : {}),
     };
+  }
+  editionDaily(id) {
+    return openEditionDaily(this, id);
+  }
+  editionRound(id, regionId) {
+    return openRound(this, id, regionId ?? null);
+  }
+  editionRoundStatus(id, roundId) {
+    return roundStatus(this, id, roundId);
+  }
+  editionNext(id, roundId) {
+    return nextInRound(this, id, roundId);
+  }
+  editionHome(id) {
+    return editionHome(this, id);
+  }
+  editionShelf(id) {
+    return editionShelf(this, id);
+  }
+  editionWeek(id, weekId) {
+    return editionWeek(this, id, weekId);
+  }
+  editionRecall(id, cardId) {
+    return markRecall(this, id, cardId);
   }
   issueRecordKey(id, body) {
     return issueRecoveryKey(this, id, body);

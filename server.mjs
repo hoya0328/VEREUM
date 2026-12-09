@@ -36,7 +36,9 @@ export async function createApp({
   logger = console,
   explorationCatalog,
   publicDirectory = PUBLIC,
+  publicOrigin, // temporary HTTPS tunnel; see scripts/public-link.mjs
 } = {}) {
+  const publicHost = publicOrigin && new URL(publicOrigin).host;
   const publicRoot = resolve(await realpath(dirname(publicDirectory)), basename(publicDirectory));
   if ((await realpath(publicDirectory)) !== publicRoot)
     throw new Error('The public directory must not redirect to another location');
@@ -46,7 +48,7 @@ export async function createApp({
   const setGuestCookie = (res, token) =>
     res.setHeader(
       'Set-Cookie',
-      `aneun_guest=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=31536000`,
+      `aneun_guest=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=31536000${publicOrigin ? '; Secure' : ''}`,
     );
   const server = http.createServer(async (req, res) => {
     const send = (status, value) => {
@@ -77,9 +79,10 @@ export async function createApp({
     try {
       const port = server.address()?.port;
       const hosts = [`localhost:${port}`, `127.0.0.1:${port}`];
-      if (!hosts.includes(req.headers.host))
+      const viaTunnel = publicHost !== undefined && req.headers.host === publicHost;
+      if (!viaTunnel && !hosts.includes(req.headers.host))
         throw new GameError('INVALID_HOST', '로컬 주소로 접속해주세요.', 403);
-      const origin = `http://${req.headers.host}`;
+      const origin = viaTunnel ? publicOrigin : `http://${req.headers.host}`;
       const url = parseRequestUrl(req.url, origin);
       if (url.pathname.startsWith('/api/')) {
         if (!['GET', 'POST'].includes(req.method)) {
@@ -131,7 +134,7 @@ export async function createApp({
           ?.slice(12);
         const path = url.pathname;
         const bootstrap =
-          req.method === 'GET' && ['/api/state', '/api/explore/state'].includes(path);
+          req.method === 'GET' && ['/api/state', '/api/explore/state', '/api/edition/home'].includes(path);
         let id =
           cookie && /^[a-f0-9]{64}$/.test(cookie) ? game.identify(cookie, { create: false }) : null;
         if (!id && bootstrap) {

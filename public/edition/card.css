@@ -1,0 +1,23 @@
+/* 카드 모양: 물건 그림 + 등급 테두리. 인라인 style은 쓰지 않아요(보안 정책 style-src 'self'). */
+.ecard { color: #f2f0eb; position: relative; aspect-ratio: 5 / 7; border-radius: var(--r-card); overflow: hidden; background: #000; container-type: inline-size; display: block; padding: 0; border: 0; }
+.ecard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(.88); }
+.ecard svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ecard .cap { position: absolute; left: 0; right: 0; bottom: 7%; text-align: center; font-size: 6.4cqw; color: #d6d4cf; font-weight: 600; }
+.ecard.front { background: radial-gradient(120% 80% at var(--lx, 30%) var(--ly, 10%), color-mix(in srgb, var(--accent) 42%, #000), #000 70%); }
+.ecard.front img { width: 46%; height: auto; inset: auto 6% 6% auto; aspect-ratio: 5 / 7; transform: none; mix-blend-mode: screen; -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent); mask-image: radial-gradient(closest-side, #000 62%, transparent); }
+.ecard .no { position: absolute; left: 11%; top: 9%; font-size: 6.2cqw; font-weight: 700; color: #cfcdc8; font-variant-numeric: tabular-nums; }
+.ecard .term { position: absolute; left: 11%; right: 11%; top: 23%; font-weight: 800; letter-spacing: -.035em; line-height: 1.15; text-align: left; }
+.ecard .term.t3 { font-size: 23cqw; } .ecard .term.t5 { font-size: 17cqw; } .ecard .term.t7 { font-size: 13.5cqw; }
+.ecard.front .cap { left: 11%; right: auto; text-align: left; bottom: 9%; }
+.ecard.v0 { --lx: 20%; --ly: 8%; } .ecard.v1 { --lx: 75%; --ly: 12%; } .ecard.v2 { --lx: 45%; --ly: 30%; }
+.ecard.v3 { --lx: 10%; --ly: 38%; } .ecard.v4 { --lx: 88%; --ly: 25%; } .ecard.v5 { --lx: 55%; --ly: 5%; }
+.eslot { aspect-ratio: 5 / 7; border: 1px dashed var(--control); border-radius: var(--r-card); display: grid; place-content: center; text-align: center; color: var(--ink-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+.ecard.flip { animation: eflip var(--m-flip) var(--ease); }
+@keyframes eflip { from { transform: perspective(900px) rotateY(-100deg) scale(.9); } }
+
+/* 큰 카드가 포인터를 따라 기울고 빛이 비치는 효과(app.js가 --rx, --ry, --sx, --sy 값을 넣어줘요) */
+.stage2 .ecard { transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .18s ease-out; will-change: transform; }
+.stage2 .ecard::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .2s; background: radial-gradient(circle at var(--sx, 50%) var(--sy, 30%), #ffffff55, transparent 46%); mix-blend-mode: soft-light; }
+.stage2 .ecard[data-tier='gold']::after { background: radial-gradient(circle at var(--sx, 50%) var(--sy, 30%), #fff1b899, transparent 50%); }
+@media (hover: hover) { .stage2 .ecard:hover::after { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .stage2 .ecard { transform: none; transition: none; } .stage2 .ecard::after { display: none; } }

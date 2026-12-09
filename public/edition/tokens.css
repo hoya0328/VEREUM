@@ -1,0 +1,44 @@
+/* 새 화면(edition)의 디자인 값 모음이에요. 옛 화면에 영향이 없게 design-tokens.css와 따로 뒀어요.
+   규칙: 색은 분야와 등급을 나타낼 때만 쓰고, 나머지는 검정 바탕에 글자색만 써요. */
+:root {
+  --canvas: #090a0b; --surface-1: #141518; --surface-2: #1c1e22;
+  --paper: #f2f0eb; --paper-ink: #0b0c0e; --paper-sub: #55565b;
+  --ink: #f2f0eb; --ink-2: #cbc8c2; --ink-3: #9d9b95; --ink-off: #6b6d73;
+  --line: #27292e; --control: #6b6d73; --focus: #f2f0eb;
+  --c-harbor: #35c46a; --c-civic: #f0609a; --c-science: #9a6bff; --c-history: #f2762e;
+  --danger: #ff8a7a;
+  --font-sans: 'Pretendard', 'Malgun Gothic', system-ui, sans-serif;
+  --font-mark: 'Vereum Editorial', Georgia, serif;
+  --read: 1;
+  --tap: 44px; --tap-primary: 52px; --tap-choice: 56px;
+  --r-card: 7% / 5%; --r-tile: 16px; --r-ctl: 14px;
+  --m-fast: 120ms; --m-base: 200ms; --m-enter: 280ms; --m-flip: 700ms;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+@media (prefers-reduced-motion: reduce) { :root { --m-fast: 0ms; --m-base: 0ms; --m-enter: 0ms; --m-flip: 0ms; } }
+[data-region='harbor'] { --accent: var(--c-harbor); }
+[data-region='civic'] { --accent: var(--c-civic); }
+[data-region='science'] { --accent: var(--c-science); }
+[data-region='history'] { --accent: var(--c-history); }
+
+/* 밝은 화면 모드. 어두운 패널(표지, 분야 타일, 완성 안내)은 어두운 글자색을 다시 지정해서 글자가 읽히게 해요. */
+html[data-theme='light'] {
+  --canvas: #f6f4ef; --surface-1: #ffffff; --surface-2: #ebe8e1;
+  --paper: #14151a; --paper-ink: #f2f0eb; --paper-sub: #c9c6c0;
+  --ink: #14151a; --ink-2: #33343a; --ink-3: #5a5b61; --ink-off: #8b8c91;
+  --line: #dcd8cf; --control: #8b8c91; --focus: #14151a;
+  --c-harbor: #17883f; --c-civic: #c42a72; --c-science: #6d3fd8; --c-history: #c2540f;
+  --danger: #b3261e;
+  color-scheme: light;
+}
+html[data-theme='dark'] { color-scheme: dark; }
+html[data-theme='light'] :is(.top, .sector, .complete, .stage2) {
+  --ink: #f2f0eb; --ink-2: #cbc8c2; --ink-3: #cbc8c2; --ink-off: #9d9b95;
+  --canvas: #090a0b; --surface-1: #141518; --control: #9d9b95; --focus: #f2f0eb;
+  color: #f2f0eb;
+}
+/* 어두운 패널 위에서는 밝은 강조색을 써요 */
+html[data-theme='light'] [data-region='harbor']:is(.top, .sector), html[data-theme='light'] [data-region='harbor'] :is(.complete, .stage2) { --accent: #35c46a; }
+html[data-theme='light'] [data-region='civic']:is(.top, .sector), html[data-theme='light'] [data-region='civic'] :is(.complete, .stage2) { --accent: #f0609a; }
+html[data-theme='light'] [data-region='science']:is(.top, .sector), html[data-theme='light'] [data-region='science'] :is(.complete, .stage2) { --accent: #9a6bff; }
+html[data-theme='light'] [data-region='history']:is(.top, .sector), html[data-theme='light'] [data-region='history'] :is(.complete, .stage2) { --accent: #f2762e; }
