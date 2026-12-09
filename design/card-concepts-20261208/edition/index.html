@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VEREUM 오늘의 한 장 — 4화면 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#090a0b;--surface:#141518;--ink:#f2f0eb;--muted:#9d9b95;--line:#27292e}
+body{background:#1b1c20;color:var(--ink);font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button,textarea,a{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+.board{display:flex;gap:20px;justify-content:center;align-items:flex-start;padding:24px}
+.board figcaption{font-size:15px;font-weight:650;margin-bottom:12px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px 0;font-size:15px;color:var(--muted)}
+.bar a{background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;padding:11px 18px;border-radius:99px;white-space:nowrap}
+.phone{width:360px;height:760px;background:var(--bg);border-radius:38px;box-shadow:0 0 0 1px #3a3c42,0 30px 70px #0007;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.play{min-height:100vh;display:grid;place-items:center;padding:16px}
+@media (max-width:480px){.play{padding:0}.play .phone{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}}
+
+.scroll{flex:1;overflow-y:auto;padding:22px 22px 28px;scrollbar-width:none}
+.head{display:flex;justify-content:space-between;align-items:center;min-height:28px}
+.logo{font-size:13px;font-weight:800;letter-spacing:.32em}
+.head small,.muted{color:var(--muted);font-size:13px}
+h1{font-size:27px;line-height:1.3;font-weight:750;letter-spacing:-.02em}
+h2{font-size:16px;font-weight:700}
+.date{margin-top:18px}
+.lede{color:var(--muted);font-size:15px;line-height:1.55;margin-top:6px}
+
+.card{position:relative;aspect-ratio:5/7;border-radius:7%/5%;overflow:hidden;background:#000}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(.88)}
+.card svg{position:absolute;inset:0;width:100%;height:100%}
+.card .cap{position:absolute;left:0;right:0;bottom:7%;text-align:center;font-size:13px;color:#d6d4cf;font-weight:600}
+.hero{width:196px;margin:16px auto 14px}
+.front img{transform:translateY(-14%) scale(.74)}
+.front .term{position:absolute;left:9%;right:9%;bottom:15%;text-align:center;font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+
+.primary,.ghost{display:block;width:100%;min-height:52px;border-radius:14px;font-weight:700;font-size:16px;text-align:center}
+.primary{background:var(--ink);color:var(--bg)}
+.ghost{border:1px solid var(--line)}
+.again{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--surface);border-radius:16px;padding:12px;margin-top:16px}
+.again img{width:54px;height:62px;object-fit:contain;flex:none;border-radius:10px;background:#000}
+.again b{display:block;font-size:16px;margin-bottom:3px}
+.again span{font-size:13px;color:var(--muted);line-height:1.45;display:block}
+.week{display:flex;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.week div{text-align:center;font-size:12px;color:var(--muted)}
+.week i{display:block;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);margin-bottom:6px}
+.week .on i{background:var(--ink);border-color:var(--ink)}
+.week .today i{border:2px solid var(--ink)}
+
+.back{min-width:44px;min-height:44px;margin-left:-12px;font-size:22px}
+.tag{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}
+.tag i{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.situation{margin-top:34px;font-size:17px;line-height:1.7;color:#cbc8c2}
+.ask{margin-top:14px;font-size:23px;line-height:1.45;font-weight:750;letter-spacing:-.02em}
+.choices{display:grid;gap:10px;margin-top:30px}
+.choices button{min-height:58px;border:1px solid var(--line);border-radius:14px;text-align:left;padding:0 18px;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.choices button:hover:not(:disabled){border-color:#6b6d73}
+.choices button:disabled{cursor:default;color:#66686d;text-decoration:line-through}
+.hint{margin-top:18px;border-left:3px solid var(--accent);padding:2px 0 2px 14px;font-size:15px;line-height:1.6}
+.hint b{display:block;margin-bottom:3px}
+.link{display:block;margin:18px auto 0;min-height:44px;color:var(--muted);text-decoration:underline;text-underline-offset:4px;font-size:14px}
+
+.result h1{text-align:center;margin-top:8px;font-size:22px}
+.result .hero{width:198px;margin:16px auto 22px}
+.flip{animation:flip .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes flip{from{transform:perspective(900px) rotateY(-100deg) scale(.9)}to{transform:none}}
+.board .flip{animation:none}
+.block{padding:18px 0;border-top:1px solid var(--line)}
+.block h2{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:8px}
+.block p{font-size:16px;line-height:1.65}
+.block .meaning{font-size:19px;font-weight:650;line-height:1.55}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:650;font-size:15px}
+details p{margin-bottom:10px;color:#cbc8c2;font-size:15px}
+textarea{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:74px;font-size:16px;resize:vertical}
+.actions{display:grid;gap:10px;margin-top:16px}
+
+.set{margin-top:28px}
+.set header{display:flex;justify-content:space-between;align-items:baseline}
+.set header span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.meter{height:3px;background:var(--line);border-radius:3px;margin:10px 0 12px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.mini{padding:0;display:block;width:100%}
+.mini img{transform:translateY(-13%) scale(.82)}
+.mini .term{position:absolute;left:6px;right:6px;bottom:11%;font-size:12px;font-weight:700;line-height:1.3;text-align:center}
+.slot{aspect-ratio:5/7;border:1px dashed #34363c;border-radius:7%/5%;display:grid;place-items:center;color:#55575d;font-size:20px}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.stats div{background:var(--surface);border-radius:16px;padding:16px;font-size:13px;color:var(--muted)}
+.stats b{display:block;font-size:28px;color:var(--ink);margin-bottom:2px}
+
+nav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding:6px 10px 14px}
+nav button{min-height:46px;font-size:14px;color:#6f7177;font-weight:650}
+nav button[aria-current]{color:var(--ink)}
+.toast{position:absolute;left:20px;right:20px;bottom:90px;background:var(--ink);color:var(--bg);border-radius:12px;padding:13px;text-align:center;font-size:14px;font-weight:600}
+@media (prefers-reduced-motion:reduce){.flip{animation:none}}
+</style>
+<body>
+<script src="data.js"></script>
+<script>
+const CAT = {
+  harbor: { name: '생활경제', color: '#35c46a' },
+  civic: { name: '사회·미디어', color: '#f0609a' },
+  science: { name: '우주·항공', color: '#9a6bff' },
+  history: { name: '한국사', color: '#f2762e' },
+};
+const TIER = {
+  bronze: { name: '브론즈', stops: ['#f0b48a', '#8a4a26', '#d98c5c', '#6d3618'] },
+  silver: { name: '실버', stops: ['#ffffff', '#767d8a', '#dfe4ee', '#5d6470'] },
+  gold: { name: '골드', stops: ['#fff1b8', '#a8721a', '#ffd86a', '#8c5a0c'] },
+};
+const today = SETS.harbor[0];
+const review = SETS.science[0];
+const fresh = () => ({
+  screen: 'today', tried: [], solved: null, memo: '', peek: false, open: ['harbor', 0],
+  owned: new Set(['harbor1', 'harbor2', 'harbor4', 'civic0', 'science0', 'science1', 'history0']),
+});
+
+let ids = 0;
+function frame(tier) {
+  const id = `g${ids++}`;
+  const rect = (i, w, rx) => `<rect x="${i}" y="${i}" width="${500 - 2 * i}" height="${700 - 2 * i}" rx="${rx}" fill="none" stroke="url(#${id})" stroke-width="${w}"/>`;
+  const gem = (x, y) => `<path d="M${x} ${y - 15}L${x + 15} ${y}L${x} ${y + 15}L${x - 15} ${y}Z" fill="url(#${id})"/>`;
+  const body = tier === 'bronze' ? rect(5, 10, 31)
+    : tier === 'silver' ? rect(6, 12, 30) + rect(26, 4, 17)
+      : rect(8, 16, 29) + rect(30, 4, 12) + gem(36, 36) + gem(464, 36) + gem(36, 664) + gem(464, 664);
+  const stops = TIER[tier].stops.map((c, i) => `<stop offset="${i / 3}" stop-color="${c}"/>`).join('');
+  return `<svg viewBox="0 0 500 700" aria-hidden="true"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="500" y2="700">${stops}</linearGradient></defs>${body}</svg>`;
+}
+const backCard = (region, q) => `<div class="card hero" role="img" aria-label="오늘의 카드 뒷면, ${CAT[region].name} ${TIER[q.tier].name}"><img src="${region}.webp" alt="">${frame(q.tier)}<span class="cap">${CAT[region].name} ${TIER[q.tier].name}</span></div>`;
+const frontCard = (region, q, cls) => `<div class="card front ${cls}"><img src="${region}.webp" alt="">${frame(q.tier)}<span class="term">${q.title}</span><span class="cap">${CAT[region].name} ${TIER[q.tier].name}</span></div>`;
+const tag = (region, q) => `<span class="tag"><i></i>${CAT[region].name} ${TIER[q.tier].name}</span>`;
+const nav = (on) => `<nav>${[['today', '오늘'], ['shelf', '모음'], ['me', '나']].map(([k, t]) => `<button data-go="${k}" ${k === on ? 'aria-current="page"' : ''}>${t}</button>`).join('')}</nav>`;
+// 문장 끝의 질문만 크게 보이도록 나눈다
+const split = (prompt) => { const s = prompt.match(/[^.?]+[.?]/g) || [prompt]; return [s.slice(0, -1).join('').trim(), s.at(-1).trim()]; };
+
+const SCREENS = {
+  today(st) {
+    const done = st.solved !== null;
+    const days = ['월', '화', '수', '목', '금', '토', '일'];
+    const on = new Set(done ? [0, 1] : [0]);
+    return `<div class="scroll"><div class="head"><span class="logo">VEREUM</span><small>이번 주 ${on.size}번</small></div>
+      <h1 class="date">12월 8일 화요일</h1><p class="lede">${split(today.prompt)[0].split('.')[0]}.</p>
+      ${done ? `<div class="hero">${frontCard('harbor', today, '')}</div><button class="ghost" data-go="result">오늘 알게 된 말 다시 읽기</button>`
+        : `${backCard('harbor', today)}<button class="primary" data-go="quiz">${st.tried.length ? '이어서 맞혀 보기' : '맞혀 보기'}</button>`}
+      <button class="again" data-act="peek"><img src="science.webp" alt=""><div><b>${review.title}</b><span>${st.peek ? review.meaning : '7일 전에 만난 말이에요. 뜻을 떠올린 뒤 눌러 보세요.'}</span></div></button>
+      <div class="week">${days.map((d, i) => `<div class="${on.has(i) ? 'on' : ''} ${i === 1 ? 'today' : ''}"><i></i>${d}</div>`).join('')}</div></div>${nav('today')}`;
+  },
+  quiz(st) {
+    const [situation, ask] = split(today.prompt);
+    const order = [2, 0, 3, 1];
+    return `<div class="scroll" style="--accent:${CAT.harbor.color}"><div class="head"><button class="back" data-go="today" aria-label="뒤로">←</button>${tag('harbor', today)}</div>
+      <p class="situation">${situation}</p><h1 class="ask">${ask}</h1>
+      <div class="choices">${order.map((i) => `<button data-pick="${i}" ${st.tried.includes(i) ? 'disabled' : ''}>${today.choices[i]}</button>`).join('')}</div>
+      ${st.tried.length ? `<div class="hint" role="status"><b>아깝네요. 한 번 더 골라 보세요.</b>${today.hint}</div>` : '<p class="muted" style="margin-top:22px;text-align:center">틀려도 괜찮아요. 힌트를 드려요.</p>'}</div>`;
+  },
+  result(st) {
+    const [region, index] = st.open;
+    const q = SETS[region][index];
+    const isToday = region === 'harbor' && index === 0;
+    const got = !isToday || st.solved !== false;
+    const title = !isToday ? '모아 둔 카드' : st.solved === false ? '이번엔 여기까지, 곧 다시 만나요' : st.tried.length ? '힌트로 알아냈어요' : '한 번에 알아봤어요';
+    return `<div class="scroll result"><div class="head"><button class="back" data-go="${isToday ? 'today' : 'shelf'}" aria-label="뒤로">←</button>${tag(region, q).replace('class="tag"', `class="tag" style="--accent:${CAT[region].color}"`)}</div>
+      <h1>${title}</h1>${got ? `<div class="hero">${frontCard(region, q, 'flip')}</div>` : `<p class="lede" style="text-align:center;margin-bottom:22px">정답은 ${q.title}이에요.</p>`}
+      <div class="block"><h2>${q.title}</h2><p class="meaning">${q.meaning}</p></div>
+      <div class="block"><h2>이럴 때 써요</h2><p>${q.example}</p></div>
+      <div class="block"><details><summary>왜 알아두면 좋을까요</summary><p>${q.why}</p><p>${q.limit}</p><p class="muted">출처 ${q.source}</p></details></div>
+      <div class="block"><h2>내 메모</h2><textarea data-memo placeholder="어디서 써먹을지 한 줄 남겨 보세요" aria-label="내 메모">${st.memo.replace(/</g, '&lt;')}</textarea></div>
+      <div class="actions"><button class="primary" data-go="shelf">모음에서 보기</button>${isToday ? '<button class="ghost" data-act="share">정답 없이 결과 공유</button>' : ''}</div></div>`;
+  },
+  shelf(st) {
+    return `<div class="scroll"><div class="head"><span class="logo">VEREUM</span></div>
+      <h1 class="date">모음</h1><p class="lede">알게 된 말 ${st.owned.size}개</p>
+      ${Object.entries(SETS).map(([region, list]) => {
+        const n = list.filter((_, i) => st.owned.has(region + i)).length;
+        return `<section class="set" style="--accent:${CAT[region].color}"><header><h2>${CAT[region].name}</h2><span>${n}/${list.length}</span></header>
+          <div class="meter"><i style="width:${(n / list.length) * 100}%"></i></div><div class="grid">${list.map((q, i) => st.owned.has(region + i)
+            ? `<button class="mini card front" data-open="${region}:${i}" aria-label="${q.title} 카드 읽기"><img src="${region}.webp" alt="">${frame(q.tier)}<span class="term">${q.title}</span></button>`
+            : '<div class="slot" aria-label="아직 모으지 않은 카드">?</div>').join('')}</div></section>`;
+      }).join('')}</div>${nav('shelf')}`;
+  },
+  me(st) {
+    return `<div class="scroll"><div class="head"><span class="logo">VEREUM</span></div><h1 class="date">나</h1>
+      <div class="stats"><div><b>${st.solved === null ? 1 : 2}번</b>이번 주</div><div><b>${st.owned.size}개</b>알게 된 말</div></div>
+      <div class="block" style="margin-top:22px"><h2>내 메모</h2><p>${st.memo ? st.memo.replace(/</g, '&lt;') : '아직 남긴 메모가 없어요.'}</p></div></div>${nav('me')}`;
+  },
+};
+
+const params = new URLSearchParams(location.search);
+if (params.has('play') || innerWidth < 600) {
+  let st = fresh();
+  const wrap = document.body.appendChild(Object.assign(document.createElement('main'), { className: 'play' }));
+  const phone = wrap.appendChild(Object.assign(document.createElement('div'), { className: 'phone' }));
+  const draw = (keep) => {
+    const top = keep ? phone.querySelector('.scroll').scrollTop : 0;
+    phone.innerHTML = SCREENS[st.screen](st);
+    phone.querySelector('.scroll').scrollTop = top;
+  };
+  const win = (solved) => {
+    st.solved = solved;
+    if (solved) st.owned.add('harbor0');
+    st.open = ['harbor', 0];
+    st.screen = 'result';
+  };
+  phone.addEventListener('input', (e) => { if (e.target.matches('[data-memo]')) st.memo = e.target.value; });
+  phone.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.go) {
+      if (b.dataset.go === 'result') st.open = ['harbor', 0];
+      st.screen = b.dataset.go;
+    } else if (b.dataset.pick) {
+      const i = Number(b.dataset.pick);
+      if (i === today.correct) win(true);
+      else if (st.tried.length) win(false);
+      else st.tried.push(i);
+    } else if (b.dataset.open) {
+      const [region, index] = b.dataset.open.split(':');
+      st.open = [region, Number(index)];
+      st.screen = 'result';
+    } else if (b.dataset.act === 'peek') {
+      st.peek = !st.peek;
+      return draw(true);
+    } else if (b.dataset.act === 'share') {
+      const text = `VEREUM 12월 8일, ${CAT.harbor.name} ${st.solved ? (st.tried.length ? '힌트 보고 정답' : '한 번에 정답') : '다음에 다시 도전'}`;
+      const say = (m) => {
+        const t = phone.appendChild(Object.assign(document.createElement('div'), { className: 'toast', textContent: m, role: 'status' }));
+        setTimeout(() => t.remove(), 2200);
+      };
+      return navigator.clipboard.writeText(text).then(() => say('결과를 복사했어요'), () => say(text));
+    }
+    draw(b.dataset.pick !== undefined && st.screen === 'quiz');
+  });
+  draw();
+} else {
+  document.body.insertAdjacentHTML('beforeend', '<div class="bar"><span>오늘의 한 장: 매일 한 말을 맞혀 보고 카드로 남기는 흐름</span><a href="?play">눌러 보기</a></div><main class="board"></main>');
+  const board = document.querySelector('.board');
+  const solved = { ...fresh(), solved: true };
+  solved.owned.add('harbor0');
+  for (const [label, screen, st] of [['1. 오늘', 'today', fresh()], ['2. 문제 (한 번 틀린 상태)', 'quiz', { ...fresh(), tried: [1] }], ['3. 결과', 'result', solved], ['4. 모음', 'shelf', solved]]) {
+    board.insertAdjacentHTML('beforeend', `<figure><figcaption>${label}</figcaption><div class="phone" inert>${SCREENS[screen](st)}</div></figure>`);
+  }
+  const fit = () => { board.style.zoom = Math.min(1, innerWidth / (4 * 360 + 3 * 20 + 48)); };
+  addEventListener('resize', fit);
+  fit();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VEREUM 에디토리얼 카드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#fff;font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased;padding:40px 24px 80px}
+section{max-width:1248px;margin:0 auto 72px}
+h2{font-size:20px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px}
+.note{color:#8e8e93;font-size:14px;margin-bottom:24px}
+.row{display:flex;gap:24px;flex-wrap:wrap}
+
+/* card: --tone is taken from the photo, so type sits on the picture instead of on a box */
+.card{--w:282px;position:relative;width:var(--w);aspect-ratio:5/7;border:0;border-radius:calc(var(--w)*.075);overflow:hidden;background:var(--tone);color:#fff;font:inherit;text-align:left;cursor:pointer;perspective:1200px;isolation:isolate;container-type:inline-size}
+.face{position:absolute;inset:0;backface-visibility:hidden;transition:transform .55s cubic-bezier(.2,.8,.2,1);display:block}
+.front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,center)}
+.front::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,#000a 0,#0000 24%,#0000 42%,color-mix(in srgb,var(--tone) 72%,transparent) 68%,var(--tone) 90%)}
+.meta,.copy,.bottom{position:absolute;left:7cqw;right:7cqw;z-index:1;display:block}
+.meta{top:6.5cqw;display:flex;justify-content:space-between;align-items:center;font-size:4.4cqw;font-weight:600}
+.tier{display:flex;align-items:center;gap:1.8cqw}
+.tier i{width:2.6cqw;height:2.6cqw;border-radius:50%;background:var(--tier)}
+.copy{bottom:19cqw}
+.title{display:block;font-size:var(--size,15.5cqw);font-weight:800;letter-spacing:-.055em;line-height:1.08}
+.dek{display:block;font-size:5cqw;line-height:1.45;font-weight:500;opacity:.82;margin-top:2.6cqw;letter-spacing:-.015em}
+.bottom{bottom:6cqw;display:flex;justify-content:space-between;border-top:1px solid #ffffff3d;padding-top:3.4cqw;font-size:3.9cqw;font-weight:500;opacity:.7;font-variant-numeric:tabular-nums}
+
+.back{transform:rotateY(180deg);padding:8cqw 7cqw;display:flex;flex-direction:column;background:var(--tone)}
+.back b{display:block;font-size:9cqw;letter-spacing:-.04em;font-weight:800}
+.back .one{display:block;font-size:5.6cqw;line-height:1.5;margin-top:3cqw;font-weight:600}
+.back .block{display:block;margin-top:6cqw;font-size:4.5cqw;line-height:1.6;color:#ffffffc7}
+.back .block em{display:block;font-style:normal;font-weight:700;color:#fff;margin-bottom:1cqw}
+.card.on .front{transform:rotateY(-180deg)}
+.card.on .back{transform:rotateY(0)}
+.card:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.face{transition:none}}
+
+/* in-app */
+.phone{width:375px;height:760px;border-radius:48px;background:#000;border:1px solid #2c2c2e;overflow:hidden;position:relative;padding:28px 20px}
+.date{font-size:13px;color:#8e8e93;font-weight:600}
+.phone h3{font-size:30px;letter-spacing:-.04em;font-weight:800;margin:2px 0 18px}
+.phone .card{--w:333px;display:block}
+.cta{margin-top:16px;height:54px;border-radius:16px;background:#fff;color:#000;display:grid;place-items:center;font-weight:700;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid .card{--w:160px}
+.grid .dek,.grid .bottom{display:none}
+.grid .copy{bottom:8cqw}
+.grid .meta{font-size:7cqw}.grid .tier i{width:4.5cqw;height:4.5cqw}
+.grid .title{font-size:var(--size,15.5cqw)}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:68px;background:#000e;border-top:1px solid #1c1c1e;display:flex;justify-content:space-around;align-items:center;font-size:12px;color:#636366;font-weight:600;z-index:3}
+.tabs .sel{color:#fff}
+</style>
+
+<section>
+  <h2>에디토리얼 카드</h2>
+  <p class="note">카드를 누르면 뒷면의 설명이 나옵니다. 사진은 Unsplash 무료 라이선스 예시이며, 앱에 넣을 때 카드별로 다시 고릅니다.</p>
+  <div class="row" id="covers"></div>
+</section>
+<section>
+  <h2>앱 안에서</h2>
+  <p class="note">왼쪽은 문제를 맞힌 직후, 오른쪽은 도감입니다.</p>
+  <div class="row">
+    <div class="phone"><div class="date">12월 8일 화요일</div><h3>카드를 받았어요</h3><div id="today"></div><div class="cta">도감에서 보기</div><div class="tabs"><span class="sel">오늘</span><span>탐험</span><span>도감</span><span>내 공간</span></div></div>
+    <div class="phone"><div class="date">108장 중 4장</div><h3>도감</h3><div class="grid" id="grid"></div><div class="tabs"><span>오늘</span><span>탐험</span><span class="sel">도감</span><span>내 공간</span></div></div>
+  </div>
+</section>
+
+<script>
+const cards = [
+  { title:'단위가격', cat:'생활경제', tier:'브론즈', no:58, tone:'#14170c', photo:'1601600576337-c1d8a0d1373c',
+    dek:'큰 묶음이 정말 더 쌀까? 같은 양으로 놓으면 보여요.',
+    one:'무게나 용량 한 단위를 기준으로 비교하는 가격', ex:'크기가 다른 세제 두 병을 100mL당 가격으로 나란히 봐요.', limit:'품질이나 농축 정도가 다르면 이 숫자만으로 정할 수 없어요.' },
+  { title:'유성', cat:'우주·항공', tier:'브론즈', no:724, tone:'#081a22', photo:'1502675135487-e971002a6adb',
+    dek:'별똥별은 별이 떨어지는 게 아니에요.',
+    one:'우주 물질이 대기에 들어오며 빛을 내는 현상', ex:'밤하늘을 가로지르는 짧은 빛줄기가 유성이에요.', limit:'땅에 닿아 남은 덩어리는 운석이라고 따로 불러요.' },
+  { title:'보도자료', cat:'사회·미디어', tier:'브론즈', no:372, tone:'#121212', photo:'1613743575064-a645fae50d2e', pos:'center 20%',
+    dek:'그 기사, 누가 먼저 쓴 글에서 출발했을까요?',
+    one:'기관이나 단체가 언론 등에 알리려고 제공하는 자료', ex:'기업이 새 서비스를 알리며 기자에게 보내는 글이에요.', limit:'제공한 쪽의 설명이므로 따로 확인한 사실과는 구분해요.' },
+  { title:'탕평책', cat:'한국사', tier:'골드', no:954, tone:'#06254a', photo:'1773123769839-7dfedf6eba71',
+    dek:'편 가르기를 멈추려던 왕의 인사 원칙.',
+    one:'붕당 간 대립을 줄이고 공존을 도모하려 한 조선 후기의 정치 정책', ex:'한쪽에 치우치지 않게 인재를 쓰려 했어요.', limit:'정책을 폈다고 붕당 갈등이 모두 사라진 것은 아니에요.' },
+];
+const tiers = { 브론즈:'#d08a55', 실버:'#c9d1d9', 골드:'#f2c14e' };
+const card = (c) => `<button class="card" aria-label="${c.title} 카드 뒤집기" aria-pressed="false" style="--tone:${c.tone};--tier:${tiers[c.tier]};--pos:${c.pos ?? 'center'}">
+  <span class="face front">
+    <img src="https://images.unsplash.com/photo-${c.photo}?w=750&h=1050&fit=crop&q=80" alt="">
+    <span class="meta"><span>${c.cat}</span><span class="tier"><i></i>${c.tier}</span></span>
+    <span class="copy"><span class="title">${c.title}</span><span class="dek">${c.dek}</span></span>
+    <span class="bottom"><span>VEREUM</span><span>No. ${String(c.no).padStart(3,'0')}</span></span>
+  </span>
+  <span class="face back">
+    <b>${c.title}</b><span class="one">${c.one}</span>
+    <span class="block"><em>이럴 때</em>${c.ex}</span>
+    <span class="block"><em>헷갈리지 않기</em>${c.limit}</span>
+  </span>
+</button>`;
+covers.innerHTML = cards.map(card).join('');
+today.innerHTML = card(cards[1]);
+grid.innerHTML = cards.map(card).join('');
+addEventListener('click', (e) => {
+  const el = e.target.closest('.card');
+  if (el && !el.closest('.grid')) el.setAttribute('aria-pressed', el.classList.toggle('on'));
+});
+</script>
+</html>

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VEREUM 디자인 시스템 v2 — 제안 보드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--canvas);color:var(--ink);font:var(--t-body)/1.65 var(--font-sans);word-break:keep-all;-webkit-font-smoothing:antialiased}
+button,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+main{max-width:1040px;margin:0 auto;padding:40px 24px 120px}
+.mark{font:600 30px/1 var(--font-mark);letter-spacing:.14em}
+h1{font-size:32px;letter-spacing:-.025em;margin:14px 0 6px}
+h2{font-size:22px;letter-spacing:-.02em;margin-bottom:6px}
+h3{font-size:14px;color:var(--ink-3);font-weight:600;margin:22px 0 10px}
+section{margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}
+.sub{color:var(--ink-3);font-size:var(--t-cap);max-width:62ch}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:22px}
+.rules div{background:var(--surface-1);border-radius:var(--r-tile);padding:16px}
+.rules b{display:block;margin-bottom:4px}
+.rules span{color:var(--ink-2);font-size:15px;line-height:1.6}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink-3);font-weight:600;font-size:13px}
+td.num{font-variant-numeric:tabular-nums}
+.ok{color:var(--ink)}
+.bad{color:var(--danger);font-weight:700}
+.sw{display:inline-block;width:18px;height:18px;border-radius:5px;vertical-align:-4px;margin-right:8px;border:1px solid #fff3}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.spec{display:grid;gap:6px;justify-items:start}
+.spec small{font-size:var(--t-cap);color:var(--ink-3)}
+.type{display:grid;grid-template-columns:130px 1fr;gap:6px 18px;align-items:baseline;border-bottom:1px solid var(--line);padding:12px 0}
+.type small{color:var(--ink-3);font-size:var(--t-cap);line-height:1.4}
+
+/* cards */
+.card{position:relative;aspect-ratio:5/7;border-radius:var(--r-card);overflow:hidden;background:#000;container-type:inline-size;display:block}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(.88)}
+.card svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.card .cap{position:absolute;left:0;right:0;bottom:7%;text-align:center;font-size:6.4cqw;color:#d6d4cf;font-weight:600}
+.front{background:radial-gradient(120% 80% at var(--lx) var(--ly),color-mix(in srgb,var(--accent) 42%,#000),#000 70%)}
+.front img{width:46%;height:auto;inset:auto 6% 6% auto;aspect-ratio:5/7;transform:none;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent);mask-image:radial-gradient(closest-side,#000 62%,transparent)}
+.front .no{position:absolute;left:11%;top:9%;font-size:6.2cqw;font-weight:700;color:#cfcdc8;font-variant-numeric:tabular-nums}
+.front .term{position:absolute;left:11%;right:11%;top:23%;font-weight:800;letter-spacing:-.035em;line-height:1.15;text-align:left}
+.front .cap{left:11%;right:auto;text-align:left;bottom:9%}
+.slot{aspect-ratio:5/7;border:1px dashed var(--control);border-radius:var(--r-card);display:grid;place-content:center;text-align:center;color:var(--ink-3);font-size:var(--t-micro);font-variant-numeric:tabular-nums}
+.w120{width:120px}.w160{width:160px}.w200{width:200px}
+.grid108{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px;margin-top:12px}
+
+/* components */
+.btn{display:block;min-height:var(--tap-primary);padding:0 22px;border-radius:var(--r-ctl);font-weight:700;font-size:16px;min-width:150px;text-align:center;transition:transform var(--m-fast) var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--ink);color:var(--canvas)}
+.btn.ghost{border:1px solid var(--control)}
+.btn.text{color:var(--ink-3);text-decoration:underline;text-underline-offset:4px;min-height:var(--tap);font-weight:500}
+.btn:disabled{background:var(--surface-2);color:var(--ink-off);border-color:var(--line);cursor:default}
+.btn.busy::after{content:"";display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;margin-left:10px;vertical-align:-2px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.choice{display:block;width:300px;min-height:var(--tap-choice);border:1px solid var(--control);border-radius:var(--r-ctl);padding:8px 18px;text-align:left;font-size:var(--t-body)}
+.choice.pressed{border-color:var(--ink);background:var(--surface-1)}
+.choice.wrong{border-color:var(--line);color:var(--ink-off);text-decoration:line-through}
+.choice.right{border-color:var(--ink);background:var(--ink);color:var(--canvas);font-weight:700}
+.hint{width:300px;border-left:3px solid var(--accent);padding:2px 0 2px 14px;font-size:var(--t-body);line-height:1.6}
+.hint b{display:block;margin-bottom:3px}
+.peek{width:300px;background:var(--surface-1);border-radius:var(--r-tile);padding:15px 16px}
+.peek small{display:flex;align-items:center;gap:7px;color:var(--ink-3);font-size:var(--t-cap);margin-bottom:7px}
+.peek small i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.peek span{display:block;font-size:var(--t-body);line-height:1.6}
+.tile{width:140px;min-height:138px;background:var(--surface-1);border-radius:var(--r-tile);padding:13px;text-align:left;display:flex;flex-direction:column;gap:8px}
+.tile small{display:flex;align-items:center;gap:6px;font-size:var(--t-cap);font-weight:700}
+.tile small i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.tile span{font-size:14px;line-height:1.55;color:var(--ink-2)}
+.tile:disabled span{color:var(--ink-3)}
+.meter{height:3px;background:var(--line);border-radius:3px;overflow:hidden;width:300px}
+.meter i{display:block;height:100%;background:var(--accent)}
+.boxes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:300px}
+.boxes i{aspect-ratio:5/7;border-radius:6px;border:1px dashed var(--control)}
+.boxes i.on{border:0;background:var(--accent)}
+.toast{width:300px;background:var(--ink);color:var(--canvas);border-radius:12px;padding:13px;text-align:center;font-size:14px;font-weight:600;box-shadow:var(--shadow-float)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);width:300px;border-top:1px solid var(--line);padding-top:6px}
+.tabs button{min-height:var(--tap);font-size:14px;color:var(--ink-3);font-weight:650;position:relative}
+.tabs button[aria-current]{color:var(--ink)}
+.tabs button[aria-current]::before{content:"";position:absolute;top:-7px;left:30%;right:30%;height:2px;background:var(--ink)}
+.state{width:300px;border:1px solid var(--line);border-radius:var(--r-tile);padding:18px}
+.state b{display:block;font-size:var(--t-lead);margin-bottom:6px}
+.state p{color:var(--ink-2);font-size:15px;line-height:1.6;margin-bottom:14px}
+.state.error{border-color:var(--danger)}
+.state.error b{color:var(--danger)}
+.paper{width:300px;background:var(--paper);color:var(--paper-ink);border-radius:20px;padding:20px}
+.paper small{font-size:var(--t-micro);font-weight:700}
+.paper strong{display:block;font-size:var(--t-display);line-height:1.05;font-weight:850;letter-spacing:-.05em}
+.demo{display:inline-flex;gap:10px;margin-bottom:12px}
+.flip{animation:flip var(--m-flip) var(--ease)}
+@keyframes flip{from{transform:perspective(900px) rotateY(-100deg) scale(.9)}}
+</style>
+<body>
+<main>
+  <span class="mark">VEREUM</span>
+  <h1>디자인 시스템 v2</h1>
+  <p class="sub">제안 보드, 2026-12-09. 실행 중인 앱에는 적용되지 않았다. 아래 값은 tokens.css에서 읽는다. 대비 표와 겹침 검사는 이 페이지가 직접 계산한다.</p>
+
+  <section>
+    <h2>원칙</h2>
+    <div class="rules">
+      <div><b>색은 분야와 난도에만</b><span>성공·경고 색을 따로 두지 않는다. 정답은 글자와 표시로 말한다. 초록은 생활경제의 색이다.</span></div>
+      <div><b>읽는 화면은 조용하게</b><span>문제·해설에는 그림과 장식을 두지 않는다. 연출은 카드를 얻는 순간 한 번.</span></div>
+      <div><b>카드는 배운 증거</b><span>희귀도, 뽑기, 확률이 없다. 난도는 테두리, 분야는 색과 그림.</span></div>
+      <div><b>벌 대신 힌트</b><span>틀린 보기는 흐려지고 힌트가 열린다. 빨간색은 오류와 삭제에만.</span></div>
+      <div><b>끝이 있다</b><span>오늘의 한 장, 3문제 한 판, 일요일 주간판. 무한 스크롤과 자동 다음이 없다.</span></div>
+      <div><b>글자는 키울 수 있다</b><span>본문 16px 이상, 읽기 크기 3단계(1, 1.125, 1.25배)가 모든 읽는 글에 적용된다.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>색</h2>
+    <p class="sub">대비 기준: 글자 4.5:1 이상, 누르는 칸의 테두리 3:1 이상. 숫자는 이 페이지가 계산한 값이다.</p>
+    <table id="contrast"><thead><tr><th>토큰</th><th>값</th><th>바탕</th><th>대비</th><th>쓰임</th></tr></thead><tbody></tbody></table>
+    <h3>분야 색과 난도 테두리</h3>
+    <div class="row" id="cats"></div>
+  </section>
+
+  <section>
+    <h2>글자</h2>
+    <p class="sub">본문 Pretendard Variable, 워드마크만 Cormorant Garamond(현재 앱 자산, OFL). 한글 21px 이상은 자간 -0.02em.</p>
+    <div id="types"></div>
+  </section>
+
+  <section>
+    <h2>간격·모양·움직임</h2>
+    <table>
+      <tr><th>간격</th><td class="num">4 · 8 · 12 · 16 · 20 · 24 · 32 · 40 (4px 격자), 화면 좌우 20px</td></tr>
+      <tr><th>모양</th><td>카드 7%/5%, 타일 16, 버튼 14, 알약 999. 그림자는 토스트와 시트에만</td></tr>
+      <tr><th>터치</th><td class="num">최소 44, 주 버튼 52, 보기 56</td></tr>
+      <tr><th>시간</th><td class="num">누름 120ms, 일반 200ms, 화면 진입 280ms(옆에서 24px), 카드 뒤집기 700ms(획득 시 1회)</td></tr>
+      <tr><th>움직임 줄이기</th><td>모든 시간이 0이 되고 화면은 즉시 바뀐다. 반복 움직임은 없다</td></tr>
+    </table>
+    <div class="demo" style="margin-top:14px"><button class="btn ghost" id="replay">카드 뒤집기 다시 보기</button></div>
+    <div class="w120" id="flipDemo"></div>
+  </section>
+
+  <section>
+    <h2>카드</h2>
+    <p class="sub">앞면 = 번호, 말, 작은 오브젝트, 분야와 난도. 뒷면 = 오브젝트와 분야·난도. 말 글자 크기는 길이에 따라 23 / 17 / 13.5(카드 너비 대비 %).</p>
+    <h3>뒷면: 분야 4종 (브론즈)</h3><div class="row" id="backs"></div>
+    <h3>앞면: 난도 3종</h3><div class="row" id="fronts"></div>
+    <h3>목록 크기, 비어 있는 칸</h3><div class="row" id="minis"></div>
+    <h3>전체 108장 시험 <span id="overlap" style="color:var(--ink);font-weight:700"></span></h3>
+    <p class="sub">모든 말을 목록 크기로 그려 글자가 아래 라벨과 겹치는지 계산한다.</p>
+    <div class="grid108" id="all"></div>
+  </section>
+
+  <section>
+    <h2>컴포넌트와 상태</h2>
+    <h3>버튼</h3>
+    <div class="row">
+      <div class="spec"><button class="btn primary">맞혀 보기</button><small>주 · 기본</small></div>
+      <div class="spec"><button class="btn primary busy">보내는 중</button><small>주 · 처리 중</small></div>
+      <div class="spec"><button class="btn primary" disabled>3문제 더 풀기</button><small>주 · 비활성(내일 열려요)</small></div>
+      <div class="spec"><button class="btn ghost">오늘은 여기까지</button><small>보조</small></div>
+      <div class="spec"><button class="btn text">힌트 다시 보기</button><small>글자</small></div>
+    </div>
+    <h3>보기 (누르면 바로 제출)</h3>
+    <div class="row" style="--accent:var(--c-harbor)">
+      <div class="spec"><button class="choice">단위가격</button><small>기본</small></div>
+      <div class="spec"><button class="choice pressed">단위가격</button><small>누르는 중</small></div>
+      <div class="spec"><button class="choice wrong" disabled>관세</button><small>틀림 (흐리고 취소선, 색 없음)</small></div>
+      <div class="spec"><button class="choice right">✓ 단위가격</button><small>정답 (글자와 표시)</small></div>
+      <div class="spec"><div class="hint"><b>아깝네요. 한 번 더 골라 보세요.</b>봉지 하나가 아니라, 같은 양을 샀다고 놓고 비교해요.</div><small>힌트 (분야 색 막대)</small></div>
+    </div>
+    <h3>다음 이야기, 분야 칸, 진척</h3>
+    <div class="row">
+      <div class="spec" style="--accent:var(--c-science)"><div class="peek"><small><i></i>다음 이야기, 우주·항공</small><span>“태양에 가까워질 때 얼음과 먼지를 내보내 길게 꼬리를 드리우는 천체를 망원경으로 봤어요.”</span></div></div>
+      <div class="spec" style="--accent:var(--c-civic)"><button class="tile"><small><i></i>사회·미디어</small><span>“우리 시에서만 적용되는 공공시설 이용 규칙을…”</span></button><small>열림</small></div>
+      <div class="spec" style="--accent:var(--c-history)"><button class="tile" disabled><small><i></i>한국사</small><span>오늘의 한 장을 풀면 열려요</span></button><small>잠김</small></div>
+      <div class="spec" style="--accent:var(--c-harbor)"><div class="meter"><i style="width:66%"></i></div><br><div class="boxes"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><small>6장 묶음 진척</small></div>
+    </div>
+    <h3>탭, 알림, 빈 상태, 오류</h3>
+    <div class="row">
+      <div class="spec"><div class="tabs"><button aria-current="page">오늘</button><button>모음</button><button>나</button></div><small>하단 탭(글자 + 위 막대)</small></div>
+      <div class="spec"><div class="toast">공유 문구를 복사했어요</div><small>토스트 (2.2초)</small></div>
+      <div class="spec"><div class="state"><b>오늘은 여기까지예요</b><p>내일 새 이야기가 와요. 그동안 모아 둔 카드를 다시 읽어 볼까요?</p><button class="btn ghost" style="width:100%">모음 보기</button></div><small>소진·상한</small></div>
+      <div class="spec"><div class="state error"><b>연결이 끊겼어요</b><p>고른 답은 그대로 있어요. 연결되면 다시 보낼 수 있어요.</p><button class="btn primary" style="width:100%">다시 보내기</button></div><small>오류</small></div>
+      <div class="spec"><div class="paper"><small>VEREUM 주간판, 12월 7일–13일</small><strong style="margin-top:16px">5</strong><b style="font-size:19px">이번 주에 만난 말</b></div><small>종이 면(주간판·공유 이미지에만)</small></div>
+    </div>
+  </section>
+</main>
+<script src="flow-data.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const css = getComputedStyle(document.documentElement);
+const tok = (n) => css.getPropertyValue(n).trim();
+const lum = (h) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => (c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4)); return .2126 * r + .7152 * g + .0722 * b; };
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+
+/* 색 */
+const rows = [
+  ['--ink', '--canvas', 4.5, '제목, 본문, 주 버튼 바탕'], ['--ink-2', '--canvas', 4.5, '긴 읽기 글'], ['--ink-3', '--canvas', 4.5, '캡션, 비활성 탭, 빈 칸 라벨'],
+  ['--ink-3', '--surface-1', 4.5, '카드형 면 위 캡션'], ['--ink-3', '--surface-2', 4.5, '눌려 있는 면 위 캡션'], ['--ink-off', '--canvas', 3, '비활성. 정보를 담지 않는다'],
+  ['--control', '--canvas', 3, '누르는 칸의 테두리'], ['--control', '--surface-1', 3, '카드형 면 위 테두리'], ['--line', '--canvas', 0, '구분선(장식)'],
+  ['--c-harbor', '--canvas', 3, '생활경제 점·막대'], ['--c-civic', '--canvas', 3, '사회·미디어 점·막대'], ['--c-science', '--canvas', 3, '우주·항공 점·막대'], ['--c-history', '--canvas', 3, '한국사 점·막대'],
+  ['--danger', '--canvas', 4.5, '오류 글자'], ['--paper-sub', '--paper', 4.5, '종이 면 보조 글'], ['--paper-ink', '--paper', 4.5, '종이 면 본문'],
+];
+$('#contrast tbody').innerHTML = rows.map(([f, b, need, use]) => {
+  const fg = tok(f), bg = tok(b), r = ratio(fg, bg);
+  const pass = need === 0 ? '' : r >= need ? `통과 ${need}` : `미달 ${need}`;
+  return `<tr><td><span class="sw" style="background:${fg}"></span>${f}</td><td class="num">${fg}</td><td>${b}</td><td class="num ${r >= need ? 'ok' : 'bad'}">${r.toFixed(2)} ${pass}</td><td>${use}</td></tr>`;
+}).join('');
+
+const CAT = { harbor: ['생활경제', '--c-harbor'], civic: ['사회·미디어', '--c-civic'], science: ['우주·항공', '--c-science'], history: ['한국사', '--c-history'] };
+const TIER = { bronze: ['브론즈', '--m-bronze'], silver: ['실버', '--m-silver'], gold: ['골드', '--m-gold'] };
+const REGIONS = Object.keys(CAT);
+let ids = 0;
+function frame(tier) {
+  const id = `g${ids++}`;
+  const rect = (i, w, rx) => `<rect x="${i}" y="${i}" width="${500 - 2 * i}" height="${700 - 2 * i}" rx="${rx}" fill="none" stroke="url(#${id})" stroke-width="${w}"/>`;
+  const gem = (x, y) => `<path d="M${x} ${y - 15}L${x + 15} ${y}L${x} ${y + 15}L${x - 15} ${y}Z" fill="url(#${id})"/>`;
+  const body = tier === 'bronze' ? rect(5, 10, 31) : tier === 'silver' ? rect(6, 12, 30) + rect(26, 4, 17)
+    : rect(8, 16, 29) + rect(30, 4, 12) + gem(36, 36) + gem(464, 36) + gem(36, 664) + gem(464, 664);
+  const stops = tok(TIER[tier][1]).split(/\s+/).map((c, i) => `<stop offset="${i / 3}" stop-color="${c}"/>`).join('');
+  return `<svg viewBox="0 0 500 700" aria-hidden="true"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="500" y2="700">${stops}</linearGradient></defs>${body}</svg>`;
+}
+const accent = (r) => `--accent:${tok(CAT[r][1])}`;
+const back = (r, t) => `<div class="card" role="img" aria-label="카드 뒷면, ${CAT[r][0]} ${TIER[t][0]}"><img src="${r}.webp" alt="">${frame(t)}<span class="cap">${CAT[r][0]} ${TIER[t][0]}</span></div>`;
+function front(q) {
+  const size = q.title.length <= 3 ? 23 : q.title.length <= 5 ? 17 : 13.5;
+  return `<div class="card front" style="${accent(q.region)};--lx:${(q.id * 31) % 100}%;--ly:${(q.id * 17) % 45}%"><img src="${q.region}.webp" alt=""><span class="no">No.${String(q.no).padStart(3, '0')}</span><span class="term" style="font-size:${size}cqw">${q.title}</span><span class="cap">${CAT[q.region][0]}<br>${TIER[q.tier][0]}</span>${frame(q.tier)}</div>`;
+}
+
+$('#cats').innerHTML = REGIONS.map((r) => `<div class="spec"><span class="sw" style="background:${tok(CAT[r][1])};width:120px;height:34px;border-radius:10px"></span><small>${CAT[r][0]} ${tok(CAT[r][1])}</small></div>`).join('')
+  + Object.entries(TIER).map(([t, [n]]) => `<div class="spec"><span class="sw" style="background:linear-gradient(135deg,${tok(TIER[t][1]).split(/\s+/).join(',')});width:120px;height:34px;border-radius:10px"></span><small>${n}: ${t === 'bronze' ? '한 줄' : t === 'silver' ? '두 줄' : '굵은 띠 + 장식선 + 모서리 보석'}</small></div>`).join('');
+
+const TYPES = [
+  ['표지 숫자', '76 / 1.05 / 850', '5', 'font-size:var(--t-display);font-weight:850;letter-spacing:-.05em;line-height:1.05'],
+  ['머리글', '25 / 1.45 / 750', '봉지 크기가 다른 커피 두 개를 보고 있어요.', 'font-size:var(--t-head);font-weight:750;letter-spacing:-.025em;line-height:1.45'],
+  ['제목', '21 / 1.3 / 750', '한 번에 알아봤어요', 'font-size:var(--t-title);font-weight:750;letter-spacing:-.02em;line-height:1.3'],
+  ['큰 본문', '18 / 1.7 / 400', '크기가 다른 세제 두 병을 100mL당 가격으로 비교해요.', 'font-size:var(--t-lead);line-height:1.7;color:var(--ink-2)'],
+  ['본문', '16 / 1.65 / 400', '무게나 용량 한 단위를 기준으로 비교하는 가격', 'font-size:var(--t-body);line-height:1.65'],
+  ['캡션', '13 / 1.5 / 500', '생활경제 브론즈 · 부가 정보에만 쓴다', 'font-size:var(--t-cap);color:var(--ink-3)'],
+  ['카드 라벨', '12 / 1.3 / 600', '생활경제 브론즈', 'font-size:var(--t-micro);font-weight:600;color:var(--ink-2)'],
+  ['워드마크', '13~30 / 600 / +0.14em', 'VEREUM', 'font:600 26px/1 var(--font-mark);letter-spacing:.14em'],
+];
+$('#types').innerHTML = TYPES.map(([n, spec, sample, style]) => `<div class="type"><small>${n}<br>${spec}</small><div style="${style}">${sample}</div></div>`).join('');
+
+/* 카드 */
+$('#backs').innerHTML = REGIONS.map((r) => `<div class="w160">${back(r, 'bronze')}</div>`).join('');
+const sample = (t) => BANK.find((q) => q.tier === t && q.region === 'harbor');
+$('#fronts').innerHTML = ['bronze', 'silver', 'gold'].map((t) => `<div class="w160">${front(sample(t))}</div>`).join('');
+$('#minis').innerHTML = `<div class="w120">${front(BANK.find((q) => q.region === 'science'))}</div><div class="w120">${front(BANK.find((q) => q.region === 'history' && q.tier === 'silver'))}</div><div class="w120"><div class="slot">No.058<br>브론즈</div></div>`;
+$('#all').innerHTML = BANK.map((q) => front(q)).join('');
+$('#flipDemo').innerHTML = front(sample('bronze'));
+$('#replay').onclick = () => { const c = $('#flipDemo .card'); c.classList.remove('flip'); void c.offsetWidth; c.classList.add('flip'); };
+
+/* 겹침 검사: 말 글자 아래쪽이 라벨 위쪽보다 아래로 내려오면 겹침 */
+requestAnimationFrame(() => setTimeout(() => {
+  let bad = 0;
+  const wide = [];
+  document.querySelectorAll('#all .card').forEach((c, i) => {
+    const t = c.querySelector('.term').getBoundingClientRect(), cap = c.querySelector('.cap').getBoundingClientRect();
+    if (t.bottom > cap.top - 2) { bad += 1; wide.push(BANK[i].title); }
+  });
+  $('#overlap').textContent = bad ? `겹침 ${bad}개: ${wide.join(', ')}` : '겹침 0개';
+  document.body.dataset.checked = String(bad);
+}, 400));
+</script>
+</body>
+</html>

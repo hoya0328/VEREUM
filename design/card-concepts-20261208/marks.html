@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VEREUM 심볼 카드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0c;color:#fff;font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased;padding:40px 24px 80px}
+section{max-width:1200px;margin:0 auto 64px}
+h2{font-size:20px;letter-spacing:-.02em;margin-bottom:4px}
+.note{color:#8e8e93;font-size:14px;margin-bottom:24px}
+.covers{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+
+.card{position:relative;display:flex;flex-direction:column;width:100%;aspect-ratio:5/7;border:0;border-radius:22px;padding:22px;background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer;container-type:inline-size;overflow:hidden}
+.card>span{display:block}
+.inner{height:100%;display:flex!important;flex-direction:column}
+.meta{display:flex;justify-content:space-between;font-size:5.4cqw;font-weight:650}
+.art{flex:1;display:grid!important;place-items:center;min-height:0}
+.art svg{width:90%;height:auto;display:block}
+.title{display:block;font-size:13.5cqw;font-weight:850;letter-spacing:-.05em;line-height:1.1}
+.dek{display:block;font-size:5.6cqw;line-height:1.45;font-weight:550;margin-top:2cqw;min-height:2.9em;opacity:.8}
+.back{display:none!important;height:100%}
+.card.on .inner{display:none!important}
+.card.on .back{display:block!important}
+.back b{display:block;font-size:10cqw;letter-spacing:-.045em}
+.back p{font-size:5.4cqw;line-height:1.55;font-weight:600;margin-top:4cqw}
+.back small{display:block;font-size:4.5cqw;line-height:1.6;margin-top:7cqw;opacity:.75}
+.card:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.phone{width:375px;border-radius:44px;border:1px solid #2c2c2e;background:#000;padding:30px 20px 28px}
+.phone h3{font-size:28px;letter-spacing:-.04em;margin-bottom:18px}
+.icons{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 10px}
+.icon{text-align:center;font-size:12.5px;font-weight:600;letter-spacing:-.02em}
+.icon i{display:grid;place-items:center;aspect-ratio:1;border-radius:26px;background:var(--bg);margin-bottom:8px}
+.icon svg{width:76%}
+.list{display:grid;gap:10px}
+.item{display:flex;align-items:center;gap:14px;background:#151517;border-radius:18px;padding:12px}
+.item i{width:60px;height:60px;border-radius:15px;background:var(--bg);display:grid;place-items:center;flex:none}
+.item svg{width:78%}
+.item b{display:block;font-size:16px;letter-spacing:-.02em}.item small{color:#8e8e93;font-size:12.5px}
+.phones{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+</style>
+
+<svg width="0" height="0" style="position:absolute">
+  <!-- 단위가격: different packs, the same measured block -->
+  <symbol id="unit" viewBox="0 0 200 200">
+    <circle cx="76" cy="106" r="68" fill="#0f5c45"/>
+    <circle cx="158" cy="138" r="36" fill="#ff5a36"/>
+    <rect x="58" y="88" width="36" height="36" fill="#ffd23f"/>
+    <rect x="140" y="120" width="36" height="36" fill="#ffd23f"/>
+  </symbol>
+  <!-- 배당: one slice handed out -->
+  <symbol id="dividend" viewBox="0 0 200 200">
+    <path d="M92 108V30a78 78 0 1 0 78 78Z" fill="#f4efe3"/>
+    <path d="M108 92V14a78 78 0 0 1 78 78Z" fill="#ffd23f"/>
+  </symbol>
+  <!-- 유성 -->
+  <symbol id="meteor" viewBox="0 0 200 200">
+    <path d="M43 111 168 14l-66 118Z" fill="#ff5a36"/>
+    <path d="M47 115 186 54l-88 100Z" fill="#ffd23f"/>
+    <circle cx="68" cy="134" r="44" fill="#f4efe3"/>
+    <circle cx="54" cy="122" r="9" fill="#0d1b3d"/><circle cx="80" cy="150" r="13" fill="#0d1b3d"/>
+    <path d="m170 128 5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#f4efe3"/>
+  </symbol>
+  <!-- 외계행성: a planet crossing another star -->
+  <symbol id="exoplanet" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="68" fill="#ffd23f"/>
+    <ellipse cx="100" cy="100" rx="94" ry="30" fill="none" stroke="#f4efe3" stroke-width="5" transform="rotate(-18 100 100)"/>
+    <circle cx="124" cy="119" r="23" fill="#2743e6" stroke="#ffd23f" stroke-width="6"/>
+  </symbol>
+  <!-- 보도자료: one document, sent outward -->
+  <symbol id="press" viewBox="0 0 200 200">
+    <path d="M24 26h66l30 30v118H24Z" fill="#141414"/>
+    <path d="M90 26v30h30Z" fill="#f4efe3"/>
+    <path d="M44 82h56M44 106h56M44 130h34" stroke="#ff5a36" stroke-width="11"/>
+    <path d="M137 76a34 34 0 0 1 0 48M155 56a62 62 0 0 1 0 88M173 36a90 90 0 0 1 0 128" fill="none" stroke="#141414" stroke-width="10" stroke-linecap="round"/>
+  </symbol>
+  <!-- 반론보도: an answer of the same size -->
+  <symbol id="rebuttal" viewBox="0 0 200 200">
+    <path d="M14 22h118v86H54l-40 32Z" fill="#141414"/>
+    <path d="M186 72H68v86h78l40 32Z" fill="#ff5a36"/>
+    <path d="M68 72h64v36H68Z" fill="#f4efe3"/>
+  </symbol>
+  <!-- 훈민정음 해례본: heaven, earth, human -->
+  <symbol id="hunmin" viewBox="0 0 200 200">
+    <circle cx="68" cy="58" r="38" fill="#ff5a36"/>
+    <rect x="22" y="136" width="108" height="34" fill="#141414"/>
+    <rect x="144" y="20" width="34" height="150" fill="#2743e6"/>
+  </symbol>
+  <!-- 탕평책: four factions, equal shares of one circle -->
+  <symbol id="tangpyeong" viewBox="0 0 200 200">
+    <path d="M95 95H17a78 78 0 0 1 78-78Z" fill="#ff5a36"/>
+    <path d="M105 95V17a78 78 0 0 1 78 78Z" fill="#2743e6"/>
+    <path d="M105 105h78a78 78 0 0 1-78 78Z" fill="#141414"/>
+    <path d="M95 105v78a78 78 0 0 1-78-78Z" fill="#f4efe3"/>
+    <circle cx="100" cy="100" r="22" fill="#ffd23f"/>
+  </symbol>
+</svg>
+
+<section>
+  <h2>심볼 카드</h2>
+  <p class="note">개념의 뜻을 도형 하나로 옮겼습니다. 카드를 누르면 설명이 나옵니다.</p>
+  <div class="covers" id="covers"></div>
+</section>
+<section>
+  <h2>앱 안에서</h2>
+  <p class="note">도감은 브랜드 로고를 모으는 것처럼, 목록은 주식 앱의 종목 목록처럼 보입니다.</p>
+  <div class="phones">
+    <div class="phone"><h3>도감</h3><div class="icons" id="icons"></div></div>
+    <div class="phone"><h3>최근에 받은 카드</h3><div class="list" id="list"></div></div>
+  </div>
+</section>
+
+<script>
+const cards = [
+  ['unit','단위가격','생활경제','브론즈','#f4efe3','#141414','같은 양으로 놓고 비교하는 가격','품질이나 농축 정도가 다르면 이 숫자만으로 정할 수 없어요.'],
+  ['dividend','배당','생활경제','브론즈','#0f5c45','#f4efe3','회사가 이익을 주주에게 나눠 주는 것','배당은 회사 사정에 따라 줄거나 없을 수 있어요.'],
+  ['meteor','유성','우주·항공','브론즈','#0d1b3d','#f4efe3','우주 물질이 대기에서 빛을 내는 현상','땅에 닿아 남은 덩어리는 운석이라고 불러요.'],
+  ['exoplanet','외계행성','우주·항공','실버','#2743e6','#ffffff','태양계 밖의 별 등을 도는 행성','발견했다고 해서 생명이 있다는 뜻은 아니에요.'],
+  ['press','보도자료','사회·미디어','브론즈','#ffd23f','#141414','기관이 언론에 알리려고 제공하는 자료','제공한 쪽의 설명이라 확인된 사실과 구분해요.'],
+  ['rebuttal','반론보도','사회·미디어','실버','#c9b6ff','#141414','보도에 대한 당사자의 반박을 전하는 보도','기사가 틀렸다고 확정하는 것과는 달라요.'],
+  ['hunmin','훈민정음 해례본','한국사','브론즈','#f4efe3','#141414','훈민정음의 원리와 쓰임을 풀이한 책','글자 이름이기도 한 훈민정음과 구분해요.'],
+  ['tangpyeong','탕평책','한국사','골드','#ffb4a2','#141414','붕당의 대립을 줄이려 한 조선 후기 정책','정책을 폈다고 갈등이 모두 사라진 것은 아니에요.'],
+].map(([id,title,cat,tier,bg,ink,dek,limit]) => ({id,title,cat,tier,bg,ink,dek,limit}));
+const mark = (c) => `<svg viewBox="0 0 200 200" aria-hidden="true"><use href="#${c.id}"/></svg>`;
+covers.innerHTML = cards.map((c) => `<button class="card" aria-pressed="false" aria-label="${c.title} 카드 뒤집기" style="--bg:${c.bg};--ink:${c.ink}">
+  <span class="inner"><span class="meta"><span>${c.cat}</span><span>${c.tier}</span></span>
+  <span class="art">${mark(c)}</span>
+  <span><span class="title">${c.title}</span><span class="dek">${c.dek}</span></span></span>
+  <span class="back"><b>${c.title}</b><p>${c.dek}</p><small>${c.limit}</small></span></button>`).join('');
+icons.innerHTML = cards.map((c) => `<div class="icon"><i style="--bg:${c.bg}">${mark(c)}</i>${c.title.replace(' 해례본','')}</div>`).join('');
+list.innerHTML = cards.slice(0,6).map((c) => `<div class="item"><i style="--bg:${c.bg}">${mark(c)}</i><div><b>${c.title}</b><small>${c.dek}</small></div></div>`).join('');
+covers.addEventListener('click', (e) => {
+  const el = e.target.closest('.card');
+  if (el) el.setAttribute('aria-pressed', el.classList.toggle('on'));
+});
+</script>
+</html>

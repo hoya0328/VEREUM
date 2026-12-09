@@ -1,0 +1,62 @@
+/* VEREUM design tokens v2 (proposal, 2026-12-09). Not loaded by the running app.
+   Rule: color is reserved for category and difficulty. Everything else is ink on black. */
+@font-face { font-family: 'Vereum Editorial'; src: url('fonts/cormorant-garamond.woff') format('woff'); font-weight: 300 700; font-display: swap; }
+:root {
+  /* surfaces */
+  --canvas: #090a0b;
+  --surface-1: #141518;
+  --surface-2: #1c1e22;
+  --paper: #f2f0eb;           /* weekly edition and share images only */
+  --paper-ink: #0b0c0e;
+  --paper-sub: #55565b;
+
+  /* ink: every text pair is >= 4.5:1 on canvas and surfaces */
+  --ink: #f2f0eb;
+  --ink-2: #cbc8c2;           /* long reading text */
+  --ink-3: #9d9b95;           /* captions, inactive tabs */
+  --ink-off: #6b6d73;         /* disabled only, not for information */
+
+  /* lines: dividers are decoration; control edges must reach 3:1 */
+  --line: #27292e;
+  --control: #6b6d73;
+  --focus: #f2f0eb;
+
+  /* category (never reused for success or warning) */
+  --c-harbor: #35c46a;
+  --c-civic: #f0609a;
+  --c-science: #9a6bff;
+  --c-history: #f2762e;
+  --danger: #ff8a7a;          /* errors and destructive actions only */
+
+  /* difficulty: card frame metals */
+  --m-bronze: #f0b48a #8a4a26 #d98c5c #6d3618;
+  --m-silver: #ffffff #767d8a #dfe4ee #5d6470;
+  --m-gold: #fff1b8 #a8721a #ffd86a #8c5a0c;
+
+  /* type */
+  --font-sans: 'Pretendard Variable', Pretendard, 'Malgun Gothic', system-ui, sans-serif;
+  --font-mark: 'Vereum Editorial', Georgia, serif;
+  --read: 1;                  /* reading size: 1 / 1.125 / 1.25 */
+  --t-display: 76px;
+  --t-head: 25px;
+  --t-title: calc(21px * var(--read));
+  --t-lead: calc(18px * var(--read));
+  --t-body: calc(16px * var(--read));
+  --t-cap: 13px;
+  --t-micro: 12px;
+
+  /* space (4px grid), shape, targets */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px;
+  --gutter: 20px;
+  --r-card: 7% / 5%;
+  --r-tile: 16px;
+  --r-ctl: 14px;
+  --r-chip: 999px;
+  --tap: 44px; --tap-primary: 52px; --tap-choice: 56px;
+  --shadow-float: 0 8px 24px #000a;   /* the only shadow: toasts and sheets */
+
+  /* motion */
+  --m-fast: 120ms; --m-base: 200ms; --m-enter: 280ms; --m-flip: 700ms;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+@media (prefers-reduced-motion: reduce) { :root { --m-fast: 0ms; --m-base: 0ms; --m-enter: 0ms; --m-flip: 0ms; } }

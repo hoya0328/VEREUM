@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VEREUM 카드 시안 4종</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#d9d9d6;color:#111;font:15px/1.55 Pretendard,"Malgun Gothic",system-ui,sans-serif;padding:32px 20px 48px;word-break:keep-all}
+h1{font-size:20px;text-align:center}
+.sub{text-align:center;color:#444;margin:4px 0 28px;font-size:13px}
+main{display:grid;grid-template-columns:repeat(auto-fit,320px);justify-content:center;gap:36px 28px}
+h2{font-size:14px;margin-bottom:10px}
+.card{width:320px;height:460px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 32px #0000002e}
+.mini{width:320px;height:68px;margin-top:12px;display:flex;align-items:center;gap:12px;padding:0 16px}
+.mini b{display:block;font-size:15px}.mini small{display:block;font-size:12px;opacity:.7}
+.mini .r{margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums}
+
+/* A. 뉴스 브리프 */
+.a{background:#faf8f3;border-radius:4px;padding:22px 24px}
+.a .top{display:flex;justify-content:space-between;font-size:12px;border-bottom:2px solid #111;padding-bottom:8px}
+.a .top b{color:#b3261e}
+.serif{font-family:"Noto Serif KR","Nanum Myeongjo",Batang,serif}
+.a h3{font-size:44px;line-height:1.15;letter-spacing:-.03em;margin:22px 0 10px}
+.a .lead{font-size:18px;line-height:1.5}
+.a dl{margin-top:auto;border-top:1px solid #111}
+.a dl div{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #d8d4ca;font-size:13px}
+.a dt{font-weight:700}
+.a .foot{display:flex;justify-content:space-between;font-size:11px;color:#666;padding-top:10px}
+.am{background:#faf8f3;border-left:4px solid #b3261e}
+
+/* B. 마켓 보드 */
+.b{background:#101318;color:#f4f6f8;border-radius:20px;padding:22px;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:6px;font-size:12px}
+.chips span{background:#1e242c;border-radius:6px;padding:3px 8px;color:#b9c2cc}
+.chips span:last-child{margin-left:auto;color:#e0a878}
+.b h3{font-size:30px;margin:18px 0 4px;letter-spacing:-.02em}
+.b p{color:#b9c2cc;font-size:14px}
+.big{font-size:46px;font-weight:700;letter-spacing:-.03em;margin-top:22px;line-height:1}
+.big small{font-size:15px;font-weight:500;color:#8b96a3;margin-left:6px;letter-spacing:0}
+.delta{color:#4cc38a;font-size:13px;margin-top:6px}
+.bar{margin-top:14px;font-size:12px;color:#b9c2cc}
+.bar div{display:flex;justify-content:space-between;margin-bottom:5px}
+.bar i{display:block;height:8px;border-radius:4px;background:#3a434e}
+.bar.win i{background:#4cc38a}
+.b .note{margin-top:auto;border-top:1px solid #252c35;padding-top:12px;font-size:12px;color:#8b96a3}
+.bm{background:#101318;color:#f4f6f8;border-radius:14px}
+
+/* C. 매거진 커버 */
+.c{background:#1f3fd1;color:#fff;padding:20px 22px;position:relative}
+.c .top{display:flex;justify-content:space-between;font-size:12px;border-top:1px solid #fff;padding-top:8px}
+.c h3{font-size:92px;line-height:.98;letter-spacing:-.07em;margin-top:18px;font-weight:900}
+.c svg{width:100%;height:130px;margin-top:auto}
+.c .lead{font-size:16px;font-weight:600;border-top:1px solid #fff;padding-top:12px;margin-top:12px;max-width:250px}
+.cm{background:#1f3fd1;color:#fff}
+
+/* D. 클린 인포 */
+.d{background:#fff;border-radius:28px;padding:24px}
+.d .cat{font-size:13px;color:#687076;display:flex;justify-content:space-between}
+.d h3{font-size:32px;letter-spacing:-.03em;margin:20px 0 8px}
+.d .lead{font-size:16px;color:#333d4b}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.tiles div{background:#f2f4f6;border-radius:16px;padding:14px;font-size:12px;color:#687076}
+.tiles b{display:block;font-size:20px;color:#111;margin-top:8px}
+.tiles .on{background:#e5f3ec}.tiles .on b{color:#0b7a4b}
+.d .tip{margin-top:auto;background:#f2f4f6;border-radius:16px;padding:14px;font-size:13px}
+.dm{background:#fff;border-radius:18px}
+.dot{width:36px;height:36px;border-radius:12px;background:#e5f3ec;flex:none}
+</style>
+
+<h1>VEREUM 카드 시안 4종</h1>
+<p class="sub">같은 카드(단위가격)로 비교 · 위: 상세 카드, 아래: 도감 목록 · 금액은 설명용 가상 예시</p>
+<main>
+<section>
+  <h2>A. 뉴스 브리프</h2>
+  <article class="card a">
+    <div class="top"><b>생활경제</b><span>No.058 · 브론즈</span></div>
+    <h3 class="serif">단위가격</h3>
+    <p class="lead serif">무게나 용량 한 단위를 기준으로 비교하는 가격</p>
+    <dl>
+      <div><dt>왜</dt><dd>큰 포장이 같은 양당 가격까지 항상 싼 것은 아니에요.</dd></div>
+      <div><dt>예</dt><dd>크기가 다른 세제 두 병을 100mL당 가격으로 비교해요.</dd></div>
+      <div><dt>주의</dt><dd>품질·농축 정도가 다르면 이것만으로 정할 수 없어요.</dd></div>
+    </dl>
+    <div class="foot"><span>출처 NIST Unit Pricing Guide</span><span>VEREUM</span></div>
+  </article>
+  <div class="mini am"><div><small>생활경제</small><b class="serif">단위가격</b></div><span class="r">브론즈</span></div>
+</section>
+
+<section>
+  <h2>B. 마켓 보드</h2>
+  <article class="card b">
+    <div class="chips"><span>생활경제</span><span>No.058</span><span>브론즈</span></div>
+    <h3>단위가격</h3>
+    <p>같은 양을 기준으로 비교하는 가격</p>
+    <div class="big">2,800원<small>/ 100g</small></div>
+    <div class="delta">▼ 작은 봉지보다 200원 저렴</div>
+    <div class="bar"><div><span>200g · 6,000원</span><span>3,000원</span></div><i style="width:100%"></i></div>
+    <div class="bar win"><div><span>500g · 14,000원</span><span>2,800원</span></div><i style="width:93%"></i></div>
+    <p class="note">품질·필요량이 다르면 단위가격만으로 정할 수 없어요.</p>
+  </article>
+  <div class="mini bm"><div><b>단위가격</b><small>생활경제 · No.058</small></div><span class="r">브론즈</span></div>
+</section>
+
+<section>
+  <h2>C. 매거진 커버</h2>
+  <article class="card c">
+    <div class="top"><span>VEREUM · 생활경제</span><span>058 / 브론즈</span></div>
+    <h3>단위<br>가격</h3>
+    <svg viewBox="0 0 276 130" aria-hidden="true">
+      <rect x="20" y="10" width="110" height="120" fill="#ffd84d"/>
+      <circle cx="205" cy="90" r="40" fill="#ff6b4a"/>
+      <rect x="0" y="129" width="276" height="1" fill="#fff"/>
+    </svg>
+    <p class="lead">크기가 달라도, 같은 양으로 놓으면 보여요.</p>
+  </article>
+  <div class="mini cm"><b style="font-size:22px">058</b><div><b>단위가격</b><small>생활경제</small></div><span class="r">브론즈</span></div>
+</section>
+
+<section>
+  <h2>D. 클린 인포</h2>
+  <article class="card d">
+    <div class="cat"><span>생활경제 · 장보기</span><span>브론즈</span></div>
+    <h3>단위가격</h3>
+    <p class="lead">무게나 용량 한 단위를 기준으로 비교하는 가격이에요.</p>
+    <div class="tiles">
+      <div>200g 봉지<br>100g당<b>3,000원</b></div>
+      <div class="on">500g 봉지<br>100g당<b>2,800원</b></div>
+    </div>
+    <p class="tip">품질·농축 정도·필요량이 다르면 단위가격만으로 정할 수 없어요.</p>
+  </article>
+  <div class="mini dm"><i class="dot"></i><div><b>단위가격</b><small>생활경제</small></div><span class="r">브론즈</span></div>
+</section>
+</main>
+</html>

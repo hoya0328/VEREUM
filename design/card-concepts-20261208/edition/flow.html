@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VEREUM 프로토타입 — 오늘의 한 장 + 더 풀기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#090a0b;--surface:#141518;--ink:#f2f0eb;--muted:#9d9b95;--line:#27292e;--accent:#35c46a}
+body{background:#1e1f23;color:var(--ink);font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow:hidden}
+button,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* presentation stage */
+.stage{height:100vh;height:100dvh;display:grid;grid-template-columns:200px 1fr;grid-template-rows:minmax(0,1fr)}
+aside{padding:20px 14px;border-right:1px solid #2e3036;display:flex;flex-direction:column;gap:4px;overflow:auto}
+aside b{font-size:13px;margin:0 8px 10px}
+aside button{text-align:left;font-size:14px;color:var(--muted);padding:9px 8px;border-radius:8px}
+aside button[aria-current]{background:#2c2e35;color:var(--ink)}
+aside .restart{margin-top:auto;border:1px solid #3a3c43;text-align:center;color:var(--ink)}
+.floor{display:grid;place-items:center;overflow:hidden}
+.phone{width:360px;height:760px;background:var(--bg);border-radius:40px;box-shadow:0 0 0 8px #000,0 0 0 9px #44464d,0 30px 80px #0009;display:flex;flex-direction:column;overflow:hidden;position:relative;flex:none}
+@media (max-width:560px){.stage{display:block}aside{display:none}.floor{height:100vh;height:100dvh}.phone{width:100%;height:100%;border-radius:0;box-shadow:none}}
+/* like a prototype player: tapping empty space shows what is clickable */
+.flash button:not(:disabled){box-shadow:0 0 0 2px #4c9dff;animation:flash .7s}
+@keyframes flash{50%{box-shadow:0 0 0 3px #4c9dff,0 0 14px #4c9dff}}
+
+.scroll{flex:1;overflow-y:auto;padding:22px 22px 24px;scrollbar-width:none}
+.enter{animation:enter .28s ease-out}
+@keyframes enter{from{opacity:0;transform:translateX(24px)}}
+.dock{padding:10px 22px 20px;border-top:1px solid var(--line);display:grid;gap:8px}
+.head{display:flex;justify-content:space-between;align-items:center;min-height:30px}
+.logo{font-size:13px;font-weight:800;letter-spacing:.32em}
+.muted,.head small{color:var(--muted);font-size:13px}
+.icon{min-width:44px;min-height:44px;margin:-7px 0 -7px -12px;font-size:20px}
+.dots{display:flex;gap:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#3a3c43}
+.dots i.on{background:var(--ink)}
+.tag{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}
+.tag i{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+h1{font-size:27px;line-height:1.3;font-weight:750;letter-spacing:-.02em}
+h2{font-size:16px;font-weight:700}
+.date{margin-top:18px}
+.lede{color:var(--muted);font-size:15px;line-height:1.55;margin-top:6px}
+
+.card{position:relative;aspect-ratio:5/7;border-radius:7%/5%;overflow:hidden;background:#000;container-type:inline-size;display:block}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(.88)}
+.card svg{position:absolute;inset:0;width:100%;height:100%}
+.card .cap{position:absolute;left:0;right:0;bottom:7%;text-align:center;font-size:6.4cqw;color:#d6d4cf;font-weight:600}
+.hero{width:190px;margin:16px auto 14px}
+/* front: the word itself is the picture */
+.front{background:radial-gradient(120% 80% at var(--lx) var(--ly),color-mix(in srgb,var(--accent) 42%,#000),#000 70%)}
+.front img{width:46%;height:auto;inset:auto 6% 6% auto;aspect-ratio:5/7;transform:none;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent);mask-image:radial-gradient(closest-side,#000 62%,transparent)}
+.front .no{position:absolute;left:11%;top:9%;font-size:6.2cqw;font-weight:700;color:#cfcdc8;font-variant-numeric:tabular-nums}
+.front .term{position:absolute;left:11%;right:11%;top:23%;font-weight:800;letter-spacing:-.035em;line-height:1.15;text-align:left}
+.front .cap{left:11%;right:auto;text-align:left;bottom:9%}
+
+.primary,.ghost{display:block;width:100%;min-height:52px;border-radius:14px;font-weight:700;font-size:16px;text-align:center}
+.primary{background:var(--ink);color:var(--bg)}
+.primary:disabled{background:#2a2c31;color:#777a80}
+.ghost{border:1px solid var(--line)}
+.peek{background:var(--surface);border-radius:16px;padding:15px 16px;margin-top:16px;text-align:left;width:100%;display:block}
+.peek small{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;margin-bottom:7px}
+.peek small i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.peek span{font-size:15px;line-height:1.6;display:block}
+.week{display:flex;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.week div{text-align:center;font-size:12px;color:var(--muted)}
+.week i{display:block;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);margin-bottom:6px}
+.week .on i{background:var(--ink);border-color:var(--ink)}
+.week .today i{border:2px solid var(--ink)}
+
+.situation{margin-top:32px;font-size:17px;line-height:1.7;color:#cbc8c2}
+.ask{margin-top:14px;font-size:23px;line-height:1.45}
+.choices{display:grid;gap:10px;margin-top:28px}
+.choices button{min-height:56px;border:1px solid var(--line);border-radius:14px;text-align:left;padding:8px 18px;font-size:16px}
+.choices button:hover:not(:disabled){border-color:#6b6d73}
+.choices button:disabled{color:#66686d;text-decoration:line-through}
+.hint{margin-top:18px;border-left:3px solid var(--accent);padding:2px 0 2px 14px;font-size:15px;line-height:1.6}
+.hint b{display:block;margin-bottom:3px}
+
+.result h1{text-align:center;margin-top:10px;font-size:21px}
+.flip{animation:flip .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes flip{from{transform:perspective(900px) rotateY(-100deg) scale(.9)}}
+.block{padding:16px 0;border-top:1px solid var(--line)}
+.block h2{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:7px}
+.block p{font-size:15px;line-height:1.65}
+.block .meaning{font-size:19px;font-weight:650;line-height:1.55}
+textarea{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:74px;font-size:16px}
+
+.row{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;border-bottom:1px solid var(--line);text-align:left}
+.row img{width:44px;height:52px;object-fit:contain;background:#000;border-radius:8px}
+.row b{flex:1;font-size:16px}
+.row span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.row:disabled{opacity:.4}
+.lead{border:1px solid var(--line);border-radius:18px;padding:18px;margin:20px 0 26px;text-align:left;display:block;width:100%}
+.lead b{font-size:20px;display:block;margin-bottom:10px}
+.lead span{display:block;color:#cbc8c2;font-size:15px;line-height:1.6;margin-bottom:14px}
+.lead em{display:block;font-style:normal;background:var(--ink);color:var(--bg);border-radius:12px;text-align:center;font-weight:700;padding:13px}
+.lead:disabled{opacity:.4}
+
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:22px 0}
+.slot{aspect-ratio:5/7;border:1px dashed #34363c;border-radius:7%/5%;display:grid;place-content:center;text-align:center;color:#62646a;font-size:12px;font-variant-numeric:tabular-nums}
+.set{margin-top:26px}
+.set header{display:flex;justify-content:space-between;align-items:baseline}
+.set header span{font-size:13px;color:var(--muted)}
+.meter{height:3px;background:var(--line);border-radius:3px;margin:10px 0 12px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.mini{padding:0;width:100%}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.stats div{background:var(--surface);border-radius:16px;padding:16px;font-size:13px;color:var(--muted)}
+.stats b{display:block;font-size:28px;color:var(--ink)}
+
+/* home: one cover story, then small sections */
+.headline{margin-top:14px;font-size:25px;line-height:1.45;font-weight:750;letter-spacing:-.025em}
+.home .hero{width:212px;margin:18px auto}
+.sec{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.sec header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tile{background:var(--surface);border-radius:16px;padding:13px;text-align:left;min-height:138px;display:flex;flex-direction:column;gap:8px;justify-content:flex-start}
+.tile small{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700}
+.tile small i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.tile span{font-size:13px;line-height:1.55;color:#cbc8c2;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.tile:disabled span{color:#77797f}
+.folded{display:flex;gap:14px;align-items:center;width:100%;text-align:left;margin-top:16px}
+.folded .card{width:72px;flex:none}
+.folded b{display:block;font-size:17px;margin-bottom:3px}
+.recall{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:52px}
+.recall b{font-size:20px}
+.recall span{margin-left:auto;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:8px 13px;white-space:nowrap}
+.boxes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:100%}
+.boxes i{aspect-ratio:5/7;border-radius:6px;border:1px dashed #3a3c43}
+.boxes i.on{border:0;background:var(--accent)}
+.setbtn{display:block;width:100%;text-align:left}
+.setbtn p{margin-top:10px;font-size:13px;color:var(--muted)}
+
+/* home v2: masthead, week strip, cover panel, horizontal rails */
+.greet{margin-top:16px;font-size:15px;color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}
+.strip div{text-align:center;font-size:12px;color:var(--muted)}
+.strip i{display:block;width:26px;height:26px;margin:0 auto 5px;border-radius:50%;border:1px solid var(--line)}
+.strip .on i{background:var(--ink);border-color:var(--ink)}
+.strip .now{color:var(--ink);font-weight:700}
+.strip .now i{border:2px solid var(--ink)}
+.strip .now.on i{box-shadow:0 0 0 3px #090a0b,0 0 0 4px var(--ink)}
+.strip .sun i{border-radius:8px;border-color:#f2f0eb}
+.home .top{margin-top:18px;border-radius:26px;padding:20px;background:radial-gradient(95% 62% at 50% 0%,color-mix(in srgb,var(--accent) 46%,#000),#060707 80%);position:relative;overflow:hidden}
+.home .top .tag{color:#d6d4cf}
+.home .top .hero{width:148px;margin:14px auto 18px;transform:rotate(-3deg);box-shadow:0 18px 40px #000a,0 0 70px color-mix(in srgb,var(--accent) 45%,transparent)}
+.home .top .headline{margin-top:0;font-size:23px}
+.home .top .primary{margin-top:18px}
+.home .top .folded{margin-top:14px}
+.home .top .folded b{font-size:21px}
+.sec2{margin-top:30px}
+.sec2 header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sec2 header h2{font-size:18px;letter-spacing:-.02em}
+.sec2 header button{min-height:44px;margin:-10px -8px;padding:0 8px;font-size:13px;color:var(--muted)}
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:0 22px;scrollbar-width:none}
+.rail>*{flex:none;scroll-snap-align:start}
+.rail>.card{width:92px}
+.rail .slot{width:92px}
+.sector{width:140px;min-height:214px;border-radius:20px;padding:14px;text-align:left;position:relative;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(165deg,color-mix(in srgb,var(--accent) 36%,#101113),#0d0e10 72%)}
+.sector img{position:absolute;right:-12px;top:-4px;width:92px;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent);mask-image:radial-gradient(closest-side,#000 62%,transparent)}
+.sector b{margin-top:84px;font-size:17px;letter-spacing:-.02em}
+.sector small{font-size:12px;color:#d6d4cf;margin:2px 0 8px;font-variant-numeric:tabular-nums}
+.sector span{font-size:13px;line-height:1.5;color:#e4e2dd;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sector .meter{margin:auto 0 0;background:#ffffff26}
+.sector .meter i{background:#f2f0eb}
+.sector:disabled{opacity:.55}
+.more-tile{width:92px;aspect-ratio:5/7;border:1px solid var(--line);border-radius:7%/5%;display:grid;place-content:center;text-align:center;font-size:13px;color:var(--muted);line-height:1.5}
+
+/* screens v2: quiz, result, shelf, detail, me */
+:root{--read:1}
+.quiz{background:radial-gradient(130% 34% at 50% 0%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 72%) local}
+.story{margin-top:24px;background:var(--surface);border-radius:18px;padding:16px 18px;border-left:3px solid var(--accent)}
+.story small{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.story .situation{margin:0;font-size:calc(17px*var(--read));line-height:1.7}
+.quiz .ask{font-size:calc(23px*var(--read));margin-top:22px}
+.quiz .choices{margin-top:22px}
+.quiz .choices button{display:flex;align-items:center;gap:14px;font-size:calc(16px*var(--read));line-height:1.45;background:var(--surface);border-color:#2f3137}
+.quiz .choices button i{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid #6b6d73;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;color:var(--muted)}
+.quiz .choices button:disabled i{opacity:.5}
+.hint{background:var(--surface);border-radius:14px;border-left-width:3px;padding:12px 14px;font-size:calc(15px*var(--read))}
+.stage2{position:relative;margin:14px -22px 6px;padding:22px 0 20px;background:radial-gradient(70% 70% at 50% 45%,color-mix(in srgb,var(--accent) 34%,transparent),transparent 75%)}
+.stage2 .hero{width:176px;margin:0 auto;box-shadow:0 18px 44px #000b}
+.badge{position:absolute;left:50%;top:10px;transform:translateX(34px);background:var(--ink);color:var(--bg);font-size:12px;font-weight:800;padding:5px 10px;border-radius:99px}
+.panel{background:var(--surface);border-radius:18px;padding:16px 18px;margin-top:10px}
+.panel h2{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:7px}
+.panel h2 i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.panel p{font-size:calc(15px*var(--read));line-height:1.65}
+.panel .meaning{font-size:calc(19px*var(--read));font-weight:650;line-height:1.55}
+.progress{margin-top:10px;background:var(--surface);border-radius:18px;padding:14px 16px}
+.progress header{display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px}
+.progress header span{color:var(--muted)}
+.summary{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:end;margin-top:14px}
+.summary strong{font-size:52px;line-height:1;font-weight:850;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.summary strong small{font-size:18px;font-weight:600;color:var(--muted);letter-spacing:0}
+.summary .meter{grid-column:1/-1;margin:2px 0 0}
+.tiers{display:flex;gap:8px;margin-top:12px}
+.tiers span{flex:1;background:var(--surface);border-radius:14px;padding:10px 12px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tiers b{display:block;font-size:17px;color:var(--ink);margin-top:2px}
+.tiers i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:18px -22px 0;padding:0 22px;scrollbar-width:none}
+.chips button{flex:none;min-height:40px;padding:0 15px;border-radius:99px;border:1px solid var(--line);font-size:14px;color:var(--muted)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.seg button{min-height:52px;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-weight:650}
+.seg button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:var(--surface)}
+.sample{margin-top:10px;font-size:calc(16px*var(--read));line-height:1.65;color:#cbc8c2}
+.list{margin-top:8px}
+.list button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:54px;border-bottom:1px solid var(--line);font-size:15px;text-align:left}
+.list button span{color:var(--muted);font-size:13px}
+.bars{display:grid;gap:12px;margin-top:10px}
+.bars div{display:grid;grid-template-columns:86px 1fr auto;gap:10px;align-items:center;font-size:14px}
+.bars .meter{margin:0}
+.bars span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.me-h{margin-top:28px;font-size:18px;letter-spacing:-.02em}
+
+/* weekly edition: reads like a short magazine issue */
+.cover{margin:16px 0 8px;border-radius:20px;background:#f2f0eb;color:#0b0c0e;padding:20px;position:relative;overflow:hidden}
+.cover small{display:block;font-size:12px;font-weight:700;letter-spacing:.01em}
+.cover strong{display:block;font-size:76px;line-height:1.05;font-weight:850;letter-spacing:-.05em;margin-top:22px;font-variant-numeric:tabular-nums}
+.cover p{font-size:19px;font-weight:700;line-height:1.4}
+.cover .objects{display:flex;gap:6px;margin-top:18px}
+.cover .objects img{width:62px;height:76px;object-fit:cover;border-radius:12px;background:#000}
+.article{border-bottom:1px solid var(--line)}
+.article summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:72px}
+.article summary::-webkit-details-marker{display:none}
+.article summary i{width:4px;height:36px;border-radius:4px;background:var(--accent);flex:none}
+.article summary b{display:block;font-size:21px;font-weight:750;letter-spacing:-.02em}
+.article summary em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:3px}
+.article summary span{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap}
+.article[open] summary span{visibility:hidden}
+.article .body{padding:0 0 18px 16px}
+.article .body p{font-size:15px;line-height:1.65}
+.article .body p:first-child{font-size:17px;font-weight:650;margin-bottom:8px}
+.article .body p+p{color:#cbc8c2}
+.weekly{display:block;width:100%;text-align:left;border-radius:16px;background:#f2f0eb;color:#0b0c0e;padding:16px}
+.weekly b{display:block;font-size:17px;margin-bottom:4px}
+.weekly span{font-size:13px;color:#55565b}
+.toast{position:absolute;left:20px;right:20px;bottom:96px;background:var(--ink);color:var(--bg);border-radius:12px;padding:13px;text-align:center;font-size:14px;font-weight:600;box-shadow:0 8px 24px #000a}
+
+nav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding:6px 10px 14px}
+nav button{min-height:46px;font-size:14px;color:#6f7177;font-weight:650}
+nav button[aria-current]{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.flip,.enter,.flash button{animation:none!important}}
+</style>
+<body>
+<main class="stage">
+  <aside aria-label="화면 바로 가기"></aside>
+  <div class="floor"><div class="phone"></div></div>
+</main>
+<script src="flow-data.js"></script>
+<script>
+const CAT = {
+  harbor: { name: '생활경제', color: '#35c46a' },
+  civic: { name: '사회·미디어', color: '#f0609a' },
+  science: { name: '우주·항공', color: '#9a6bff' },
+  history: { name: '한국사', color: '#f2762e' },
+};
+const TIER = {
+  bronze: { name: '브론즈', rank: 0, stops: ['#f0b48a', '#8a4a26', '#d98c5c', '#6d3618'] },
+  silver: { name: '실버', rank: 1, stops: ['#ffffff', '#767d8a', '#dfe4ee', '#5d6470'] },
+  gold: { name: '골드', rank: 2, stops: ['#fff1b8', '#a8721a', '#ffd86a', '#8c5a0c'] },
+};
+const REGIONS = Object.keys(CAT);
+const MAX_ROUNDS = 2; // 오늘 1 + 추가 2판 = 7문제
+const TODAY = BANK.find((q) => q.title === '단위가격');
+const inRegion = (r) => BANK.filter((q) => q.region === r);
+
+let st;
+function reset() {
+  const owned = new Set();
+  const start = { harbor: 4, civic: 2, science: 3, history: 2 };
+  for (const r of REGIONS) inRegion(r).filter((q) => q !== TODAY).slice(1, 1 + start[r]).forEach((q) => owned.add(q.id));
+  const monday = [...owned][0];
+  st = { read: (st && st.read) || 1, filter: 'all', week: [{ id: monday, got: true, hinted: false }], screen: 'today', owned, missed: new Set(), tried: [], q: TODAY, got: false, daily: null, round: null, rounds: 0, memo: {}, detail: null, recall: false };
+}
+
+/* 출제: 같은 상태에서는 항상 같은 문제 → 미리 보여 준 첫 줄과 실제 문제가 같다 */
+const hash = (q) => (q.id * 37 + 11) % 109;
+function target(r) {
+  const all = inRegion(r);
+  const sets = [];
+  for (let i = 0; i < all.length; i += 6) sets.push({ n: i / 6 + 1, cards: all.slice(i, i + 6) });
+  const have = (set) => set.cards.filter((q) => st.owned.has(q.id)).length;
+  return sets.filter((set) => set.cards.some((q) => q !== TODAY && !st.owned.has(q.id) && !st.missed.has(q.id)))
+    .sort((a, b) => have(b) - have(a))[0] || null;
+}
+function pool(r) {
+  const first = new Set(target(r)?.cards);
+  return inRegion(r).filter((q) => q !== TODAY && !st.owned.has(q.id) && !st.missed.has(q.id))
+    .sort((a, b) => first.has(b) - first.has(a) || hash(a) - hash(b));
+}
+function plan(region) {
+  const picks = [];
+  const open = REGIONS.filter((r) => pool(r).length);
+  for (let i = 0; i < 3; i += 1) {
+    const r = region || open[(st.rounds + i + 1) % (open.length || 1)];
+    const left = r ? pool(r).filter((q) => !picks.includes(q)) : [];
+    const q = left.find((x) => TIER[x.tier].rank === i) || left[0];
+    if (q) picks.push(q);
+  }
+  return picks.sort((a, b) => TIER[a.tier].rank - TIER[b.tier].rank);
+}
+
+const sentences = (p) => p.match(/[^.?!]+[.?!]/g) || [p];
+const firstLine = (q) => sentences(q.prompt)[0].trim();
+const esc = (s) => s.replace(/</g, '&lt;');
+
+let ids = 0;
+function frame(tier) {
+  const id = `g${ids++}`;
+  const rect = (i, w, rx) => `<rect x="${i}" y="${i}" width="${500 - 2 * i}" height="${700 - 2 * i}" rx="${rx}" fill="none" stroke="url(#${id})" stroke-width="${w}"/>`;
+  const gem = (x, y) => `<path d="M${x} ${y - 15}L${x + 15} ${y}L${x} ${y + 15}L${x - 15} ${y}Z" fill="url(#${id})"/>`;
+  const body = tier === 'bronze' ? rect(5, 10, 31)
+    : tier === 'silver' ? rect(6, 12, 30) + rect(26, 4, 17)
+      : rect(8, 16, 29) + rect(30, 4, 12) + gem(36, 36) + gem(464, 36) + gem(36, 664) + gem(464, 664);
+  const stops = TIER[tier].stops.map((c, i) => `<stop offset="${i / 3}" stop-color="${c}"/>`).join('');
+  return `<svg viewBox="0 0 500 700" aria-hidden="true"><defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="500" y2="700">${stops}</linearGradient></defs>${body}</svg>`;
+}
+function front(q, cls = '', attrs = '') {
+  const size = q.title.length <= 3 ? 23 : q.title.length <= 5 ? 17 : 13.5;
+  const el = attrs ? 'button' : 'div';
+  return `<${el} class="card front ${cls}" style="--accent:${CAT[q.region].color};--lx:${(q.id * 31) % 100}%;--ly:${(q.id * 17) % 45}%" ${attrs}><img src="${q.region}.webp" alt=""><span class="no">No.${String(q.no).padStart(3, '0')}</span><span class="term" style="font-size:${size}cqw">${q.title}</span><span class="cap">${CAT[q.region].name}<br>${TIER[q.tier].name}</span>${frame(q.tier).replace('<svg ', '<svg style="pointer-events:none" ')}</${el}>`;
+}
+const tag = (q) => `<span class="tag" style="--accent:${CAT[q.region].color}"><i></i>${CAT[q.region].name} ${TIER[q.tier].name}</span>`;
+const peek = (q, label) => `<div class="peek" style="--accent:${CAT[q.region].color}"><small><i></i>${label}, ${CAT[q.region].name}</small><span>“${firstLine(q)}”</span></div>`;
+const nav = (on) => `<nav>${[['today', '오늘'], ['shelf', '모음'], ['me', '나']].map(([k, t]) => `<button data-go="${k}" ${k === on ? 'aria-current="page"' : ''}>${t}</button>`).join('')}</nav>`;
+const dots = () => st.round ? `<span class="dots" aria-label="3문제 중 ${st.round.i + 1}번째">${st.round.list.map((_, i) => `<i class="${i <= st.round.i ? 'on' : ''}"></i>`).join('')}</span>` : '<span class="muted">오늘의 한 장</span>';
+const canMore = () => st.rounds < MAX_ROUNDS && REGIONS.some((r) => pool(r).length);
+const learned = () => (st.daily ? 2 : 1);
+
+const weekStrip = () => ['월', '화', '수', '목', '금', '토', '일'].map((d, i) => {
+  const on = i < 2 || (i === 2 && st.daily);
+  return `<div class="${on ? 'on' : ''} ${i === 2 ? 'now' : ''} ${i === 6 ? 'sun' : ''}" aria-label="${d}요일${i === 6 ? ' 주간판' : on ? ' 완료' : i === 2 ? ' 오늘' : ''}"><i></i>${d}</div>`;
+}).join('');
+function say(m) {
+  const t = phone.appendChild(Object.assign(document.createElement('div'), { className: 'toast', textContent: m, role: 'status' }));
+  setTimeout(() => t.remove(), 2200);
+}
+const setOf = (q) => { const all = inRegion(q.region); const i = Math.floor(all.indexOf(q) / 6) * 6; return { n: i / 6 + 1, cards: all.slice(i, i + 6) }; };
+const boxesOf = (set, extra = '') => `<div class="boxes">${set.cards.map((c) => `<i class="${st.owned.has(c.id) ? 'on' : ''}"></i>`).join('')}</div>`;
+
+const SCREENS = {
+  today() {
+    const resume = st.round && !st.round.done;
+    const open = st.daily && !resume && st.rounds < MAX_ROUNDS;
+    const h = new Date().getHours();
+    const hello = h < 11 ? '좋은 아침이에요' : h < 18 ? '안녕하세요' : '좋은 저녁이에요';
+    const strip = weekStrip();
+
+    const top = !st.daily
+      ? `<div class="top" style="--accent:${CAT[TODAY.region].color}">${tag(TODAY)}
+        <div class="card hero" role="img" aria-label="오늘의 카드 뒷면"><img src="${TODAY.region}.webp" alt="">${frame(TODAY.tier)}<span class="cap">${CAT[TODAY.region].name} ${TIER[TODAY.tier].name}</span></div>
+        <h1 class="headline">${firstLine(TODAY)}</h1>
+        <button class="primary" data-go="solve-today">${st.tried.length ? '이어서 맞혀 보기' : '맞혀 보기'}</button></div>`
+      : `<div class="top" style="--accent:${CAT[TODAY.region].color}"><span class="tag"><i></i>오늘의 한 장</span>
+        <button class="folded" ${st.daily === 'got' ? `data-open="${TODAY.id}"` : 'disabled'}>${st.daily === 'got' ? front(TODAY) : ''}<div><b>${TODAY.title}</b><span class="muted">${st.daily === 'got' ? '카드를 모았어요. 눌러서 다시 읽기' : '해설을 읽었어요'}</span></div></button>
+        ${resume ? `<button class="primary" data-go="resume">이어 풀기 ${st.round.i + 1}/${st.round.list.length}</button>` : ''}</div>`;
+
+    const mine = BANK.filter((q) => st.owned.has(q.id)).slice(-6).reverse();
+    const shelf = `<section class="sec2"><header><h2>내 모음</h2><button data-go="shelf">${st.owned.size}/${BANK.length} 전체 보기</button></header>
+      <div class="rail">${mine.map((q) => front(q, '', `data-open="${q.id}" aria-label="${q.title} 카드 읽기"`)).join('')}<button class="more-tile" data-go="shelf">전체<br>보기</button></div></section>`;
+
+    const note = !st.daily ? '오늘의 한 장을 풀면 열려요' : st.rounds >= MAX_ROUNDS ? '내일 다시 열려요' : '누르면 3문제';
+    const tiles = REGIONS.map((r) => {
+      const next = pool(r).length ? plan(r)[0] : null;
+      const n = inRegion(r).filter((q) => st.owned.has(q.id)).length;
+      return `<button class="sector" data-round="${r}" style="--accent:${CAT[r].color}" ${open && next ? '' : 'disabled'}><img src="${r}.webp" alt=""><b>${CAT[r].name}</b><small>${n}/${inRegion(r).length}장</small><span>${next ? `“${firstLine(next)}”` : '모두 만났어요'}</span><div class="meter"><i style="width:${(n / inRegion(r).length) * 100}%"></i></div></button>`;
+    }).join('');
+    const stories = `<section class="sec2"><header><h2>다른 이야기</h2><span class="muted">${note}</span></header><div class="rail">${tiles}</div>
+      ${open ? '<button class="ghost" data-round="" style="margin-top:12px">아무 분야나 3문제</button>' : ''}</section>`;
+
+    const old = inRegion('science').find((q) => st.owned.has(q.id));
+    const recall = old ? `<section class="sec"><header><h2>기억나요?</h2><span class="muted">7일 전에 만난 말</span></header>
+      <button class="recall" data-act="recall" aria-expanded="${st.recall}"><b>${old.title}</b><span>${st.recall ? '접기' : '뜻 보기'}</span></button>
+      ${st.recall ? `<p class="lede">${old.meaning}</p>` : ''}</section>` : '';
+
+    const near = REGIONS.map((r) => ({ r, set: target(r) })).filter((x) => x.set)
+      .map((x) => ({ ...x, have: x.set.cards.filter((q) => st.owned.has(q.id)).length }))
+      .sort((a, b) => b.have - a.have)[0];
+    const collect = near ? `<section class="sec" style="--accent:${CAT[near.r].color}"><header><h2>${near.have >= 3 ? '거의 다 모았어요' : '모으는 중'}</h2><span class="muted">${CAT[near.r].name} ${near.set.n}번 묶음</span></header>
+      <button class="setbtn" data-round="${near.r}" ${open ? '' : 'disabled'} aria-label="${CAT[near.r].name} 묶음, ${near.set.cards.length - near.have}장 남음"><div class="boxes">${near.set.cards.map((_, i) => `<i class="${i < near.have ? 'on' : ''}"></i>`).join('')}</div><p>${near.set.cards.length - near.have}장 남았어요</p></button></section>` : '';
+
+    return `<div class="scroll home"><div class="head"><span class="logo">VEREUM</span><small>12월 9일 수요일</small></div>
+      <p class="greet">${hello}. 오늘의 이야기예요.</p><div class="strip" role="group" aria-label="이번 주">${strip}</div>
+      ${top}${shelf}${stories}${recall}${collect}
+      <section class="sec"><button class="weekly" data-go="week"><b>일요일 주간판</b><span>13일에 발행돼요. 지금까지 ${st.week.length}개 담겼어요. 미리 보기</span></button></section></div>${nav('today')}`;
+  },
+  quiz() {
+    const q = st.q;
+    const all = sentences(q.prompt);
+    const turn = q.id % 4;
+    const order = [0, 1, 2, 3].map((i) => (i + turn) % 4);
+    return `<div class="scroll quiz" style="--accent:${CAT[q.region].color}"><div class="head"><button class="icon" data-go="today" aria-label="나가기">✕</button>${dots()}${tag(q)}</div>
+      <section class="story"><small>이런 일이 있었어요</small><p class="situation">${all.slice(0, -1).join('').trim()}</p></section><h1 class="ask">${all.at(-1).trim()}</h1>
+      <div class="choices">${order.map((i, n) => `<button data-pick="${i}" ${st.tried.includes(i) ? 'disabled' : ''}><i>${'ABCD'[n]}</i>${q.choices[i]}</button>`).join('')}</div>
+      ${st.tried.length ? `<div class="hint" role="status"><b>아깝네요. 한 번 더 골라 보세요.</b>${q.hint}</div>` : ''}</div>`;
+  },
+  result() {
+    const q = st.q;
+    const last = st.round && st.round.i === st.round.list.length - 1;
+    const next = st.round ? st.round.list[st.round.i + 1] : canMore() ? plan(null)[0] : null;
+    const title = !st.got ? '이번엔 알아만 두세요' : st.tried.length ? '힌트로 알아냈어요' : '한 번에 알아봤어요';
+    const button = st.round ? (last ? '이번 판 마무리' : '다음 문제') : canMore() ? '3문제 더 풀기' : '오늘로';
+    const go = st.round ? 'advance' : canMore() ? 'more' : 'today';
+    const set = setOf(q), have = set.cards.filter((c) => st.owned.has(c.id)).length;
+    return `<div class="scroll result" style="--accent:${CAT[q.region].color}"><div class="head"><button class="icon" data-go="today" aria-label="나가기">✕</button>${dots()}${tag(q)}</div>
+      <h1>${title}</h1>
+      ${st.got ? `<div class="stage2"><div class="hero">${front(q, 'flip')}</div><span class="badge">새 카드</span></div>` : `<p class="lede" style="text-align:center;margin:14px 0 8px">정답은 ‘${q.title}’</p>`}
+      <div class="panel"><h2><i></i>${q.title}</h2><p class="meaning">${q.meaning}</p></div>
+      <div class="panel"><h2><i></i>이럴 때 써요</h2><p>${q.example}</p></div>
+      <div class="panel"><h2><i></i>이 말이 안 통할 때</h2><p>${q.limit}</p></div>
+      ${st.got ? `<div class="progress"><header><b>${CAT[q.region].name} ${set.n}번 묶음</b><span>${have}/${set.cards.length}장</span></header>${boxesOf(set)}</div>` : ''}
+      ${next ? peek(next, '다음 이야기') : ''}</div>
+      <div class="dock"><button class="primary" data-go="${go}">${button}</button></div>`;
+  },
+  more() {
+    const random = plan(null)[0];
+    return `<div class="scroll"><div class="head"><button class="icon" data-go="today" aria-label="뒤로">←</button><small>3문제, 약 2분</small></div>
+      <h1 class="date">더 풀기</h1>
+      <button class="lead" data-round="" ${random ? '' : 'disabled'} style="--accent:${random ? CAT[random.region].color : '#888'}"><b>아무 분야나</b><span>${random ? `“${firstLine(random)}”` : '남은 이야기가 없어요.'}</span><em>시작</em></button>
+      <h2>분야 고르기</h2>${REGIONS.map((r) => `<button class="row" data-round="${r}" ${pool(r).length ? '' : 'disabled'}><img src="${r}.webp" alt=""><b>${CAT[r].name}</b><span>${pool(r).length ? `남은 ${pool(r).length}` : '모두 만남'}</span></button>`).join('')}</div>`;
+  },
+  end() {
+    const { list, results } = st.round;
+    const n = results.filter(Boolean).length;
+    const region = list[0].region;
+    const same = list.every((q) => q.region === region);
+    const next = canMore() ? plan(null)[0] : null;
+    return `<div class="scroll"><div class="head"><span class="logo">VEREUM</span></div>
+      <h1 class="date">${n ? `${n}장을 모았어요` : '새로 알게 된 말이 있어요'}</h1><p class="lede">${list.map((q) => q.title).join(', ')}</p>
+      <div class="three">${list.map((q, i) => results[i] ? front(q, 'mini', `data-open="${q.id}" aria-label="${q.title} 카드 읽기"`) : '<div class="slot">해설만<br>봤어요</div>').join('')}</div>
+      ${same ? meterOf(region) : ''}
+      ${next ? peek(next, '다음 판 첫 이야기') : '<p class="lede">오늘은 여기까지예요. 내일 새 이야기가 와요.</p>'}</div>
+      <div class="dock">${next ? '<button class="primary" data-go="more">3문제 더</button>' : ''}<button class="ghost" data-go="finish">오늘은 여기까지</button></div>`;
+  },
+  shelf() {
+    const f = st.filter || 'all';
+    const shown = f === 'all' ? REGIONS : [f];
+    const tierRow = Object.entries(TIER).map(([k, t]) => {
+      const all = BANK.filter((q) => q.tier === k), n = all.filter((q) => st.owned.has(q.id)).length;
+      return `<span><i style="background:linear-gradient(135deg,${t.stops[0]},${t.stops[1]})"></i>${t.name}<b>${n}/${all.length}</b></span>`;
+    }).join('');
+    return `<div class="scroll"><div class="head"><span class="logo">VEREUM</span></div>
+      <div class="summary"><strong>${st.owned.size}<small>/${BANK.length}장</small></strong><span class="muted" style="text-align:right">알게 된 말</span><div class="meter" style="--accent:var(--ink)"><i style="width:${(st.owned.size / BANK.length) * 100}%"></i></div></div>
+      <div class="tiers">${tierRow}</div>
+      <div class="chips" role="group" aria-label="분야 걸러 보기">${[['all', '전체'], ...REGIONS.map((r) => [r, CAT[r].name])].map(([k, n]) => `<button data-filter="${k}" aria-pressed="${k === f}">${n}</button>`).join('')}</div>
+      ${shown.map((r) => {
+        const all = inRegion(r);
+        const mine = all.filter((q) => st.owned.has(q.id));
+        const empty = all.filter((q) => !st.owned.has(q.id)).slice(0, f === 'all' ? 3 - (mine.length % 3) || 3 : 9);
+        return `<section class="set">${meterOf(r)}<div class="grid">${mine.map((q) => front(q, 'mini', `data-open="${q.id}" aria-label="${q.title} 카드 읽기"`)).join('')}${empty.map((q) => `<div class="slot">No.${String(q.no).padStart(3, '0')}<br>${TIER[q.tier].name}</div>`).join('')}</div></section>`;
+      }).join('')}</div>${nav('shelf')}`;
+  },
+  detail() {
+    const q = st.detail, set = setOf(q);
+    return `<div class="scroll result" style="--accent:${CAT[q.region].color}"><div class="head"><button class="icon" data-go="shelf" aria-label="뒤로">←</button>${tag(q)}</div>
+      <div class="stage2"><div class="hero">${front(q)}</div></div>
+      <div class="panel"><h2><i></i>${q.title}</h2><p class="meaning">${q.meaning}</p></div>
+      <div class="panel"><h2><i></i>이럴 때 써요</h2><p>${q.example}</p></div>
+      <div class="panel"><h2><i></i>이 말이 안 통할 때</h2><p>${q.limit}</p></div>
+      <section class="sec2"><header><h2>같은 묶음 ${set.n}번</h2><span class="muted">${set.cards.filter((c) => st.owned.has(c.id)).length}/${set.cards.length}장</span></header>
+        <div class="rail">${set.cards.map((c) => st.owned.has(c.id) ? front(c, '', `data-open="${c.id}" aria-label="${c.title} 카드 읽기"`) : `<div class="slot">No.${String(c.no).padStart(3, '0')}<br>${TIER[c.tier].name}</div>`).join('')}</div></section>
+      <div class="panel"><h2><i></i>내 메모</h2><textarea data-memo aria-label="내 메모" placeholder="어디서 써먹을지 한 줄">${esc(st.memo[q.id] || '')}</textarea></div>
+      <p class="muted" style="margin-top:14px">출처 ${q.source}</p></div>`;
+  },
+  week() {
+    const items = st.week.map((w) => ({ ...w, q: BANK[w.id] }));
+    const regions = REGIONS.filter((r) => items.some((x) => x.q.region === r));
+    return `<div class="scroll"><div class="head"><button class="icon" data-go="today" aria-label="뒤로">←</button><small>미리 보기</small></div>
+      <div class="cover"><small>VEREUM 주간판, 12월 7일–13일</small><strong>${items.length}</strong><p>이번 주에 만난 말</p>
+        <div class="objects">${regions.map((r) => `<img src="${r}.webp" alt="${CAT[r].name}">`).join('')}</div></div>
+      <p class="lede" style="margin:16px 0 4px">말을 보고 뜻을 먼저 떠올린 뒤 눌러 보세요.</p>
+      ${items.map(({ q, got, hinted }) => `<details class="article" style="--accent:${CAT[q.region].color}"><summary><i></i><div><b>${q.title}</b><em>${CAT[q.region].name}${!got ? ', 해설만 봤어요' : hinted ? ', 힌트를 봤어요' : ''}</em></div><span>뜻 보기</span></summary><div class="body"><p>${q.meaning}</p><p>${q.example}</p></div></details>`).join('')}
+      <button class="ghost" data-act="share" style="margin-top:20px">이번 주 기록 공유</button></div>`;
+  },
+  me() {
+    const notes = Object.values(st.memo).filter(Boolean);
+    const r = st.read || 1;
+    return `<div class="scroll"><div class="head"><span class="logo">VEREUM</span></div><h1 class="date">나</h1>
+      <div class="strip" role="group" aria-label="이번 주">${weekStrip()}</div>
+      <div class="stats"><div><b>${learned()}번</b>이번 주 푼 횟수</div><div><b>${st.owned.size}개</b>알게 된 말</div></div>
+      <h2 class="me-h">분야별</h2>
+      <div class="bars">${REGIONS.map((k) => { const all = inRegion(k), n = all.filter((q) => st.owned.has(q.id)).length; return `<div style="--accent:${CAT[k].color}"><b>${CAT[k].name}</b><div class="meter"><i style="width:${(n / all.length) * 100}%"></i></div><span>${n}/${all.length}</span></div>`; }).join('')}</div>
+      <h2 class="me-h">읽기 크기</h2>
+      <div class="seg" role="group" aria-label="읽기 크기">${[[1, '기본'], [1.125, '크게'], [1.25, '더 크게']].map(([v, n]) => `<button data-read="${v}" aria-pressed="${v === r}">${n}</button>`).join('')}</div>
+      <p class="sample">크기가 다른 세제 두 병을 100mL당 가격으로 비교해요.</p>
+      <h2 class="me-h">내 메모</h2>
+      <div class="panel">${notes.length ? notes.map((m) => `<p style="margin-bottom:8px">${esc(m)}</p>`).join('') : '<p>카드를 열어 메모를 남겨 보세요.</p>'}</div>
+      <h2 class="me-h">기록</h2>
+      <div class="list"><button data-act="nope">기록 키 만들기<span>시안에서는 열리지 않아요</span></button><button data-act="nope">내 기록 내려받기<span>시안</span></button><button data-act="nope">서비스 정보·라이선스<span>시안</span></button></div></div>${nav('me')}`;
+  },
+};
+function meterOf(r) {
+  const all = inRegion(r);
+  const n = all.filter((q) => st.owned.has(q.id)).length;
+  return `<div style="--accent:${CAT[r].color}"><header style="display:flex;justify-content:space-between"><h2>${CAT[r].name}</h2><span class="muted">${n}/${all.length}</span></header><div class="meter"><i style="width:${(n / all.length) * 100}%"></i></div></div>`;
+}
+
+const phone = document.querySelector('.phone');
+const side = document.querySelector('aside');
+const NAMES = { today: '오늘', quiz: '문제', result: '결과', more: '더 풀기', end: '판 마무리', shelf: '모음', detail: '카드 상세', week: '주간판', me: '나' };
+function show(screen, keep) {
+  const top = keep ? phone.querySelector('.scroll').scrollTop : 0;
+  st.screen = screen;
+  phone.style.setProperty('--read', st.read);
+  phone.innerHTML = SCREENS[screen]();
+  const body = phone.querySelector('.scroll');
+  body.scrollTop = top;
+  if (!keep) body.classList.add('enter');
+  side.innerHTML = `<b>화면</b>${Object.entries(NAMES).map(([k, n]) => `<button data-jump="${k}" ${k === screen ? 'aria-current="page"' : ''}>${n}</button>`).join('')}<button class="restart" data-jump="restart">처음부터</button>`;
+}
+function ask(q) { st.q = q; st.tried = []; st.got = false; show('quiz'); }
+function startRound(region) {
+  const list = plan(region);
+  if (!list.length) return;
+  st.round = { list, i: 0, results: [], done: false };
+  ask(list[0]);
+}
+function answer(i) {
+  const right = i === st.q.correct;
+  if (!right && !st.tried.length) { st.tried.push(i); return show('quiz', true); }
+  st.got = right;
+  (right ? st.owned : st.missed).add(st.q.id);
+  st.week.push({ id: st.q.id, got: right, hinted: st.tried.length > 0 });
+  if (st.round) st.round.results[st.round.i] = right;
+  else st.daily = right ? 'got' : 'seen';
+  show('result');
+}
+function go(to) {
+  if (to === 'solve-today') { st.round = null; st.q = TODAY; return show('quiz'); }
+  if (to === 'resume') {
+    if (st.round.results[st.round.i] === undefined) return show('quiz');
+    return go('advance');
+  }
+  if (to === 'advance') {
+    if (st.round.i === st.round.list.length - 1) { st.round.done = true; st.rounds += 1; return show('end'); }
+    st.round.i += 1;
+    return ask(st.round.list[st.round.i]);
+  }
+  if (to === 'finish') { st.round = null; return show('today'); }
+  return show(to);
+}
+
+/* 옆 목록에서 건너뛰어도 화면이 비지 않게 필요한 상태를 만들어 준다 */
+function jump(to) {
+  if (to === 'restart') { reset(); return show('today'); }
+  if (to === 'quiz') { reset(); return go('solve-today'); }
+  if (to === 'result') { reset(); go('solve-today'); return answer(TODAY.correct); }
+  if (to === 'more') { reset(); go('solve-today'); answer(TODAY.correct); return show('more'); }
+  if (to === 'end') {
+    jump('more');
+    startRound(null);
+    while (!st.round.done) { answer(st.q.correct); go('advance'); }
+    return null;
+  }
+  if (to === 'week') {
+    jump('end');
+    st.round = null;
+    return show('week');
+  }
+  if (to === 'detail') st.detail = BANK.find((q) => st.owned.has(q.id));
+  return show(to);
+}
+
+side.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) jump(b.dataset.jump); });
+phone.addEventListener('input', (e) => { if (e.target.matches('[data-memo]')) st.memo[st.detail.id] = e.target.value; });
+phone.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) {
+    if (e.target.closest('textarea')) return;
+    phone.classList.remove('flash');
+    void phone.offsetWidth;
+    phone.classList.add('flash');
+    setTimeout(() => phone.classList.remove('flash'), 700);
+    return;
+  }
+  if (b.dataset.act === 'recall') { st.recall = !st.recall; show('today', true); }
+  else if (b.dataset.act === 'share') {
+    // 정답이 드러나지 않게 말 이름은 빼고 개수만 담는다
+    const text = `VEREUM 주간판: 이번 주에 새로운 말 ${st.week.length}개를 만났어요.`;
+    const say = (m) => {
+      const t = phone.appendChild(Object.assign(document.createElement('div'), { className: 'toast', textContent: m, role: 'status' }));
+      setTimeout(() => t.remove(), 2200);
+    };
+    navigator.clipboard.writeText(text).then(() => say('공유 문구를 복사했어요'), () => say(text));
+  }
+  else if (b.dataset.act === 'nope') say('시안에서는 열리지 않아요');
+  else if (b.dataset.filter) { st.filter = b.dataset.filter; show('shelf', true); }
+  else if (b.dataset.read) { st.read = Number(b.dataset.read); show('me', true); }
+  else if (b.dataset.go) go(b.dataset.go);
+  else if (b.dataset.pick !== undefined) answer(Number(b.dataset.pick));
+  else if (b.dataset.round !== undefined) startRound(b.dataset.round || null);
+  else if (b.dataset.open !== undefined) { st.detail = BANK[Number(b.dataset.open)]; show('detail'); }
+});
+
+const fit = () => { phone.style.zoom = innerWidth <= 560 ? 1 : Math.min(1, (innerHeight - 48) / 778, (innerWidth - 240) / 380); };
+addEventListener('resize', fit);
+reset();
+show('today');
+fit();
+</script>
+</body>
+</html>
