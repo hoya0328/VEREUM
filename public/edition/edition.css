@@ -85,7 +85,9 @@ progress::-moz-progress-bar { background: var(--accent, var(--ink)); }
 .boxes i { aspect-ratio: 5 / 7; border-radius: 6px; border: 1px dashed var(--control); }
 .boxes i.on { border: 0; background: var(--accent); }
 .setbtn p { margin-top: 10px; font-size: 13px; color: var(--ink-3); }
-.weekly { display: block; width: 100%; text-align: left; border-radius: 16px; background: var(--paper); color: var(--paper-ink); padding: 16px; }
+/* 주간판 배너와 복습 버튼은 같은 큰 카드 모양이에요 */
+.weekly, .reviewbtn { display: block; width: 100%; text-align: left; border-radius: 16px; padding: 16px; min-height: var(--tap); }
+.weekly { background: var(--paper); color: var(--paper-ink); }
 .weekly b { display: block; font-size: 17px; margin-bottom: 4px; }
 .weekly span { font-size: 13px; color: var(--paper-sub); }
 .start .sample { display: inline-block; width: 22.5%; margin: 18px 1% 0; text-align: center; font-size: 11px; color: var(--ink-3); }
@@ -187,7 +189,7 @@ nav.tabbar button[aria-current]::before { content: ''; position: absolute; top: 
 .state p { color: var(--ink-2); font-size: 15px; margin-bottom: 14px; }
 @media (prefers-reduced-motion: reduce) { .enter, .ecard.flip { animation: none !important; } }
 
-/* streak, tomorrow, set completion, burst */
+/* 연속 기록, 내일 안내, 묶음 완성, 터지는 효과 */
 .streak { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; font-weight: 700; color: var(--ink); }
 .streak i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent, #e8b04a); box-shadow: 0 0 10px var(--accent, #e8b04a); }
 .tomorrow { margin-top: 12px; font-size: 14px; color: #d6d4cf; line-height: 1.5; }
@@ -207,20 +209,20 @@ nav.tabbar button[aria-current]::before { content: ''; position: absolute; top: 
 .burst i:nth-child(10) { --x: -40px; --y: 140px; } .burst i:nth-child(11) { --x: -100px; --y: 90px; } .burst i:nth-child(12) { --x: -140px; --y: 10px; }
 @media (prefers-reduced-motion: reduce) { .burst { display: none; } }
 
-/* onboarding */
+/* 처음 온 사람용 소개 화면 */
 .steps { list-style: none; margin-top: 16px; display: grid; gap: 8px; counter-reset: s; }
 .steps li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; column-gap: 12px; align-items: center; background: var(--surface-1); border-radius: 16px; padding: 12px 14px; }
 .steps li::before { content: counter(s); grid-row: span 2; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--control); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
 .steps b { font-size: 15px; } .steps span { font-size: 13px; color: var(--ink-3); }
 .fine { text-align: center; font-size: 12px; color: var(--ink-3); }
 
-/* choice press feedback */
+/* 보기를 누를 때의 눌림 효과 */
 .choices button { transition: transform .12s, background-color .12s, border-color .12s; }
 .choices button:active:not(:disabled) { transform: scale(.985); border-color: var(--ink); }
 @media (hover: hover) { .choices button:hover:not(:disabled) { border-color: var(--ink-3); } }
 @media (prefers-reduced-motion: reduce) { .choices button { transition: none; } }
 
-/* wide screens: two columns on home, a centered reading column elsewhere */
+/* 넓은 화면: 오늘 화면은 두 칸, 나머지는 가운데 한 칸으로 읽어요 */
 @media (min-width: 900px) {
   #app { max-width: 1040px; }
   .scroll { padding: 28px 40px 36px; }
@@ -265,7 +267,7 @@ nav.tabbar button[aria-current]::before { content: ''; position: absolute; top: 
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.reviewbtn { display: block; width: 100%; text-align: left; border-radius: 16px; background: var(--surface-1); border: 1px solid var(--line); padding: 16px; min-height: var(--tap); }
+.reviewbtn { background: var(--surface-1); border: 1px solid var(--line); }
 .reviewbtn b { display: block; font-size: 16px; }
 .reviewbtn span { font-size: 13px; color: var(--ink-3); }
 .review h1 { margin-top: 18px; }
@@ -274,7 +276,7 @@ nav.tabbar button[aria-current]::before { content: ''; position: absolute; top: 
 .welcome span { font-size: 14px; color: var(--ink-2); line-height: 1.55; }
 .welcome .textbtn { margin-top: 0; justify-self: start; }
 
-/* touch and high-contrast polish */
+/* 터치 반응과 고대비 모드 다듬기 */
 button, summary, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 @media (forced-colors: active) {
   .primary, .ghost, .choices button, .sector, .reviewbtn, .weekly, .chips button, .seg button { border: 1px solid ButtonText; }

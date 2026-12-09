@@ -1,10 +1,20 @@
-// Draws one owned card as a 1080x1350 PNG for sharing. Only the card's own name, number and tier
-// are drawn: no answers, no player data, no other cards.
+// 공유용 1080x1350 PNG를 그려요. 카드 이름·번호·등급만 그리고,
+// 정답·사용자 정보·다른 카드는 절대 안 그려요. 서버로 보내지도 않아요.
 import { CATEGORIES, TIERS, cardNumber } from './edition-card.js';
 
 const ACCENT = { harbor: '#35c46a', civic: '#f0609a', science: '#9a6bff', history: '#f2762e' };
 
 export const fitFont = (title) => (title.length <= 3 ? 250 : title.length <= 5 ? 190 : 150);
+
+const W = 1080, H = 1350;
+const FONT = 'Pretendard, "Malgun Gothic", sans-serif';
+// 글꼴이 준비된 뒤에 새 캔버스를 만들어요(안 기다리면 첫 이미지 글자가 다른 글꼴로 나와요).
+async function newCanvas() {
+  await document.fonts?.ready;
+  const canvas = Object.assign(document.createElement('canvas'), { width: W, height: H });
+  return [canvas, canvas.getContext('2d')];
+}
+const toPng = (canvas) => new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('image'))), 'image/png'));
 
 const loadImage = (src) =>
   new Promise((resolve, reject) => {
@@ -17,7 +27,7 @@ const loadImage = (src) =>
 function roundRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
   if (ctx.roundRect) return ctx.roundRect(x, y, w, h, r);
-  ctx.moveTo(x + r, y); // Safari before 16 has no roundRect
+  ctx.moveTo(x + r, y); // 16 이전 Safari에는 roundRect가 없어서 직접 그려요
   ctx.arcTo(x + w, y, x + w, y + h, r);
   ctx.arcTo(x + w, y + h, x, y + h, r);
   ctx.arcTo(x, y + h, x, y, r);
@@ -26,10 +36,7 @@ function roundRect(ctx, x, y, w, h, r) {
 }
 
 export async function renderCardImage(card) {
-  await document.fonts?.ready;
-  const W = 1080, H = 1350;
-  const canvas = Object.assign(document.createElement('canvas'), { width: W, height: H });
-  const ctx = canvas.getContext('2d');
+  const [canvas, ctx] = await newCanvas();
   const accent = ACCENT[card.regionId] ?? '#888';
   const tier = TIERS[card.difficulty] ?? TIERS.bronze;
 
@@ -41,7 +48,7 @@ export async function renderCardImage(card) {
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, W, H);
 
-  // card body 5:7
+  // 카드 몸통(5:7 비율)
   const cw = 640, ch = 896, cx = (W - cw) / 2, cy = 150;
   ctx.save();
   ctx.shadowColor = '#000c';
@@ -62,7 +69,7 @@ export async function renderCardImage(card) {
   try {
     const art = await loadImage(`/assets/edition/${card.regionId}.webp`);
     const aw = cw * 0.46, ah = aw * 1.4;
-    // Same soft radial edge as the on-screen card, so the artwork's black box never shows.
+    // 화면의 카드처럼 가장자리를 부드럽게 지워서, 그림의 까만 네모가 안 보이게 해요.
     const soft = Object.assign(document.createElement('canvas'), { width: 600, height: 840 });
     const sctx = soft.getContext('2d');
     sctx.drawImage(art, 0, 0, 600, 840);
@@ -76,7 +83,7 @@ export async function renderCardImage(card) {
     ctx.drawImage(soft, cx + cw - aw - cw * 0.06, cy + ch - ah - ch * 0.06, aw, ah);
     ctx.globalCompositeOperation = 'source-over';
   } catch {
-    /* the card is still readable without the object art */
+    /* 그림이 없어도 카드는 읽을 수 있어요 */
   }
   ctx.restore();
 
@@ -89,14 +96,14 @@ export async function renderCardImage(card) {
 
   const pad = cw * 0.11;
   ctx.fillStyle = '#cfcdc8';
-  ctx.font = '700 30px Pretendard, "Malgun Gothic", sans-serif';
+  ctx.font = `700 30px ${FONT}`;
   ctx.fillText(cardNumber(card.number), cx + pad, cy + ch * 0.09 + 26);
   ctx.fillStyle = '#fff';
-  ctx.font = `800 ${fitFont(card.title)}px Pretendard, "Malgun Gothic", sans-serif`;
+  ctx.font = `800 ${fitFont(card.title)}px ${FONT}`;
   ctx.textBaseline = 'alphabetic';
   ctx.fillText(card.title, cx + pad, cy + ch * 0.23 + fitFont(card.title) * 0.95, cw - pad * 2);
   ctx.fillStyle = '#d6d4cf';
-  ctx.font = '600 30px Pretendard, "Malgun Gothic", sans-serif';
+  ctx.font = `600 30px ${FONT}`;
   ctx.fillText(CATEGORIES[card.regionId], cx + pad, cy + ch - 90);
   ctx.fillText(tier.name, cx + pad, cy + ch - 52);
 
@@ -107,18 +114,15 @@ export async function renderCardImage(card) {
   ctx.fillText('VEREUM', W / 2, 1206);
   ctx.letterSpacing = '0px';
   ctx.fillStyle = '#9d9b95';
-  ctx.font = '500 30px Pretendard, "Malgun Gothic", sans-serif';
+  ctx.font = `500 30px ${FONT}`;
   ctx.fillText('하루에 한 장, 새로 알게 된 말', W / 2, 1262);
 
-  return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('image'))), 'image/png'));
+  return toPng(canvas);
 }
 
-// Weekly cover: the count only (never words or answers), matching the on-screen cover.
+// 주간판 표지: 개수만 그려요(말이나 정답은 없어요). 화면의 표지와 같은 모양이에요.
 export async function renderWeekImage({ count, range }) {
-  await document.fonts?.ready;
-  const W = 1080, H = 1350;
-  const canvas = Object.assign(document.createElement('canvas'), { width: W, height: H });
-  const ctx = canvas.getContext('2d');
+  const [canvas, ctx] = await newCanvas();
   ctx.fillStyle = '#f2f0eb';
   ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = '#0b0c0e';
@@ -128,15 +132,15 @@ export async function renderWeekImage({ count, range }) {
   ctx.fillText('VEREUM', 90, 140);
   ctx.letterSpacing = '0px';
   ctx.fillStyle = '#55565b';
-  ctx.font = '500 34px Pretendard, "Malgun Gothic", sans-serif';
+  ctx.font = `500 34px ${FONT}`;
   ctx.fillText(`주간판, ${range}`, 90, 200);
   ctx.fillStyle = '#0b0c0e';
-  ctx.font = '800 520px Pretendard, "Malgun Gothic", sans-serif';
+  ctx.font = `800 520px ${FONT}`;
   ctx.fillText(String(count), 80, 780);
-  ctx.font = '750 76px Pretendard, "Malgun Gothic", sans-serif';
+  ctx.font = `750 76px ${FONT}`;
   ctx.fillText('이번 주에 만난 말', 90, 920);
   ctx.fillStyle = '#55565b';
-  ctx.font = '500 34px Pretendard, "Malgun Gothic", sans-serif';
+  ctx.font = `500 34px ${FONT}`;
   ctx.fillText('하루에 한 장, 새로 알게 된 말을 카드로 모아요.', 90, 1230);
-  return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('image'))), 'image/png'));
+  return toPng(canvas);
 }

@@ -1,4 +1,4 @@
-// Pure, CSP-safe card markup (no inline styles). Used by every edition screen and by tests.
+// 카드 모양 HTML을 만드는 순수 함수들이에요(인라인 style 없음, 보안 정책에 안전). 모든 화면과 테스트가 같이 써요.
 export const CATEGORIES = Object.freeze({
   harbor: '생활경제',
   civic: '사회·미디어',
@@ -13,7 +13,7 @@ export const TIERS = Object.freeze({
 export const escapeHtml = (value) =>
   String(value ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-// Term font size by length; titles up to 9 characters exist in the 108-question pool.
+// 이름 길이에 따라 글자 크기를 골라요. 108문제 중 이름은 최대 9글자예요.
 export const termClass = (title) => (title.length <= 3 ? 't3' : title.length <= 5 ? 't5' : 't7');
 export const cardNumber = (n) => `No.${String(n).padStart(3, '0')}`;
 const variant = (seed) => `v${[...String(seed)].reduce((a, c) => a + c.charCodeAt(0), 0) % 6}`;
@@ -30,7 +30,7 @@ function frameBody(tier) {
 export const frame = (tier) =>
   `<svg viewBox="0 0 500 700" aria-hidden="true" focusable="false">${frameBody(tier)}</svg>`;
 
-// Gradients are defined once per page; every frame references them by id.
+// 테두리 그라데이션은 페이지에 한 번만 정의하고, 모든 카드 테두리가 id로 가져다 써요.
 export function frameSprite() {
   const defs = Object.entries(TIERS)
     .map(
@@ -45,12 +45,12 @@ export function frameSprite() {
 
 const label = (card) => `${CATEGORIES[card.regionId]} ${TIERS[card.difficulty].name}`;
 
-// Back: only region and difficulty. Never title, number or any pending identity.
+// 뒷면: 분야와 등급만 보여줘요. 이름·번호처럼 아직 못 얻은 카드의 정체는 절대 안 넣어요.
 export function cardBack({ regionId, difficulty }, extra = '') {
   return `<div class="ecard back ${extra}" data-region="${regionId}" data-tier="${difficulty}" role="img" aria-label="카드 뒷면, ${label({ regionId, difficulty })}"><img src="/assets/edition/${regionId}.webp" alt="">${frame(difficulty)}<span class="cap">${label({ regionId, difficulty })}</span></div>`;
 }
 
-// Front: only for owned/revealed cards. `attrs` makes it a button.
+// 앞면: 얻었거나 공개된 카드만. attrs를 주면 버튼이 돼요.
 export function cardFront(card, { extra = '', attrs = '' } = {}) {
   const tag = attrs ? 'button type="button"' : 'div';
   const end = attrs ? 'button' : 'div';

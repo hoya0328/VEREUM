@@ -5,10 +5,10 @@ import { cardMetadata } from './exploration-bank.mjs';
 import { encounterCard } from './encounter-visibility.mjs';
 import { recordScopeFor } from './record-scope.mjs';
 
-// Founder decision 2026-12-09: edition mode has no lives and no recovery wait.
+// 창업자 결정(2026-12-09): 새 화면(edition)에는 목숨도, 10분 기다림도 없어요.
 export const EDITION_RULES = Object.freeze({
   roundSize: 3,
-  maxRounds: 2, // beta: the daily card + 2 rounds = 7 questions a day
+  maxRounds: 2, // 베타: 오늘의 한 장 + 3문제 두 판 = 하루 최대 7문제
   setSize: 6,
   recallAfterDays: 7,
   recentCards: 6,
@@ -16,14 +16,16 @@ export const EDITION_RULES = Object.freeze({
 export const isEditionMode = (mode) => typeof mode === 'string' && mode.startsWith('edition-');
 
 const TIER_ORDER = ['bronze', 'silver', 'gold'];
-const TERMINAL = ['won', 'lost', 'revealed'];
+const TERMINAL = ['won', 'lost', 'revealed']; // 끝난 문제의 상태들
+const TERMINAL_SQL = TERMINAL.map((p) => `'${p}'`).join(',');
 const fail = (code, message, status = 409) => {
   throw new GameError(code, message, status);
 };
 const hashOf = (...parts) => createHash('sha256').update(parts.join('|')).digest().readUInt32BE(0);
-// Same player + same day (+ same salt) always picks the same card, so a preview matches the real next question.
+// 같은 사람·같은 날(·같은 salt)이면 항상 같은 카드를 골라요. 그래서 미리 보기와 실제 다음 문제가 일치해요.
 const pick = (pool, ...seed) =>
   pool.length ? [...pool].sort((a, b) => a.id.localeCompare(b.id))[hashOf(...seed) % pool.length] : null;
+const meaningOf = (card) => card.learning?.oneLine ?? card.summary ?? null; // 카드의 한 줄 뜻
 export const firstSentence = (prompt) => (String(prompt).match(/^.*?[.?!](?=\s|$)/s)?.[0] ?? String(prompt)).trim();
 
 const dayNumber = (day) => Date.parse(`${day}T00:00:00Z`) / 86_400_000;
@@ -44,15 +46,18 @@ export function installEdition(game) {
   );`);
 }
 
+// 문제 하나가 끝났는지(맞힘·틀림·해설 확인) 확인해요. encounterId가 없으면 아직 시작 전이에요.
+const isDone = (game, encounterId) => Boolean(encounterId) && TERMINAL.includes(game.one('SELECT phase FROM explore_encounters WHERE id=?', encounterId)?.phase);
+
 const questionOf = (game, card) => game.explorationCatalog.byId.get(card.id) ?? card;
 
-// ---- pools -------------------------------------------------------------------------------
+// ---- 카드 풀(새 카드 / 놓친 카드) ---------------------------------------------------------
 
 function pools(game, id) {
   const { owned, seen } = game.discoverySets(id);
   const active = game.explorationCatalog.active;
   const fresh = active.filter((c) => !owned.has(c.id) && !seen.has(c.id));
-  // Missed: met before, never earned, and not currently open. Edition has no wait, so they return.
+  // 놓친 카드: 만난 적 있고, 얻지 못했고, 지금 열려 있지 않은 것. 기다림이 없으니 다시 나와요.
   const open = game.currentEncounter(id)?.card_id;
   const missed = active.filter((c) => {
     if (owned.has(c.id) || !seen.has(c.id) || c.id === open) return false;
@@ -75,8 +80,8 @@ function pickDaily(game, id, day) {
   return pick(lowestTier(fresh), id, day, 'daily') ?? pick(lowestTier(missed), id, day, 'daily-missed');
 }
 
-// Round: slot 1 bronze, slot 2 silver, slot 3 gold from fresh cards of one sector (or rotating sectors).
-// At most one earlier-missed card takes the last slot, so a missed card can still be earned.
+// 한 판(3문제): 1번 브론즈, 2번 실버, 3번 골드를 한 분야(또는 돌아가며 여러 분야)의 새 카드에서 뽑아요.
+// 예전에 놓친 카드는 마지막 칸에 최대 1장만 넣어서, 놓친 카드도 다시 얻을 수 있게 해요.
 function planRound(game, id, regionId, day, salt = '') {
   const { fresh, missed } = pools(game, id);
   const order = regions.map((r) => r.id);
@@ -101,7 +106,7 @@ function planRound(game, id, regionId, day, salt = '') {
   return items.sort((a, b) => TIER_ORDER.indexOf(a.difficulty) - TIER_ORDER.indexOf(b.difficulty));
 }
 
-// ---- encounters --------------------------------------------------------------------------
+// ---- 문제(만남) 열기 ----------------------------------------------------------------------
 
 const wrapEncounter = (game, e) => ({ encounter: game.presentEncounter(e) });
 
@@ -139,8 +144,7 @@ function roundItems(game, roundId) {
 function activeRound(game, id) {
   for (const r of game.all('SELECT * FROM edition_rounds WHERE player_id=? ORDER BY created_at DESC,rowid DESC LIMIT 3', id)) {
     const items = roundItems(game, r.id);
-    const done = items.every((it) => it.encounter_id && TERMINAL.includes(game.one('SELECT phase FROM explore_encounters WHERE id=?', it.encounter_id)?.phase));
-    if (!done) return { ...r, items };
+    if (!items.every((it) => isDone(game, it.encounter_id))) return { ...r, items };
   }
   return null;
 }
@@ -152,20 +156,17 @@ function dailyDone(game, id, day) {
 
 const roundView = (game, round) => {
   const items = roundItems(game, round.id);
-  const position = items.filter((it) => it.encounter_id && TERMINAL.includes(game.one('SELECT phase FROM explore_encounters WHERE id=?', it.encounter_id)?.phase)).length;
-  const next = items.find((it) => !it.encounter_id || !TERMINAL.includes(game.one('SELECT phase FROM explore_encounters WHERE id=?', it.encounter_id)?.phase));
+  const position = items.filter((it) => isDone(game, it.encounter_id)).length;
+  const next = items.find((it) => !isDone(game, it.encounter_id));
   const nextCard = next && !next.encounter_id ? game.explorationCatalog.byId.get(next.card_id) : null;
   return {
     id: round.id,
     total: items.length,
     position,
     finished: position === items.length,
-    // Only the first sentence of the next question: no title, answer or number.
+    // 다음 문제는 첫 문장만 보여줘요. 제목·정답·번호는 숨겨요.
     peek: nextCard ? { regionId: nextCard.regionId, difficulty: nextCard.difficulty, line: firstSentence(nextCard.prompt) } : null,
-    results: items.map((it) => {
-      const e = it.encounter_id ? game.one('SELECT phase FROM explore_encounters WHERE id=?', it.encounter_id) : null;
-      return e && TERMINAL.includes(e.phase) ? { cardId: it.card_id, phase: e.phase } : null;
-    }),
+    results: items.map((it) => (isDone(game, it.encounter_id) ? { cardId: it.card_id, phase: game.one('SELECT phase FROM explore_encounters WHERE id=?', it.encounter_id).phase } : null)),
   };
 };
 
@@ -200,7 +201,7 @@ export function nextInRound(game, id, roundId) {
   return game.transaction(() => {
     const round = game.one('SELECT * FROM edition_rounds WHERE id=? AND player_id=?', roundId, id);
     if (!round) fail('NOT_FOUND', '이 판을 찾을 수 없어요.', 404);
-    // A question left through the legacy route is 'abandoned': offer it again instead of stranding the round.
+    // 옛 화면으로 나가서 'abandoned'가 된 문제는 다시 내줘요. 안 그러면 판이 영영 막혀요.
     game.run(
       "UPDATE edition_round_items SET encounter_id=NULL WHERE round_id=? AND encounter_id IN (SELECT id FROM explore_encounters WHERE phase='abandoned')",
       roundId,
@@ -214,7 +215,7 @@ export function nextInRound(game, id, roundId) {
     const next = items.find((it) => !it.encounter_id);
     if (!next) return { round: roundView(game, round), finished: true };
     const prior = items.filter((it) => it.encounter_id && it.idx < next.idx);
-    if (prior.some((it) => !TERMINAL.includes(game.one('SELECT phase FROM explore_encounters WHERE id=?', it.encounter_id)?.phase)))
+    if (prior.some((it) => !isDone(game, it.encounter_id)))
       fail('FINISH_FIRST', '앞 문제를 먼저 마쳐 주세요.');
     const card = game.explorationCatalog.byId.get(next.card_id);
     const made = game.makeEncounter(id, card, 'edition-round');
@@ -223,7 +224,7 @@ export function nextInRound(game, id, roundId) {
   });
 }
 
-// ---- home --------------------------------------------------------------------------------
+// ---- 오늘 화면 ----------------------------------------------------------------------------
 
 const sets = (game, regionId) =>
   game.explorationCatalog.active
@@ -248,6 +249,7 @@ export function editionHome(game, id) {
       : { state: 'none' };
   } else if (doneDaily) {
     const q = JSON.parse(dayEncounter.question_json);
+    const known = game.explorationCatalog.byId.get(dayEncounter.card_id);
     daily = {
       state: 'done',
       encounterId: dayEncounter.id,
@@ -255,11 +257,8 @@ export function editionHome(game, id) {
       regionId: q.regionId,
       difficulty: q.difficulty,
       ...(dayEncounter.phase === 'won' ? { card: encounterCard(q, dayEncounter) } : {}),
-      // The question is finished and its explanation was shown, so the word and its meaning may be repeated.
-      ...(() => {
-        const known = game.explorationCatalog.byId.get(dayEncounter.card_id);
-        return known ? { title: known.title, meaning: known.learning?.oneLine ?? known.summary ?? null } : {};
-      })(),
+      // 문제가 끝나고 해설도 봤으니, 말과 뜻을 다시 보여줘도 돼요.
+      ...(known ? { title: known.title, meaning: meaningOf(known) } : {}),
     };
   } else {
     const q = JSON.parse(dayEncounter.question_json);
@@ -296,7 +295,7 @@ export function editionHome(game, id) {
   const monday = weekMonday(day);
   const weekDays = Array.from({ length: 7 }, (_, i) => dayString(dayNumber(monday) + i));
   const doneDays = new Set(
-    game.all("SELECT DISTINCT day FROM explore_encounters WHERE player_id=? AND phase IN ('won','lost','revealed') AND day>=? AND day<=?", id, monday, weekDays[6]).map((r) => r.day),
+    game.all(`SELECT DISTINCT day FROM explore_encounters WHERE player_id=? AND phase IN (${TERMINAL_SQL}) AND day>=? AND day<=?`, id, monday, weekDays[6]).map((r) => r.day),
   );
   const near = regions
     .flatMap((r) => sets(game, r.id).map((cards, i) => ({ regionId: r.id, setNo: i + 1, cards })))
@@ -314,7 +313,7 @@ export function editionHome(game, id) {
       used,
       max: EDITION_RULES.maxRounds,
       size: EDITION_RULES.roundSize,
-      open: canRound && Boolean(randomFirst), // no 'any area' offer once nothing is left to meet
+      open: canRound && Boolean(randomFirst), // 만날 이야기가 남지 않았으면 '아무 분야나'도 열지 않아요
       active: active ? roundView(game, active) : null,
       randomPeek: randomFirst ? { regionId: randomFirst.regionId, line: firstSentence(randomFirst.prompt) } : null,
     },
@@ -328,11 +327,11 @@ export function editionHome(game, id) {
   };
 }
 
-// Consecutive Korea days with at least one finished encounter. Today not yet played does not break
-// the run (it ends yesterday); there is no penalty state, only a count.
+// 한국 날짜 기준으로 하루 이상 문제를 끝낸 날이 며칠 이어졌는지 세요. 오늘 아직 안 했어도
+// 어제까지의 기록은 안 끊겨요. 벌칙은 없고 숫자만 있어요.
 export function streakOf(game, id, day) {
   const days = new Set(
-    game.all("SELECT DISTINCT day FROM explore_encounters WHERE player_id=? AND phase IN ('won','lost','revealed') AND day<=?", id, day).map((r) => r.day),
+    game.all(`SELECT DISTINCT day FROM explore_encounters WHERE player_id=? AND phase IN (${TERMINAL_SQL}) AND day<=?`, id, day).map((r) => r.day),
   );
   const runFrom = (start, step) => {
     let n = 0;
@@ -345,7 +344,7 @@ export function streakOf(game, id, day) {
   return { current, best: Math.max(best, current), todayDone: days.has(day) };
 }
 
-// ---- shelf (owner view; unowned titles are never sent) ----------------------------------
+// ---- 모음(주인에게만 보여요. 못 얻은 카드의 이름은 절대 안 보내요) ------------------------
 
 export function editionShelf(game, id) {
   game.player(id);
@@ -354,7 +353,7 @@ export function editionShelf(game, id) {
     cards: game.explorationCatalog.active
       .map((c) => {
         const own = owned.get(c.id);
-        // Unearned cards expose only region, tier and an ordinal: no id, number or title.
+        // 못 얻은 카드는 분야·등급·순서만 내려보내요. id, 번호, 이름은 숨겨요.
         const base = { regionId: c.regionId, difficulty: c.difficulty, owned: Boolean(own), n: c.number };
         return own ? { ...base, id: c.id, number: c.number, title: c.title, acquiredAt: own.acquired_at, assisted: Boolean(own.assisted) } : base;
       })
@@ -364,18 +363,18 @@ export function editionShelf(game, id) {
   };
 }
 
-// ---- weekly edition ----------------------------------------------------------------------
+// ---- 주간판 -------------------------------------------------------------------------------
 
 function weekEntries(game, id, monday) {
   const end = dayString(dayNumber(monday) + 6);
   const rows = game.all(
-    "SELECT * FROM explore_encounters WHERE player_id=? AND phase IN ('won','lost','revealed') AND day>=? AND day<=? ORDER BY created_at,rowid",
+    `SELECT * FROM explore_encounters WHERE player_id=? AND phase IN (${TERMINAL_SQL}) AND day>=? AND day<=? ORDER BY created_at,rowid`,
     id,
     monday,
     end,
   );
   const first = new Map();
-  // First meeting per card, but a later win replaces an earlier miss so an owned card never reads as 'explanation only'.
+  // 카드마다 처음 만난 기록을 쓰되, 나중에 맞혔으면 그걸로 바꿔요. 얻은 카드가 '해설만 봤어요'로 보이면 안 되니까요.
   for (const e of rows) if (!first.has(e.card_id) || (first.get(e.card_id).phase !== 'won' && e.phase === 'won')) first.set(e.card_id, e);
   return [...first.values()];
 }
@@ -392,7 +391,7 @@ export function editionWeek(game, id, weekId) {
   if (typeof weekId !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(weekId) || Number.isNaN(Date.parse(`${weekId}T00:00:00Z`)) || weekMonday(weekId) !== weekId || weekId > day)
     fail('INVALID_WEEK', '주를 찾을 수 없어요.', 400);
   const base = weekSummary(game, id, weekId, day);
-  if (base.status !== 'published') return base; // preview: only the count, no words
+  if (base.status !== 'published') return base; // 미리 보기는 개수만, 말은 안 보여줘요
   return {
     ...base,
     items: weekEntries(game, id, weekId).map((e) => {
@@ -404,14 +403,14 @@ export function editionWeek(game, id, weekId) {
         got,
         hinted: got && answers.length > 1,
         revealedOnly: !got,
-        meaning: q.learning?.oneLine ?? q.summary ?? null,
+        meaning: meaningOf(q),
         example: q.learning?.example ?? null,
       };
     }),
   };
 }
 
-// ---- recall ------------------------------------------------------------------------------
+// ---- 기억나요? ----------------------------------------------------------------------------
 
 function recallCandidate(game, id, day) {
   const cutoff = dayString(dayNumber(day) - EDITION_RULES.recallAfterDays);
@@ -424,7 +423,7 @@ function recallCandidate(game, id, day) {
     .filter(Boolean);
   const card = pick(cards, id, day, 'recall');
   if (!card) return null;
-  return { ...cardMetadata(card), meaning: card.learning?.oneLine ?? card.summary ?? null };
+  return { ...cardMetadata(card), meaning: meaningOf(card) };
 }
 
 export function markRecall(game, id, cardId) {

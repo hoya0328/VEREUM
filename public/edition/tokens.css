@@ -1,5 +1,5 @@
-/* VEREUM edition tokens (v2). Separate from design-tokens.css so the legacy UI is unaffected.
-   Rule: color is reserved for category and difficulty. Everything else is ink on black. */
+/* 새 화면(edition)의 디자인 값 모음이에요. 옛 화면에 영향이 없게 design-tokens.css와 따로 뒀어요.
+   규칙: 색은 분야와 등급을 나타낼 때만 쓰고, 나머지는 검정 바탕에 글자색만 써요. */
 :root {
   --canvas: #090a0b; --surface-1: #141518; --surface-2: #1c1e22;
   --paper: #f2f0eb; --paper-ink: #0b0c0e; --paper-sub: #55565b;
@@ -21,7 +21,7 @@
 [data-region='science'] { --accent: var(--c-science); }
 [data-region='history'] { --accent: var(--c-history); }
 
-/* Light screen mode. Dark panels (cover, sectors, completion) re-declare the dark ink so their text stays readable. */
+/* 밝은 화면 모드. 어두운 패널(표지, 분야 타일, 완성 안내)은 어두운 글자색을 다시 지정해서 글자가 읽히게 해요. */
 html[data-theme='light'] {
   --canvas: #f6f4ef; --surface-1: #ffffff; --surface-2: #ebe8e1;
   --paper: #14151a; --paper-ink: #f2f0eb; --paper-sub: #c9c6c0;
@@ -37,7 +37,7 @@ html[data-theme='light'] :is(.top, .sector, .complete, .stage2) {
   --canvas: #090a0b; --surface-1: #141518; --control: #9d9b95; --focus: #f2f0eb;
   color: #f2f0eb;
 }
-/* bright accents on dark panels */
+/* 어두운 패널 위에서는 밝은 강조색을 써요 */
 html[data-theme='light'] [data-region='harbor']:is(.top, .sector), html[data-theme='light'] [data-region='harbor'] :is(.complete, .stage2) { --accent: #35c46a; }
 html[data-theme='light'] [data-region='civic']:is(.top, .sector), html[data-theme='light'] [data-region='civic'] :is(.complete, .stage2) { --accent: #f0609a; }
 html[data-theme='light'] [data-region='science']:is(.top, .sector), html[data-theme='light'] [data-region='science'] :is(.complete, .stage2) { --accent: #9a6bff; }

@@ -1,9 +1,10 @@
 import { store } from './store.js';
-// Optional short sounds, off by default. One tiny WebAudio tone sequence, no audio files.
+// 짧은 효과음(기본은 꺼짐). 음원 파일 없이 WebAudio로 몇 음만 만들어요.
 const KEY = 'vereum-edition-sfx';
 export const sfxOn = () => store.get(KEY) === '1';
 export const setSfx = (on) => (on ? store.set(KEY, '1') : store.remove(KEY));
 let ctx;
+// 'card'는 새 카드를 얻었을 때(3음), 그 외는 맞혔을 때(2음). 움직임 줄이기 설정이면 소리도 내지 않아요.
 export function chime(kind = 'card') {
   if (!sfxOn() || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   try {
@@ -21,6 +22,6 @@ export function chime(kind = 'card') {
       osc.stop(t + 0.3);
     });
   } catch {
-    /* sound is optional */
+    /* 소리는 없어도 되니 실패해도 조용히 넘어가요 */
   }
 }
