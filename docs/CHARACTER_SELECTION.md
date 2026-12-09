@@ -21,7 +21,7 @@
 
 큰 모습은 선택 화면에서 확인하고 마을 속 인물은 기본 높이 68px로 표시한다. 직전 비교안의 128px보다 줄였으며, 학습 화면에서는 112px의 인물과 섬 풍경을 안내 요소로 함께 보여준다. 수치는 조정 가능한 시안값이고 최종 게임 좌표·픽셀 그리드는 아니다.
 
-시안 소스: `C:/Users/letsh/.codex/visualizations/2026/10/29/01a1877c-55d2-7fd2-ad5e-ee4a0167d6bc/wind-trail-character-select.html`.
+시안 소스: `<home>/.codex/visualizations/2026/10/29/01a1877c-55d2-7fd2-ad5e-ee4a0167d6bc/wind-trail-character-select.html`.
 
 이전 시안과 저장 상태는 보존했다. 이 시안은 별도 상태 이름을 사용한다. 실제 계정·DB·날짜별 초기화·지연 복습·공개 서비스·결제는 구현 전이다.
 
@@ -29,7 +29,7 @@
 
 내장 `image_gen` 도구를 사용했고, 두 호출 모두 기존 `wind-trail-explorer-v1.png`를 디자인 기준으로 참조했다. `transparent_background=true`, 외부 API/MCP·CLI fallback은 사용하지 않았다.
 
-절대 저장 폴더: `C:/Users/letsh/Documents/ChatGPT/VEREUM/design/assets/characters/`.
+절대 저장 폴더: `<repo>/design/assets/characters/`.
 
 | 외형 | PNG 원본 | 화면용 WebP | 최종 생성 프롬프트 |
 | --- | --- | --- | --- |

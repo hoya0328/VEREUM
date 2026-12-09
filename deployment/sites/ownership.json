@@ -1,5 +1,5 @@
 {
-  "requiredOwnerEmail": "letshoya@gmail.com",
+  "requiredOwnerEmailSha256": "088671f267f6209fa5b11df4491542717a626619cf7b918131c473681de519eb",
   "githubOwner": "hoya0328",
   "retiredProjectIds": ["appgprj_6b0da13843a08191bd44e0dcc35af4d6"],
   "verificationMaxAgeMs": 1800000

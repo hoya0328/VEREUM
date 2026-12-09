@@ -7,13 +7,13 @@
   "method": "built-in ImageGen",
   "prompt": "Create ONE original illustration raster asset for VEREUM adult knowledge cards. Portrait 2:3 composition, single full-bleed artwork, not a card mockup or a sheet. Use the supplied reference ONLY for its modern Art Nouveau screenprint / engraved ink visual language. Restrained rich ink black, deep petrol teal, oxblood, muted coral, warm ivory and antique ochre. Confident flowing curves, flat painted/printed shapes, delicate visible hatching and grain, a strong memorable silhouette, subtle narrative depth, mature and collectible. Each concept must have its own composition and object story. Absolutely NO text, lettering, numerals, logo, card border/frame, title band, metadata, labels, glyphs, existing artwork replicas, photo, photorealistic shading, 3D, clipart icons, UI, neon, gemstones, occult spells or decorative zodiac. The image must extend to every edge, with important subjects safely inside a 7% margin, and retain clarity at 160px display width. This is an editorial metaphor illustrating a real knowledge concept, not a literal factual diagram or investment advice. Do not copy the exact scene or objects from the reference cards. Create the scene below freshly.\n\nConcept: 리콜. Meaning: 결함 등 안전 문제로 제품을 수거하거나 시정하는 조치.\nA hopeful symbolic scene for PRODUCT RECALL: an artisan's gloved hands receive a small defective kettle with a subtle crack, repair it on a carefully lit workbench, then offer a safe intact kettle on the other side. A flowing return ribbon unites the two sides. No flames, injury, product branding or claim every recall involves repair only.",
   "references": [
-    "C:/Users/letsh/Documents/ChatGPT/VEREUM/design/illustrated-cards-20261126/03-modern-nouveau.png"
+    "<repo>/design/illustrated-cards-20261126/03-modern-nouveau.png"
   ],
   "symbolism": "A hopeful symbolic scene for PRODUCT RECALL: an artisan's gloved hands receive a small defective kettle with a subtle crack, repair it on a carefully lit workbench, then offer a safe intact kettle on the other side. A flowing return ribbon unites the two sides. No flames, injury, product branding or claim every recall involves repair only.",
   "status": "generated-editorial-provisional",
   "meaningLimit": "Symbolic editorial metaphor, not a factual diagram, legal ruling, price claim or advice.",
-  "sourceFile": "C:\\Users\\letsh\\Documents\\ChatGPT\\VEREUM\\design\\black-app-v010\\source\\v1-harbor-f7cffee3ee30.png",
-  "runtimeFile": "C:\\Users\\letsh\\Documents\\ChatGPT\\VEREUM\\public\\assets\\illustrated\\v1-harbor-f7cffee3ee30.webp",
+  "sourceFile": "<repo>\\design\\black-app-v010\\source\\v1-harbor-f7cffee3ee30.png",
+  "runtimeFile": "<repo>\\public\\assets\\illustrated\\v1-harbor-f7cffee3ee30.webp",
   "sourceSha256": "0f20237d4e0567946e8de9ffafcf0f0671c78ab92dff79992f0bdbb291df44d6",
   "runtimeSha256": "1dbb3c5279966b920e24349caf08e14f06827f3fccb160f80288ef019dd02b8c",
   "runtimePixels": [

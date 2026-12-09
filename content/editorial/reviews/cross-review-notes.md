@@ -6,8 +6,8 @@
 
 입력:
 
-- `C:/Users/letsh/Documents/ChatGPT/VEREUM/.tmp/worktrees/harbor/content/review-20261104/harbor.json`
-- `C:/Users/letsh/Documents/ChatGPT/VEREUM/.tmp/worktrees/civic/content/review-20261104/civic.json`
+- `<repo>/.tmp/worktrees/harbor/content/review-20261104/harbor.json`
+- `<repo>/.tmp/worktrees/civic/content/review-20261104/civic.json`
 
 ## 먼저 고칠 사례
 

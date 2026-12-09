@@ -20,7 +20,7 @@
 
 내장 `image_gen` 도구로 후보마다 개별 생성했다. 세 호출 모두 `transparent_background=true`다. 외부 API/MCP·CLI fallback은 사용하지 않았다. 기존 캐릭터나 원작 이미지를 편집·복제한 것이 아닌 새 생성이다.
 
-절대 자산 폴더: `C:/Users/letsh/Documents/ChatGPT/VEREUM/design/assets/characters/`.
+절대 자산 폴더: `<repo>/design/assets/characters/`.
 
 | 후보 | PNG 원본 | 비교용 WebP | 정확한 최종 프롬프트 |
 | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ PNG 원본은 세 장 모두 1254×1254이며 알파 채널과 완전 투명 픽
 
 ## 비교와 검수
 
-대화 비교 소스: `C:/Users/letsh/.codex/visualizations/2026/10/29/01a1877c-55d2-7fd2-ad5e-ee4a0167d6bc/main-character-candidates.html`.
+대화 비교 소스: `<home>/.codex/visualizations/2026/10/29/01a1877c-55d2-7fd2-ad5e-ee4a0167d6bc/main-character-candidates.html`.
 
 - 후보를 넘기면 큰 원화와 기존 초록바람 마을 위의 모습이 함께 바뀐다.
 - 마을 속 세 후보는 동일한 높이 128px·같은 바닥 위치로 표시한다. 선택적 디자인 조절은 높이 96~160px다.
