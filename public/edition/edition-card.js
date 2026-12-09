@@ -58,4 +58,4 @@ export function cardFront(card, { extra = '', attrs = '' } = {}) {
 }
 
 export const emptySlot = (card) =>
-  `<div class="eslot">${cardNumber(card.number)}<br>${TIERS[card.difficulty].name}</div>`;
+  `<div class="eslot">${TIERS[card.difficulty].name}<br>비어 있어요</div>`;

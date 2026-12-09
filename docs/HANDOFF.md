@@ -1,6 +1,6 @@
 # VEREUM 인수인계 — 소유 계정 정정
 
-2026-12-08 방향 리서치(제안, 창업자 결정 전): [뉴스형 수집 카드 vs 게임형](DIRECTION_RESEARCH_20261208.md) · ["더 풀기" 흐름 설계](FLOW_PLAN_20261208.md). 앱·규칙·기록 변경 없음. 2026-12-09 앱 전체 설계 v2(제안): [APP_DESIGN_V2_20261209.md](APP_DESIGN_V2_20261209.md), 보드 design/card-concepts-20261208/edition/system.html. 2026-12-09 앱 적용 계획(제안, 코드 변경 없음): [APP_MIGRATION_PLAN_20261209.md](APP_MIGRATION_PLAN_20261209.md). 2026-12-09 새 화면(edition) 구현(커밋 전): [구현 결과](APP_MIGRATION_PLAN_20261209.md), 진입 /edition.html 또는 /?ui=edition.
+2026-12-08 방향 리서치(제안, 창업자 결정 전): [뉴스형 수집 카드 vs 게임형](DIRECTION_RESEARCH_20261208.md) · ["더 풀기" 흐름 설계](FLOW_PLAN_20261208.md). 앱·규칙·기록 변경 없음. 2026-12-09 앱 전체 설계 v2(제안): [APP_DESIGN_V2_20261209.md](APP_DESIGN_V2_20261209.md), 보드 design/card-concepts-20261208/edition/system.html. 2026-12-09 앱 적용 계획(제안, 코드 변경 없음): [APP_MIGRATION_PLAN_20261209.md](APP_MIGRATION_PLAN_20261209.md). 2026-12-09 새 화면(edition) 구현(커밋 전): [구현 결과](APP_MIGRATION_PLAN_20261209.md), 진입 /edition.html 또는 /?ui=edition. 같은 날 2차 보강(화면 모드, 공유 이미지, 짝 카드, 검색 등)은 적용 계획 문서 맨 아래.
 
 2026-12-01: 창업자가 **모든 소유/배포 계정을 letshoya@gmail.com으로 지정**했다. 이전 다른 계정의 배포는 승인된 대상이 아니다. [정정·차단 사유](HOSTING_OWNERSHIP_20261201.md).
 

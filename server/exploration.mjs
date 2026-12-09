@@ -630,7 +630,8 @@ export class ExplorationGame extends Game {
       last = this.lastEncounter(id, cardId);
     const visible = own || (last && terminalPhase(last.phase));
     return {
-      ...cardMetadata(q),
+      // A card that was neither earned nor finished is an open or untouched question: its word is the answer.
+      ...(visible ? cardMetadata(q) : { regionId: q.regionId, difficulty: q.difficulty }),
       recordScope: recordScopeFor(id),
       owned: Boolean(own),
       assisted: own ? Boolean(own.assisted) : false,

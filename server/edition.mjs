@@ -200,6 +200,11 @@ export function nextInRound(game, id, roundId) {
   return game.transaction(() => {
     const round = game.one('SELECT * FROM edition_rounds WHERE id=? AND player_id=?', roundId, id);
     if (!round) fail('NOT_FOUND', '이 판을 찾을 수 없어요.', 404);
+    // A question left through the legacy route is 'abandoned': offer it again instead of stranding the round.
+    game.run(
+      "UPDATE edition_round_items SET encounter_id=NULL WHERE round_id=? AND encounter_id IN (SELECT id FROM explore_encounters WHERE phase='abandoned')",
+      roundId,
+    );
     const items = roundItems(game, roundId);
     const current = game.currentEncounter(id);
     if (current) {
@@ -250,6 +255,11 @@ export function editionHome(game, id) {
       regionId: q.regionId,
       difficulty: q.difficulty,
       ...(dayEncounter.phase === 'won' ? { card: encounterCard(q, dayEncounter) } : {}),
+      // The question is finished and its explanation was shown, so the word and its meaning may be repeated.
+      ...(() => {
+        const known = game.explorationCatalog.byId.get(dayEncounter.card_id);
+        return known ? { title: known.title, meaning: known.learning?.oneLine ?? known.summary ?? null } : {};
+      })(),
     };
   } else {
     const q = JSON.parse(dayEncounter.question_json);
@@ -304,17 +314,35 @@ export function editionHome(game, id) {
       used,
       max: EDITION_RULES.maxRounds,
       size: EDITION_RULES.roundSize,
-      open: canRound,
+      open: canRound && Boolean(randomFirst), // no 'any area' offer once nothing is left to meet
       active: active ? roundView(game, active) : null,
       randomPeek: randomFirst ? { regionId: randomFirst.regionId, line: firstSentence(randomFirst.prompt) } : null,
     },
     sectors: sectorsView,
     shelf: { owned: owned.size, total: game.explorationCatalog.active.length, recent },
     week: weekDays.map((d) => ({ day: d, done: doneDays.has(d), today: d === day, sunday: d === weekDays[6] })),
+    streak: streakOf(game, id, day),
     weekly: weeklySummary(game, id, day),
     nearSet: near ? { regionId: near.regionId, setNo: near.setNo, have: near.have, total: near.cards.length, cards: near.cards.map((c) => owned.has(c.id)) } : null,
     recall: recallCandidate(game, id, day),
   };
+}
+
+// Consecutive Korea days with at least one finished encounter. Today not yet played does not break
+// the run (it ends yesterday); there is no penalty state, only a count.
+export function streakOf(game, id, day) {
+  const days = new Set(
+    game.all("SELECT DISTINCT day FROM explore_encounters WHERE player_id=? AND phase IN ('won','lost','revealed') AND day<=?", id, day).map((r) => r.day),
+  );
+  const runFrom = (start, step) => {
+    let n = 0;
+    for (let d = dayNumber(start); days.has(dayString(d)); d += step) n++;
+    return n;
+  };
+  let best = 0;
+  for (const d of days) if (!days.has(dayString(dayNumber(d) - 1))) best = Math.max(best, runFrom(d, 1));
+  const current = runFrom(days.has(day) ? day : dayString(dayNumber(day) - 1), -1);
+  return { current, best: Math.max(best, current), todayDone: days.has(day) };
 }
 
 // ---- shelf (owner view; unowned titles are never sent) ----------------------------------
@@ -326,10 +354,12 @@ export function editionShelf(game, id) {
     cards: game.explorationCatalog.active
       .map((c) => {
         const own = owned.get(c.id);
-        const base = { id: c.id, number: c.number, regionId: c.regionId, difficulty: c.difficulty, owned: Boolean(own) };
-        return own ? { ...base, title: c.title, acquiredAt: own.acquired_at, assisted: Boolean(own.assisted) } : base;
+        // Unearned cards expose only region, tier and an ordinal: no id, number or title.
+        const base = { regionId: c.regionId, difficulty: c.difficulty, owned: Boolean(own), n: c.number };
+        return own ? { ...base, id: c.id, number: c.number, title: c.title, acquiredAt: own.acquired_at, assisted: Boolean(own.assisted) } : base;
       })
-      .sort((a, b) => a.regionId.localeCompare(b.regionId) || a.number - b.number),
+      .sort((a, b) => a.regionId.localeCompare(b.regionId) || a.n - b.n)
+      .map(({ n, ...card }, i, all) => ({ ...card, order: all.slice(0, i).filter((x) => x.regionId === card.regionId).length })),
     setSize: EDITION_RULES.setSize,
   };
 }
@@ -345,7 +375,8 @@ function weekEntries(game, id, monday) {
     end,
   );
   const first = new Map();
-  for (const e of rows) if (!first.has(e.card_id)) first.set(e.card_id, e);
+  // First meeting per card, but a later win replaces an earlier miss so an owned card never reads as 'explanation only'.
+  for (const e of rows) if (!first.has(e.card_id) || (first.get(e.card_id).phase !== 'won' && e.phase === 'won')) first.set(e.card_id, e);
   return [...first.values()];
 }
 
@@ -358,7 +389,7 @@ const weeklySummary = (game, id, day) => weekSummary(game, id, weekMonday(day), 
 export function editionWeek(game, id, weekId) {
   game.player(id);
   const day = serviceDay(game.now());
-  if (typeof weekId !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(weekId) || weekMonday(weekId) !== weekId || weekId > day)
+  if (typeof weekId !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(weekId) || Number.isNaN(Date.parse(`${weekId}T00:00:00Z`)) || weekMonday(weekId) !== weekId || weekId > day)
     fail('INVALID_WEEK', '주를 찾을 수 없어요.', 400);
   const base = weekSummary(game, id, weekId, day);
   if (base.status !== 'published') return base; // preview: only the count, no words

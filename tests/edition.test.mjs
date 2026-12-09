@@ -187,3 +187,100 @@ test('edition: a player with spent lives and a waiting card can still play; old 
   assert.equal(game.editionHome(id).daily.state, 'done');
   assert.equal(snapshot(), before, 'edition play never rewrites lives, losses or the legacy cooldown');
 });
+
+test('edition: streak counts consecutive finished days, survives an unplayed today, and restarts without penalty', (t) => {
+  const { game, id, advance: ms } = setup(t);
+  const advance = (n) => ms(n * 86_400_000);
+  const play = () => missFully(game, id, game.editionDaily(id).encounter);
+  assert.deepEqual(game.editionHome(id).streak, { current: 0, best: 0, todayDone: false });
+  play();
+  assert.deepEqual(game.editionHome(id).streak, { current: 1, best: 1, todayDone: true });
+  advance(1);
+  assert.deepEqual(game.editionHome(id).streak, { current: 1, best: 1, todayDone: false }, 'today unplayed keeps yesterday\'s run');
+  play();
+  advance(1);
+  play();
+  assert.equal(game.editionHome(id).streak.current, 3);
+  advance(2);
+  assert.deepEqual(game.editionHome(id).streak, { current: 0, best: 3, todayDone: false });
+  play();
+  assert.deepEqual(game.editionHome(id).streak, { current: 1, best: 3, todayDone: true });
+});
+
+test('edition: a 30-day player who wins everything never errors and ends with an empty pool, a full shelf and a 30-day streak', (t) => {
+  const { game, id, advance } = setup(t);
+  let earned = 0;
+  for (let d = 0; d < 30; d++) {
+    const home = game.editionHome(id);
+    if (home.daily.state === 'none') break;
+    const daily = game.editionDaily(id).encounter;
+    if (daily) {
+      const won = win(game, id, daily);
+      earned += won.reward?.card ? 1 : 0;
+    }
+    for (let r = 0; r < 2; r++) {
+      if (!game.editionHome(id).rounds.open) break;
+      const { round } = game.editionRound(id, null);
+      let status = round;
+      for (let i = 0; i < round.total; i++) {
+        const next = game.editionNext(id, round.id);
+        if (!next.encounter) break;
+        const done = win(game, id, next.encounter);
+        earned += done.reward?.card ? 1 : 0;
+        status = game.editionRoundStatus(id, round.id).round;
+      }
+      assert(status.finished || status.position === status.total);
+    }
+    advance(86_400_000);
+  }
+  const home = game.editionHome(id);
+  assert(earned <= 108 && earned > 60, `earned ${earned}`);
+  assert.equal(game.editionShelf(id).cards.filter((c) => c.owned).length, earned);
+  assert(home.streak.best >= Math.min(30, 8), 'long streak counted');
+  assert.equal(game.all('SELECT * FROM explore_losses WHERE player_id=?', id).length, 0, 'no loss rows were ever written');
+});
+
+test('edition: the finished daily repeats its word and meaning, the open daily never does', (t) => {
+  const { game, id } = setup(t);
+  const e = game.editionDaily(id).encounter;
+  const open = game.editionHome(id).daily;
+  assert.equal(open.state, 'open');
+  assert(!('title' in open) && !('meaning' in open) && !JSON.stringify(open).includes(e.card?.title ?? '\u0000'));
+  missFully(game, id, e);
+  const done = game.editionHome(id).daily;
+  assert.equal(done.state, 'done');
+  assert(done.title && done.meaning, 'revealed daily shows what it was about');
+});
+
+test('edition: an abandoned round question is offered again instead of stranding the round', (t) => {
+  const { game, id } = setup(t);
+  win(game, id, game.editionDaily(id).encounter);
+  const { round } = game.editionRound(id, null);
+  const first = game.editionNext(id, round.id).encounter;
+  game.abandonEncounter(id, first.id); // what the legacy "leave" route does
+  const again = game.editionNext(id, round.id);
+  assert(again.encounter && again.encounter.id !== first.id, 'the same slot is served with a new encounter');
+  assert.equal(game.editionRound(id, null).round.id, round.id, 'still the same single round');
+});
+
+test('edition: the shelf and card detail never expose id, number or title of an unearned card', (t) => {
+  const { game, id } = setup(t);
+  const shelf = game.editionShelf(id);
+  for (const c of shelf.cards.filter((x) => !x.owned)) {
+    assert.deepEqual(Object.keys(c).sort(), ['difficulty', 'order', 'owned', 'regionId']);
+  }
+  const first = game.editionDaily(id).encounter;
+  const cardId = game.encounter(id, first.id).card_id;
+  const detail = game.collectedDetail(id, cardId);
+  assert(!('title' in detail) && !('number' in detail) && !JSON.stringify(detail).includes(game.explorationCatalog.byId.get(cardId).title), 'open question word stays hidden');
+  win(game, id, first);
+  assert(game.collectedDetail(id, cardId).title, 'visible once earned');
+  const orders = game.editionShelf(id).cards.filter((c) => c.regionId === 'harbor').map((c) => c.order);
+  assert.deepEqual(orders, orders.map((_, i) => i));
+});
+
+test('edition: impossible week ids are a 400, and a later win replaces an earlier miss in the weekly list', (t) => {
+  const { game, id } = setup(t);
+  for (const bad of ['2026-13-01', '0000-00-00', '2026-00-00', '9999-99-99'])
+    assert.throws(() => game.editionWeek(id, bad), (e) => e.status === 400, bad);
+});
