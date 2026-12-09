@@ -6,6 +6,19 @@ export function dispatchApi({ game, id, method, path, body = {} }) {
   const headers = {};
   let value;
   if (req.method === 'POST' && path === '/api/records/key') value = game.issueRecordKey(id, body);
+  else if (req.method === 'GET' && path === '/api/edition/home') value = game.editionHome(id);
+  else if (req.method === 'GET' && path === '/api/edition/shelf') value = game.editionShelf(id);
+  else if (req.method === 'POST' && path === '/api/edition/daily') value = game.editionDaily(id);
+  else if (req.method === 'POST' && path === '/api/edition/rounds')
+    value = game.editionRound(id, body.regionId ?? null);
+  else if (req.method === 'POST' && path === '/api/edition/recall')
+    value = game.editionRecall(id, body.cardId);
+  else if (req.method === 'GET' && /^\/api\/edition\/weeks\/\d{4}-\d{2}-\d{2}$/.test(path))
+    value = game.editionWeek(id, path.split('/')[4]);
+  else if (req.method === 'GET' && /^\/api\/edition\/rounds\/[a-f0-9-]{36}$/.test(path))
+    value = game.editionRoundStatus(id, path.split('/')[4]);
+  else if (req.method === 'POST' && /^\/api\/edition\/rounds\/[a-f0-9-]{36}\/next$/.test(path))
+    value = game.editionNext(id, path.split('/')[4]);
   else if (req.method === 'GET' && path === '/api/explore/state') value = game.explorationState(id);
   else if (req.method === 'GET' && path === '/api/explore/notebook') value = game.notebook(id);
   else if (

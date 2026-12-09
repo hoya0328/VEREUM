@@ -1,0 +1,22 @@
+/* VEREUM edition tokens (v2). Separate from design-tokens.css so the legacy UI is unaffected.
+   Rule: color is reserved for category and difficulty. Everything else is ink on black. */
+:root {
+  --canvas: #090a0b; --surface-1: #141518; --surface-2: #1c1e22;
+  --paper: #f2f0eb; --paper-ink: #0b0c0e; --paper-sub: #55565b;
+  --ink: #f2f0eb; --ink-2: #cbc8c2; --ink-3: #9d9b95; --ink-off: #6b6d73;
+  --line: #27292e; --control: #6b6d73; --focus: #f2f0eb;
+  --c-harbor: #35c46a; --c-civic: #f0609a; --c-science: #9a6bff; --c-history: #f2762e;
+  --danger: #ff8a7a;
+  --font-sans: 'Pretendard', 'Malgun Gothic', system-ui, sans-serif;
+  --font-mark: 'Vereum Editorial', Georgia, serif;
+  --read: 1;
+  --tap: 44px; --tap-primary: 52px; --tap-choice: 56px;
+  --r-card: 7% / 5%; --r-tile: 16px; --r-ctl: 14px;
+  --m-fast: 120ms; --m-base: 200ms; --m-enter: 280ms; --m-flip: 700ms;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+@media (prefers-reduced-motion: reduce) { :root { --m-fast: 0ms; --m-base: 0ms; --m-enter: 0ms; --m-flip: 0ms; } }
+[data-region='harbor'] { --accent: var(--c-harbor); }
+[data-region='civic'] { --accent: var(--c-civic); }
+[data-region='science'] { --accent: var(--c-science); }
+[data-region='history'] { --accent: var(--c-history); }

@@ -1,0 +1,189 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { ExplorationGame } from '../server/exploration.mjs';
+import { defaultExplorationCatalog } from '../server/exploration-catalog.mjs';
+import { EDITION_RULES, weekMonday, firstSentence } from '../server/edition.mjs';
+
+const epoch = Date.parse('2026-12-09T03:00:00Z'); // Wednesday, Korea time
+function setup(t, start = epoch) {
+  let time = start;
+  const game = new ExplorationGame(':memory:', () => time, () => 0, defaultExplorationCatalog);
+  t.after(() => game.close());
+  const id = game.identify('e'.repeat(64)); // no avatar on purpose: edition does not require one
+  return { game, id, advance: (ms) => (time += ms), set: (ms) => (time = ms) };
+}
+const correct = (game, id, e) => JSON.parse(game.encounter(id, e.id).question_json).correct;
+const wrongPick = (game, id, e) => e.choices.map((_, i) => i).find((i) => i !== correct(game, id, e) && !e.answers.includes(i));
+const win = (game, id, e) => game.answerEncounter(id, e.id, e.sequence, correct(game, id, e));
+const missFully = (game, id, e) => {
+  e = game.answerEncounter(id, e.id, 0, wrongPick(game, id, e));
+  return game.answerEncounter(id, e.id, 1, wrongPick(game, id, e));
+};
+const finishDaily = (game, id, how = 'win') => {
+  const { encounter } = game.editionDaily(id);
+  return how === 'win' ? win(game, id, encounter) : missFully(game, id, encounter);
+};
+
+test('edition: no avatar needed, daily is stable and matches the preview headline', (t) => {
+  const { game, id } = setup(t);
+  assert.equal(game.player(id).avatar, null);
+  const home = game.editionHome(id);
+  assert.equal(home.daily.state, 'new');
+  const opened = game.editionDaily(id).encounter;
+  assert.equal(opened.mode, 'edition-daily');
+  assert(opened.prompt.startsWith(home.daily.headline.slice(0, 10)), 'preview line is the real first sentence');
+  assert.equal(game.editionDaily(id).encounter.id, opened.id, 'same encounter on repeat');
+  assert.equal(game.editionHome(id).daily.state, 'open');
+  assert.equal(opened.card.title.startsWith('아직'), true, 'pending card identity stays hidden');
+});
+
+test('edition: wrong answers cost no life and add no cooldown; missed card can be earned later', (t) => {
+  const { game, id } = setup(t);
+  const lost = finishDaily(game, id, 'lose');
+  assert.equal(lost.phase, 'lost');
+  assert.equal(lost.retryAt, undefined);
+  assert.equal(game.lives(id).spent, 0);
+  assert.equal(game.one('SELECT COUNT(*) n FROM explore_losses WHERE player_id=?', id).n, 0);
+  assert.equal(game.editionHome(id).daily.state, 'done');
+  assert.equal(game.editionHome(id).daily.card, undefined, 'no card for a miss');
+  // The missed card returns in a round of its sector, and a correct answer awards the card.
+  const missed = JSON.parse(game.encounter(id, game.dailyEncounter(id).id).question_json);
+  assert.equal(game.ownedCard(id, missed.id), undefined);
+  const round = game.editionRound(id, missed.regionId).round;
+  const seen = [];
+  let next = game.editionNext(id, round.id);
+  while (next.encounter) {
+    seen.push(game.encounter(id, next.encounter.id).card_id);
+    assert.equal(win(game, id, next.encounter).phase, 'won');
+    next = game.editionNext(id, round.id);
+  }
+  assert(next.finished);
+  assert(seen.includes(missed.id), 'the missed card returns in a round of its sector');
+  assert(game.ownedCard(id, missed.id), 'answering it correctly later earns the card');
+});
+
+test('edition: round needs the daily first, is stable, capped per day and exhausts the cap', (t) => {
+  const { game, id, advance } = setup(t);
+  assert.throws(() => game.editionRound(id, null), (e) => e.code === 'DAILY_FIRST');
+  finishDaily(game, id);
+  const a = game.editionRound(id, 'harbor').round;
+  assert.equal(a.total, EDITION_RULES.roundSize);
+  assert.equal(game.editionRound(id, 'harbor').round.id, a.id, 'an unfinished round is resumed');
+  const run = (round) => {
+    let n = game.editionNext(id, round.id);
+    const seen = [];
+    while (n.encounter) {
+      seen.push(game.encounter(id, n.encounter.id).card_id);
+      win(game, id, n.encounter);
+      n = game.editionNext(id, round.id);
+    }
+    return seen;
+  };
+  const first = run(a);
+  assert.equal(new Set(first).size, 3);
+  const b = game.editionRound(id, null).round;
+  run(b);
+  assert.throws(() => game.editionRound(id, null), (e) => e.code === 'ROUND_LIMIT');
+  assert.equal(game.editionHome(id).rounds.open, false);
+  advance(24 * 3600_000);
+  assert.throws(() => game.editionRound(id, null), (e) => e.code === 'DAILY_FIRST', 'a new day starts with the daily card');
+  finishDaily(game, id);
+  assert.equal(game.editionRound(id, null).round.total > 0, true, 'cap resets on the next Korea day');
+  assert.throws(() => game.editionRound(id, 'nope'), (e) => e.code === 'INVALID_REGION');
+});
+
+test('edition: round peeks leak no title, answer, number or card id', (t) => {
+  const { game, id } = setup(t);
+  finishDaily(game, id);
+  const home = game.editionHome(id);
+  const raw = JSON.stringify(home.sectors);
+  for (const c of defaultExplorationCatalog.active) {
+    assert(!raw.includes(c.id), 'no card id in sectors');
+    assert(!raw.includes(`"${c.title}"`), 'no title in sectors');
+  }
+  const round = game.editionRound(id, 'civic').round;
+  assert(round.peek.line.length > 0 && !('title' in round.peek) && !('cardId' in round.peek));
+  const shelf = game.editionShelf(id);
+  assert(shelf.cards.filter((c) => !c.owned).every((c) => !('title' in c)));
+  assert.equal(shelf.cards.length, 108);
+});
+
+test('edition: legacy lives, losses and in-flight encounters are untouched', (t) => {
+  const { game, id } = setup(t);
+  game.setAvatar(id, 'male', 'harbor');
+  const legacy = game.openDaily(id);
+  assert.equal(legacy.mode, 'daily');
+  // An in-flight legacy encounter is returned as-is by the edition endpoint and keeps its rules.
+  assert.equal(game.editionDaily(id).encounter.id, legacy.id);
+  game.answerEncounter(id, legacy.id, 0, wrongPick(game, id, legacy));
+  assert.equal(game.lives(id).spent, 1);
+});
+
+test('edition: weekly edition shows only a count before Sunday and the words on Sunday', (t) => {
+  const { game, id, set } = setup(t); // Wednesday 2026-12-09
+  finishDaily(game, id);
+  const monday = weekMonday('2026-12-09');
+  assert.equal(monday, '2026-12-07');
+  const preview = game.editionWeek(id, monday);
+  assert.equal(preview.status, 'preview');
+  assert.equal(preview.count, 1);
+  assert.equal(preview.items, undefined);
+  set(Date.parse('2026-12-13T03:00:00Z')); // Sunday
+  const published = game.editionWeek(id, monday);
+  assert.equal(published.status, 'published');
+  assert.equal(published.items.length, 1);
+  assert.equal(published.items[0].got, true);
+  set(Date.parse('2026-12-15T03:00:00Z')); // next Tuesday: last week stays published
+  assert.equal(game.editionWeek(id, monday).status, 'published');
+  assert.throws(() => game.editionWeek(id, '2026-12-10'), (e) => e.code === 'INVALID_WEEK');
+  assert.throws(() => game.editionWeek(id, '2099-01-05'), (e) => e.code === 'INVALID_WEEK');
+});
+
+test('edition: recall offers a card at least 7 days old once, and only owned cards', (t) => {
+  const { game, id, advance } = setup(t);
+  finishDaily(game, id);
+  assert.equal(game.editionHome(id).recall, null);
+  advance(8 * 24 * 3600_000);
+  const recall = game.editionHome(id).recall;
+  assert(recall && recall.title);
+  assert.throws(() => game.editionRecall(id, 'not-a-card'), (e) => e.code === 'CARD_NOT_OWNED');
+  game.editionRecall(id, recall.id);
+  game.editionRecall(id, recall.id);
+  assert.equal(game.editionHome(id).recall, null, 'not offered again within the window');
+});
+
+test('edition: another guest cannot read or advance my round', (t) => {
+  const { game, id } = setup(t);
+  finishDaily(game, id);
+  const round = game.editionRound(id, null).round;
+  const other = game.identify('f'.repeat(64));
+  assert.throws(() => game.editionRoundStatus(other, round.id), (e) => e.code === 'NOT_FOUND');
+  assert.throws(() => game.editionNext(other, round.id), (e) => e.code === 'NOT_FOUND');
+});
+
+test('firstSentence keeps a sentence and tolerates a missing terminator', () => {
+  assert.equal(firstSentence('첫 문장이에요. 둘째 문장이에요.'), '첫 문장이에요.');
+  assert.equal(firstSentence('끝이 없는 글'), '끝이 없는 글');
+});
+
+test('edition: a player with spent lives and a waiting card can still play; old rows stay unchanged', (t) => {
+  const { game, id } = setup(t);
+  game.setAvatar(id, 'female', 'civic');
+  const node = game.openNode(id, 'harbor', 'bronze', 0);
+  const lost = missFully(game, id, node);
+  assert.equal(lost.phase, 'lost');
+  assert(lost.retryAt > game.now(), 'legacy loss waits 10 minutes');
+  game.run('UPDATE explore_lives SET spent=3 WHERE player_id=?', id);
+  const snapshot = () =>
+    JSON.stringify([
+      game.all('SELECT * FROM explore_lives WHERE player_id=?', id),
+      game.all('SELECT * FROM explore_losses WHERE player_id=?', id),
+      game.all('SELECT id,phase,retry_at,answers_json FROM explore_encounters WHERE id=?', node.id),
+    ]);
+  const before = snapshot();
+  assert.throws(() => game.openDaily(id), (e) => e.code === 'NO_LIVES', 'legacy still enforces lives');
+  const e = game.editionDaily(id).encounter;
+  assert.equal(missFully(game, id, e).phase, 'lost');
+  assert.equal(game.editionHome(id).daily.state, 'done');
+  assert.equal(snapshot(), before, 'edition play never rewrites lives, losses or the legacy cooldown');
+});

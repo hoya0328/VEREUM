@@ -1,5 +1,7 @@
 # VEREUM 인수인계 — 소유 계정 정정
 
+2026-12-08 방향 리서치(제안, 창업자 결정 전): [뉴스형 수집 카드 vs 게임형](DIRECTION_RESEARCH_20261208.md) · ["더 풀기" 흐름 설계](FLOW_PLAN_20261208.md). 앱·규칙·기록 변경 없음. 2026-12-09 앱 전체 설계 v2(제안): [APP_DESIGN_V2_20261209.md](APP_DESIGN_V2_20261209.md), 보드 design/card-concepts-20261208/edition/system.html. 2026-12-09 앱 적용 계획(제안, 코드 변경 없음): [APP_MIGRATION_PLAN_20261209.md](APP_MIGRATION_PLAN_20261209.md). 2026-12-09 새 화면(edition) 구현(커밋 전): [구현 결과](APP_MIGRATION_PLAN_20261209.md), 진입 /edition.html 또는 /?ui=edition.
+
 2026-12-01: 창업자가 **모든 소유/배포 계정을 letshoya@gmail.com으로 지정**했다. 이전 다른 계정의 배포는 승인된 대상이 아니다. [정정·차단 사유](HOSTING_OWNERSHIP_20261201.md).
 
 - 제품: v0.14.0·한양 기록섬18문항/18카드·총108활성/849보관·9여정/23연결. 기존 학습/보상/외형/schema3·원화·안정ID는 유지한다.
@@ -13,6 +15,8 @@
 ---
 
 # VEREUM 인수인계 — v0.13.0
+
+> **2026-12-08 Cloudflare 배포 보류:** 창업자가 letshoya@gmail.com 소유 Cloudflare 배포를 선택했다. Node에서 `deployment/sites/worker.mjs`를 가짜 D1로 실행하니 신규 방문 약127회째에 sql.js `Aborted(OOM)`으로 500이 계속됐다(실제 workerd는 미확인, 원인 미확정; sql.js 단독 열기/저장 1000회는 정상). 기존 스냅샷 어댑터를 그대로 배포하지 않는다. SQLite Durable Object 교체는 창업자 지시로 중단. 대신 임시 링크를 `node scripts/run.mjs scripts/public-link.mjs`로 연다(cloudflared 2026.12.0 `.runtime/`, 별도 DB `.tmp/public-link/pilot.sqlite`, PID `.tmp/public-link/pid.txt`, 주소는 실행마다 변경). 실제 개인 DB는 쓰지 않았다.
 
 2026-12-01 추가 요청의 [가상10관점 QA·후기·기능/테마 후보](SIMULATED_USER_REVIEW_V013_20261201.md) DONE. 이번 새 캡처19장과 격리 메모리DB로 확인했다. 인간참가자0/실물폰미검증. 첫 질문 길이·도감 카드 노출·배운 뜻 재노출이 우선 권고이며, 기능/테마 후보는 미구현이다. 실제 사용자 기록은 QA에 사용하지 않았다.
 

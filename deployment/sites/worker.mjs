@@ -17,7 +17,7 @@ const securityHeaders = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
 };
 const disabledLegacy = new Set(['/api/sessions', '/api/discovery', '/api/reviews', '/api/retries']);
-const bootstrap = new Set(['/api/state', '/api/explore/state']);
+const bootstrap = new Set(['/api/state', '/api/explore/state', '/api/edition/home']);
 
 function json(status, value, extra = {}) {
   return new Response(JSON.stringify(value), {
