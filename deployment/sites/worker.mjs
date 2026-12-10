@@ -99,7 +99,7 @@ export function createHostedWorker({
         if (url.pathname === '/healthz' && ['GET', 'HEAD'].includes(request.method))
           return json(200, {
             service: 'VEREUM',
-            version: '0.14.0',
+            version: '0.15.0',
             commit: sourceCommit,
             mode: 'owner-private-pilot',
           });
