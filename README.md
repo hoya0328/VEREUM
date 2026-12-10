@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./docs/assets/portfolio-banner.png" width="100%" alt="VEREUM | 하루 한 장, 새로 알게 된 말을 카드로 모아요. 모바일 화면 세 장" />
+  <img src="./docs/assets/portfolio-banner.png" width="100%" alt="VEREUM | 하루 한 장, 새로 알게 된 말을 카드로 모아요. 시작 안내, 문제 풀이, 카드 획득 화면 세 장" />
 </p>
 
 <p align="center">
