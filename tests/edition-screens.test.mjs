@@ -82,7 +82,12 @@ test('edition screens: streak copy, set completion banner and share button', () 
 
 test('edition screens: onboarding steps, shelf search and set count, stats, share-image sizing', async () => {
   const start = view.start();
-  assert(start.includes('class="steps"') && start.includes('가입 없이') && !start.includes(' style='));
+  assert(start.includes('data-action="intro" data-step="1"') && start.includes('가입 없이') && start.includes('/?ui=legacy') && !start.includes(' style='));
+  for (const step of [1, 2, 3]) {
+    const page = view.intro(step);
+    assert(page.includes(`3장 중 ${step}번째`) && !page.includes(' style='), `intro ${step}`);
+    assert(page.includes(step === 3 ? '첫 카드 풀어 보기' : `data-step="${step + 1}"`));
+  }
   const mk = (n, own) => Array.from({ length: n }, (_, i) => ({ id: `h${i}`, number: i + 1, regionId: 'harbor', difficulty: 'bronze', title: `말${i}`, owned: i < own }));
   const few = view.shelf({ cards: mk(8, 3), setSize: 6 }, 'harbor');
   assert(!few.includes('type="search"'), 'no search box until there is something to search');

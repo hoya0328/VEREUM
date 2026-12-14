@@ -129,14 +129,56 @@ export function today(home, { hour = 12, recallOpen = false, welcome = false } =
     ${welcomeBox}<div class="cols"><div class="col-a"><p class="greet">${greeting(hour)}. 오늘의 이야기예요.</p>${streakText ? `<p class="streak" role="status"><i></i>${esc(streakText)}</p>` : ''}${weekStrip(week)}${todayTop(home, resume)}</div><div class="col-b">${shelfRail}${stories}${recallBlock}${reviewBlock}${collect}${weeklyBanner}</div></div></div>${nav('today')}`;
 }
 
-// 처음 온 사람에게 보여주는 소개 화면
+// ---- 처음 온 사람: 시작 화면 → 튜토리얼 3장 → 첫 문제 ---------------------------------------
+
+// 튜토리얼 그림에 쓰는 진짜 카드(그림이 있는 카드만)
+const SAMPLE = {
+  harbor: { id: 'v1-harbor-bada97d0c3f1', number: 58, regionId: 'harbor', difficulty: 'bronze', title: '단위가격' },
+  civic: { id: 'v1-civic-e055cea75a16', number: 578, regionId: 'civic', difficulty: 'gold', title: '딥페이크' },
+  science: { id: 'v1-science-0438c314e76e', number: 719, regionId: 'science', difficulty: 'bronze', title: '항성' },
+  history: { id: 'v1-history-a72014cb391b', number: 948, regionId: 'history', difficulty: 'silver', title: '암행어사' },
+};
+
 export function start() {
-  return `<div class="scroll start">${logoHead}
-    <h1 class="headline">하루에 한 장, 새로 알게 된 말을 카드로 모아요.</h1>
-    <p class="lede">짧은 이야기를 읽고 맞혀 보세요. 틀려도 힌트가 있고, 벌은 없어요.</p>
-    <ol class="steps"><li><b>읽어요</b><span>일상 속 짧은 상황 한 토막</span></li><li><b>맞혀요</b><span>보기 중 알맞은 이름 고르기</span></li><li><b>모아요</b><span>맞히면 그 말이 카드가 돼요</span></li></ol>
-    ${REGION_ORDER.map((r) => `<div class="sample" data-region="${r}">${cardBack({ regionId: r, difficulty: 'bronze' })}<span>${CATEGORIES[r]}</span></div>`).join('')}
-    </div><div class="dock"><button type="button" class="primary" data-action="begin">첫 카드 풀어 보기</button><p class="fine">가입 없이 시작해요. 하루에 한 장, 더 하고 싶으면 3문제씩 두 번까지예요. 기록은 이 브라우저에 저장되니, 나 화면에서 내려받아 둘 수 있어요.</p></div>`;
+  return `<div class="scroll splash"><div class="fan" aria-hidden="true">${['civic', 'harbor', 'science'].map((r) => cardFront(SAMPLE[r])).join('')}</div>
+    <span class="logo big">VEREUM</span>
+    <h1 class="headline">하루에 한 장,<br>새로 알게 된 말을 카드로 모아요.</h1>
+    <p class="lede">생활경제, 사회·미디어, 우주·항공, 한국사. 1분짜리 이야기 하나면 오늘의 카드가 생겨요.</p></div>
+    <div class="dock"><button type="button" class="primary" data-action="intro" data-step="1">시작하기</button>
+    <a class="ghost" href="/?ui=legacy">이미 쓰던 기록이 있어요</a>
+    <p class="fine">가입 없이 바로 시작해요. 기록은 이 브라우저에 저장돼요.</p></div>`;
+}
+
+const INTRO = [
+  {
+    title: '짧은 이야기를 읽어요',
+    text: '매일 일상 속 한 장면이 도착해요. 읽는 데 1분이면 충분해요.',
+    demo: `<div class="demo" data-region="harbor"><span class="tag" data-region="harbor"><i></i>생활경제 브론즈</span>
+      <section class="story"><small>이런 일이 있었어요</small><p class="situation">봉지 크기가 다른 커피 두 개를 보고 있어요. 매대에는 봉지 가격 아래에 100g당 가격도 적혀 있어요.</p></section>
+      <p class="ask">크기가 달라도 바로 비교하게 해 주는 이 숫자의 이름은?</p></div>`,
+  },
+  {
+    title: '알맞은 이름을 골라요',
+    text: '틀려도 괜찮아요. 힌트를 보고 한 번 더 고를 수 있고, 벌점은 없어요.',
+    demo: `<div class="demo" data-region="harbor"><div class="choices">${['단위가격', '수수료', '관세', '인플레이션'].map((c, i) => `<div class="${i === 0 ? 'right' : i === 2 ? 'wrong' : ''}"><i>${'ABCD'[i]}</i><span>${c}</span></div>`).join('')}</div>
+      <div class="hint"><b>아깝네요. 한 번 더 골라 보세요.</b>봉지 하나가 아니라, 같은 양을 샀다고 놓고 비교해요.</div></div>`,
+  },
+  {
+    title: '맞힌 말은 카드가 돼요',
+    text: '378장의 카드가 분야와 난도별로 모여요. 하루 한 장, 더 하고 싶으면 3문제씩 두 번까지 풀 수 있어요.',
+    demo: `<div class="demo stage2" data-region="harbor">${cardBack({ regionId: 'history', difficulty: 'silver' }, 'behind l')}${cardBack({ regionId: 'science', difficulty: 'gold' }, 'behind r')}${cardFront(SAMPLE.harbor, { extra: 'hero' })}<span class="badge">새 카드</span></div>`,
+  },
+];
+
+export function intro(step) {
+  const page = INTRO[step - 1];
+  const last = step === INTRO.length;
+  return `<div class="scroll intro"><div class="head"><button type="button" class="icon" data-action="intro" data-step="${step - 1}" aria-label="이전">‹</button>
+    <span class="dots" aria-label="${INTRO.length}장 중 ${step}번째">${INTRO.map((_, i) => `<i class="${i < step ? 'on' : ''}"></i>`).join('')}</span>
+    ${last ? '<span class="icon-gap"></span>' : '<button type="button" class="textbtn skip" data-action="begin">건너뛰기</button>'}</div>
+    <div aria-hidden="true">${page.demo}</div>
+    <p class="step-no">${step} / ${INTRO.length}</p><h1>${page.title}</h1><p class="lede">${page.text}</p></div>
+    <div class="dock">${last ? '<button type="button" class="primary" data-action="begin">첫 카드 풀어 보기</button>' : `<button type="button" class="primary" data-action="intro" data-step="${step + 1}">다음</button>`}</div>`;
 }
 
 // ---- 문제 ---------------------------------------------------------------------------------
@@ -342,7 +384,7 @@ export function me(home, readingSize, theme = 'system', { sfx = false, standalon
     <h2 class="me-h">자주 묻는 것</h2>
     <div class="faq">${FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
     <h2 class="me-h">기록</h2>
-    <div class="list"><a href="/api/export" download>내 기록 내려받기</a><a href="/">기록 키와 복구는 기존 화면에서</a><a href="/licenses.html">서비스 정보·라이선스</a></div></div>${nav('me')}`;
+    <div class="list"><a href="/api/export" download>내 기록 내려받기</a><a href="/?ui=legacy">기록 키와 복구는 기존 화면에서</a><a href="/licenses.html">서비스 정보·라이선스</a></div></div>${nav('me')}`;
 }
 
 export { cardNumber };
