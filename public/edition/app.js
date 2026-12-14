@@ -333,6 +333,8 @@ const ACTIONS = Object.assign(Object.create(null), {
     if (location.hash.slice(1) !== to) history.pushState({ to }, '', `#${to}`);
     return GO[to]();
   },
+  // 시작 화면(0)과 튜토리얼(1~3). 서버 기록은 건드리지 않아요.
+  intro: (el) => paint(Number(el.dataset.step) ? view.intro(Number(el.dataset.step)) : view.start()),
   begin() {
     store.set('vereum-edition-seen', '1');
     return startDaily();
