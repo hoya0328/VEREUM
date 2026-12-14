@@ -18,7 +18,7 @@
 .ecard.front.art .cap { bottom: 7.5%; }
 .ecard.front.art .term { top: auto; bottom: 14%; left: 8%; right: 8%; text-align: center; }
 .ecard.art .term.t3 { font-size: 13cqw; } .ecard.art .term.t5 { font-size: 11.5cqw; } .ecard.art .term.t7 { font-size: 9.5cqw; }
-.eslot { aspect-ratio: 5 / 7; border: 1px dashed var(--control); border-radius: var(--r-card); display: grid; place-content: center; text-align: center; color: var(--ink-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+.eslot { aspect-ratio: 5 / 7; background: var(--surface-1); border-radius: var(--r-card); display: grid; place-content: center; text-align: center; color: var(--ink-3); font-size: 12px; font-variant-numeric: tabular-nums; }
 .ecard.flip { animation: eflip var(--m-flip) var(--ease); }
 @keyframes eflip { from { transform: perspective(900px) rotateY(-100deg) scale(.9); } }
 

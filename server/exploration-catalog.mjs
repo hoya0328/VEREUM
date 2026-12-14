@@ -124,6 +124,25 @@ function appendHistoryCatalog(original) {
   );
 }
 
-export const defaultExplorationCatalog = appendHistoryCatalog(
-  loadDiscoveryCatalog(reviewedExplorationCatalog),
+// 생활경제 270문항. 은행에 있던 카드는 보관 목록에서 출제 목록으로 옮겨요(id·일련번호 유지).
+function appendHarborBatch(original) {
+  const bank = JSON.parse(
+    readFileSync(new URL('../content/reviewed/harbor-batch.json', import.meta.url), 'utf8'),
+  );
+  assert.equal(bank.mode, 'local-prototype-editorial');
+  assert.equal(bank.published, false);
+  assert.equal(bank.sha256, checksum(bank.questions), 'Harbor batch checksum mismatch');
+  assert.equal(bank.questions.length, 270);
+  const batch = bank.questions.map(reviewedQuestion);
+  const ids = new Set(batch.map((q) => q.id));
+  assert(!original.active.some((q) => ids.has(q.id)), 'Harbor batch ID conflict');
+  return createExplorationCatalog(
+    [...original.active, ...batch],
+    original.archived.filter((q) => !ids.has(q.id)),
+    original.edition + '+' + bank.version,
+  );
+}
+
+export const defaultExplorationCatalog = appendHarborBatch(
+  appendHistoryCatalog(loadDiscoveryCatalog(reviewedExplorationCatalog)),
 );

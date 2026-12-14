@@ -105,7 +105,7 @@ test('edition: round peeks leak no title, answer, number or card id', (t) => {
   assert(round.peek.line.length > 0 && !('title' in round.peek) && !('cardId' in round.peek));
   const shelf = game.editionShelf(id);
   assert(shelf.cards.filter((c) => !c.owned).every((c) => !('title' in c)));
-  assert.equal(shelf.cards.length, 108);
+  assert.equal(shelf.cards.length, 378);
 });
 
 test('edition: legacy lives, losses and in-flight encounters are untouched', (t) => {
@@ -207,7 +207,7 @@ test('edition: streak counts consecutive finished days, survives an unplayed tod
   assert.deepEqual(game.editionHome(id).streak, { current: 1, best: 3, todayDone: true });
 });
 
-test('edition: a 30-day player who wins everything never errors and ends with an empty pool, a full shelf and a 30-day streak', (t) => {
+test('edition: a 30-day player who wins everything never errors keeps every earned card on the shelf and a 30-day streak', (t) => {
   const { game, id, advance } = setup(t);
   let earned = 0;
   for (let d = 0; d < 30; d++) {
@@ -234,7 +234,7 @@ test('edition: a 30-day player who wins everything never errors and ends with an
     advance(86_400_000);
   }
   const home = game.editionHome(id);
-  assert(earned <= 108 && earned > 60, `earned ${earned}`);
+  assert(earned <= 378 && earned > 150, `earned ${earned}`);
   assert.equal(game.editionShelf(id).cards.filter((c) => c.owned).length, earned);
   assert(home.streak.best >= Math.min(30, 8), 'long streak counted');
   assert.equal(game.all('SELECT * FROM explore_losses WHERE player_id=?', id).length, 0, 'no loss rows were ever written');

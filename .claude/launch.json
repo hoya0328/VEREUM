@@ -12,6 +12,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["design/card-concepts-20261208/export_art.py"],
       "port": 4392
+    },
+    {
+      "name": "card-batch",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["design/card-art-batch-20261213/server.py"],
+      "port": 4393
     }
   ]
 }

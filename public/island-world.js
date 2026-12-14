@@ -1,4 +1,5 @@
 import { illustratedCardIds } from './illustrated-cards.js';
+import { ownArt } from './edition/edition-card.js';
 // Presentation only: travelling never starts a question or spends a life.
 export const islandWorlds = Object.freeze({
   harbor: {
@@ -26,7 +27,7 @@ export function cardImage(card) {
   if (typeof card?.id !== 'string' || !/^[a-z0-9-]+$/.test(card.id)) return null;
   return illustratedCardIds.has(card.id)
     ? `/assets/illustrated/${card.id}.webp`
-    : `/assets/cards/${card.id}.svg`;
+    : (ownArt(card) ?? `/assets/cards/${card.id}.svg`);
 }
 export function worldImage(region) {
   return islandWorlds[region?.id] ? `/assets/illustrated/${region.id}-chapter.webp` : region?.image;

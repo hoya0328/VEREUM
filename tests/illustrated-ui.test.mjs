@@ -4,21 +4,22 @@ import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { defaultExplorationCatalog } from '../server/exploration-catalog.mjs';
 import { cardImage } from '../public/island-world.js';
+import { illustratedCardIds } from '../public/illustrated-cards.js';
 import { collectible } from '../public/exploration-ui.js';
 import { createApp } from '../server.mjs';
 
-test('활성108개 카드는 기존 ID의 서로 다른 WebP 원화를 사용하고 이전 카드는 보존한다', async () => {
+test('활성378개 카드는 기존 ID의 서로 다른 WebP 원화를 사용하고 이전 카드는 보존한다', async () => {
   const hashes = new Set();
   for (const card of defaultExplorationCatalog.active) {
     const image = cardImage(card);
-    assert.equal(image, `/assets/illustrated/${card.id}.webp`);
+    assert.equal(image, illustratedCardIds.has(card.id) ? `/assets/illustrated/${card.id}.webp` : `/assets/edition/cards/${card.id}.webp`);
     const bytes = await readFile('public' + image);
     assert.equal(bytes.subarray(0, 4).toString(), 'RIFF');
     assert.equal(bytes.subarray(8, 12).toString(), 'WEBP');
     assert(bytes.length > 1024);
     hashes.add(createHash('sha256').update(bytes).digest('hex'));
   }
-  assert.equal(hashes.size, 108, 'each concept has an individual illustration');
+  assert.equal(hashes.size, 378, 'each concept has an individual illustration');
   assert.equal(cardImage({ id: 'exchange-bronze' }), '/assets/cards/exchange-bronze.svg');
   for (const id of ['../secret', 'https://example.com/art', '<script>', '', null])
     assert.equal(cardImage({ id }), null);

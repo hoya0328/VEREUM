@@ -1,8 +1,12 @@
 # VEREUM 인수인계 — 소유 계정 정정
 
+**2026-12-15 새 화면(edition) 모양 손질:** 참고: shinhanseo.github.io/dalm-screen-gallery (형태만, 색은 우리 것 유지). `public/edition/edition.css`·`screens.js` — 아이콘이 있는 떠 있는 하단 메뉴, 알약 버튼, 묶인 설명 칸, 테두리 대신 옅은 면. 옛 화면은 그대로. 375·320·1280 폭과 밝은 모드 일부 확인, 테스트 243 통과. 커밋·배포 안 함.
+
 2026-12-13 설계안(문항 확장은 미승인): [문항 1,200개 확장과 문제별 카드 배경](CONTENT_SCALE_CARD_ART_PLAN_20261213.md).
 
 2026-12-13 적용(로컬, 미커밋): 생활경제 30장의 문항별 그림을 얻은 카드 앞면과 공유 이미지에 연결했다. 그림은 `public/assets/edition/cards/<카드 id>.webp`, 목록은 `public/edition/edition-card.js`의 `ART`. 다시 만들기: `design/card-concepts-20261208/build_pilot.py` → `export_art.py`(사용법은 파일 머리말). 다른 분야 78문제는 기존 분야 그림이다. 뒷면에는 문항 그림을 쓰지 않는다. 그림 파일 주소는 카드 id를 아는 사람이면 직접 열 수 있다(이름·정답은 없음). Node24.22.2에서 테스트 242개·check 통과, 휴대폰 너비는 시험 카드 주입으로 확인했고 실제 문제를 풀어 얻는 흐름은 확인하지 않았다.
+
+2026-12-14 생활경제 문제 300개 원고 완성(새 270개는 미적용): [검토 문서](HARBOR_BATCH_20261213.md). 켜기 전에 창업자 10% 표본 확인과 깨진 근거 링크 수정이 필요하다. 켤 때는 `server/exploration-catalog.mjs`·`scripts/check.mjs`·`scripts/compile-discovery.mjs`·테스트의 고정 개수를 함께 바꾸고, 새 용어 35개는 해설·카드 데이터를 만들어야 한다. 새 카드 그림은 아직 없다.
 
 2026-12-08 방향 리서치(제안, 창업자 결정 전): [뉴스형 수집 카드 vs 게임형](DIRECTION_RESEARCH_20261208.md) · ["더 풀기" 흐름 설계](FLOW_PLAN_20261208.md). 앱·규칙·기록 변경 없음. 2026-12-09 앱 전체 설계 v2(제안): [APP_DESIGN_V2_20261209.md](APP_DESIGN_V2_20261209.md), 보드 design/card-concepts-20261208/edition/system.html. 2026-12-09 앱 적용 계획(제안, 코드 변경 없음): [APP_MIGRATION_PLAN_20261209.md](APP_MIGRATION_PLAN_20261209.md). 2026-12-09 새 화면(edition) 구현(커밋 전): [구현 결과](APP_MIGRATION_PLAN_20261209.md), 진입 /edition.html 또는 /?ui=edition. 같은 날 2차 보강(화면 모드, 공유 이미지, 짝 카드, 검색 등)은 적용 계획 문서 맨 아래.
 
@@ -268,3 +272,5 @@ Impeccable0.1.18 정적 경고1개는 radius0 평면 탭 밑줄이다. 규칙을
 자동37/37·check·security:probe PASS, security:scan 검사 범위 발견0. 상세 명령 결과와 브라우저 증거는 TEST_REPORT에 기록한다. 보안 probe는 이제4개경로410/증가0P일 때만PASS이며 예상 외500도실패한다. 기존 활성 호환 세션은0라이프에서도 원래3문제/보상을 완료할 수 있으나 새세션은 만들지 못한다. 이는 의도한 이행 경계다.
 
 다음: 창업자 체험 피드백,27문항 편집, 최근 카드/결과 CTA. PC 전역 Node 설치는 별도 관리자 권한 필요. 운영 인증/결제/계정복구/대규모 콘텐츠는 구현되지 않았다. 비공개 기존 GitHub 기본브랜치에 승인된 범위만 commit/push. 공개 배포는 별도 요청 필요. [직전 인수인계](history/HANDOFF-pre-v040-20261030.md).
+
+2026-12-15 생활경제 원고 등급 조정 완료(42문항 이동, 원고 파일마다 한 등급: batch-20261213=브론즈, batch2-silver, batch2-gold). 출제를 켤 때 `regraded` 39개는 `bank.json` 등급도 바꾼다. 출제 중 디폴트 효과·외부효과 보기, 수요·공급 해설, 생활경제의 깨진 근거 링크도 고쳤다(content:build·verify 통과). 남은 것: civic 영역과 `server/content.mjs` 27개 옛 문항의 법령 링크는 아직 `lsSideInfoP` 주소다. 새 주소는 `https://www.law.go.kr/법령/{법령명}/제N조`. 2026-12-15 2차 검수(근거 대조, 정답 오류 0건, 근거 17곳 수정)와 원고 270문항 카드 그림 완료: `design/card-art-batch-20261213/`. 같은 날 270문항과 그림을 앱에 반영했다(출제 378 = 108 + 생활경제 270, 보관 614). 커밋·배포는 하지 않았다.

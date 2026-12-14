@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>VEREUM 카드 그림 270장 만들기</title>
+<style>body{margin:0;background:#111;color:#fff;font:16px sans-serif;padding:16px}canvas{width:300px;height:420px;display:block}</style>
+<p id="status">준비 중</p>
+<div id="stage"></div>
+<script type="module">
+// ?only=이름1,이름2 로 일부만 다시 그려요. 셰이딩은 frames.html 것을 그대로 써요.
+import { LIB, OBJ } from './objects.js';
+
+const COLORS = {
+  red: [[.72,.015,.015],[1,.24,.18]], coral: [[.85,.09,.06],[1,.46,.34]], orange: [[.80,.20,0],[1,.56,.14]],
+  amber: [[.82,.42,0],[1,.80,.16]], yellow: [[.82,.55,0],[1,.90,.20]], lime: [[.42,.52,0],[.86,.96,.20]],
+  green: [[0,.50,.14],[.22,.92,.40]], mint: [[0,.50,.30],[.26,.96,.66]], teal: [[0,.40,.42],[.18,.86,.82]],
+  cyan: [[0,.36,.62],[.18,.82,.98]], sky: [[.02,.34,.85],[.36,.76,1]], blue: [[.02,.16,.95],[.25,.55,1]],
+  indigo: [[.10,.07,.80],[.44,.46,1]], violet: [[.30,.04,.80],[.64,.40,1]], purple: [[.42,.02,.66],[.80,.36,.98]],
+  magenta: [[.62,.01,.36],[1,.28,.68]], pink: [[.80,.06,.30],[1,.46,.62]], rose: [[.66,.02,.14],[1,.36,.44]],
+  brown: [[.38,.14,.03],[.78,.44,.20]], black: [[.006,.007,.012],[.06,.07,.10]], steel: [[.10,.20,.40],[.46,.62,.86]], olive: [[.22,.30,.02],[.66,.74,.22]],
+};
+const W = 600, H = 840;
+const source = await (await fetch('../card-concepts-20261208/frames.html')).text();
+const json = source.slice(source.indexOf('const OBJECTS = ') + 16);
+const fs = JSON.parse(json.slice(0, json.indexOf('}];') + 2))[0].fs;
+const helpers = fs.slice(0, fs.indexOf('vec3 local('));
+const shading = fs.slice(fs.indexOf('vec3 normalAt('));
+
+function shader(card) {
+  const names = [card.main, card.badge].filter(Boolean);
+  for (const n of names) if (!OBJ[n]) throw new Error(`${card.title}: 없는 부품 ${n}`);
+  const bodies = [...new Set(names)].map((n) => `vec2 o_${n}(vec3 p){${OBJ[n]}}`).join('\n');
+  const scene = card.badge
+    ? `vec2 r=o_${card.main}((p-vec3(-.10,.08,0.))/.93);r.x*=.93;vec2 b=o_${card.badge}((p-vec3(.74,-.80,.66))/.43);b.x*=.43;return b.x<r.x?b:r;`
+    : `return o_${card.main}(p);`;
+  const [base, light] = COLORS[card.color];
+  const v = (c) => `vec3(${c.map((x) => x.toFixed(3)).join(',')})`;
+  const hue = `vec3 hue(vec3 c){return vec3(c.r)+(c.g-c.r)*${v(light)}+(c.b-c.g)*${v(base)};}`;
+  return `${helpers}${LIB}${bodies}
+vec3 local(vec3 p){p.xz*=rot(.38);p.yz*=rot(-.16);return p;}
+vec2 scene(vec3 w){vec3 p=local(w);${scene}}
+${shading.replace(/vec3 hue\(vec3 c\)\{[^}]*\}/, hue)}`;
+}
+
+const canvas = Object.assign(document.createElement('canvas'), { width: W, height: H });
+document.getElementById('stage').append(canvas);
+const gl = canvas.getContext('webgl', { preserveDrawingBuffer: true, antialias: false });
+const compile = (type, src) => {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
+};
+const vertex = compile(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}');
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+gl.enable(gl.SCISSOR_TEST);
+gl.viewport(0, 0, W, H);
+
+const { cards } = await (await fetch('/design/manifest.json')).json();
+const only = new URLSearchParams(location.search).get('only')?.split(',');
+let todo = only ? cards.filter((c) => only.includes(c.file) || only.includes(c.title)) : cards;
+// ?missing: 끊겼을 때 아직 저장 안 된 것만 이어서 그려요.
+if (new URLSearchParams(location.search).has('missing')) {
+  // 한꺼번에 물으면 작은 서버가 연결을 거절해서 하나씩 확인해요.
+  const missing = [];
+  for (const c of todo) if (!(await fetch(`cards/${encodeURIComponent(c.file)}.webp`, { method: 'HEAD', cache: 'no-store' })).ok) missing.push(c);
+  todo = missing;
+}
+const failed = [];
+for (const [i, card] of todo.entries()) {
+  try {
+    const program = gl.createProgram();
+    gl.attachShader(program, vertex);
+    const frag = compile(gl.FRAGMENT_SHADER, shader(card));
+    gl.attachShader(program, frag);
+    gl.bindAttribLocation(program, 0, 'p');
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+    gl.useProgram(program);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.uniform2f(gl.getUniformLocation(program, 'res'), W, H);
+    for (let y = 0; y < H; y += 140) {
+      for (let x = 0; x < W; x += 200) {
+        gl.scissor(x, y, 200, 140);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        gl.finish();
+      }
+      // 가려진 창에서는 setTimeout이 1초로 늦춰져서 MessageChannel로 양보해요.
+      await new Promise((done) => { const c = new MessageChannel(); c.port1.onmessage = done; c.port2.postMessage(0); });
+    }
+    const blob = await new Promise((done) => canvas.toBlob(done, 'image/webp', 0.86));
+    const res = await fetch(`/save?n=${encodeURIComponent(card.file)}`, { method: 'POST', body: blob });
+    if (!res.ok) throw new Error(`저장 실패 ${res.status}`);
+    gl.deleteProgram(program);
+    gl.deleteShader(frag);
+  } catch (error) {
+    failed.push(card.title);
+    console.error(card.title, error.message);
+  }
+  document.getElementById('status').textContent = `${i + 1}/${todo.length} ${card.title} · 실패 ${failed.length} ${failed.join(', ')}`;
+}
+document.body.dataset.ready = '1';
+</script>
+</html>

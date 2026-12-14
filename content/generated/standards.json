@@ -224,7 +224,7 @@
       ],
       "evidence": [
         {
-          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tool/youth-financial-education/glossary/",
+          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/glossary/",
           "label": "CFPB Financial terms glossary",
           "locator": "Glossary 「Debit card」 정의. 미국의 제도 수치·법적 보호 규정은 적용하지 않음.",
           "checkedAt": "2026-11-04",
@@ -392,7 +392,7 @@
       ],
       "evidence": [
         {
-          "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0002&lsiSeq=260021&urlMode=lsScJoRltInfoR",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%95%BD%EA%B4%80%EC%9D%98%EA%B7%9C%EC%A0%9C%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0/%EC%A0%9C2%EC%A1%B0",
           "label": "국가법령정보센터 약관의 규제에 관한 법률",
           "locator": "제2조제1호 약관의 정의",
           "checkedAt": "2026-11-04",
@@ -478,7 +478,7 @@
       ],
       "evidence": [
         {
-          "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0048&lsiSeq=285279&urlMode=lsScJoRltInfoR",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95/%EC%A0%9C48%EC%A1%B0",
           "label": "국가법령정보센터 근로기준법",
           "locator": "제48조제2항 임금 구성·계산방법·공제 내역; 제43조제1항 공제 예외",
           "checkedAt": "2026-11-04",
@@ -1586,13 +1586,13 @@
       ],
       "evidence": [
         {
-          "url": "https://easylaw.go.kr/CSP/CnpClsMainBtr.laf?ccfNo=3&cciNo=1&cnpClsNo=2&csmSeq=649&menuType=cnpcls&popMenu=ov",
-          "label": "법제처 찾기쉬운 생활법령 — 부동산의 권리관계 등 확인하기",
-          "locator": "부동산등기부의 개념 및 갑구·을구: 소유권과 소유권 외 권리 기록. 열람 수수료·기한 등 수치나 실제 권리 보장을 출제하지 않음",
-          "checkedAt": "2026-11-04",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%B6%80%EB%8F%99%EC%82%B0%EB%93%B1%EA%B8%B0%EB%B2%95/%EC%A0%9C15%EC%A1%B0",
+          "label": "국가법령정보센터 부동산등기법",
+          "locator": "제15조② 표제부·갑구·을구",
+          "checkedAt": "2026-12-15",
           "claim": "부동산 등의 권리 관계를 공적으로 기록한 장부",
           "access": "body-read",
-          "verificationMethod": "official-html-body-read"
+          "verificationMethod": "html-body-read"
         }
       ],
       "review": {
@@ -2268,7 +2268,7 @@
       ],
       "evidence": [
         {
-          "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0003&lsiSeq=260021&urlMode=lsScJoRltInfoR",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%95%BD%EA%B4%80%EC%9D%98%EA%B7%9C%EC%A0%9C%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0/%EC%A0%9C3%EC%A1%B0",
           "label": "국가법령정보센터 약관의 규제에 관한 법률",
           "locator": "제3조제2~4항 명시·설명 의무 및 예외",
           "checkedAt": "2026-11-04",
