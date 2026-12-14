@@ -1,4 +1,6 @@
 // 카드 모양 HTML을 만드는 순수 함수들이에요(인라인 style 없음, 보안 정책에 안전). 모든 화면과 테스트가 같이 써요.
+import { ART } from './art-ids.js';
+
 export const CATEGORIES = Object.freeze({
   harbor: '생활경제',
   civic: '사회·미디어',
@@ -17,6 +19,9 @@ export const escapeHtml = (value) =>
 export const termClass = (title) => (title.length <= 3 ? 't3' : title.length <= 5 ? 't5' : 't7');
 export const cardNumber = (n) => `No.${String(n).padStart(3, '0')}`;
 const variant = (seed) => `v${[...String(seed)].reduce((a, c) => a + c.charCodeAt(0), 0) % 6}`;
+
+// 얻었거나 공개된 앞면에서만 써요. 뒷면에는 절대 쓰지 않아요.
+export const ownArt = (card) => (ART.has(card.id) ? `/assets/edition/cards/${card.id}.webp` : null);
 
 function frameBody(tier) {
   const fill = `url(#edition-${tier})`;
@@ -54,7 +59,9 @@ export function cardBack({ regionId, difficulty }, extra = '') {
 export function cardFront(card, { extra = '', attrs = '' } = {}) {
   const tag = attrs ? 'button type="button"' : 'div';
   const end = attrs ? 'button' : 'div';
-  return `<${tag} class="ecard front ${variant(card.id)} ${extra}" data-region="${card.regionId}" data-tier="${card.difficulty}" ${attrs}><img src="/assets/edition/${card.regionId}.webp" alt=""><span class="no">${cardNumber(card.number)}</span><span class="term ${termClass(card.title)}">${escapeHtml(card.title)}</span><span class="cap">${CATEGORIES[card.regionId]}<br>${TIERS[card.difficulty].name}</span>${frame(card.difficulty)}</${end}>`;
+  const art = ownArt(card);
+  const caption = `${CATEGORIES[card.regionId]}${art ? ' ' : '<br>'}${TIERS[card.difficulty].name}`;
+  return `<${tag} class="ecard front ${art ? 'art' : variant(card.id)} ${extra}" data-region="${card.regionId}" data-tier="${card.difficulty}" ${attrs}><img src="${art ?? `/assets/edition/${card.regionId}.webp`}" alt=""><span class="no">${cardNumber(card.number)}</span><span class="term ${termClass(card.title)}">${escapeHtml(card.title)}</span><span class="cap">${caption}</span>${frame(card.difficulty)}</${end}>`;
 }
 
 export const emptySlot = (card) =>

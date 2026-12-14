@@ -1,0 +1,349 @@
+가계부|openbook|pen|teal
+고정비|calendar|lock|indigo
+변동비|wave|coin|orange
+비상자금|piggy|warn|red
+예산|clipboard|pie|violet
+저축|piggy|coin|pink
+소득|wallet|up|green
+소비|wallet|down|coral
+자산|safe|diamond|blue
+부채|chain|minus|steel
+예금|bank|coin|sky
+적금|coins|calendar|mint
+정기예금|bank|lock|blue
+이자|coins|percent|amber
+원금|coin|shield|amber
+만기|calendar|check|green
+대출|bank|pair|indigo
+상환|back|coins|teal
+연체|clock|warn|red
+체크카드|card|check|mint
+신용카드|card|clock|violet
+현금영수증|receipt|bill|green
+할부|cards|calendar|purple
+일시불|card|bolt|yellow
+자동이체|renew|card|cyan
+청구서|envelope|coin|rose
+영수증|receipt|magnifier|sky
+결제일|calendar|card|orange
+묶음판매|boxes|tag|amber
+배송비|truck|coin|orange
+보증기간|shield|calendar|blue
+중고거래|swap|box|olive
+구독|phone|renew|magenta
+정기배송|box|renew|brown
+선불|card|up|teal
+후불|hourglass|card|lime
+약관|doc|magnifier|steel
+위약금|scissors|coin|red
+계약금|doc|coin|teal
+보증금|safe|house|brown
+임대료|house|coin|coral
+중도해지|hourglass|cross|rose
+환불|back|bill|mint
+급여명세서|doc|bill|green
+세전급여|bills|plus|lime
+실수령액|wallet|check|amber
+근로소득|hammer|coin|orange
+연말정산|calendar|receipt|violet
+사회보험|people|shield|sky
+퇴직급여|stairs|wallet|indigo
+물가|tag|up|red
+수요|cart|heart|coral
+공급|factory|boxes|teal
+품귀|shelf|warn|orange
+재고|boxes|clipboard|brown
+도매|truck|boxes|steel
+소매|store|bag|magenta
+수출|ship|up|blue
+수입|ship|down|cyan
+무역|ship|swap|teal
+외화|globe|bill|green
+환전|swap|coin|purple
+송금|plane|bill|sky
+수취인|envelope|person|violet
+원산지|globe|flag|green
+공급망|chain|truck|olive
+매출|store|barsUp|amber
+비용|receipt|minus|coral
+이익|barsUp|plus|green
+적자|barsDown|minus|red
+흑자|coins|plus|blue
+주식|lineUp|doc|red
+주주|person|doc|indigo
+보이스피싱|phone|hook|red
+신용점수|gauge|card|mint
+보증인|pair|doc|brown
+보험료|umbrella|coin|violet
+보험금|umbrella|bills|sky
+충동구매|bag|bolt|magenta
+단종|box|stop|steel
+최소구매조건|cart|clipboard|lime
+분산투자|eggs|pie|orange
+전입신고|house|stamp|blue
+관리비|apartment|receipt|teal
+대출 선입금 요구|bank|hook|rose
+기관사칭 앱 설치|phone|mask|purple
+안전계좌 사칭|safe|mask|red
+통장 양도 위험|book|pair|coral
+투자 리딩방 조작|megaphone|lineUp|magenta
+출금 수수료 사기|wallet|hook|red
+요구불예금|bank|bolt|cyan
+분쟁조정|scale|pair|indigo
+공제|scissors|receipt|mint
+사업소득|store|coins|orange
+원천징수|funnel|coin|teal
+디플레이션|barsDown|balloon|sky
+소비자물가지수|basket|barsUp|coral
+채권|docs|seal|amber
+펀드|basket|pie|violet
+지급정지|lock|stop|red
+담보|house|lock|olive
+면책|shield|minus|steel
+앵커링|anchor|tag|blue
+손실회피|shield|down|coral
+현재편향|stopwatch|gift|magenta
+정신적 회계|brain|wallet|pink
+가격차별|tags|people|purple
+잠금효과|lock|chain|indigo
+끼워팔기|boxes|chain|orange
+미끼상품|baittag|coin|cyan
+밴드왜건 효과|bus|crowd|orange
+빅맥지수|tag|globe|amber
+권장소비자가격|tag|check|teal
+리볼빙|renew|coin|rose
+카드론|card|bank|indigo
+현금서비스|card|bills|green
+무이자할부|cards|minus|mint
+승인취소|back|card|red
+가승인|clock|card|amber
+고정금리|percent|lock|blue
+변동금리|percent|wave|orange
+혼합금리|percent|puzzle|violet
+중도상환수수료|stopwatch|coin|coral
+거치기간|hourglass|lock|steel
+원리금균등상환|barsFlat|calendar|sky
+원금균등상환|barsDown|calendar|mint
+만기일시상환|barsPeak|calendar|purple
+대환대출|swap|bank|teal
+보장성보험|umbrella|medical|coral
+저축성보험|umbrella|piggy|lime
+실손보상|medical|receipt|red
+정액보상|medical|seal|sky
+자기부담금|pie|wallet|rose
+갱신형보험|renew|umbrella|teal
+비갱신형보험|lock|umbrella|blue
+해약환급금|back|umbrella|olive
+고지의무|megaphone|clipboard|orange
+보험수익자|person|gift|violet
+변동성|wave|dice|magenta
+유동성|drop|coin|cyan
+상장지수펀드|basket|lineUp|blue
+인덱스펀드|basket|target|teal
+액티브펀드|basket|magnifier|orange
+공모펀드|basket|crowd|green
+상장폐지|flag|cross|steel
+투자설명서|book|magnifier|indigo
+영업이익|gear|coins|amber
+현금흐름|faucet|coin|cyan
+손익계산서|doc|seesaw|violet
+자본|coins|house|brown
+공시|megaphone|doc|sky
+기업공개|bell|barsUp|red
+자사주|back|doc|purple
+경기|thermometer|wave|orange
+경기침체|cloud|down|steel
+경제성장률|stairs|percent|green
+국내총생산|factory|flag|blue
+국민총소득|globe|wallet|indigo
+가처분소득|scissors|wallet|teal
+생산성|gear|bolt|lime
+등기부|book|house|olive
+확정일자|stamp|calendar|red
+수선의무|wrench|house|orange
+전대|key|swap|amber
+계약갱신요구권|renew|house|mint
+인도|key|pair|brown
+하자|magnifier|house|coral
+단리|stairs|coin|sky
+복리|coins|up|green
+우대금리|percent|crown|amber
+기준금리|gauge|bank|blue
+예대마진|seesaw|bank|teal
+만기연장|calendar|renew|violet
+신용대출|bank|person|cyan
+구독 피로|phone|drop|purple
+부분유료화|puzzle|coin|magenta
+구두계약|bubbles|pair|lime
+평균소득|scale|people|steel
+전년동월비|calendar|updown|indigo
+전월비|calendar|up|pink
+베블런 효과|crown|up|purple
+엥겔지수|porridge|percent|orange
+디드로 효과|gift|chain|magenta
+가산금리|percent|plus|red
+사모펀드|safe|pie|indigo
+당기순이익|funnel|coins|green
+재무상태표|scale|doc|blue
+유상증자|balloon|coin|coral
+근저당권|house|chain|steel
+실질금리|magnifier|percent|teal
+담보인정비율|house|percent|amber
+총부채원리금상환비율|gauge|wallet|rose
+레몬시장|lemon|car|yellow
+승자의 저주|trophy|warn|amber
+죄수의 딜레마|split|lock|steel
+그레셤의 법칙|coins|swap|olive
+코브라 효과|snake|coin|green
+굿하트의 법칙|target|gauge|red
+기펜재|porridge|up|brown
+파레토 법칙|pie|crown|violet
+롱테일|barsDown|magnifier|cyan
+캐즘|gap|rocket|indigo
+절약의 역설|piggy|down|teal
+구축효과|apartment|bank|coral
+한계효용 체감|barsDown|porridge|pink
+비교우위|podium|swap|sky
+뱅크런|bank|crowd|red
+블랙스완|swan|bolt|black
+회색 코뿔소|rhino|warn|steel
+양적완화|faucet|bank|mint
+젠트리피케이션|apartment|up|olive
+낙수효과|drop|stairs|cyan
+프레이밍 효과|magnifier|doc|magenta
+화폐착각|bill|magnifier|purple
+메뉴비용|book|tag|coral
+72의 법칙|stopwatch|coins|lime
+유동성 함정|drop|hook|indigo
+골디락스 경제|porridge|thermometer|amber
+긱 경제|laptop|bolt|sky
+치킨게임|cars|warn|red
+세후수익|scissors|coins|mint
+유사수신|hook|coins|rose
+통화정책 시차|hourglass|bank|teal
+인플레이션 기대|brain|up|orange
+디스인플레이션|balloon|down|sky
+수요견인 물가상승|balloon|cart|red
+환율 전가|truck|swap|brown
+환전 스프레드|updown|bill|cyan
+송금 중계수수료|bridge|coin|blue
+환헤지|umbrella|globe|teal
+환노출|globe|wave|orange
+무역수지|seesaw|ship|blue
+경상수지|scale|globe|violet
+공공재|bulb|people|green
+공유지의 비극|tree|crowd|olive
+역선택|split|lemon|yellow
+독점|crown|factory|amber
+과점|podium|factory|indigo
+담합|pair|mask|purple
+양면시장|bridge|people|cyan
+범위의 경제|gear|boxes|orange
+교차보조|swap|coins|lime
+고객획득비용|magnet|coin|red
+설명의무|bubbles|doc|sky
+부당약관|doc|warn|coral
+연대보증|chain|people|brown
+채권양도|docs|swap|teal
+채무인수|chain|pair|steel
+시장위험|wave|warn|red
+신용위험|gauge|warn|orange
+유동성위험|drop|warn|blue
+집중위험|eggs|warn|amber
+레버리지|seesaw|coins|violet
+추종오차|target|magnifier|sky
+신용등급|podium|seal|green
+경제활동인구|people|hammer|teal
+비경제활동인구|people|book|purple
+고용률|people|percent|blue
+실업률|person|question|steel
+명목임금|bills|tag|green
+실질임금|wallet|basket|olive
+중위소득|people|target|magenta
+선행지표|signpost|rocket|lime
+동행지표|signpost|clock|amber
+후행지표|signpost|snail|brown
+계절조정|calendar|flame|mint
+구성효과|pie|people|pink
+자산효과|diamond|bag|cyan
+재정정책|bank|gear|indigo
+자동안정화장치|scale|gear|teal
+다크패턴|uibait|hook|magenta
+조례|stamp|book|indigo
+공약|megaphone|check|orange
+공청회|bubbles|people|teal
+주민참여예산|people|coin|green
+정보공개청구|docs|magnifier|sky
+보도자료|news|megaphone|blue
+사설|news|pen|steel
+정정보도|news|check|cyan
+피싱|envelope|hook|red
+랜섬웨어|laptop|lock|rose
+가명정보|mask|doc|violet
+익명정보|ghost|question|steel
+민감정보|medical|lock|magenta
+교차검증|scale|magnifier|mint
+일차자료|scroll|magnifier|amber
+이차자료|openbook|docs|brown
+네이티브광고|news|tag|yellow
+클릭베이트|uibait|gift|pink
+엠바고|news|clock|purple
+반론보도|news|bubbles|lime
+오정보|bubbles|question|coral
+허위조작정보|mask|news|orange
+확증편향|magnet|check|blue
+생존편향|trophy|magnifier|yellow
+필터버블|funnel|person|cyan
+에코체임버|wave|people|indigo
+딥페이크|mask|magnifier|purple
+이미지 역검색|magnifier|back|teal
+생성형AI 환각|brain|cloud|sky
+허수아비 오류|scarecrow|warn|brown
+항성|star|flame|yellow
+위성|planet|moon|sky
+별자리|constellation|star|indigo
+유성|comet|flame|orange
+운석|rock|comet|brown
+혜성|comet|drop|cyan
+양력|wing|up|blue
+항력|wing|back|coral
+추력|rocket|flame|red
+활주로|runway|plane|steel
+외계행성|planet|magnifier|teal
+왜행성|planet|down|mint
+성운|cloud|star|magenta
+블랙홀|hole|star|purple
+우주정거장|satellite|person|cyan
+전파망원경|dish|wave|blue
+플랩|wing|down|olive
+받음각|wing|updown|amber
+유도로|runway|signpost|yellow
+복행|plane|back|sky
+중력렌즈|hole|magnifier|violet
+우주의 거리사다리|stairs|star|indigo
+적색편이|wave|star|red
+거주가능영역|planet|drop|green
+행성대기 탐지|planet|cloud|lime
+달의 위상|moon|calendar|steel
+실속|wing|warn|rose
+후류 난기류|plane|wave|mint
+청천난기류|plane|warn|sky
+윈드시어|plane|swap|coral
+훈민정음 해례본|book|pen|brown
+조선왕조실록|docs|calendar|amber
+한양도성|wall|shield|steel
+과거|scroll|trophy|red
+서당|roof|openbook|orange
+호패|hopae|person|brown
+의궤|openbook|crown|rose
+승정원일기|scroll|calendar|olive
+암행어사|mapae|magnifier|amber
+조선통신사|ship|envelope|blue
+향약|scroll|people|green
+시전|store|tags|coral
+대동법|sack|house|yellow
+균역법|sack|minus|teal
+탕평책|porridge|people|mint
+경국대전|book|crown|indigo
+사초|scroll|pen|steel
+사고|roof|lock|indigo

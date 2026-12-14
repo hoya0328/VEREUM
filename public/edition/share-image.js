@@ -1,6 +1,6 @@
 // 공유용 1080x1350 PNG를 그려요. 카드 이름·번호·등급만 그리고,
 // 정답·사용자 정보·다른 카드는 절대 안 그려요. 서버로 보내지도 않아요.
-import { CATEGORIES, TIERS, cardNumber } from './edition-card.js';
+import { CATEGORIES, TIERS, cardNumber, ownArt } from './edition-card.js';
 
 const ACCENT = { harbor: '#35c46a', civic: '#f0609a', science: '#9a6bff', history: '#f2762e' };
 
@@ -62,12 +62,15 @@ export async function renderCardImage(card) {
   roundRect(ctx, cx, cy, cw, ch, 44);
   ctx.clip();
   const body = ctx.createRadialGradient(cx + cw * 0.3, cy + ch * 0.1, 20, cx + cw * 0.3, cy + ch * 0.1, cw * 1.1);
-  body.addColorStop(0, `${accent}6b`);
+  const own = ownArt(card);
+  body.addColorStop(0, own ? '#000' : `${accent}6b`);
   body.addColorStop(0.7, '#000');
   ctx.fillStyle = body;
   ctx.fillRect(cx, cy, cw, ch);
   try {
-    const art = await loadImage(`/assets/edition/${card.regionId}.webp`);
+    const art = await loadImage(own ?? `/assets/edition/${card.regionId}.webp`);
+    if (own) ctx.drawImage(art, cx + cw * 0.055, cy + ch * 0.025, cw * 0.89, ch * 0.89);
+    else {
     const aw = cw * 0.46, ah = aw * 1.4;
     // 화면의 카드처럼 가장자리를 부드럽게 지워서, 그림의 까만 네모가 안 보이게 해요.
     const soft = Object.assign(document.createElement('canvas'), { width: 600, height: 840 });
@@ -82,6 +85,7 @@ export async function renderCardImage(card) {
     ctx.globalCompositeOperation = 'screen';
     ctx.drawImage(soft, cx + cw - aw - cw * 0.06, cy + ch - ah - ch * 0.06, aw, ah);
     ctx.globalCompositeOperation = 'source-over';
+    }
   } catch {
     /* 그림이 없어도 카드는 읽을 수 있어요 */
   }
@@ -94,18 +98,32 @@ export async function renderCardImage(card) {
   roundRect(ctx, cx + 7, cy + 7, cw - 14, ch - 14, 40);
   ctx.stroke();
 
-  const pad = cw * 0.11;
-  ctx.fillStyle = '#cfcdc8';
-  ctx.font = `700 30px ${FONT}`;
-  ctx.fillText(cardNumber(card.number), cx + pad, cy + ch * 0.09 + 26);
-  ctx.fillStyle = '#fff';
-  ctx.font = `800 ${fitFont(card.title)}px ${FONT}`;
   ctx.textBaseline = 'alphabetic';
-  ctx.fillText(card.title, cx + pad, cy + ch * 0.23 + fitFont(card.title) * 0.95, cw - pad * 2);
-  ctx.fillStyle = '#d6d4cf';
-  ctx.font = `600 30px ${FONT}`;
-  ctx.fillText(CATEGORIES[card.regionId], cx + pad, cy + ch - 90);
-  ctx.fillText(tier.name, cx + pad, cy + ch - 52);
+  if (own) {
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#cfcdc8';
+    ctx.font = `700 30px ${FONT}`;
+    ctx.fillText(cardNumber(card.number), W / 2, cy + ch * 0.09 + 26);
+    ctx.fillStyle = '#fff';
+    ctx.font = `800 ${Math.round(fitFont(card.title) * 0.4)}px ${FONT}`;
+    ctx.fillText(card.title, W / 2, cy + ch * 0.85, cw * 0.84);
+    ctx.fillStyle = '#d6d4cf';
+    ctx.font = `600 30px ${FONT}`;
+    ctx.fillText(`${CATEGORIES[card.regionId]} ${tier.name}`, W / 2, cy + ch - 62);
+  } else {
+    const pad = cw * 0.11;
+    ctx.fillStyle = '#cfcdc8';
+    ctx.font = `700 30px ${FONT}`;
+    ctx.fillText(cardNumber(card.number), cx + pad, cy + ch * 0.09 + 26);
+    ctx.fillStyle = '#fff';
+    ctx.font = `800 ${fitFont(card.title)}px ${FONT}`;
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText(card.title, cx + pad, cy + ch * 0.23 + fitFont(card.title) * 0.95, cw - pad * 2);
+    ctx.fillStyle = '#d6d4cf';
+    ctx.font = `600 30px ${FONT}`;
+    ctx.fillText(CATEGORIES[card.regionId], cx + pad, cy + ch - 90);
+    ctx.fillText(tier.name, cx + pad, cy + ch - 52);
+  }
 
   ctx.textAlign = 'center';
   ctx.fillStyle = '#f2f0eb';

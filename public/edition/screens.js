@@ -44,9 +44,15 @@ const peekBox = (peek, label) => `<div class="peek" data-region="${peek.regionId
 const seg = (label, action, dataName, options, current, extra = '') =>
   `<div class="seg${extra}" role="group" aria-label="${label}">${options.map(([id, name]) => `<button type="button" data-action="${action}" data-${dataName}="${id}" aria-pressed="${id === current}">${name}</button>`).join('')}</div>`;
 
+const ICONS = {
+  today: '<path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4v-5H9v5H5a1 1 0 0 1-1-1z"/>',
+  shelf: '<rect x="8" y="4" width="11" height="15" rx="2.5"/><path d="M5 7v11a2.5 2.5 0 0 0 2.5 2.5H15"/>',
+  me: '<circle cx="12" cy="8.5" r="3.8"/><path d="M5 20c.8-3.8 3.6-5.6 7-5.6s6.2 1.8 7 5.6"/>',
+};
+
 export const nav = (on) =>
   `<nav class="tabbar" aria-label="주요 화면">${[['today', '오늘'], ['shelf', '모음'], ['me', '나']]
-    .map(([k, t]) => `<button type="button" data-action="go" data-to="${k}" ${k === on ? 'aria-current="page"' : ''}>${t}</button>`)
+    .map(([k, t]) => `<button type="button" data-action="go" data-to="${k}" ${k === on ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>${t}</button>`)
     .join('')}</nav>`;
 
 export const weekStrip = (week) =>

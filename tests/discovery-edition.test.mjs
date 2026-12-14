@@ -6,16 +6,16 @@ import { DAY } from '../server/content.mjs';
 import { defaultExplorationCatalog, reviewedExplorationCatalog } from '../server/exploration-catalog.mjs';
 import { illustrateCard } from '../scripts/card-illustration.mjs';
 
-test('108개 발견의 보기는 같은 섬과 난도의 실제 이름이며 기존90개와 조선18개를 함께 제공한다', async () => {
+test('378개 발견의 보기는 같은 섬과 난도의 실제 이름이며 기존108개와 생활경제270개를 함께 제공한다', async () => {
   const catalog = defaultExplorationCatalog;
   const before = reviewedExplorationCatalog;
-  assert.equal(catalog.active.length, 108);
-  assert.equal(catalog.archived.length, 849);
+  assert.equal(catalog.active.length, 378);
+  assert.equal(catalog.archived.length, 614);
   assert(before.active.every((q) => catalog.byId.has(q.id)));
   for (const region of ['harbor', 'civic', 'science']) {
     for (const grade of ['bronze', 'silver', 'gold']) {
       const group = catalog.active.filter((q) => q.regionId === region && q.difficulty === grade);
-      assert.equal(group.length, 10);
+      assert.equal(group.length, region === 'harbor' ? 100 : 10);
       const titles = new Set(group.map((q) => q.title));
       for (const q of group) {
         assert(q.choices.every((choice) => titles.has(choice)));

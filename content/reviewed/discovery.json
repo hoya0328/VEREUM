@@ -1,7 +1,7 @@
 {
   "version": "2026-11-06.discovery1",
-  "baseSha256": "18e1d0097c92c788e5a34f9ab887c03d1dc2352e55bfd01086c065f65caf584f",
-  "sha256": "5fec64eb0c4c356426643337e6efcd414a0e07117a1c21aca215f814182d377e",
+  "baseSha256": "6531779fbae7a268fc48e64e24cf807b190540f842334fb19d9d552978ddb085",
+  "sha256": "e7da3dad807985b2e70d88421d87145bdad12a1d49338095d4c52c89d85ee7b1",
   "published": false,
   "questions": [
     {
@@ -132,7 +132,7 @@
       ],
       "evidence": [
         {
-          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tool/youth-financial-education/glossary/",
+          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/glossary/",
           "label": "CFPB Financial terms glossary",
           "locator": "Glossary 「Transaction fee」 정의. 미국의 제도 수치·법적 보호 규정은 적용하지 않음.",
           "checkedAt": "2026-11-04",
@@ -384,7 +384,7 @@
       ],
       "evidence": [
         {
-          "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0017&lsiSeq=282793&urlMode=lsScJoRltInfoR",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A0%84%EC%9E%90%EC%83%81%EA%B1%B0%EB%9E%98%EB%93%B1%EC%97%90%EC%84%9C%EC%9D%98%EC%86%8C%EB%B9%84%EC%9E%90%EB%B3%B4%ED%98%B8%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0/%EC%A0%9C17%EC%A1%B0",
           "label": "국가법령정보센터 전자상거래 등에서의 소비자보호에 관한 법률",
           "locator": "제17조제1~3항 청약철회 사유와 예외, 제18조제9~10항 비용 부담의 구별",
           "checkedAt": "2026-11-04",
@@ -556,7 +556,7 @@
       ],
       "evidence": [
         {
-          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tool/youth-financial-education/glossary/",
+          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/glossary/",
           "label": "CFPB Financial terms glossary",
           "locator": "Glossary 「Tariff」 정의. 미국의 제도 수치·법적 보호 규정은 적용하지 않음.",
           "checkedAt": "2026-11-04",
@@ -726,7 +726,7 @@
       ],
       "evidence": [
         {
-          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tool/youth-financial-education/glossary/",
+          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/youth-financial-education/glossary/",
           "label": "CFPB Financial terms glossary",
           "locator": "Glossary 「Identity theft」 정의. 미국의 제도 수치·법적 보호 규정은 적용하지 않음.",
           "checkedAt": "2026-11-04",
@@ -810,13 +810,13 @@
       ],
       "evidence": [
         {
-          "url": "https://kfif.or.kr/resource/reference/_/10086/10078/download",
-          "label": "금융산업공익재단·북한개발연구소 남북 금융용어사전(2021)",
-          "locator": "PDF 197쪽/인쇄 183쪽, 남한 용어 「예금자보호법: 금융회사 지급 불능에 대비한 예금보험의 일반 개념. 과거 한도·세율·보호상품 목록은 출제에 사용하지 않음」. 현행 상품·법률 수치가 아닌 지속적인 일반 정의만 사용.",
-          "checkedAt": "2026-11-04",
+          "url": "https://www.fsc.go.kr/edu/news/85077",
+          "label": "금융위원회 예금보호한도 상향 안내",
+          "locator": "2025-09-01부터 예금보호한도 1억 원",
+          "checkedAt": "2026-12-15",
           "claim": "금융회사가 지급하지 못할 때 법정 범위의 예금을 보호하는 제도",
           "access": "body-read",
-          "verificationMethod": "official-pdf-text-read"
+          "verificationMethod": "html-body-read"
         }
       ],
       "review": {
@@ -1117,7 +1117,7 @@
       "title": "디폴트 효과",
       "quizTitle": "이 장면의 이름",
       "topic": "소비 선택의 심리",
-      "prompt": "가입할 때 미리 체크된 소식 받기 옵션을 바꿀 수 있었지만 그냥 넘겼어요. 초기 선택을 그대로 두기 쉬운 경향의 이름은?",
+      "prompt": "새 휴대전화의 알림 설정을 바꿀 수 있었지만, 처음 정해진 그대로 계속 쓰고 있어요. 초기 선택을 그대로 두기 쉬운 경향의 이름은?",
       "format": "single_choice",
       "choices": [
         "디폴트 효과",
@@ -1126,7 +1126,7 @@
         "전환비용"
       ],
       "correct": 0,
-      "hint": "처음부터 무엇에 체크돼 있었는지가 중요해요.",
+      "hint": "처음에 무엇으로 정해져 있었는지가 중요해요.",
       "explanation": "미리 선택된 기본 설정을 그대로 따르기 쉬운 경향. 미리 정해진 상태가 편리함·관성 등의 이유로 유지될 수 있어요. 동의 여부를 해석할 때 선택 화면의 구성도 중요한 정보예요. 가상 사례: 가입 화면에서 미리 체크된 옵션을 바꾸지 않고 그대로 진행했어요. 적용 범위: 기본값을 유지한 사람이 모두 원하지 않았다고 단정하지 않아요.",
       "takeaway": "미리 선택된 기본 설정을 그대로 따르기 쉬운 경향",
       "everydayContext": "지금 안 사면 손해라는 광고를 보고 마음이 급해졌어요. 선택을 흔드는 요인을 알아봐요.",
@@ -2002,13 +2002,13 @@
       ],
       "evidence": [
         {
-          "url": "https://www.bok.or.kr/fileSrc/portal/5cbf35f51f3842dd9ed1fba7cef5199a/1/74ac2f04b15c4debac64fd6931aea9fd.pdf",
-          "label": "한국은행 2026 경제금융용어 800선",
-          "locator": "PDF 45쪽(인쇄 27쪽), 「공급병목과 원료·부품·운송 차질」 정의·해당 문단",
-          "checkedAt": "2026-11-04",
+          "url": "https://en.wikipedia.org/wiki/Supply_shock",
+          "label": "Wikipedia Supply shock",
+          "locator": "도입부: 공급을 갑자기 늘리거나 줄이는 사건",
+          "checkedAt": "2026-12-15",
           "claim": "원재료나 생산 여건 변화로 공급 조건이 갑자기 바뀌는 일",
           "access": "body-read",
-          "verificationMethod": "official-pdf-text-read"
+          "verificationMethod": "html-body-read"
         }
       ],
       "review": {
@@ -2055,7 +2055,7 @@
       "format": "single_choice",
       "choices": [
         "외부효과",
-        "무임승차",
+        "정보비대칭",
         "네트워크 효과",
         "규모의 경제"
       ],
@@ -2067,8 +2067,8 @@
       "whyItMatters": "소음이나 예방 활동의 주변 효과를 떠올려요.",
       "distractorNotes": [
         {
-          "choice": "무임승차",
-          "reason": "‘무임승차’의 뜻은 ‘비용을 부담하지 않고 공동의 혜택을 누리려는 행동’이에요."
+          "choice": "정보비대칭",
+          "reason": "‘정보비대칭’의 뜻은 ‘거래 당사자들이 가진 중요한 정보의 양이나 질이 다른 상태’이에요."
         },
         {
           "choice": "네트워크 효과",
