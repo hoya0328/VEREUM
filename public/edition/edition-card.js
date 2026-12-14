@@ -18,6 +18,22 @@ export const termClass = (title) => (title.length <= 3 ? 't3' : title.length <= 
 export const cardNumber = (n) => `No.${String(n).padStart(3, '0')}`;
 const variant = (seed) => `v${[...String(seed)].reduce((a, c) => a + c.charCodeAt(0), 0) % 6}`;
 
+// 문제마다 다른 그림이 있는 카드예요. design/card-concepts-20261208/export_art.py로 만들어요.
+const ART = new Set([
+  'v1-harbor-069a42d1b06b', 'v1-harbor-0870b30d28ad', 'v1-harbor-0c07e7b5e876',
+  'v1-harbor-1ab1b2f77834', 'v1-harbor-20f6bda5e8bb', 'v1-harbor-2b9965e5d94c',
+  'v1-harbor-3526bd93cee0', 'v1-harbor-36bfa1fd7ec5', 'v1-harbor-440f9e61496d',
+  'v1-harbor-5825d547c043', 'v1-harbor-5f6dd12989be', 'v1-harbor-6d50bbcb3013',
+  'v1-harbor-6e87c5a64cc0', 'v1-harbor-783de88e83fd', 'v1-harbor-7fc27e508213',
+  'v1-harbor-818c094690a1', 'v1-harbor-8e1926390949', 'v1-harbor-8e7f80de59f7',
+  'v1-harbor-922e33334410', 'v1-harbor-9324316b3ecc', 'v1-harbor-aa3900cc718d',
+  'v1-harbor-bada97d0c3f1', 'v1-harbor-c6abb0b9254c', 'v1-harbor-d328542e5ff3',
+  'v1-harbor-da0688bfa2ab', 'v1-harbor-e932e1bfc191', 'v1-harbor-f693aa97cf18',
+  'v1-harbor-f7797ed7e4e3', 'v1-harbor-f7cffee3ee30', 'v1-harbor-fb0dd4cf22df',
+]);
+// 얻었거나 공개된 앞면에서만 써요. 뒷면에는 절대 쓰지 않아요.
+export const ownArt = (card) => (ART.has(card.id) ? `/assets/edition/cards/${card.id}.webp` : null);
+
 function frameBody(tier) {
   const fill = `url(#edition-${tier})`;
   const rect = (i, w, rx) =>
@@ -54,7 +70,9 @@ export function cardBack({ regionId, difficulty }, extra = '') {
 export function cardFront(card, { extra = '', attrs = '' } = {}) {
   const tag = attrs ? 'button type="button"' : 'div';
   const end = attrs ? 'button' : 'div';
-  return `<${tag} class="ecard front ${variant(card.id)} ${extra}" data-region="${card.regionId}" data-tier="${card.difficulty}" ${attrs}><img src="/assets/edition/${card.regionId}.webp" alt=""><span class="no">${cardNumber(card.number)}</span><span class="term ${termClass(card.title)}">${escapeHtml(card.title)}</span><span class="cap">${CATEGORIES[card.regionId]}<br>${TIERS[card.difficulty].name}</span>${frame(card.difficulty)}</${end}>`;
+  const art = ownArt(card);
+  const caption = `${CATEGORIES[card.regionId]}${art ? ' ' : '<br>'}${TIERS[card.difficulty].name}`;
+  return `<${tag} class="ecard front ${art ? 'art' : variant(card.id)} ${extra}" data-region="${card.regionId}" data-tier="${card.difficulty}" ${attrs}><img src="${art ?? `/assets/edition/${card.regionId}.webp`}" alt=""><span class="no">${cardNumber(card.number)}</span><span class="term ${termClass(card.title)}">${escapeHtml(card.title)}</span><span class="cap">${caption}</span>${frame(card.difficulty)}</${end}>`;
 }
 
 export const emptySlot = (card) =>

@@ -6,6 +6,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "4391", "--bind", "127.0.0.1", "--directory", "design/card-concepts-20261208"],
       "port": 4391
+    },
+    {
+      "name": "card-export",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["design/card-concepts-20261208/export_art.py"],
+      "port": 4392
     }
   ]
 }
