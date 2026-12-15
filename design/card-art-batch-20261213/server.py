@@ -41,9 +41,12 @@ def manifest():
     # 분야별 원고(2026-12-15~). 파일명은 compile-economics.mjs CATEGORIES의 카드 id와 같아요.
     category_drafts = {
         'economics': ('economics-20261215.json', 'economics-20261215-b2.json', 'economics-20261215-b3.json',
-                      'economics-20261215-b4.json', 'economics-20261215-b5.json', 'economics-20261215-b6.json'),
-        'finance': ('finance-20261215.json', 'finance-20261215-b2.json', 'finance-20261215-b3.json', 'finance-20261215-b4.json', 'finance-20261215-b5.json', 'finance-20261215-b6.json'),
-        'investment': ('investment-20261215.json', 'investment-20261215-b2.json'),
+                      'economics-20261215-b4.json', 'economics-20261215-b5.json', 'economics-20261215-b6.json',
+                      'economics-20261215-r1.json'),
+        'finance': ('finance-20261215.json', 'finance-20261215-b2.json', 'finance-20261215-b3.json', 'finance-20261215-b4.json', 'finance-20261215-b5.json', 'finance-20261215-b6.json', 'finance-20261215-r1.json'),
+        'investment': ('investment-20261215.json', 'investment-20261215-b2.json', 'investment-20261215-r1.json'),
+        # 너무 쉬워 바꾼 브론즈(2026-12-15). 생활경제 교체 카드 id는 compile-harbor.mjs처럼 'harbor-batch' 키로 만들어요.
+        'harbor-batch': ('harbor-20261215-r1.json',),
     }
     for category, names in category_drafts.items():
         for name in names:
@@ -54,8 +57,8 @@ def manifest():
                     cards.append(dict(title=row[0], tier=tier, main=main, badge=badge, color=color,
                                       file='v1-harbor-' + hashlib.sha256(key.encode()).hexdigest()[:12]))
     assert not specs, f'specs without a draft: {list(specs)}'
-    assert len(cards) == 1049 and len({c['file'] for c in cards}) == 1049
-    assert len({(c['main'], c['badge']) for c in cards}) == 1049, 'two cards share the same picture'
+    assert len(cards) == 1081 and len({c['file'] for c in cards}) == 1081
+    assert len({(c['main'], c['badge']) for c in cards}) == 1081, 'two cards share the same picture'
     return cards
 
 

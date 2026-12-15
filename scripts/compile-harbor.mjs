@@ -7,12 +7,14 @@ import { readyForPrototype } from '../server/content-policy.mjs';
 import { explorationCards } from '../server/exploration-bank.mjs';
 import { illustrateCard } from './card-illustration.mjs';
 
-const VERSION = '2026-12-15.harbor1';
+const VERSION = '2026-12-15.harbor2';
 const FILES = {
   bronze: 'harbor-batch-20261213',
   silver: 'harbor-batch2-silver',
   gold: 'harbor-batch2-gold',
 };
+// 브론즈 난도 점검 교체본: retired 낱말은 출제에서 빼고(은행 카드라 보관 목록에 남아요), 새 낱말은 numberBase 번호대를 써요.
+const REPLACEMENT = 'harbor-20261215-r1';
 const readJson = async (path, root) => JSON.parse(await readFile(new URL(path, root), 'utf8'));
 const hash = (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
@@ -29,8 +31,11 @@ export async function compileHarborBatch(root) {
   const drafts = {};
   for (const [tier, name] of Object.entries(FILES))
     drafts[tier] = await readJson(`content/drafts/${name}.json`, root);
+  const replacement = await readJson(`content/drafts/${REPLACEMENT}.json`, root);
+  let base = replacement.numberBase;
+  const retired = new Set(replacement.retired);
   const fresh = new Map(
-    Object.values(drafts)
+    [...Object.values(drafts), replacement]
       .flatMap((d) => d.newTerms ?? [])
       .map((row) => [row[0], row]),
   );
@@ -44,7 +49,7 @@ export async function compileHarborBatch(root) {
     return {
       id,
       conceptId: id,
-      number: ++number,
+      number: replacing.has(title) ? base++ : ++number,
       regionId: 'harbor',
       difficulty,
       title,
@@ -71,8 +76,16 @@ export async function compileHarborBatch(root) {
     };
   };
 
-  const rows = Object.entries(drafts).flatMap(([tier, d]) =>
-    (d.rows ?? d.regions.harbor[tier]).map((row) => [tier, ...row]),
+  const replacing = new Set(Object.values(replacement.rows).flat().map(([title]) => title));
+  const rows = [
+    ...Object.entries(drafts).flatMap(([tier, d]) =>
+      (d.rows ?? d.regions.harbor[tier]).map((row) => [tier, ...row]),
+    ),
+    ...Object.entries(replacement.rows).flatMap(([tier, list]) => list.map((row) => [tier, ...row])),
+  ].filter(([, title]) => !retired.has(title));
+  assert(
+    [...retired].every((title) => byTitle.has(title)),
+    'Only bank cards can be retired here (they stay archived)',
   );
   const cards = new Map(rows.map(([tier, title]) => [title, card(title, tier)]));
   const lines = new Map(

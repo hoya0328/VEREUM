@@ -2,21 +2,51 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "vereum",
+      "runtimeExecutable": ".runtime/node-v24.22.2-win-x64/node.exe",
+      "runtimeArgs": [
+        "scripts/run.mjs",
+        "server.mjs"
+      ],
+      "port": 4173
+    },
+    {
+      "name": "vereum-qa",
+      "runtimeExecutable": ".runtime/node-v24.22.2-win-x64/node.exe",
+      "runtimeArgs": [
+        "-e",
+        "require('child_process').spawn(process.execPath,['scripts/run.mjs','server.mjs'],{stdio:'inherit',env:{...process.env,ANEUN_DB:'.tmp/qa-ui.sqlite',PORT:'4185'}}).on('exit',c=>process.exit(c))"
+      ],
+      "port": 4185
+    },
+    {
       "name": "card-concepts",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "4391", "--bind", "127.0.0.1", "--directory", "design/card-concepts-20261208"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4391",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "design/card-concepts-20261208"
+      ],
       "port": 4391
     },
     {
       "name": "card-export",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["design/card-concepts-20261208/export_art.py"],
+      "runtimeArgs": [
+        "design/card-concepts-20261208/export_art.py"
+      ],
       "port": 4392
     },
     {
       "name": "card-batch",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["design/card-art-batch-20261213/server.py"],
+      "runtimeArgs": [
+        "design/card-art-batch-20261213/server.py"
+      ],
       "port": 4393
     }
   ]

@@ -10,7 +10,8 @@ test('1078개 발견의 보기는 같은 섬과 난도의 실제 이름이며 �
   const catalog = defaultExplorationCatalog;
   const before = reviewedExplorationCatalog;
   assert.equal(catalog.active.length, 1078);
-  assert.equal(catalog.archived.length, 614);
+  // 614 + 너무 쉬워 교체한 브론즈 32장(2026-12-15). 뺀 카드도 옛 기록을 위해 보관해요.
+  assert.equal(catalog.archived.length, 646);
   assert(before.active.every((q) => catalog.byId.has(q.id)));
   for (const region of ['harbor', 'civic', 'science']) {
     for (const grade of ['bronze', 'silver', 'gold']) {

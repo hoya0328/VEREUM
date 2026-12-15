@@ -158,14 +158,14 @@ const INTRO = [
       <p class="ask">크기가 달라도 바로 비교하게 해 주는 이 숫자의 이름은?</p></div>`,
   },
   {
-    title: '알맞은 이름을 골라요',
+    title: '문제를 풀고 정답을 맞혀요',
     text: '틀려도 괜찮아요. 힌트를 보고 한 번 더 고를 수 있고, 벌점은 없어요.',
     demo: `<div class="demo" data-region="harbor"><div class="choices">${['단위가격', '수수료', '관세', '인플레이션'].map((c, i) => `<div class="${i === 0 ? 'right' : i === 2 ? 'wrong' : ''}"><i>${'ABCD'[i]}</i><span>${c}</span></div>`).join('')}</div>
       <div class="hint"><b>아깝네요. 한 번 더 골라 보세요.</b>봉지 하나가 아니라, 같은 양을 샀다고 놓고 비교해요.</div></div>`,
   },
   {
-    title: '맞힌 말은 카드가 돼요',
-    text: '378장의 카드가 분야와 난도별로 모여요. 하루 한 장, 더 하고 싶으면 3문제씩 두 번까지 풀 수 있어요.',
+    title: '정답을 알게 된 지식은 카드로 변해요',
+    text: '맞힌 문제는 내 지식 카드가 되어 컬렉션에 쌓여요. 하루 한 장, 더 하고 싶으면 3문제씩 두 번까지 풀 수 있어요.',
     demo: `<div class="demo stage2" data-region="harbor">${cardBack({ regionId: 'history', difficulty: 'silver' }, 'behind l')}${cardBack({ regionId: 'science', difficulty: 'gold' }, 'behind r')}${cardFront(SAMPLE.harbor, { extra: 'hero' })}<span class="badge">새 카드</span></div>`,
   },
 ];
@@ -210,7 +210,7 @@ export function result(e, { round, setCards, peek, last } = {}) {
   const next = round ? (last ? '3문제 마치기' : '다음 문제') : peek?.canMore ? '다른 이야기 3문제 더' : '오늘 화면으로';
   return `<div class="scroll result" data-region="${c.regionId}">${leaveHead(round, e, c)}
     <h1>${title}</h1>
-    ${won ? `<div class="stage2">${cardFront(c, { extra: 'hero flip' })}${newCard ? `<span class="badge">새 카드</span><span class="burst" aria-hidden="true">${'<i></i>'.repeat(12)}</span>` : ''}</div>` : `<p class="lede center">정답은 ‘${esc(c.title)}’. 이 말은 나중에 다시 만날 수 있어요.</p>`}
+    ${won ? `<div class="stage2">${cardFront(c, { extra: 'hero flip' })}${newCard ? `<span class="badge">새 카드</span><span class="burst" aria-hidden="true">${'<i></i>'.repeat(12)}</span><span class="stow" aria-hidden="true"></span><span class="stowed" role="status">내 모음에 담았어요 <b>+1</b></span>` : ''}</div>` : `<p class="lede center">정답은 ‘${esc(c.title)}’. 이 말은 나중에 다시 만날 수 있어요.</p>`}
     ${learnPanels(c, { ...(e.learning ?? {}), oneLine: e.learning?.oneLine ?? e.summary })}
     ${won ? `<details class="memo-box"><summary>이 말을 어디서 쓸지 한 줄 남기기</summary><textarea data-memo data-card="${esc(c.id)}" data-revision="0" maxlength="600" aria-label="내 메모" placeholder="예: 마트에서 단위가격부터 본다"></textarea><p class="muted memo-status" role="status"></p></details>` : ''}
     ${newCard && setCards && setCards.have === setCards.cards.length ? `<div class="complete" role="status"><b>${CATEGORIES[c.regionId]} ${setCards.setNo}번 묶음을 모두 모았어요</b><span>${setCards.cards.length}장이 한 묶음으로 이어졌어요.</span></div>` : ''}

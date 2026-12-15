@@ -317,3 +317,10 @@ button, summary, a { touch-action: manipulation; -webkit-tap-highlight-color: tr
   .strip i, .boxes i, .eslot, nav.tabbar button[aria-current] { border: 1px solid CanvasText; }
   .newdot, .streak i { forced-color-adjust: none; background: Highlight; }
 }
+/* 새 카드: 반짝인 뒤 카드 그림자가 작아지며 '내 모음'으로 들어가요 */
+.stow { position: absolute; left: 50%; top: 22px; width: 176px; margin-left: -88px; aspect-ratio: 5 / 7; border-radius: var(--r-card); border: 2px solid var(--accent, #e8b04a); background: color-mix(in srgb, var(--accent, #e8b04a) 30%, transparent); opacity: 0; pointer-events: none; animation: stow .7s 1.45s cubic-bezier(.5, 0, .75, .4) both; }
+@keyframes stow { 0% { opacity: 0; transform: none; } 8% { opacity: .9; transform: none; } 100% { opacity: 0; transform: translateY(150px) scale(.1); } }
+.stowed { display: table; margin: 14px auto 0; padding: 6px 12px; border-radius: 99px; background: var(--surface-1); color: var(--ink-2); font-size: 13px; font-weight: 700; animation: stowed .45s 2.05s cubic-bezier(.3, 1.6, .5, 1) both; }
+.stowed b { color: var(--accent, #e8b04a); }
+@keyframes stowed { from { opacity: 0; transform: scale(.6); } }
+@media (prefers-reduced-motion: reduce) { .stow { display: none; } .stowed { animation: none; } }
