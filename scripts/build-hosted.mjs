@@ -180,12 +180,13 @@ writeFileSync(
     {
       name: 'vereum-private-pilot',
       main: 'index.js',
-      // 2026-12-15 창업자 결정: 웹 공개 주소는 꺼 둔다(앱 출시 때 로그인과 함께 다시 연다).
-      workers_dev: false,
+      // 기본은 공개 주소를 꺼 둔다. 창업자가 체험 링크를 열라고 할 때만 --public으로 켠다(2026-12-15).
+      workers_dev: args.includes('--public'),
       preview_urls: false,
       compatibility_date: '2026-11-30',
       compatibility_flags: ['nodejs_compat'],
-      assets: { directory: '../client', binding: 'ASSETS', run_worker_first: true },
+      // .html 주소를 그대로 쓰게 해요. 자동으로 /edition처럼 바꾸면 허용 목록에 없어 404가 나요.
+      assets: { directory: '../client', binding: 'ASSETS', run_worker_first: true, html_handling: 'none' },
       d1_databases: [
         {
           binding: 'DB',
