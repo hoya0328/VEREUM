@@ -1,5 +1,7 @@
 {
-  "project_id": null,
+  "provider": "cloudflare",
+  "project_id": "8b06cab0f383010a55ef565dd7e5ebd0",
   "d1": "DB",
-  "r2": null
+  "r2": null,
+  "d1_database_id": "7216f8c4-7254-44fb-93aa-cc021670740a"
 }

@@ -180,6 +180,9 @@ writeFileSync(
     {
       name: 'vereum-private-pilot',
       main: 'index.js',
+      // 2026-12-15 창업자 결정: 웹 공개 주소는 꺼 둔다(앱 출시 때 로그인과 함께 다시 연다).
+      workers_dev: false,
+      preview_urls: false,
       compatibility_date: '2026-11-30',
       compatibility_flags: ['nodejs_compat'],
       assets: { directory: '../client', binding: 'ASSETS', run_worker_first: true },
@@ -187,7 +190,9 @@ writeFileSync(
         {
           binding: 'DB',
           database_name: 'vereum-private-pilot',
-          database_id: '00000000-0000-4000-8000-000000000000',
+          database_id:
+            JSON.parse(readFileSync(join(root, '.openai/hosting.json'), 'utf8')).d1_database_id ??
+            '00000000-0000-4000-8000-000000000000',
           migrations_dir: '../../drizzle',
         },
       ],

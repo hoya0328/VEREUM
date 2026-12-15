@@ -36,6 +36,19 @@ export function assertHostingOwner({ hosting, policy, verification, now = Date.n
     now - checkedAt > policy.verificationMaxAgeMs
   )
     fail('Refresh the authenticated Sites owner verification within 30 minutes of the build.');
+  // Cloudflare: proof comes from `wrangler whoami --json` (scripts/verify-cloudflare-owner.mjs).
+  if (hosting.provider === 'cloudflare') {
+    const account = verification?.accounts?.find((item) => item.id === hosting.project_id);
+    if (verification?.provider !== 'cloudflare' || !account)
+      fail('Verify this exact Cloudflare account with the logged-in founder account.');
+    if (sha256(email(verification.email)) !== policy.requiredOwnerEmailSha256)
+      fail('The logged-in Cloudflare account does not match the founder account.');
+    return {
+      projectId: account.id,
+      ownerEmailSha256: policy.requiredOwnerEmailSha256,
+      checkedAt: new Date(checkedAt).toISOString(),
+    };
+  }
   const site = verification?.site;
   if (site?.id !== hosting.project_id || site.current_user_role !== 'owner')
     fail('Verify this exact project and the current owner account.');
