@@ -135,9 +135,11 @@ function appendReviewedBatch(original, file, count, text) {
   const batch = bank.questions.map(reviewedQuestion);
   const ids = new Set(batch.map((q) => q.id));
   assert(!original.active.some((q) => ids.has(q.id)), file + ' ID conflict');
+  // 출제에서 뺀(retired) 카드는 보관 목록에 남겨 이미 모은 기록과 진행 중 문제를 지켜요.
+  const retired = (bank.retired ?? []).map(reviewedQuestion);
   return createExplorationCatalog(
     [...original.active, ...batch],
-    original.archived.filter((q) => !ids.has(q.id)),
+    [...original.archived.filter((q) => !ids.has(q.id)), ...retired],
     original.edition + '+' + bank.version,
   );
 }

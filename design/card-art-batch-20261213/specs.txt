@@ -1047,3 +1047,35 @@ P2P 대출|people|swap|cyan
 과잉확신 편향|brain|crown|pink
 안전마진|diamond|shield|green
 적대적 인수합병|rhino|tower|red
+소득공제|receipt|funnel|green
+세액공제|seal|minus|teal
+주휴수당|calendar|coins|orange
+근로장려금|hands|coin|amber
+가산세|clock|plus|red
+통상임금|wallet|calendar|blue
+등기부등본|house|doc|brown
+계약갱신청구권|house|renew|indigo
+한계효용|drop|plus|cyan
+가격탄력성|tag|wave|violet
+최고가격제|tag|roof|red
+최저가격제|tag|stairs|olive
+자유재|cloud|gift|sky
+해지환급금|umbrella|scissors|coral
+만기환급금|umbrella|trophy|green
+지로|bill|stamp|steel
+자동재예치|safe|renew|teal
+명목금리|percent|tag|orange
+파킹통장|car|piggy|sky
+중도인출|safe|hook|amber
+적립식|piggy|stairs|lime
+거치식|sack|hourglass|brown
+이자소득세|percent|scissors|purple
+세후이자|coins|wallet|mint
+신용보증|hands|shield|blue
+금융분쟁조정|scale|bank|indigo
+예금자보호한도|shield|gauge|cyan
+주거래은행|bank|heart|pink
+가상계좌|bank|ticket|violet
+상장|store|bell|magenta
+액면가|doc|seal|steel
+공모주|people|ticket|rose

@@ -12,7 +12,7 @@ import { illustrateCard } from './card-illustration.mjs';
 export const CATEGORIES = [
   {
     key: 'economics',
-    version: '2026-12-15.economics6',
+    version: '2026-12-15.economics7',
     drafts: [
       'economics-20261215.json',
       'economics-20261215-b2.json',
@@ -20,11 +20,12 @@ export const CATEGORIES = [
       'economics-20261215-b4.json',
       'economics-20261215-b5.json',
       'economics-20261215-b6.json',
+      'economics-20261215-r1.json',
     ],
     before: [],
   },
-  { key: 'finance', version: '2026-12-15.finance6', drafts: ['finance-20261215.json', 'finance-20261215-b2.json', 'finance-20261215-b3.json', 'finance-20261215-b4.json', 'finance-20261215-b5.json', 'finance-20261215-b6.json'], before: ['economics'] },
-  { key: 'investment', version: '2026-12-15.investment2', drafts: ['investment-20261215.json', 'investment-20261215-b2.json'], before: ['economics', 'finance'] },
+  { key: 'finance', version: '2026-12-15.finance7', drafts: ['finance-20261215.json', 'finance-20261215-b2.json', 'finance-20261215-b3.json', 'finance-20261215-b4.json', 'finance-20261215-b5.json', 'finance-20261215-b6.json', 'finance-20261215-r1.json'], before: ['economics'] },
+  { key: 'investment', version: '2026-12-15.investment3', drafts: ['investment-20261215.json', 'investment-20261215-b2.json', 'investment-20261215-r1.json'], before: ['economics', 'finance'] },
 ];
 const readJson = async (path, root) => JSON.parse(await readFile(new URL(path, root), 'utf8'));
 const hash = (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
@@ -45,12 +46,15 @@ async function compileCategory(root, { key, version: VERSION, drafts: DRAFTS, be
   const drafts = await Promise.all(DRAFTS.map((name) => readJson('content/drafts/' + name, root)));
   let number = Math.max(
     ...[...explorationCards, ...bank, ...discovery, ...history, ...harbor, ...earlier.flat()].map(
-      (q) => Number(q.number) || 0,
+      // 교체 카드 번호대(9000번 이상)는 빼고 세어요.
+      (q) => (Number(q.number) < 9000 ? Number(q.number) : 0) || 0,
     ),
   );
   const terms = new Map(drafts.flatMap((draft) => draft.newTerms).map((row) => [row[0], row]));
   const cards = new Map();
-  for (const draft of drafts)
+  // 교체 원고(numberBase)는 따로 정한 번호대에서 매겨 앞 카드·다음 분야 번호를 밀지 않아요.
+  for (const draft of drafts) {
+    let base = draft.numberBase;
     for (const [difficulty, rows] of Object.entries(draft.rows))
       for (const [title] of rows) {
         const [, oneLine, why, example, limit, url] =
@@ -59,7 +63,7 @@ async function compileCategory(root, { key, version: VERSION, drafts: DRAFTS, be
         cards.set(title, {
           id,
           conceptId: id,
-          number: ++number,
+          number: base ? base++ : ++number,
           regionId: 'harbor',
           difficulty,
           title,
@@ -85,13 +89,17 @@ async function compileCategory(root, { key, version: VERSION, drafts: DRAFTS, be
           art: { ...sample.art, id, brief: title + ' 카드' },
         });
       }
+  }
   const lines = new Map(
     [...discovery, ...harbor, ...earlier.flat(), ...cards.values()].map((q) => [
       q.title,
       q.learning.oneLine,
     ]),
   );
-  const questions = drafts
+  // 너무 쉬워 출제에서 뺀 카드는 retired로 남겨 옛 기록·진행 중 문제가 계속 열리게 해요.
+  const retiredTitles = new Set(drafts.flatMap((draft) => draft.retired ?? []));
+  const archivedLines = new Map(bank.map((q) => [q.title, q.learning?.oneLine]));
+  const compiled = drafts
     .flatMap((draft) => Object.values(draft.rows))
     .flatMap((rows) =>
       rows.map(([title, prompt, hint, ...distractors]) => {
@@ -103,18 +111,24 @@ async function compileCategory(root, { key, version: VERSION, drafts: DRAFTS, be
           correct: 0,
           quizTitle: '이 장면의 이름',
           distractorNotes: distractors.map((choice) => {
-            assert(lines.has(choice), 'Missing comparison: ' + choice);
-            return { choice, reason: `‘${choice}’의 뜻은 ‘${lines.get(choice)}’이에요.` };
+            // 뺀 카드끼리는 옛 보기를 그대로 둬요(보관용). 출제 카드는 출제 중인 카드만 보기로 써요.
+            const line = lines.get(choice) ?? (retiredTitles.has(title) ? archivedLines.get(choice) : undefined);
+            assert(line, 'Missing comparison: ' + choice);
+            return { choice, reason: `‘${choice}’의 뜻은 ‘${line}’이에요.` };
           }),
         };
         assert(readyForPrototype(question), title);
         return question;
       }),
     );
-  assert.equal(new Set(questions.map((q) => q.id)).size, terms.size);
+  const questions = compiled.filter((q) => !retiredTitles.has(q.title));
+  const retired = compiled.filter((q) => retiredTitles.has(q.title));
+  assert.equal(retired.length, retiredTitles.size, 'Unknown retired title');
+  assert.equal(new Set(compiled.map((q) => q.id)).size, terms.size);
+  assert.equal(new Set(compiled.map((q) => q.number)).size, compiled.length, 'Serial conflict');
   // 예비 벡터 그림(옛 화면용). 새 화면은 public/assets/edition/cards/의 WebP를 써요.
   await mkdir(new URL('public/assets/cards/', root), { recursive: true });
-  for (const q of questions)
+  for (const q of compiled)
     await writeFile(new URL(`public/assets/cards/${q.id}.svg`, root), illustrateCard(q));
   await writeFile(
     new URL(`content/reviewed/${key}.json`, root),
@@ -125,6 +139,7 @@ async function compileCategory(root, { key, version: VERSION, drafts: DRAFTS, be
         published: false,
         sha256: hash(questions),
         questions,
+        ...(retired.length ? { retired } : {}),
       },
       null,
       2,

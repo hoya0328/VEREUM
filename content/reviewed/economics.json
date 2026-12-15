@@ -1,8 +1,8 @@
 {
-  "version": "2026-12-15.economics6",
+  "version": "2026-12-15.economics7",
   "mode": "local-prototype-editorial",
   "published": false,
-  "sha256": "d20fa4631c2d8c98850b49a520443e0963dd4671e5b4b0ded93e3e644db362f9",
+  "sha256": "ee2abe7d693d7d756f8a9f5ec4314cb00fd6c1ff9573cea9e2f0266eb4c04064",
   "questions": [
     {
       "id": "v1-harbor-10afd2506bb9",
@@ -47,10 +47,10 @@
       },
       "art": {
         "id": "v1-harbor-10afd2506bb9",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "희소성 카드",
         "status": "modular-vector-draft"
       },
@@ -122,10 +122,10 @@
       },
       "art": {
         "id": "v1-harbor-3598b941d0aa",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "균형가격 카드",
         "status": "modular-vector-draft"
       },
@@ -197,10 +197,10 @@
       },
       "art": {
         "id": "v1-harbor-d704af5d874b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "대체재 카드",
         "status": "modular-vector-draft"
       },
@@ -272,10 +272,10 @@
       },
       "art": {
         "id": "v1-harbor-93bd838e0625",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "보완재 카드",
         "status": "modular-vector-draft"
       },
@@ -347,10 +347,10 @@
       },
       "art": {
         "id": "v1-harbor-ab8f4587ef2b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "분업 카드",
         "status": "modular-vector-draft"
       },
@@ -422,10 +422,10 @@
       },
       "art": {
         "id": "v1-harbor-9324e42d65fd",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "인센티브 카드",
         "status": "modular-vector-draft"
       },
@@ -497,10 +497,10 @@
       },
       "art": {
         "id": "v1-harbor-66b8d2c441db",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "효용 카드",
         "status": "modular-vector-draft"
       },
@@ -508,24 +508,24 @@
       "hint": "쓰면서 얻는 기쁨의 크기예요.",
       "choices": [
         "효용",
-        "이익",
+        "희소성",
         "소득",
-        "소비"
+        "인센티브"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
       "distractorNotes": [
         {
-          "choice": "이익",
-          "reason": "‘이익’의 뜻은 ‘수익에서 관련 비용을 차감해 남는 경제적 성과’이에요."
+          "choice": "희소성",
+          "reason": "‘희소성’의 뜻은 ‘원하는 것에 비해 쓸 수 있는 자원이 한정된 상태’이에요."
         },
         {
           "choice": "소득",
           "reason": "‘소득’의 뜻은 ‘일이나 자산 등에서 일정 기간 얻는 경제적 수입’이에요."
         },
         {
-          "choice": "소비",
-          "reason": "‘소비’의 뜻은 ‘필요나 욕구를 충족하려고 재화와 서비스를 사용하는 활동’이에요."
+          "choice": "인센티브",
+          "reason": "‘인센티브’의 뜻은 ‘사람의 행동을 어떤 방향으로 이끄는 보상이나 불이익’이에요."
         }
       ]
     },
@@ -572,10 +572,10 @@
       },
       "art": {
         "id": "v1-harbor-32f17aa48ceb",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "생산요소 카드",
         "status": "modular-vector-draft"
       },
@@ -647,19 +647,19 @@
       },
       "art": {
         "id": "v1-harbor-0ac5c0938731",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "화폐 카드",
         "status": "modular-vector-draft"
       },
-      "prompt": "물물교환 시절에는 쌀을 가진 사람이 신발을 가진 사람을 찾아 헤맸어요. 누구나 받아 주는 이것이 생기자 거래가 쉬워졌어요. 이것은?",
-      "hint": "교환의 수단이자 값을 재는 잣대예요.",
+      "prompt": "조개껍데기, 소금, 금속을 거쳐 지폐까지, 누구나 받아 주어 물건값을 재고 치를 수 있게 된 이것은?",
+      "hint": "교환을 쉽게 만든 수단이에요.",
       "choices": [
         "화폐",
         "외화",
-        "주식",
+        "자본재",
         "신용카드"
       ],
       "correct": 0,
@@ -670,8 +670,8 @@
           "reason": "‘외화’의 뜻은 ‘다른 나라의 통화’이에요."
         },
         {
-          "choice": "주식",
-          "reason": "‘주식’의 뜻은 ‘주식회사의 자본을 나눈 지분을 나타내는 증권’이에요."
+          "choice": "자본재",
+          "reason": "‘자본재’의 뜻은 ‘다른 재화나 서비스를 만드는 데 쓰이는, 사람이 만든 물건’이에요."
         },
         {
           "choice": "신용카드",
@@ -722,10 +722,10 @@
       },
       "art": {
         "id": "v1-harbor-74ffac1df9cc",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "중앙은행 카드",
         "status": "modular-vector-draft"
       },
@@ -797,10 +797,10 @@
       },
       "art": {
         "id": "v1-harbor-b4d7410ff878",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "보이지 않는 손 카드",
         "status": "modular-vector-draft"
       },
@@ -872,10 +872,10 @@
       },
       "art": {
         "id": "v1-harbor-2db456c44850",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "환율 카드",
         "status": "modular-vector-draft"
       },
@@ -947,10 +947,10 @@
       },
       "art": {
         "id": "v1-harbor-31416bf094ae",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "호황 카드",
         "status": "modular-vector-draft"
       },
@@ -1022,10 +1022,10 @@
       },
       "art": {
         "id": "v1-harbor-6a96763c9f6c",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "자유무역 카드",
         "status": "modular-vector-draft"
       },
@@ -1035,7 +1035,7 @@
         "자유무역",
         "보호무역",
         "관세",
-        "수출"
+        "공정무역"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -1049,8 +1049,8 @@
           "reason": "‘관세’의 뜻은 ‘국경을 넘는 상품에 대해 부과하는 세금’이에요."
         },
         {
-          "choice": "수출",
-          "reason": "‘수출’의 뜻은 ‘국내의 재화나 서비스를 해외에 파는 활동’이에요."
+          "choice": "공정무역",
+          "reason": "‘공정무역’의 뜻은 ‘개발도상국 생산자에게 정당한 값을 주고 사는 무역 방식’이에요."
         }
       ]
     },
@@ -1097,10 +1097,10 @@
       },
       "art": {
         "id": "v1-harbor-0f1896a4979d",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "보호무역 카드",
         "status": "modular-vector-draft"
       },
@@ -1109,7 +1109,7 @@
       "choices": [
         "보호무역",
         "자유무역",
-        "수입",
+        "무역흑자",
         "원산지"
       ],
       "correct": 0,
@@ -1120,8 +1120,8 @@
           "reason": "‘자유무역’의 뜻은 ‘나라 사이 거래에 관세나 수입 한도 같은 장벽을 두지 않는 무역’이에요."
         },
         {
-          "choice": "수입",
-          "reason": "‘수입’의 뜻은 ‘해외의 재화나 서비스를 국내로 들여오는 활동’이에요."
+          "choice": "무역흑자",
+          "reason": "‘무역흑자’의 뜻은 ‘일정 기간 수출한 금액이 수입한 금액보다 많은 상태’이에요."
         },
         {
           "choice": "원산지",
@@ -1172,10 +1172,10 @@
       },
       "art": {
         "id": "v1-harbor-83287cb79910",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "시장실패 카드",
         "status": "modular-vector-draft"
       },
@@ -1247,10 +1247,10 @@
       },
       "art": {
         "id": "v1-harbor-823d59efaac4",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "수요 법칙 카드",
         "status": "modular-vector-draft"
       },
@@ -1322,10 +1322,10 @@
       },
       "art": {
         "id": "v1-harbor-88f42a1c7749",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "수요의 가격탄력성 카드",
         "status": "modular-vector-draft"
       },
@@ -1397,10 +1397,10 @@
       },
       "art": {
         "id": "v1-harbor-e1b20bb6bfc9",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "한계비용 카드",
         "status": "modular-vector-draft"
       },
@@ -1472,10 +1472,10 @@
       },
       "art": {
         "id": "v1-harbor-36c3b503ad75",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "정상재 카드",
         "status": "modular-vector-draft"
       },
@@ -1547,10 +1547,10 @@
       },
       "art": {
         "id": "v1-harbor-f8ff27fb1bd9",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "열등재 카드",
         "status": "modular-vector-draft"
       },
@@ -1622,10 +1622,10 @@
       },
       "art": {
         "id": "v1-harbor-da6aa252ea42",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "소비자잉여 카드",
         "status": "modular-vector-draft"
       },
@@ -1697,10 +1697,10 @@
       },
       "art": {
         "id": "v1-harbor-758602c3b91f",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "생산자잉여 카드",
         "status": "modular-vector-draft"
       },
@@ -1772,10 +1772,10 @@
       },
       "art": {
         "id": "v1-harbor-d2f7244253db",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "가격상한제 카드",
         "status": "modular-vector-draft"
       },
@@ -1847,10 +1847,10 @@
       },
       "art": {
         "id": "v1-harbor-83cff7cc469f",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "가격하한제 카드",
         "status": "modular-vector-draft"
       },
@@ -1922,10 +1922,10 @@
       },
       "art": {
         "id": "v1-harbor-b2d18d395f89",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "완전경쟁시장 카드",
         "status": "modular-vector-draft"
       },
@@ -1997,10 +1997,10 @@
       },
       "art": {
         "id": "v1-harbor-787ccd680202",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "독점적 경쟁 카드",
         "status": "modular-vector-draft"
       },
@@ -2072,10 +2072,10 @@
       },
       "art": {
         "id": "v1-harbor-fa4f76600147",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "생산가능곡선 카드",
         "status": "modular-vector-draft"
       },
@@ -2147,10 +2147,10 @@
       },
       "art": {
         "id": "v1-harbor-f7a3d8e4e2b1",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "총수요 카드",
         "status": "modular-vector-draft"
       },
@@ -2222,10 +2222,10 @@
       },
       "art": {
         "id": "v1-harbor-425bb3970fec",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "마찰적 실업 카드",
         "status": "modular-vector-draft"
       },
@@ -2297,10 +2297,10 @@
       },
       "art": {
         "id": "v1-harbor-232e1cb215bb",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "구조적 실업 카드",
         "status": "modular-vector-draft"
       },
@@ -2372,10 +2372,10 @@
       },
       "art": {
         "id": "v1-harbor-0c6396ace322",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "경기적 실업 카드",
         "status": "modular-vector-draft"
       },
@@ -2447,10 +2447,10 @@
       },
       "art": {
         "id": "v1-harbor-21c590bcd415",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "공개시장운영 카드",
         "status": "modular-vector-draft"
       },
@@ -2522,10 +2522,10 @@
       },
       "art": {
         "id": "v1-harbor-11e987751e80",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "절대우위 카드",
         "status": "modular-vector-draft"
       },
@@ -2597,10 +2597,10 @@
       },
       "art": {
         "id": "v1-harbor-2acc36dbd667",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "사중손실 카드",
         "status": "modular-vector-draft"
       },
@@ -2672,10 +2672,10 @@
       },
       "art": {
         "id": "v1-harbor-8c41747f73cc",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "신용창조 카드",
         "status": "modular-vector-draft"
       },
@@ -2747,10 +2747,10 @@
       },
       "art": {
         "id": "v1-harbor-8d3d30632a83",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "GDP 디플레이터 카드",
         "status": "modular-vector-draft"
       },
@@ -2822,10 +2822,10 @@
       },
       "art": {
         "id": "v1-harbor-bfc52581f529",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "내시 균형 카드",
         "status": "modular-vector-draft"
       },
@@ -2897,10 +2897,10 @@
       },
       "art": {
         "id": "v1-harbor-65e5d2c86bc7",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "필립스 곡선 카드",
         "status": "modular-vector-draft"
       },
@@ -2972,10 +2972,10 @@
       },
       "art": {
         "id": "v1-harbor-dc48f78088e2",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "승수효과 카드",
         "status": "modular-vector-draft"
       },
@@ -3047,10 +3047,10 @@
       },
       "art": {
         "id": "v1-harbor-fa1184d8ce7b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "피구세 카드",
         "status": "modular-vector-draft"
       },
@@ -3122,10 +3122,10 @@
       },
       "art": {
         "id": "v1-harbor-1899a1f28698",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "코즈 정리 카드",
         "status": "modular-vector-draft"
       },
@@ -3197,10 +3197,10 @@
       },
       "art": {
         "id": "v1-harbor-4cb5851c8459",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "오쿤의 법칙 카드",
         "status": "modular-vector-draft"
       },
@@ -3272,10 +3272,10 @@
       },
       "art": {
         "id": "v1-harbor-4b34c95e776d",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "테일러 준칙 카드",
         "status": "modular-vector-draft"
       },
@@ -3347,10 +3347,10 @@
       },
       "art": {
         "id": "v1-harbor-a6b7ad2bdc85",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "래퍼 곡선 카드",
         "status": "modular-vector-draft"
       },
@@ -3422,10 +3422,10 @@
       },
       "art": {
         "id": "v1-harbor-7e79f14120bd",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "리카도 대등정리 카드",
         "status": "modular-vector-draft"
       },
@@ -3497,10 +3497,10 @@
       },
       "art": {
         "id": "v1-harbor-0c623325056d",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "구매력평가 카드",
         "status": "modular-vector-draft"
       },
@@ -3572,10 +3572,10 @@
       },
       "art": {
         "id": "v1-harbor-af1f7c5c14b5",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "불가능한 삼위일체 카드",
         "status": "modular-vector-draft"
       },
@@ -3647,10 +3647,10 @@
       },
       "art": {
         "id": "v1-harbor-ee1dc260ac39",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "자연실업률 카드",
         "status": "modular-vector-draft"
       },
@@ -3722,10 +3722,10 @@
       },
       "art": {
         "id": "v1-harbor-d11c7083dbd7",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "지니계수 카드",
         "status": "modular-vector-draft"
       },
@@ -3797,10 +3797,10 @@
       },
       "art": {
         "id": "v1-harbor-22c32a21ddc5",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "공급 법칙 카드",
         "status": "modular-vector-draft"
       },
@@ -3872,10 +3872,10 @@
       },
       "art": {
         "id": "v1-harbor-6cb9ec5ab9e4",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "명목GDP 카드",
         "status": "modular-vector-draft"
       },
@@ -3947,10 +3947,10 @@
       },
       "art": {
         "id": "v1-harbor-cb2bd8a7e907",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "실질GDP 카드",
         "status": "modular-vector-draft"
       },
@@ -4022,10 +4022,10 @@
       },
       "art": {
         "id": "v1-harbor-ad7b98cee1df",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "1인당 GDP 카드",
         "status": "modular-vector-draft"
       },
@@ -4097,10 +4097,10 @@
       },
       "art": {
         "id": "v1-harbor-4441de980cc8",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "보조금 카드",
         "status": "modular-vector-draft"
       },
@@ -4109,7 +4109,7 @@
       "choices": [
         "보조금",
         "관세",
-        "환불",
+        "누진세",
         "이자"
       ],
       "correct": 0,
@@ -4120,8 +4120,8 @@
           "reason": "‘관세’의 뜻은 ‘국경을 넘는 상품에 대해 부과하는 세금’이에요."
         },
         {
-          "choice": "환불",
-          "reason": "‘환불’의 뜻은 ‘지불한 대금의 전부나 일부를 돌려받는 것’이에요."
+          "choice": "누진세",
+          "reason": "‘누진세’의 뜻은 ‘소득이나 재산이 많을수록 더 높은 세율을 매기는 세금’이에요."
         },
         {
           "choice": "이자",
@@ -4172,10 +4172,10 @@
       },
       "art": {
         "id": "v1-harbor-7f860ff6a3ef",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "암시장 카드",
         "status": "modular-vector-draft"
       },
@@ -4247,10 +4247,10 @@
       },
       "art": {
         "id": "v1-harbor-bb90f9fbfe96",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "재정적자 카드",
         "status": "modular-vector-draft"
       },
@@ -4322,10 +4322,10 @@
       },
       "art": {
         "id": "v1-harbor-9884fd7273d8",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "국가채무 카드",
         "status": "modular-vector-draft"
       },
@@ -4397,10 +4397,10 @@
       },
       "art": {
         "id": "v1-harbor-78a258f8e178",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "고정환율제 카드",
         "status": "modular-vector-draft"
       },
@@ -4472,10 +4472,10 @@
       },
       "art": {
         "id": "v1-harbor-6cdbe8a2ce60",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "변동환율제 카드",
         "status": "modular-vector-draft"
       },
@@ -4547,10 +4547,10 @@
       },
       "art": {
         "id": "v1-harbor-843523adbabf",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "덤핑 카드",
         "status": "modular-vector-draft"
       },
@@ -4622,10 +4622,10 @@
       },
       "art": {
         "id": "v1-harbor-157edba37721",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "수입할당제 카드",
         "status": "modular-vector-draft"
       },
@@ -4697,10 +4697,10 @@
       },
       "art": {
         "id": "v1-harbor-b0eb0fc6bcb7",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "중상주의 카드",
         "status": "modular-vector-draft"
       },
@@ -4772,10 +4772,10 @@
       },
       "art": {
         "id": "v1-harbor-cb4d3ab47d4c",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "인적자본 카드",
         "status": "modular-vector-draft"
       },
@@ -4847,10 +4847,10 @@
       },
       "art": {
         "id": "v1-harbor-dec3c6648300",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "하이퍼인플레이션 카드",
         "status": "modular-vector-draft"
       },
@@ -4922,10 +4922,10 @@
       },
       "art": {
         "id": "v1-harbor-5611ef2cad2c",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "시장경제 카드",
         "status": "modular-vector-draft"
       },
@@ -4997,10 +4997,10 @@
       },
       "art": {
         "id": "v1-harbor-39e51b4d5a9b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "진입장벽 카드",
         "status": "modular-vector-draft"
       },
@@ -5072,10 +5072,10 @@
       },
       "art": {
         "id": "v1-harbor-b9f05aab7cfa",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "수확체감의 법칙 카드",
         "status": "modular-vector-draft"
       },
@@ -5147,10 +5147,10 @@
       },
       "art": {
         "id": "v1-harbor-434951591e9f",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "경제적 이윤 카드",
         "status": "modular-vector-draft"
       },
@@ -5222,10 +5222,10 @@
       },
       "art": {
         "id": "v1-harbor-311951c2fde9",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "자연독점 카드",
         "status": "modular-vector-draft"
       },
@@ -5297,10 +5297,10 @@
       },
       "art": {
         "id": "v1-harbor-87d8ff0c5d87",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "가격수용자 카드",
         "status": "modular-vector-draft"
       },
@@ -5372,10 +5372,10 @@
       },
       "art": {
         "id": "v1-harbor-50b6897fdcff",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "대체효과 카드",
         "status": "modular-vector-draft"
       },
@@ -5447,10 +5447,10 @@
       },
       "art": {
         "id": "v1-harbor-025167aa450d",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "소득효과 카드",
         "status": "modular-vector-draft"
       },
@@ -5522,10 +5522,10 @@
       },
       "art": {
         "id": "v1-harbor-d1d2b175221f",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "소득탄력성 카드",
         "status": "modular-vector-draft"
       },
@@ -5597,10 +5597,10 @@
       },
       "art": {
         "id": "v1-harbor-cf22d61a4c29",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "공급의 가격탄력성 카드",
         "status": "modular-vector-draft"
       },
@@ -5672,10 +5672,10 @@
       },
       "art": {
         "id": "v1-harbor-500e563156e7",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "한계소비성향 카드",
         "status": "modular-vector-draft"
       },
@@ -5747,10 +5747,10 @@
       },
       "art": {
         "id": "v1-harbor-21df03cdfc2b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "비용인상 인플레이션 카드",
         "status": "modular-vector-draft"
       },
@@ -5822,10 +5822,10 @@
       },
       "art": {
         "id": "v1-harbor-23663f688e0b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "지급준비율 카드",
         "status": "modular-vector-draft"
       },
@@ -5897,10 +5897,10 @@
       },
       "art": {
         "id": "v1-harbor-f49c078873e7",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "본원통화 카드",
         "status": "modular-vector-draft"
       },
@@ -5972,10 +5972,10 @@
       },
       "art": {
         "id": "v1-harbor-17b0350b1b27",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "국제수지 카드",
         "status": "modular-vector-draft"
       },
@@ -6047,10 +6047,10 @@
       },
       "art": {
         "id": "v1-harbor-c86b36dc574b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "평가절하 카드",
         "status": "modular-vector-draft"
       },
@@ -6122,10 +6122,10 @@
       },
       "art": {
         "id": "v1-harbor-c4955c8026f4",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "총공급 카드",
         "status": "modular-vector-draft"
       },
@@ -6197,10 +6197,10 @@
       },
       "art": {
         "id": "v1-harbor-026e342247d9",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "배출권거래제 카드",
         "status": "modular-vector-draft"
       },
@@ -6272,10 +6272,10 @@
       },
       "art": {
         "id": "v1-harbor-f207facdeeba",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "무차별곡선 카드",
         "status": "modular-vector-draft"
       },
@@ -6347,10 +6347,10 @@
       },
       "art": {
         "id": "v1-harbor-f11f87ac1fd5",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "조세 귀착 카드",
         "status": "modular-vector-draft"
       },
@@ -6422,10 +6422,10 @@
       },
       "art": {
         "id": "v1-harbor-48e041fe173d",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "우월전략 카드",
         "status": "modular-vector-draft"
       },
@@ -6497,10 +6497,10 @@
       },
       "art": {
         "id": "v1-harbor-a896706320e3",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "파레토 효율 카드",
         "status": "modular-vector-draft"
       },
@@ -6572,10 +6572,10 @@
       },
       "art": {
         "id": "v1-harbor-2af54b2775f5",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "주인-대리인 문제 카드",
         "status": "modular-vector-draft"
       },
@@ -6647,10 +6647,10 @@
       },
       "art": {
         "id": "v1-harbor-ef5d878bbe69",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "신호 보내기 카드",
         "status": "modular-vector-draft"
       },
@@ -6722,10 +6722,10 @@
       },
       "art": {
         "id": "v1-harbor-4ad9460ac580",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "지대추구 카드",
         "status": "modular-vector-draft"
       },
@@ -6797,10 +6797,10 @@
       },
       "art": {
         "id": "v1-harbor-bc7f0f08881d",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "효율임금 카드",
         "status": "modular-vector-draft"
       },
@@ -6872,10 +6872,10 @@
       },
       "art": {
         "id": "v1-harbor-9770f247666b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "화폐수량설 카드",
         "status": "modular-vector-draft"
       },
@@ -6947,10 +6947,10 @@
       },
       "art": {
         "id": "v1-harbor-d500850bd0d2",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "피셔 효과 카드",
         "status": "modular-vector-draft"
       },
@@ -7022,10 +7022,10 @@
       },
       "art": {
         "id": "v1-harbor-30ff20d89332",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "솔로우 모형 카드",
         "status": "modular-vector-draft"
       },
@@ -7097,10 +7097,10 @@
       },
       "art": {
         "id": "v1-harbor-b7d4596b6660",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "총요소생산성 카드",
         "status": "modular-vector-draft"
       },
@@ -7172,10 +7172,10 @@
       },
       "art": {
         "id": "v1-harbor-0015e9aedfab",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "J커브 효과 카드",
         "status": "modular-vector-draft"
       },
@@ -7247,10 +7247,10 @@
       },
       "art": {
         "id": "v1-harbor-840c9de81e14",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "헥셔-올린 모형 카드",
         "status": "modular-vector-draft"
       },
@@ -7322,10 +7322,10 @@
       },
       "art": {
         "id": "v1-harbor-8a56d2de583a",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "마셜-러너 조건 카드",
         "status": "modular-vector-draft"
       },
@@ -7397,10 +7397,10 @@
       },
       "art": {
         "id": "v1-harbor-906c47c6bf37",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "맬서스 트랩 카드",
         "status": "modular-vector-draft"
       },
@@ -7472,10 +7472,10 @@
       },
       "art": {
         "id": "v1-harbor-70e417b60be9",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "넛지 카드",
         "status": "modular-vector-draft"
       },
@@ -7547,20 +7547,20 @@
       },
       "art": {
         "id": "v1-harbor-639115aaf0d4",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "물물교환 카드",
         "status": "modular-vector-draft"
       },
-      "prompt": "돈을 쓰지 않고 쌀 한 가마를 옷감 한 필과 직접 맞바꿨어요. 이런 거래 방식은?",
-      "hint": "화폐가 생기기 전의 거래예요.",
+      "prompt": "옛 장터에서 쌀 한 가마를 옷감 한 필과 바로 바꿨어요. 이런 거래 방식은?",
+      "hint": "화폐가 널리 쓰이기 전 방식이에요.",
       "choices": [
         "물물교환",
         "중고거래",
         "분업",
-        "환전"
+        "무역"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -7574,8 +7574,8 @@
           "reason": "‘분업’의 뜻은 ‘일을 여러 단계로 나눠 사람마다 한 가지를 맡는 방식’이에요."
         },
         {
-          "choice": "환전",
-          "reason": "‘환전’의 뜻은 ‘한 통화를 다른 통화로 바꾸는 거래’이에요."
+          "choice": "무역",
+          "reason": "‘무역’의 뜻은 ‘나라 사이에서 재화와 서비스를 사고파는 활동’이에요."
         }
       ]
     },
@@ -7622,35 +7622,35 @@
       },
       "art": {
         "id": "v1-harbor-1ec5cdc349cc",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "가계 카드",
         "status": "modular-vector-draft"
       },
-      "prompt": "월급을 받아 장을 보고 남은 돈은 저축하는, 한집에서 살림을 함께 하는 경제 단위를 뭐라고 할까요?",
-      "hint": "기업, 정부와 함께 3대 경제 주체예요.",
+      "prompt": "경제 순환 그림에서 노동을 제공하고 임금을 받아, 그 돈으로 재화와 서비스를 사는 쪽은?",
+      "hint": "생산이 아니라 소비를 맡아요.",
       "choices": [
         "가계",
+        "기업",
         "주주",
-        "소비",
-        "근로소득"
+        "협동조합"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
       "distractorNotes": [
         {
+          "choice": "기업",
+          "reason": "‘기업’의 뜻은 ‘사람과 자본을 모아 재화와 서비스를 만들어 팔고 이윤을 얻으려는 경제 주체’이에요."
+        },
+        {
           "choice": "주주",
           "reason": "‘주주’의 뜻은 ‘회사의 주식을 소유한 사람이나 법인’이에요."
         },
         {
-          "choice": "소비",
-          "reason": "‘소비’의 뜻은 ‘필요나 욕구를 충족하려고 재화와 서비스를 사용하는 활동’이에요."
-        },
-        {
-          "choice": "근로소득",
-          "reason": "‘근로소득’의 뜻은 ‘고용 관계에서 일을 제공하고 받는 소득’이에요."
+          "choice": "협동조합",
+          "reason": "‘협동조합’의 뜻은 ‘조합원들이 함께 돈을 내 소유하고 민주적으로 운영하는 사업체’이에요."
         }
       ]
     },
@@ -7697,35 +7697,35 @@
       },
       "art": {
         "id": "v1-harbor-3d01e6e39bc9",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "기업 카드",
         "status": "modular-vector-draft"
       },
-      "prompt": "직원을 고용하고 기계를 들여 물건을 만들어 팔고 이윤을 남기려는 경제 주체는?",
+      "prompt": "경제 순환 그림에서 노동과 자본을 들여 재화를 만들어 팔고 이윤을 남기려는 쪽은?",
       "hint": "생산을 맡아요.",
       "choices": [
         "기업",
-        "주주",
+        "가계",
         "중앙은행",
-        "시장경제"
+        "주주"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
       "distractorNotes": [
         {
-          "choice": "주주",
-          "reason": "‘주주’의 뜻은 ‘회사의 주식을 소유한 사람이나 법인’이에요."
+          "choice": "가계",
+          "reason": "‘가계’의 뜻은 ‘소득을 벌어 소비하고 저축하는, 한집에서 살림을 함께 하는 경제 단위’이에요."
         },
         {
           "choice": "중앙은행",
           "reason": "‘중앙은행’의 뜻은 ‘화폐를 발행하고 통화정책을 맡는 나라의 은행’이에요."
         },
         {
-          "choice": "시장경제",
-          "reason": "‘시장경제’의 뜻은 ‘무엇을 얼마나 만들지를 주로 시장의 가격과 개인의 선택으로 정하는 경제 체제’이에요."
+          "choice": "주주",
+          "reason": "‘주주’의 뜻은 ‘회사의 주식을 소유한 사람이나 법인’이에요."
         }
       ]
     },
@@ -7772,10 +7772,10 @@
       },
       "art": {
         "id": "v1-harbor-81e83edff9c9",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "정부지출 카드",
         "status": "modular-vector-draft"
       },
@@ -7784,8 +7784,8 @@
       "choices": [
         "정부지출",
         "국가채무",
-        "수출",
-        "소비"
+        "무역흑자",
+        "물가"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -7795,12 +7795,12 @@
           "reason": "‘국가채무’의 뜻은 ‘정부가 그동안 빌려 아직 갚지 않은 빚의 총액’이에요."
         },
         {
-          "choice": "수출",
-          "reason": "‘수출’의 뜻은 ‘국내의 재화나 서비스를 해외에 파는 활동’이에요."
+          "choice": "무역흑자",
+          "reason": "‘무역흑자’의 뜻은 ‘일정 기간 수출한 금액이 수입한 금액보다 많은 상태’이에요."
         },
         {
-          "choice": "소비",
-          "reason": "‘소비’의 뜻은 ‘필요나 욕구를 충족하려고 재화와 서비스를 사용하는 활동’이에요."
+          "choice": "물가",
+          "reason": "‘물가’의 뜻은 ‘여러 상품과 서비스의 가격을 종합해 본 수준’이에요."
         }
       ]
     },
@@ -7847,10 +7847,10 @@
       },
       "art": {
         "id": "v1-harbor-51f28eba4856",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "경제성장 카드",
         "status": "modular-vector-draft"
       },
@@ -7922,10 +7922,10 @@
       },
       "art": {
         "id": "v1-harbor-ddc8f2236825",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "사유재산권 카드",
         "status": "modular-vector-draft"
       },
@@ -7997,10 +7997,10 @@
       },
       "art": {
         "id": "v1-harbor-fe8918b5be2d",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "계획경제 카드",
         "status": "modular-vector-draft"
       },
@@ -8072,10 +8072,10 @@
       },
       "art": {
         "id": "v1-harbor-c4dcb483d315",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "혼합경제 카드",
         "status": "modular-vector-draft"
       },
@@ -8147,10 +8147,10 @@
       },
       "art": {
         "id": "v1-harbor-ebb2aeebb65a",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "민영화 카드",
         "status": "modular-vector-draft"
       },
@@ -8222,10 +8222,10 @@
       },
       "art": {
         "id": "v1-harbor-71d7047fe2e2",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "사치재 카드",
         "status": "modular-vector-draft"
       },
@@ -8297,10 +8297,10 @@
       },
       "art": {
         "id": "v1-harbor-c9df192c829b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "필수재 카드",
         "status": "modular-vector-draft"
       },
@@ -8372,10 +8372,10 @@
       },
       "art": {
         "id": "v1-harbor-6967cb096a48",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "누진세 카드",
         "status": "modular-vector-draft"
       },
@@ -8447,10 +8447,10 @@
       },
       "art": {
         "id": "v1-harbor-91ce52e26807",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "간접세 카드",
         "status": "modular-vector-draft"
       },
@@ -8522,10 +8522,10 @@
       },
       "art": {
         "id": "v1-harbor-aba1271f39b8",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "직접세 카드",
         "status": "modular-vector-draft"
       },
@@ -8597,10 +8597,10 @@
       },
       "art": {
         "id": "v1-harbor-a79d8591f776",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "다국적기업 카드",
         "status": "modular-vector-draft"
       },
@@ -8672,10 +8672,10 @@
       },
       "art": {
         "id": "v1-harbor-fb96018a5004",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "세계화 카드",
         "status": "modular-vector-draft"
       },
@@ -8747,10 +8747,10 @@
       },
       "art": {
         "id": "v1-harbor-d0fddf8db153",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "경제활동참가율 카드",
         "status": "modular-vector-draft"
       },
@@ -8822,10 +8822,10 @@
       },
       "art": {
         "id": "v1-harbor-c170f4b48ddf",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "실망실업자 카드",
         "status": "modular-vector-draft"
       },
@@ -8897,10 +8897,10 @@
       },
       "art": {
         "id": "v1-harbor-e39585560b12",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "노동생산성 카드",
         "status": "modular-vector-draft"
       },
@@ -8972,10 +8972,10 @@
       },
       "art": {
         "id": "v1-harbor-6aa7bc0ea1fd",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "교역조건 카드",
         "status": "modular-vector-draft"
       },
@@ -9047,10 +9047,10 @@
       },
       "art": {
         "id": "v1-harbor-ef6145ef37d9",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "유치산업 보호론 카드",
         "status": "modular-vector-draft"
       },
@@ -9122,10 +9122,10 @@
       },
       "art": {
         "id": "v1-harbor-24ce6c367343",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "한계수입 카드",
         "status": "modular-vector-draft"
       },
@@ -9197,10 +9197,10 @@
       },
       "art": {
         "id": "v1-harbor-595c913cad65",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "독점금지법 카드",
         "status": "modular-vector-draft"
       },
@@ -9272,10 +9272,10 @@
       },
       "art": {
         "id": "v1-harbor-4d099564c18a",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "평균비용 카드",
         "status": "modular-vector-draft"
       },
@@ -9347,10 +9347,10 @@
       },
       "art": {
         "id": "v1-harbor-d94750196a99",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "손익분기점 카드",
         "status": "modular-vector-draft"
       },
@@ -9422,10 +9422,10 @@
       },
       "art": {
         "id": "v1-harbor-13cbf68ecdf6",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "초과수요 카드",
         "status": "modular-vector-draft"
       },
@@ -9497,10 +9497,10 @@
       },
       "art": {
         "id": "v1-harbor-28b56a6dd65d",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "초과공급 카드",
         "status": "modular-vector-draft"
       },
@@ -9572,10 +9572,10 @@
       },
       "art": {
         "id": "v1-harbor-6b5283ddd6c4",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "예산선 카드",
         "status": "modular-vector-draft"
       },
@@ -9647,10 +9647,10 @@
       },
       "art": {
         "id": "v1-harbor-7a1320b63daf",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "역진세 카드",
         "status": "modular-vector-draft"
       },
@@ -9722,10 +9722,10 @@
       },
       "art": {
         "id": "v1-harbor-03b56fe1a806",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "인플레이션 목표제 카드",
         "status": "modular-vector-draft"
       },
@@ -9797,10 +9797,10 @@
       },
       "art": {
         "id": "v1-harbor-430b4353c989",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "자유무역협정 카드",
         "status": "modular-vector-draft"
       },
@@ -9872,10 +9872,10 @@
       },
       "art": {
         "id": "v1-harbor-172a46ecfea4",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "내생적 성장이론 카드",
         "status": "modular-vector-draft"
       },
@@ -9947,10 +9947,10 @@
       },
       "art": {
         "id": "v1-harbor-a6c591f904c6",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "합리적 기대 카드",
         "status": "modular-vector-draft"
       },
@@ -10022,10 +10022,10 @@
       },
       "art": {
         "id": "v1-harbor-2fae187fd8a5",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "루카스 비판 카드",
         "status": "modular-vector-draft"
       },
@@ -10097,10 +10097,10 @@
       },
       "art": {
         "id": "v1-harbor-e44531f81c32",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "시간 불일치 카드",
         "status": "modular-vector-draft"
       },
@@ -10172,10 +10172,10 @@
       },
       "art": {
         "id": "v1-harbor-f6315e358175",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "애로의 불가능성 정리 카드",
         "status": "modular-vector-draft"
       },
@@ -10247,10 +10247,10 @@
       },
       "art": {
         "id": "v1-harbor-f760f81698fe",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "중위투표자 정리 카드",
         "status": "modular-vector-draft"
       },
@@ -10322,10 +10322,10 @@
       },
       "art": {
         "id": "v1-harbor-27a02710cb76",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "공공선택이론 카드",
         "status": "modular-vector-draft"
       },
@@ -10397,10 +10397,10 @@
       },
       "art": {
         "id": "v1-harbor-697938161c90",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "거래비용 카드",
         "status": "modular-vector-draft"
       },
@@ -10472,10 +10472,10 @@
       },
       "art": {
         "id": "v1-harbor-b87cdb485efb",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "쿠르노 모형 카드",
         "status": "modular-vector-draft"
       },
@@ -10547,10 +10547,10 @@
       },
       "art": {
         "id": "v1-harbor-efe7f449728a",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "베르트랑 모형 카드",
         "status": "modular-vector-draft"
       },
@@ -10622,10 +10622,10 @@
       },
       "art": {
         "id": "v1-harbor-534290f5d1c6",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "굴절수요곡선 카드",
         "status": "modular-vector-draft"
       },
@@ -10697,10 +10697,10 @@
       },
       "art": {
         "id": "v1-harbor-4bc6403aeaeb",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "쿠즈네츠 곡선 카드",
         "status": "modular-vector-draft"
       },
@@ -10772,10 +10772,10 @@
       },
       "art": {
         "id": "v1-harbor-7aee7c25e3b7",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "로렌츠 곡선 카드",
         "status": "modular-vector-draft"
       },
@@ -10847,10 +10847,10 @@
       },
       "art": {
         "id": "v1-harbor-a0b6f28312f2",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "세이의 법칙 카드",
         "status": "modular-vector-draft"
       },
@@ -10922,10 +10922,10 @@
       },
       "art": {
         "id": "v1-harbor-cc5a65e1d027",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "화폐의 중립성 카드",
         "status": "modular-vector-draft"
       },
@@ -10997,10 +10997,10 @@
       },
       "art": {
         "id": "v1-harbor-95cad6e844f0",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "브레턴우즈 체제 카드",
         "status": "modular-vector-draft"
       },
@@ -11072,10 +11072,10 @@
       },
       "art": {
         "id": "v1-harbor-38143fcf48b5",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "트리핀 딜레마 카드",
         "status": "modular-vector-draft"
       },
@@ -11147,10 +11147,10 @@
       },
       "art": {
         "id": "v1-harbor-56a0ee7fe27f",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "루이스 전환점 카드",
         "status": "modular-vector-draft"
       },
@@ -11222,10 +11222,10 @@
       },
       "art": {
         "id": "v1-harbor-c0b77171d989",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "창조적 파괴 카드",
         "status": "modular-vector-draft"
       },
@@ -11251,81 +11251,6 @@
         {
           "choice": "캐즘",
           "reason": "‘캐즘’의 뜻은 ‘새 상품이 초기 이용자에서 대중으로 넘어가기 전에 수요가 주춤하는 구간’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-87821c8c056a",
-      "conceptId": "v1-harbor-87821c8c056a",
-      "number": 1143,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "노동",
-      "topic": "경제학",
-      "format": "single_choice",
-      "takeaway": "사람이 몸과 머리를 써서 재화를 만들거나 서비스를 제공하는 생산요소",
-      "explanation": "사람이 몸과 머리를 써서 재화를 만들거나 서비스를 제공하는 생산요소. 토지, 자본과 함께 생산에 꼭 필요한 요소예요. 요리사가 음식을 만들고 교사가 수업을 해요. 같은 시간 일해도 기술과 숙련에 따라 만들어 내는 양이 달라요.",
-      "whyItMatters": "토지, 자본과 함께 생산에 꼭 필요한 요소예요.",
-      "learning": {
-        "oneLine": "사람이 몸과 머리를 써서 재화를 만들거나 서비스를 제공하는 생산요소",
-        "why": "토지, 자본과 함께 생산에 꼭 필요한 요소예요.",
-        "example": "요리사가 음식을 만들고 교사가 수업을 해요.",
-        "limit": "같은 시간 일해도 기술과 숙련에 따라 만들어 내는 양이 달라요."
-      },
-      "evidence": [
-        {
-          "label": "ko.wikipedia.org",
-          "url": "https://ko.wikipedia.org/wiki/노동_(경제학)",
-          "locator": "노동",
-          "checkedAt": "2026-12-15",
-          "claim": "사람이 몸과 머리를 써서 재화를 만들거나 서비스를 제공하는 생산요소",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-87821c8c056a",
-        "motif": "ledger",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 0,
-        "brief": "노동 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "요리사가 음식을 만들고 교사가 수업을 해요. 사람이 몸과 머리를 써서 생산에 보태는 이것을 뭐라고 할까요?",
-      "hint": "토지, 자본과 함께 생산에 필요해요.",
-      "choices": [
-        "노동",
-        "분업",
-        "소비",
-        "인센티브"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "분업",
-          "reason": "‘분업’의 뜻은 ‘일을 여러 단계로 나눠 사람마다 한 가지를 맡는 방식’이에요."
-        },
-        {
-          "choice": "소비",
-          "reason": "‘소비’의 뜻은 ‘필요나 욕구를 충족하려고 재화와 서비스를 사용하는 활동’이에요."
-        },
-        {
-          "choice": "인센티브",
-          "reason": "‘인센티브’의 뜻은 ‘사람의 행동을 어떤 방향으로 이끄는 보상이나 불이익’이에요."
         }
       ]
     },
@@ -11372,10 +11297,10 @@
       },
       "art": {
         "id": "v1-harbor-b474b5145105",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "자본재 카드",
         "status": "modular-vector-draft"
       },
@@ -11447,10 +11372,10 @@
       },
       "art": {
         "id": "v1-harbor-026c64da7e2b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "수요곡선 카드",
         "status": "modular-vector-draft"
       },
@@ -11522,10 +11447,10 @@
       },
       "art": {
         "id": "v1-harbor-d7fd6b63a9fa",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "공급곡선 카드",
         "status": "modular-vector-draft"
       },
@@ -11597,10 +11522,10 @@
       },
       "art": {
         "id": "v1-harbor-ca9f5e0ea6b9",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "공기업 카드",
         "status": "modular-vector-draft"
       },
@@ -11672,10 +11597,10 @@
       },
       "art": {
         "id": "v1-harbor-9d7ba32e1654",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "규제완화 카드",
         "status": "modular-vector-draft"
       },
@@ -11747,10 +11672,10 @@
       },
       "art": {
         "id": "v1-harbor-73db41be9e92",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "기업가정신 카드",
         "status": "modular-vector-draft"
       },
@@ -11822,10 +11747,10 @@
       },
       "art": {
         "id": "v1-harbor-f613434e0fae",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "경기순환 카드",
         "status": "modular-vector-draft"
       },
@@ -11897,10 +11822,10 @@
       },
       "art": {
         "id": "v1-harbor-691fb1e3f9e8",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "부가가치세 카드",
         "status": "modular-vector-draft"
       },
@@ -11972,10 +11897,10 @@
       },
       "art": {
         "id": "v1-harbor-4158aa95eca3",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "법인세 카드",
         "status": "modular-vector-draft"
       },
@@ -12047,20 +11972,20 @@
       },
       "art": {
         "id": "v1-harbor-97d2ab7aaf16",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "소득세 카드",
         "status": "modular-vector-draft"
       },
-      "prompt": "직장인의 월급이나 자영업자가 번 돈에 매기는 세금은?",
-      "hint": "개인이 번 돈에 매겨요.",
+      "prompt": "프리랜서가 1년 동안 번 돈을 5월에 신고하고, 그 금액에 매겨진 세금을 냈어요. 이 세금은?",
+      "hint": "회사가 아니라 사람이 번 돈에 매겨요.",
       "choices": [
         "소득세",
         "법인세",
         "부가가치세",
-        "관세"
+        "간접세"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -12074,8 +11999,8 @@
           "reason": "‘부가가치세’의 뜻은 ‘생산과 유통의 각 단계에서 새로 더해진 가치에 매기는 세금’이에요."
         },
         {
-          "choice": "관세",
-          "reason": "‘관세’의 뜻은 ‘국경을 넘는 상품에 대해 부과하는 세금’이에요."
+          "choice": "간접세",
+          "reason": "‘간접세’의 뜻은 ‘세금을 내는 사람과 실제로 부담하는 사람이 다른 세금’이에요."
         }
       ]
     },
@@ -12122,10 +12047,10 @@
       },
       "art": {
         "id": "v1-harbor-baf786eed952",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "탄소세 카드",
         "status": "modular-vector-draft"
       },
@@ -12197,10 +12122,10 @@
       },
       "art": {
         "id": "v1-harbor-7397b9b9e7a7",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "재분배 카드",
         "status": "modular-vector-draft"
       },
@@ -12272,10 +12197,10 @@
       },
       "art": {
         "id": "v1-harbor-5c46fd34c7df",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "기축통화 카드",
         "status": "modular-vector-draft"
       },
@@ -12347,10 +12272,10 @@
       },
       "art": {
         "id": "v1-harbor-7256a59ab4e3",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "국제통화기금 카드",
         "status": "modular-vector-draft"
       },
@@ -12422,10 +12347,10 @@
       },
       "art": {
         "id": "v1-harbor-0f2e1f08728a",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "리쇼어링 카드",
         "status": "modular-vector-draft"
       },
@@ -12497,10 +12422,10 @@
       },
       "art": {
         "id": "v1-harbor-bee4b5c27b75",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "행동경제학 카드",
         "status": "modular-vector-draft"
       },
@@ -12572,10 +12497,10 @@
       },
       "art": {
         "id": "v1-harbor-0ed1b0b92954",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "통화정책 카드",
         "status": "modular-vector-draft"
       },
@@ -12647,10 +12572,10 @@
       },
       "art": {
         "id": "v1-harbor-c89e815f823e",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "긴축재정 카드",
         "status": "modular-vector-draft"
       },
@@ -12722,10 +12647,10 @@
       },
       "art": {
         "id": "v1-harbor-eb393cb679ea",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "독립재 카드",
         "status": "modular-vector-draft"
       },
@@ -12797,10 +12722,10 @@
       },
       "art": {
         "id": "v1-harbor-78d0bd501bb8",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "생산함수 카드",
         "status": "modular-vector-draft"
       },
@@ -12872,10 +12797,10 @@
       },
       "art": {
         "id": "v1-harbor-6e1f9c5f9779",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "장기평균비용 카드",
         "status": "modular-vector-draft"
       },
@@ -12947,10 +12872,10 @@
       },
       "art": {
         "id": "v1-harbor-38b84a70922b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "경기종합지수 카드",
         "status": "modular-vector-draft"
       },
@@ -13022,10 +12947,10 @@
       },
       "art": {
         "id": "v1-harbor-b7626148e344",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "해외직접투자 카드",
         "status": "modular-vector-draft"
       },
@@ -13097,10 +13022,10 @@
       },
       "art": {
         "id": "v1-harbor-328e9b0e9311",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "관세동맹 카드",
         "status": "modular-vector-draft"
       },
@@ -13172,10 +13097,10 @@
       },
       "art": {
         "id": "v1-harbor-3b099d93bd71",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "조세부담률 카드",
         "status": "modular-vector-draft"
       },
@@ -13247,10 +13172,10 @@
       },
       "art": {
         "id": "v1-harbor-b8cf29d48228",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "재정승수 카드",
         "status": "modular-vector-draft"
       },
@@ -13322,10 +13247,10 @@
       },
       "art": {
         "id": "v1-harbor-9c5bb8edad84",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "빈곤의 덫 카드",
         "status": "modular-vector-draft"
       },
@@ -13397,10 +13322,10 @@
       },
       "art": {
         "id": "v1-harbor-f750324acd22",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "인구배당 카드",
         "status": "modular-vector-draft"
       },
@@ -13472,10 +13397,10 @@
       },
       "art": {
         "id": "v1-harbor-c580cd3b2506",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "중진국 함정 카드",
         "status": "modular-vector-draft"
       },
@@ -13547,10 +13472,10 @@
       },
       "art": {
         "id": "v1-harbor-0caf995228da",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "금본위제 카드",
         "status": "modular-vector-draft"
       },
@@ -13622,10 +13547,10 @@
       },
       "art": {
         "id": "v1-harbor-b7bd8cf753b7",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "클럽재 카드",
         "status": "modular-vector-draft"
       },
@@ -13697,10 +13622,10 @@
       },
       "art": {
         "id": "v1-harbor-33bb64ed04cb",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "공유자원 카드",
         "status": "modular-vector-draft"
       },
@@ -13772,10 +13697,10 @@
       },
       "art": {
         "id": "v1-harbor-0e07cdb5cd81",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "한계대체율 카드",
         "status": "modular-vector-draft"
       },
@@ -13847,10 +13772,10 @@
       },
       "art": {
         "id": "v1-harbor-e524c35158f3",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "등량곡선 카드",
         "status": "modular-vector-draft"
       },
@@ -13922,10 +13847,10 @@
       },
       "art": {
         "id": "v1-harbor-009e535c96ec",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "엥겔곡선 카드",
         "status": "modular-vector-draft"
       },
@@ -13997,10 +13922,10 @@
       },
       "art": {
         "id": "v1-harbor-54403209b56a",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "규모에 대한 수확 카드",
         "status": "modular-vector-draft"
       },
@@ -14072,10 +13997,10 @@
       },
       "art": {
         "id": "v1-harbor-8651fb792f88",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "최소효율규모 카드",
         "status": "modular-vector-draft"
       },
@@ -14147,10 +14072,10 @@
       },
       "art": {
         "id": "v1-harbor-c3c70272d837",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "가격선도 카드",
         "status": "modular-vector-draft"
       },
@@ -14222,10 +14147,10 @@
       },
       "art": {
         "id": "v1-harbor-3d18c819b093",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "반복게임 카드",
         "status": "modular-vector-draft"
       },
@@ -14297,10 +14222,10 @@
       },
       "art": {
         "id": "v1-harbor-e1ca76e98d42",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "팃포탯 카드",
         "status": "modular-vector-draft"
       },
@@ -14372,10 +14297,10 @@
       },
       "art": {
         "id": "v1-harbor-a3b139394e71",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "선별 카드",
         "status": "modular-vector-draft"
       },
@@ -14447,10 +14372,10 @@
       },
       "art": {
         "id": "v1-harbor-d2332e64166d",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "부채 디플레이션 카드",
         "status": "modular-vector-draft"
       },
@@ -14522,10 +14447,10 @@
       },
       "art": {
         "id": "v1-harbor-e15e89271f6b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "균형재정승수 카드",
         "status": "modular-vector-draft"
       },
@@ -14597,10 +14522,10 @@
       },
       "art": {
         "id": "v1-harbor-6aa63cf6ad91",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "콘드라티예프 파동 카드",
         "status": "modular-vector-draft"
       },
@@ -14672,10 +14597,10 @@
       },
       "art": {
         "id": "v1-harbor-c95ac5ba1689",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "노동가치설 카드",
         "status": "modular-vector-draft"
       },
@@ -14747,10 +14672,10 @@
       },
       "art": {
         "id": "v1-harbor-e42bf2136c4c",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "한계혁명 카드",
         "status": "modular-vector-draft"
       },
@@ -14822,10 +14747,10 @@
       },
       "art": {
         "id": "v1-harbor-3e2d493515ae",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "환경쿠즈네츠 곡선 카드",
         "status": "modular-vector-draft"
       },
@@ -14897,10 +14822,10 @@
       },
       "art": {
         "id": "v1-harbor-8bd856242922",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "오버슈팅 카드",
         "status": "modular-vector-draft"
       },
@@ -14972,10 +14897,10 @@
       },
       "art": {
         "id": "v1-harbor-cbb86ba6fead",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "특별인출권 카드",
         "status": "modular-vector-draft"
       },
@@ -15001,81 +14926,6 @@
         {
           "choice": "불가능한 삼위일체",
           "reason": "‘불가능한 삼위일체’의 뜻은 ‘자유로운 자본 이동, 고정환율, 독자적 통화정책 세 가지를 동시에 가질 수 없다는 원리’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-0e574713211b",
-      "conceptId": "v1-harbor-0e574713211b",
-      "number": 1193,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "임금",
-      "topic": "경제학",
-      "format": "single_choice",
-      "takeaway": "노동을 제공한 대가로 받는 돈",
-      "explanation": "노동을 제공한 대가로 받는 돈. 대부분 가계가 버는 소득의 가장 큰 부분이에요. 편의점에서 한 시간 일하고 시급을 받아요. 같은 임금이라도 물가가 오르면 살 수 있는 양이 줄어요.",
-      "whyItMatters": "대부분 가계가 버는 소득의 가장 큰 부분이에요.",
-      "learning": {
-        "oneLine": "노동을 제공한 대가로 받는 돈",
-        "why": "대부분 가계가 버는 소득의 가장 큰 부분이에요.",
-        "example": "편의점에서 한 시간 일하고 시급을 받아요.",
-        "limit": "같은 임금이라도 물가가 오르면 살 수 있는 양이 줄어요."
-      },
-      "evidence": [
-        {
-          "label": "ko.wikipedia.org",
-          "url": "https://ko.wikipedia.org/wiki/임금",
-          "locator": "임금",
-          "checkedAt": "2026-12-15",
-          "claim": "노동을 제공한 대가로 받는 돈",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-0e574713211b",
-        "motif": "ledger",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 0,
-        "brief": "임금 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "편의점에서 한 시간 일하고 시급을 받았어요. 노동을 제공한 대가로 받는 이 돈은?",
-      "hint": "일한 만큼 받아요.",
-      "choices": [
-        "임금",
-        "이자",
-        "임대료",
-        "보험금"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "이자",
-          "reason": "‘이자’의 뜻은 ‘돈을 빌리거나 맡긴 대가로 주고받는 금액’이에요."
-        },
-        {
-          "choice": "임대료",
-          "reason": "‘임대료’의 뜻은 ‘공간이나 물건을 빌려 쓰는 대가’이에요."
-        },
-        {
-          "choice": "보험금",
-          "reason": "‘보험금’의 뜻은 ‘보험 사고 등 약정 조건에 따라 지급받는 돈’이에요."
         }
       ]
     },
@@ -15122,35 +14972,35 @@
       },
       "art": {
         "id": "v1-harbor-dd3678653f54",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "실업 카드",
         "status": "modular-vector-draft"
       },
-      "prompt": "일할 뜻과 능력이 있는데도 몇 달째 일자리를 구하지 못한 상태를 뭐라고 할까요?",
-      "hint": "일자리가 없어 쉬고 있어요.",
+      "prompt": "일할 뜻과 능력이 있어 석 달째 원서를 내고 있지만 아직 일자리를 얻지 못했어요. 통계에서 이 상태는?",
+      "hint": "일자리를 찾고 있다는 점이 중요해요.",
       "choices": [
         "실업",
-        "호황",
-        "연체",
-        "세계화"
+        "파업",
+        "중도해지",
+        "경기순환"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
       "distractorNotes": [
         {
-          "choice": "호황",
-          "reason": "‘호황’의 뜻은 ‘생산과 소비, 고용이 활발해 경제가 크게 확장된 국면’이에요."
+          "choice": "파업",
+          "reason": "‘파업’의 뜻은 ‘노동자들이 근로 조건을 개선하려고 함께 일을 멈추는 것’이에요."
         },
         {
-          "choice": "연체",
-          "reason": "‘연체’의 뜻은 ‘약속한 지급일을 지나도록 돈을 내지 않은 상태’이에요."
+          "choice": "중도해지",
+          "reason": "‘중도해지’의 뜻은 ‘정한 계약 기간이 끝나기 전에 계약을 마치는 일’이에요."
         },
         {
-          "choice": "세계화",
-          "reason": "‘세계화’의 뜻은 ‘상품, 자본, 사람, 정보가 국경을 넘어 활발히 오가며 세계 경제가 하나로 묶여 가는 현상’이에요."
+          "choice": "경기순환",
+          "reason": "‘경기순환’의 뜻은 ‘경제 활동이 확장과 수축을 되풀이하며 오르내리는 흐름’이에요."
         }
       ]
     },
@@ -15197,10 +15047,10 @@
       },
       "art": {
         "id": "v1-harbor-9a92bd1ed2d2",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "재화 카드",
         "status": "modular-vector-draft"
       },
@@ -15210,7 +15060,7 @@
         "재화",
         "서비스",
         "화폐",
-        "노동"
+        "토지"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -15224,8 +15074,8 @@
           "reason": "‘화폐’의 뜻은 ‘교환의 수단이자 가치의 잣대, 가치를 저장하는 수단으로 널리 받아들여지는 것’이에요."
         },
         {
-          "choice": "노동",
-          "reason": "‘노동’의 뜻은 ‘사람이 몸과 머리를 써서 재화를 만들거나 서비스를 제공하는 생산요소’이에요."
+          "choice": "토지",
+          "reason": "‘토지’의 뜻은 ‘땅과 물, 광물처럼 자연이 준 생산요소’이에요."
         }
       ]
     },
@@ -15272,10 +15122,10 @@
       },
       "art": {
         "id": "v1-harbor-261e822ef791",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "서비스 카드",
         "status": "modular-vector-draft"
       },
@@ -15285,7 +15135,7 @@
         "서비스",
         "재화",
         "자본재",
-        "수입"
+        "토지"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -15299,8 +15149,8 @@
           "reason": "‘자본재’의 뜻은 ‘다른 재화나 서비스를 만드는 데 쓰이는, 사람이 만든 물건’이에요."
         },
         {
-          "choice": "수입",
-          "reason": "‘수입’의 뜻은 ‘해외의 재화나 서비스를 국내로 들여오는 활동’이에요."
+          "choice": "토지",
+          "reason": "‘토지’의 뜻은 ‘땅과 물, 광물처럼 자연이 준 생산요소’이에요."
         }
       ]
     },
@@ -15347,10 +15197,10 @@
       },
       "art": {
         "id": "v1-harbor-fcb0b88d6cae",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "토지 카드",
         "status": "modular-vector-draft"
       },
@@ -15358,7 +15208,7 @@
       "hint": "사람이 만든 게 아니에요.",
       "choices": [
         "토지",
-        "노동",
+        "인적자본",
         "자본재",
         "기업가정신"
       ],
@@ -15366,8 +15216,8 @@
       "quizTitle": "이 장면의 이름",
       "distractorNotes": [
         {
-          "choice": "노동",
-          "reason": "‘노동’의 뜻은 ‘사람이 몸과 머리를 써서 재화를 만들거나 서비스를 제공하는 생산요소’이에요."
+          "choice": "인적자본",
+          "reason": "‘인적자본’의 뜻은 ‘교육, 훈련, 경험으로 사람에게 쌓인 생산 능력’이에요."
         },
         {
           "choice": "자본재",
@@ -15422,20 +15272,20 @@
       },
       "art": {
         "id": "v1-harbor-40d4bea35e26",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "경쟁 카드",
         "status": "modular-vector-draft"
       },
-      "prompt": "새 카페가 생기자 동네 카페들이 손님을 지키려고 값을 내리고 메뉴를 늘렸어요. 이렇게 판매자끼리 다투는 것은?",
-      "hint": "서로 손님을 끌려고 해요.",
+      "prompt": "새 카페가 들어오자 기존 카페들이 값을 내리고 메뉴를 늘렸어요. 판매자 사이에 벌어진 이것은?",
+      "hint": "손님을 두고 벌어졌어요.",
       "choices": [
         "경쟁",
         "진입장벽",
-        "분업",
-        "보호무역"
+        "인센티브",
+        "분업"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -15445,12 +15295,12 @@
           "reason": "‘진입장벽’의 뜻은 ‘새 기업이 시장에 들어오기 어렵게 만드는 요인’이에요."
         },
         {
-          "choice": "분업",
-          "reason": "‘분업’의 뜻은 ‘일을 여러 단계로 나눠 사람마다 한 가지를 맡는 방식’이에요."
+          "choice": "인센티브",
+          "reason": "‘인센티브’의 뜻은 ‘사람의 행동을 어떤 방향으로 이끄는 보상이나 불이익’이에요."
         },
         {
-          "choice": "보호무역",
-          "reason": "‘보호무역’의 뜻은 ‘관세나 수입 한도로 수입을 막아 국내 산업을 지키려는 무역 정책’이에요."
+          "choice": "분업",
+          "reason": "‘분업’의 뜻은 ‘일을 여러 단계로 나눠 사람마다 한 가지를 맡는 방식’이에요."
         }
       ]
     },
@@ -15497,10 +15347,10 @@
       },
       "art": {
         "id": "v1-harbor-03a23393daa9",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "무역적자 카드",
         "status": "modular-vector-draft"
       },
@@ -15572,10 +15422,10 @@
       },
       "art": {
         "id": "v1-harbor-d983cb2280bf",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "무역흑자 카드",
         "status": "modular-vector-draft"
       },
@@ -15647,10 +15497,10 @@
       },
       "art": {
         "id": "v1-harbor-5166b018d01a",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "경제주체 카드",
         "status": "modular-vector-draft"
       },
@@ -15722,10 +15572,10 @@
       },
       "art": {
         "id": "v1-harbor-ca2bb5380f5f",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "기본소득 카드",
         "status": "modular-vector-draft"
       },
@@ -15797,10 +15647,10 @@
       },
       "art": {
         "id": "v1-harbor-a681553d58bb",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "실업급여 카드",
         "status": "modular-vector-draft"
       },
@@ -15872,10 +15722,10 @@
       },
       "art": {
         "id": "v1-harbor-6d4278559ce0",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "복지국가 카드",
         "status": "modular-vector-draft"
       },
@@ -15947,10 +15797,10 @@
       },
       "art": {
         "id": "v1-harbor-a0001c62353b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "공정무역 카드",
         "status": "modular-vector-draft"
       },
@@ -16022,10 +15872,10 @@
       },
       "art": {
         "id": "v1-harbor-09520ccff5c3",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "공유경제 카드",
         "status": "modular-vector-draft"
       },
@@ -16097,20 +15947,20 @@
       },
       "art": {
         "id": "v1-harbor-9c090269017b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "스타트업 카드",
         "status": "modular-vector-draft"
       },
-      "prompt": "대학생 세 명이 새 기술로 배달 앱을 만들어 빠른 성장을 노리는 회사를 세웠어요. 이런 신생 기업은?",
-      "hint": "작게 시작해 빠르게 크려 해요.",
+      "prompt": "대학생 세 명이 새 기술로 배달 앱을 만들고, 투자를 받아 빠른 성장을 노리는 회사를 세웠어요. 이런 회사는?",
+      "hint": "갓 생겼어요.",
       "choices": [
         "스타트업",
         "다국적기업",
         "공기업",
-        "가계"
+        "협동조합"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -16124,8 +15974,8 @@
           "reason": "‘공기업’의 뜻은 ‘정부가 소유하거나 지배하면서 공공 서비스를 제공하는 기업’이에요."
         },
         {
-          "choice": "가계",
-          "reason": "‘가계’의 뜻은 ‘소득을 벌어 소비하고 저축하는, 한집에서 살림을 함께 하는 경제 단위’이에요."
+          "choice": "협동조합",
+          "reason": "‘협동조합’의 뜻은 ‘조합원들이 함께 돈을 내 소유하고 민주적으로 운영하는 사업체’이에요."
         }
       ]
     },
@@ -16172,10 +16022,10 @@
       },
       "art": {
         "id": "v1-harbor-42717874434a",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "크라우드펀딩 카드",
         "status": "modular-vector-draft"
       },
@@ -16247,10 +16097,10 @@
       },
       "art": {
         "id": "v1-harbor-be4db14bd64b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "공공요금 카드",
         "status": "modular-vector-draft"
       },
@@ -16322,10 +16172,10 @@
       },
       "art": {
         "id": "v1-harbor-b493adc22b19",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "수요의 교차탄력성 카드",
         "status": "modular-vector-draft"
       },
@@ -16397,10 +16247,10 @@
       },
       "art": {
         "id": "v1-harbor-f4f4c5de6d0c",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "정보의 비대칭 카드",
         "status": "modular-vector-draft"
       },
@@ -16472,10 +16322,10 @@
       },
       "art": {
         "id": "v1-harbor-97eff61d305d",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "한계생산 카드",
         "status": "modular-vector-draft"
       },
@@ -16547,10 +16397,10 @@
       },
       "art": {
         "id": "v1-harbor-48c3368e95d0",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "통화승수 카드",
         "status": "modular-vector-draft"
       },
@@ -16622,10 +16472,10 @@
       },
       "art": {
         "id": "v1-harbor-df8369f7c23b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "실질환율 카드",
         "status": "modular-vector-draft"
       },
@@ -16697,10 +16547,10 @@
       },
       "art": {
         "id": "v1-harbor-e1b11ed2ab94",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "산업내무역 카드",
         "status": "modular-vector-draft"
       },
@@ -16772,10 +16622,10 @@
       },
       "art": {
         "id": "v1-harbor-32c45869c618",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "비관세장벽 카드",
         "status": "modular-vector-draft"
       },
@@ -16847,10 +16697,10 @@
       },
       "art": {
         "id": "v1-harbor-96a49c696434",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "반덤핑관세 카드",
         "status": "modular-vector-draft"
       },
@@ -16922,10 +16772,10 @@
       },
       "art": {
         "id": "v1-harbor-529634c7c684",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "세이프가드 카드",
         "status": "modular-vector-draft"
       },
@@ -16997,10 +16847,10 @@
       },
       "art": {
         "id": "v1-harbor-3f1a49ae7511",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "수요독점 카드",
         "status": "modular-vector-draft"
       },
@@ -17072,10 +16922,10 @@
       },
       "art": {
         "id": "v1-harbor-06408e6b9cc4",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "조업중단점 카드",
         "status": "modular-vector-draft"
       },
@@ -17147,10 +16997,10 @@
       },
       "art": {
         "id": "v1-harbor-2cf8532f3737",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "화폐수요 카드",
         "status": "modular-vector-draft"
       },
@@ -17222,10 +17072,10 @@
       },
       "art": {
         "id": "v1-harbor-14c414a51d3b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "기능적 소득분배 카드",
         "status": "modular-vector-draft"
       },
@@ -17297,10 +17147,10 @@
       },
       "art": {
         "id": "v1-harbor-4811650568e4",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "무임승차자 문제 카드",
         "status": "modular-vector-draft"
       },
@@ -17372,10 +17222,10 @@
       },
       "art": {
         "id": "v1-harbor-b057fd327533",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "수직적 통합 카드",
         "status": "modular-vector-draft"
       },
@@ -17447,10 +17297,10 @@
       },
       "art": {
         "id": "v1-harbor-11cc35003568",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "수평적 통합 카드",
         "status": "modular-vector-draft"
       },
@@ -17522,10 +17372,10 @@
       },
       "art": {
         "id": "v1-harbor-a73e4ebe2c1c",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "IS-LM 모형 카드",
         "status": "modular-vector-draft"
       },
@@ -17597,10 +17447,10 @@
       },
       "art": {
         "id": "v1-harbor-e951b7a36478",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "유동성 선호설 카드",
         "status": "modular-vector-draft"
       },
@@ -17672,10 +17522,10 @@
       },
       "art": {
         "id": "v1-harbor-a89e0f9bfa16",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "항상소득가설 카드",
         "status": "modular-vector-draft"
       },
@@ -17747,10 +17597,10 @@
       },
       "art": {
         "id": "v1-harbor-6001cea8bbec",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "생애주기가설 카드",
         "status": "modular-vector-draft"
       },
@@ -17822,10 +17672,10 @@
       },
       "art": {
         "id": "v1-harbor-61abd16ceb81",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "상대소득가설 카드",
         "status": "modular-vector-draft"
       },
@@ -17897,10 +17747,10 @@
       },
       "art": {
         "id": "v1-harbor-f2b03ae51ae3",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "가속도 원리 카드",
         "status": "modular-vector-draft"
       },
@@ -17972,10 +17822,10 @@
       },
       "art": {
         "id": "v1-harbor-ed4b3a89e9e2",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "토빈의 q 카드",
         "status": "modular-vector-draft"
       },
@@ -18047,10 +17897,10 @@
       },
       "art": {
         "id": "v1-harbor-a15c24312e7d",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "먼델-플레밍 모형 카드",
         "status": "modular-vector-draft"
       },
@@ -18122,10 +17972,10 @@
       },
       "art": {
         "id": "v1-harbor-bf761c70a82a",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "이자율 평형조건 카드",
         "status": "modular-vector-draft"
       },
@@ -18197,10 +18047,10 @@
       },
       "art": {
         "id": "v1-harbor-316416e97c79",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "발라사-새뮤얼슨 효과 카드",
         "status": "modular-vector-draft"
       },
@@ -18272,10 +18122,10 @@
       },
       "art": {
         "id": "v1-harbor-6dd9512ac45d",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "스톨퍼-새뮤얼슨 정리 카드",
         "status": "modular-vector-draft"
       },
@@ -18347,10 +18197,10 @@
       },
       "art": {
         "id": "v1-harbor-270da260d87a",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "립진스키 정리 카드",
         "status": "modular-vector-draft"
       },
@@ -18422,10 +18272,10 @@
       },
       "art": {
         "id": "v1-harbor-46e2e0943cba",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "레온티에프 역설 카드",
         "status": "modular-vector-draft"
       },
@@ -18497,10 +18347,10 @@
       },
       "art": {
         "id": "v1-harbor-dc67032abaf8",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "네덜란드 병 카드",
         "status": "modular-vector-draft"
       },
@@ -18572,10 +18422,10 @@
       },
       "art": {
         "id": "v1-harbor-09d5bf28a2e0",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "민스키 모멘트 카드",
         "status": "modular-vector-draft"
       },
@@ -18647,10 +18497,10 @@
       },
       "art": {
         "id": "v1-harbor-c39089f10aee",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "티부 가설 카드",
         "status": "modular-vector-draft"
       },
@@ -18722,10 +18572,10 @@
       },
       "art": {
         "id": "v1-harbor-d4c5426572cd",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "바그너 법칙 카드",
         "status": "modular-vector-draft"
       },
@@ -18751,231 +18601,6 @@
         {
           "choice": "세이의 법칙",
           "reason": "‘세이의 법칙’의 뜻은 ‘생산하면 그만큼 소득이 생겨 다른 상품을 사게 되므로 공급이 스스로 수요를 만든다는 주장’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-7e9ea5f52668",
-      "conceptId": "v1-harbor-7e9ea5f52668",
-      "number": 1243,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "시장",
-      "topic": "경제학",
-      "format": "single_choice",
-      "takeaway": "사려는 사람과 팔려는 사람이 만나 상품을 거래하는 곳이나 관계",
-      "explanation": "사려는 사람과 팔려는 사람이 만나 상품을 거래하는 곳이나 관계. 값이 정해지고 자원이 나뉘는 무대예요. 전통시장뿐 아니라 온라인 쇼핑몰과 주식 거래도 시장이에요. 모든 거래가 공정하게 이뤄지지는 않아 규칙이 필요해요.",
-      "whyItMatters": "값이 정해지고 자원이 나뉘는 무대예요.",
-      "learning": {
-        "oneLine": "사려는 사람과 팔려는 사람이 만나 상품을 거래하는 곳이나 관계",
-        "why": "값이 정해지고 자원이 나뉘는 무대예요.",
-        "example": "전통시장뿐 아니라 온라인 쇼핑몰과 주식 거래도 시장이에요.",
-        "limit": "모든 거래가 공정하게 이뤄지지는 않아 규칙이 필요해요."
-      },
-      "evidence": [
-        {
-          "label": "ko.wikipedia.org",
-          "url": "https://ko.wikipedia.org/wiki/시장",
-          "locator": "시장",
-          "checkedAt": "2026-12-15",
-          "claim": "사려는 사람과 팔려는 사람이 만나 상품을 거래하는 곳이나 관계",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-7e9ea5f52668",
-        "motif": "ledger",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 0,
-        "brief": "시장 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "전통시장, 온라인 쇼핑몰, 주식 거래처럼 사려는 사람과 팔려는 사람이 만나 거래하는 곳이나 관계를 뭐라고 할까요?",
-      "hint": "값이 정해지는 곳이에요.",
-      "choices": [
-        "시장",
-        "가계",
-        "기업",
-        "화폐"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "가계",
-          "reason": "‘가계’의 뜻은 ‘소득을 벌어 소비하고 저축하는, 한집에서 살림을 함께 하는 경제 단위’이에요."
-        },
-        {
-          "choice": "기업",
-          "reason": "‘기업’의 뜻은 ‘사람과 자본을 모아 재화와 서비스를 만들어 팔고 이윤을 얻으려는 경제 주체’이에요."
-        },
-        {
-          "choice": "화폐",
-          "reason": "‘화폐’의 뜻은 ‘교환의 수단이자 가치의 잣대, 가치를 저장하는 수단으로 널리 받아들여지는 것’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-bdcdd05daff5",
-      "conceptId": "v1-harbor-bdcdd05daff5",
-      "number": 1244,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "가격",
-      "topic": "경제학",
-      "format": "single_choice",
-      "takeaway": "상품 한 단위를 얻으려고 내야 하는 돈의 양",
-      "explanation": "상품 한 단위를 얻으려고 내야 하는 돈의 양. 사는 쪽과 파는 쪽에게 얼마나 귀한지 알려 주는 신호예요. 사과 한 개에 1,000원이라고 붙어 있어요. 정부가 정하거나 묶어 두면 시장 신호가 흐려질 수 있어요.",
-      "whyItMatters": "사는 쪽과 파는 쪽에게 얼마나 귀한지 알려 주는 신호예요.",
-      "learning": {
-        "oneLine": "상품 한 단위를 얻으려고 내야 하는 돈의 양",
-        "why": "사는 쪽과 파는 쪽에게 얼마나 귀한지 알려 주는 신호예요.",
-        "example": "사과 한 개에 1,000원이라고 붙어 있어요.",
-        "limit": "정부가 정하거나 묶어 두면 시장 신호가 흐려질 수 있어요."
-      },
-      "evidence": [
-        {
-          "label": "ko.wikipedia.org",
-          "url": "https://ko.wikipedia.org/wiki/가격",
-          "locator": "가격",
-          "checkedAt": "2026-12-15",
-          "claim": "상품 한 단위를 얻으려고 내야 하는 돈의 양",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-bdcdd05daff5",
-        "motif": "ledger",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 0,
-        "brief": "가격 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "사과 한 개를 사려면 1,000원을 내야 해요. 상품 한 단위를 얻으려고 내야 하는 이 돈의 양은?",
-      "hint": "물건에 붙은 숫자예요.",
-      "choices": [
-        "가격",
-        "화폐",
-        "매출",
-        "임금"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "화폐",
-          "reason": "‘화폐’의 뜻은 ‘교환의 수단이자 가치의 잣대, 가치를 저장하는 수단으로 널리 받아들여지는 것’이에요."
-        },
-        {
-          "choice": "매출",
-          "reason": "‘매출’의 뜻은 ‘상품이나 서비스를 팔아 얻은 판매 대금’이에요."
-        },
-        {
-          "choice": "임금",
-          "reason": "‘임금’의 뜻은 ‘노동을 제공한 대가로 받는 돈’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-9d225759e1b9",
-      "conceptId": "v1-harbor-9d225759e1b9",
-      "number": 1245,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "광고",
-      "topic": "경제학",
-      "format": "single_choice",
-      "takeaway": "상품이나 서비스를 많은 사람에게 알려 사고 싶게 만드는 활동",
-      "explanation": "상품이나 서비스를 많은 사람에게 알려 사고 싶게 만드는 활동. 새 상품을 알리고 다른 회사와 경쟁하는 수단이에요. 새 음료를 TV와 SNS에서 홍보해요. 과장되거나 거짓된 광고는 법으로 막아요.",
-      "whyItMatters": "새 상품을 알리고 다른 회사와 경쟁하는 수단이에요.",
-      "learning": {
-        "oneLine": "상품이나 서비스를 많은 사람에게 알려 사고 싶게 만드는 활동",
-        "why": "새 상품을 알리고 다른 회사와 경쟁하는 수단이에요.",
-        "example": "새 음료를 TV와 SNS에서 홍보해요.",
-        "limit": "과장되거나 거짓된 광고는 법으로 막아요."
-      },
-      "evidence": [
-        {
-          "label": "ko.wikipedia.org",
-          "url": "https://ko.wikipedia.org/wiki/광고",
-          "locator": "광고",
-          "checkedAt": "2026-12-15",
-          "claim": "상품이나 서비스를 많은 사람에게 알려 사고 싶게 만드는 활동",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-9d225759e1b9",
-        "motif": "ledger",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 0,
-        "brief": "광고 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "새 음료를 TV와 SNS에서 홍보해 많은 사람이 사고 싶게 만들었어요. 이런 활동은?",
-      "hint": "알려야 팔려요.",
-      "choices": [
-        "광고",
-        "브랜드",
-        "묶음판매",
-        "구독"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "브랜드",
-          "reason": "‘브랜드’의 뜻은 ‘한 회사의 상품을 다른 회사 상품과 구별하게 해 주는 이름, 로고, 이미지’이에요."
-        },
-        {
-          "choice": "묶음판매",
-          "reason": "‘묶음판매’의 뜻은 ‘여러 상품을 하나로 묶어 판매하는 방식’이에요."
-        },
-        {
-          "choice": "구독",
-          "reason": "‘구독’의 뜻은 ‘일정 기간이나 주기마다 이용 대가를 내는 서비스 방식’이에요."
         }
       ]
     },
@@ -19022,28 +18647,24 @@
       },
       "art": {
         "id": "v1-harbor-7dd07b6f04b8",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "브랜드 카드",
         "status": "modular-vector-draft"
       },
-      "prompt": "로고만 봐도 어느 회사 운동화인지 알 수 있어요. 한 회사 상품을 다른 회사 상품과 구별하게 해 주는 이름과 상징은?",
-      "hint": "이름값이라고도 해요.",
+      "prompt": "로고만 봐도 어느 회사 운동화인지 알고, 같은 품질이어도 그 이름이 붙으면 더 비싸게 팔려요. 이것은?",
+      "hint": "회사와 상품을 알아보게 하는 표시예요.",
       "choices": [
         "브랜드",
-        "광고",
         "원산지",
-        "약관"
+        "약관",
+        "진입장벽"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
       "distractorNotes": [
-        {
-          "choice": "광고",
-          "reason": "‘광고’의 뜻은 ‘상품이나 서비스를 많은 사람에게 알려 사고 싶게 만드는 활동’이에요."
-        },
         {
           "choice": "원산지",
           "reason": "‘원산지’의 뜻은 ‘상품이 생산되거나 충분한 가공을 거친 지역’이에요."
@@ -19051,6 +18672,10 @@
         {
           "choice": "약관",
           "reason": "‘약관’의 뜻은 ‘사업자가 여러 계약에 쓰려고 미리 정한 계약 내용’이에요."
+        },
+        {
+          "choice": "진입장벽",
+          "reason": "‘진입장벽’의 뜻은 ‘새 기업이 시장에 들어오기 어렵게 만드는 요인’이에요."
         }
       ]
     },
@@ -19097,10 +18722,10 @@
       },
       "art": {
         "id": "v1-harbor-1fce53876686",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "협동조합 카드",
         "status": "modular-vector-draft"
       },
@@ -19172,10 +18797,10 @@
       },
       "art": {
         "id": "v1-harbor-71283bb88ddc",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "도시화 카드",
         "status": "modular-vector-draft"
       },
@@ -19247,24 +18872,28 @@
       },
       "art": {
         "id": "v1-harbor-9e6a368eda76",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "인구고령화 카드",
         "status": "modular-vector-draft"
       },
-      "prompt": "전체 인구 가운데 65세 이상 노인 비중이 점점 커지는 현상을 뭐라고 할까요?",
-      "hint": "연금과 의료 지출이 늘어요.",
+      "prompt": "일하는 나이의 사람은 줄고, 은퇴한 나이의 사람 비중이 빠르게 커지고 있어요. 이 현상은?",
+      "hint": "나이 구성이 바뀌고 있어요.",
       "choices": [
         "인구고령화",
+        "도시화",
         "실업",
-        "경기순환",
-        "세계화"
+        "경기순환"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
       "distractorNotes": [
+        {
+          "choice": "도시화",
+          "reason": "‘도시화’의 뜻은 ‘일자리와 생활을 찾아 사람들이 도시로 몰리며 도시 인구 비중이 커지는 현상’이에요."
+        },
         {
           "choice": "실업",
           "reason": "‘실업’의 뜻은 ‘일할 뜻과 능력이 있는데도 일자리를 구하지 못한 상태’이에요."
@@ -19272,10 +18901,6 @@
         {
           "choice": "경기순환",
           "reason": "‘경기순환’의 뜻은 ‘경제 활동이 확장과 수축을 되풀이하며 오르내리는 흐름’이에요."
-        },
-        {
-          "choice": "세계화",
-          "reason": "‘세계화’의 뜻은 ‘상품, 자본, 사람, 정보가 국경을 넘어 활발히 오가며 세계 경제가 하나로 묶여 가는 현상’이에요."
         }
       ]
     },
@@ -19322,10 +18947,10 @@
       },
       "art": {
         "id": "v1-harbor-e035ad50abdd",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "대공황 카드",
         "status": "modular-vector-draft"
       },
@@ -19397,10 +19022,10 @@
       },
       "art": {
         "id": "v1-harbor-d3969acd073a",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "석유파동 카드",
         "status": "modular-vector-draft"
       },
@@ -19472,10 +19097,10 @@
       },
       "art": {
         "id": "v1-harbor-ceffcf89caae",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "외환위기 카드",
         "status": "modular-vector-draft"
       },
@@ -19547,10 +19172,10 @@
       },
       "art": {
         "id": "v1-harbor-8eb9ad7ced69",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "뉴딜 정책 카드",
         "status": "modular-vector-draft"
       },
@@ -19622,10 +19247,10 @@
       },
       "art": {
         "id": "v1-harbor-c5aa7522b38d",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "마셜 플랜 카드",
         "status": "modular-vector-draft"
       },
@@ -19697,10 +19322,10 @@
       },
       "art": {
         "id": "v1-harbor-7599543cba77",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "지역화폐 카드",
         "status": "modular-vector-draft"
       },
@@ -19772,10 +19397,10 @@
       },
       "art": {
         "id": "v1-harbor-41aab2a49e0a",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "암호화폐 카드",
         "status": "modular-vector-draft"
       },
@@ -19847,20 +19472,20 @@
       },
       "art": {
         "id": "v1-harbor-b63515dca2bd",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "파업 카드",
         "status": "modular-vector-draft"
       },
-      "prompt": "임금 협상이 결렬되자 노동자들이 근로 조건 개선을 요구하며 함께 일을 멈췄어요. 이것을 뭐라고 할까요?",
-      "hint": "노동조합이 쓰는 수단이에요.",
+      "prompt": "임금 협상이 깨지자 노동조합원들이 함께 일손을 놓고 공장을 멈췄어요. 이것은?",
+      "hint": "일자리를 잃은 게 아니에요.",
       "choices": [
         "파업",
         "실업",
-        "연체",
-        "중도해지"
+        "아웃소싱",
+        "민영화"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -19870,12 +19495,12 @@
           "reason": "‘실업’의 뜻은 ‘일할 뜻과 능력이 있는데도 일자리를 구하지 못한 상태’이에요."
         },
         {
-          "choice": "연체",
-          "reason": "‘연체’의 뜻은 ‘약속한 지급일을 지나도록 돈을 내지 않은 상태’이에요."
+          "choice": "아웃소싱",
+          "reason": "‘아웃소싱’의 뜻은 ‘회사가 직접 하던 일부 업무를 외부 전문 업체에 맡기는 것’이에요."
         },
         {
-          "choice": "중도해지",
-          "reason": "‘중도해지’의 뜻은 ‘정한 계약 기간이 끝나기 전에 계약을 마치는 일’이에요."
+          "choice": "민영화",
+          "reason": "‘민영화’의 뜻은 ‘정부나 공기업이 하던 사업을 민간 기업에 넘기는 것’이에요."
         }
       ]
     },
@@ -19922,10 +19547,10 @@
       },
       "art": {
         "id": "v1-harbor-557f462529c4",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "아웃소싱 카드",
         "status": "modular-vector-draft"
       },
@@ -19997,10 +19622,10 @@
       },
       "art": {
         "id": "v1-harbor-5ce05a157096",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "명목환율 카드",
         "status": "modular-vector-draft"
       },
@@ -20072,10 +19697,10 @@
       },
       "art": {
         "id": "v1-harbor-874858731758",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "평균가변비용 카드",
         "status": "modular-vector-draft"
       },
@@ -20147,10 +19772,10 @@
       },
       "art": {
         "id": "v1-harbor-87397e7e109b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "정부실패 카드",
         "status": "modular-vector-draft"
       },
@@ -20222,10 +19847,10 @@
       },
       "art": {
         "id": "v1-harbor-0a2d839c3a33",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "가격결정자 카드",
         "status": "modular-vector-draft"
       },
@@ -20297,10 +19922,10 @@
       },
       "art": {
         "id": "v1-harbor-dfe851fbb7d4",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "GDP 갭 카드",
         "status": "modular-vector-draft"
       },
@@ -20372,10 +19997,10 @@
       },
       "art": {
         "id": "v1-harbor-0b21ccbe50b6",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "외환보유액 카드",
         "status": "modular-vector-draft"
       },
@@ -20447,10 +20072,10 @@
       },
       "art": {
         "id": "v1-harbor-99014514f9c9",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "통화스와프 카드",
         "status": "modular-vector-draft"
       },
@@ -20522,10 +20147,10 @@
       },
       "art": {
         "id": "v1-harbor-b1b8e8f8b44b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "관리변동환율제 카드",
         "status": "modular-vector-draft"
       },
@@ -20597,10 +20222,10 @@
       },
       "art": {
         "id": "v1-harbor-409872a8e3ea",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "구성의 오류 카드",
         "status": "modular-vector-draft"
       },
@@ -20672,10 +20297,10 @@
       },
       "art": {
         "id": "v1-harbor-a6289fab5a0b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "오프쇼어링 카드",
         "status": "modular-vector-draft"
       },
@@ -20747,10 +20372,10 @@
       },
       "art": {
         "id": "v1-harbor-c9bf63353798",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "글로벌 가치사슬 카드",
         "status": "modular-vector-draft"
       },
@@ -20822,10 +20447,10 @@
       },
       "art": {
         "id": "v1-harbor-ed063f74e2a3",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "집적경제 카드",
         "status": "modular-vector-draft"
       },
@@ -20897,10 +20522,10 @@
       },
       "art": {
         "id": "v1-harbor-f138a839b299",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "근로장려세제 카드",
         "status": "modular-vector-draft"
       },
@@ -20972,10 +20597,10 @@
       },
       "art": {
         "id": "v1-harbor-5e970b8ac7b9",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "절대빈곤 카드",
         "status": "modular-vector-draft"
       },
@@ -21047,10 +20672,10 @@
       },
       "art": {
         "id": "v1-harbor-fc5b06dbab69",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "상대빈곤 카드",
         "status": "modular-vector-draft"
       },
@@ -21122,10 +20747,10 @@
       },
       "art": {
         "id": "v1-harbor-ebaad47146e5",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "두뇌유출 카드",
         "status": "modular-vector-draft"
       },
@@ -21197,10 +20822,10 @@
       },
       "art": {
         "id": "v1-harbor-5f0bbaada751",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "효율적 시장가설 카드",
         "status": "modular-vector-draft"
       },
@@ -21272,10 +20897,10 @@
       },
       "art": {
         "id": "v1-harbor-a846a6f7b2c2",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "시뇨리지 카드",
         "status": "modular-vector-draft"
       },
@@ -21347,10 +20972,10 @@
       },
       "art": {
         "id": "v1-harbor-6919bd47b638",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "음의 소득세 카드",
         "status": "modular-vector-draft"
       },
@@ -21422,10 +21047,10 @@
       },
       "art": {
         "id": "v1-harbor-fbdfc5061797",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "최적통화지역 카드",
         "status": "modular-vector-draft"
       },
@@ -21497,10 +21122,10 @@
       },
       "art": {
         "id": "v1-harbor-1987a8f8541f",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "이력현상 카드",
         "status": "modular-vector-draft"
       },
@@ -21572,10 +21197,10 @@
       },
       "art": {
         "id": "v1-harbor-45c8c9206fa7",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "베버리지 곡선 카드",
         "status": "modular-vector-draft"
       },
@@ -21647,10 +21272,10 @@
       },
       "art": {
         "id": "v1-harbor-016153bddc49",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "자본축적의 황금률 카드",
         "status": "modular-vector-draft"
       },
@@ -21722,10 +21347,10 @@
       },
       "art": {
         "id": "v1-harbor-c22bb615a92f",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "수렴가설 카드",
         "status": "modular-vector-draft"
       },
@@ -21797,10 +21422,10 @@
       },
       "art": {
         "id": "v1-harbor-aad9e1248941",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "야성적 충동 카드",
         "status": "modular-vector-draft"
       },
@@ -21872,10 +21497,10 @@
       },
       "art": {
         "id": "v1-harbor-a12bb282c312",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "케인스의 미인대회 카드",
         "status": "modular-vector-draft"
       },
@@ -21947,10 +21572,10 @@
       },
       "art": {
         "id": "v1-harbor-b017b50c3e59",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "정책무력성 정리 카드",
         "status": "modular-vector-draft"
       },
@@ -22022,10 +21647,10 @@
       },
       "art": {
         "id": "v1-harbor-565579e6a265",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "금융억압 카드",
         "status": "modular-vector-draft"
       },
@@ -22097,10 +21722,10 @@
       },
       "art": {
         "id": "v1-harbor-3b4baec20f3f",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "빅푸시 이론 카드",
         "status": "modular-vector-draft"
       },
@@ -22172,10 +21797,10 @@
       },
       "art": {
         "id": "v1-harbor-ecd865fd46a4",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "종속이론 카드",
         "status": "modular-vector-draft"
       },
@@ -22247,10 +21872,10 @@
       },
       "art": {
         "id": "v1-harbor-a3006e271071",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "중력모형 카드",
         "status": "modular-vector-draft"
       },
@@ -22322,10 +21947,10 @@
       },
       "art": {
         "id": "v1-harbor-15d2bd586728",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "신무역이론 카드",
         "status": "modular-vector-draft"
       },
@@ -22397,10 +22022,10 @@
       },
       "art": {
         "id": "v1-harbor-9d91ea97f1f7",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "실물경기변동이론 카드",
         "status": "modular-vector-draft"
       },
@@ -22472,10 +22097,10 @@
       },
       "art": {
         "id": "v1-harbor-1f3a6fabc73b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "앳킨슨 지수 카드",
         "status": "modular-vector-draft"
       },
@@ -22501,6 +22126,758 @@
         {
           "choice": "쿠즈네츠 곡선",
           "reason": "‘쿠즈네츠 곡선’의 뜻은 ‘경제 발전 초기에는 소득 불평등이 커지다가 일정 수준을 넘으면 줄어든다는 가설을 나타낸 뒤집힌 U자 곡선’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-dfb902499adf",
+      "conceptId": "v1-harbor-dfb902499adf",
+      "number": 9101,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "한계효용",
+      "topic": "경제학",
+      "format": "single_choice",
+      "takeaway": "재화를 하나 더 소비할 때 늘어나는 만족",
+      "explanation": "재화를 하나 더 소비할 때 늘어나는 만족. 같은 것을 계속 소비할수록 대개 줄어들어 사람들의 선택을 설명해요 더운 날 첫 물 한 컵은 꿀맛인데 다섯 번째 컵은 별로 반갑지 않았어요 만족을 숫자로 정확히 재기는 어려워요",
+      "whyItMatters": "같은 것을 계속 소비할수록 대개 줄어들어 사람들의 선택을 설명해요",
+      "learning": {
+        "oneLine": "재화를 하나 더 소비할 때 늘어나는 만족",
+        "why": "같은 것을 계속 소비할수록 대개 줄어들어 사람들의 선택을 설명해요",
+        "example": "더운 날 첫 물 한 컵은 꿀맛인데 다섯 번째 컵은 별로 반갑지 않았어요",
+        "limit": "만족을 숫자로 정확히 재기는 어려워요"
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Marginal_utility",
+          "locator": "한계효용",
+          "checkedAt": "2026-12-15",
+          "claim": "재화를 하나 더 소비할 때 늘어나는 만족",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-dfb902499adf",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "한계효용 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "더운 날 첫 물 한 컵은 꿀맛이었지만, 네 번째, 다섯 번째 컵을 마실 때마다 더해지는 만족이 점점 줄었어요. 한 컵 더 마실 때 늘어나는 이 만족은?",
+      "hint": "전체 만족이 아니라 하나 더에 주목해요.",
+      "choices": [
+        "한계효용",
+        "희소성",
+        "인센티브",
+        "필수재"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "희소성",
+          "reason": "‘희소성’의 뜻은 ‘원하는 것에 비해 쓸 수 있는 자원이 한정된 상태’이에요."
+        },
+        {
+          "choice": "인센티브",
+          "reason": "‘인센티브’의 뜻은 ‘사람의 행동을 어떤 방향으로 이끄는 보상이나 불이익’이에요."
+        },
+        {
+          "choice": "필수재",
+          "reason": "‘필수재’의 뜻은 ‘소득이 늘어도 수요가 그보다 적은 비율로만 늘어나는, 생활에 꼭 필요한 상품’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-b83285de6a25",
+      "conceptId": "v1-harbor-b83285de6a25",
+      "number": 9102,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "가격탄력성",
+      "topic": "경제학",
+      "format": "single_choice",
+      "takeaway": "가격이 변할 때 사거나 팔려는 양이 얼마나 민감하게 변하는지 나타내는 정도",
+      "explanation": "가격이 변할 때 사거나 팔려는 양이 얼마나 민감하게 변하는지 나타내는 정도. 값을 올리면 매출이 늘지 줄지 판단하는 데 쓰여요 영화표 값을 10% 올리자 관객이 30%나 줄었어요 같은 상품도 기간과 대체재가 있는지에 따라 달라져요",
+      "whyItMatters": "값을 올리면 매출이 늘지 줄지 판단하는 데 쓰여요",
+      "learning": {
+        "oneLine": "가격이 변할 때 사거나 팔려는 양이 얼마나 민감하게 변하는지 나타내는 정도",
+        "why": "값을 올리면 매출이 늘지 줄지 판단하는 데 쓰여요",
+        "example": "영화표 값을 10% 올리자 관객이 30%나 줄었어요",
+        "limit": "같은 상품도 기간과 대체재가 있는지에 따라 달라져요"
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Price_elasticity_of_demand",
+          "locator": "가격탄력성",
+          "checkedAt": "2026-12-15",
+          "claim": "가격이 변할 때 사거나 팔려는 양이 얼마나 민감하게 변하는지 나타내는 정도",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-b83285de6a25",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "가격탄력성 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "영화관이 표 값을 10% 올리자 관객이 30%나 줄었지만, 수돗물 요금을 10% 올렸을 땐 사용량이 거의 그대로였어요. 이 차이를 재는 개념은?",
+      "hint": "값이 바뀔 때 사는 양이 얼마나 크게 반응하는지예요.",
+      "choices": [
+        "가격탄력성",
+        "수요 법칙",
+        "균형가격",
+        "인센티브"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "수요 법칙",
+          "reason": "‘수요 법칙’의 뜻은 ‘다른 조건이 같다면 값이 오를수록 사려는 양이 줄어드는 관계’이에요."
+        },
+        {
+          "choice": "균형가격",
+          "reason": "‘균형가격’의 뜻은 ‘사려는 양과 팔려는 양이 같아지는 가격’이에요."
+        },
+        {
+          "choice": "인센티브",
+          "reason": "‘인센티브’의 뜻은 ‘사람의 행동을 어떤 방향으로 이끄는 보상이나 불이익’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-d84b0be55d72",
+      "conceptId": "v1-harbor-d84b0be55d72",
+      "number": 9103,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "최고가격제",
+      "topic": "경제학",
+      "format": "single_choice",
+      "takeaway": "정부가 어떤 상품의 값이 일정 수준 위로 오르지 못하게 정하는 제도",
+      "explanation": "정부가 어떤 상품의 값이 일정 수준 위로 오르지 못하게 정하는 제도. 소비자를 보호하려는 뜻이지만 물건이 모자라고 암시장이 생길 수 있어요 정부가 월세 상한을 정하자 내놓는 집이 줄었어요 정한 값이 시장 균형보다 낮을 때만 실제 효과가 있어요",
+      "whyItMatters": "소비자를 보호하려는 뜻이지만 물건이 모자라고 암시장이 생길 수 있어요",
+      "learning": {
+        "oneLine": "정부가 어떤 상품의 값이 일정 수준 위로 오르지 못하게 정하는 제도",
+        "why": "소비자를 보호하려는 뜻이지만 물건이 모자라고 암시장이 생길 수 있어요",
+        "example": "정부가 월세 상한을 정하자 내놓는 집이 줄었어요",
+        "limit": "정한 값이 시장 균형보다 낮을 때만 실제 효과가 있어요"
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Price_ceiling",
+          "locator": "최고가격제",
+          "checkedAt": "2026-12-15",
+          "claim": "정부가 어떤 상품의 값이 일정 수준 위로 오르지 못하게 정하는 제도",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-d84b0be55d72",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "최고가격제 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "정부가 생필품 값이 정해진 금액을 넘지 못하게 막자, 가게 진열대가 비고 웃돈을 얹은 뒷거래가 생겼어요. 정부가 쓴 이 제도는?",
+      "hint": "값에 천장을 달았어요.",
+      "choices": [
+        "최고가격제",
+        "최저가격제",
+        "보조금",
+        "수입할당제"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "최저가격제",
+          "reason": "‘최저가격제’의 뜻은 ‘정부가 어떤 상품의 값이 일정 수준 아래로 내려가지 못하게 정하는 제도’이에요."
+        },
+        {
+          "choice": "보조금",
+          "reason": "‘보조금’의 뜻은 ‘정부가 특정 생산이나 소비를 늘리려고 대 주는 돈’이에요."
+        },
+        {
+          "choice": "수입할당제",
+          "reason": "‘수입할당제’의 뜻은 ‘어떤 상품을 일정 수량까지만 수입하도록 정하는 제도’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-11d3dca733e7",
+      "conceptId": "v1-harbor-11d3dca733e7",
+      "number": 9104,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "최저가격제",
+      "topic": "경제학",
+      "format": "single_choice",
+      "takeaway": "정부가 어떤 상품의 값이 일정 수준 아래로 내려가지 못하게 정하는 제도",
+      "explanation": "정부가 어떤 상품의 값이 일정 수준 아래로 내려가지 못하게 정하는 제도. 생산자나 노동자를 보호하지만 팔리지 않는 물량이 남을 수 있어요 정부가 쌀 수매 가격을 정해 그보다 싸게 거래되지 않게 했어요 정한 값이 시장 균형보다 높을 때만 실제 효과가 있어요",
+      "whyItMatters": "생산자나 노동자를 보호하지만 팔리지 않는 물량이 남을 수 있어요",
+      "learning": {
+        "oneLine": "정부가 어떤 상품의 값이 일정 수준 아래로 내려가지 못하게 정하는 제도",
+        "why": "생산자나 노동자를 보호하지만 팔리지 않는 물량이 남을 수 있어요",
+        "example": "정부가 쌀 수매 가격을 정해 그보다 싸게 거래되지 않게 했어요",
+        "limit": "정한 값이 시장 균형보다 높을 때만 실제 효과가 있어요"
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Price_floor",
+          "locator": "최저가격제",
+          "checkedAt": "2026-12-15",
+          "claim": "정부가 어떤 상품의 값이 일정 수준 아래로 내려가지 못하게 정하는 제도",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-11d3dca733e7",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "최저가격제 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "쌀값이 폭락하자 정부가 정한 값보다 싸게는 거래하지 못하게 했더니, 팔리지 않은 쌀이 창고에 쌓였어요. 이 제도는?",
+      "hint": "값에 바닥을 깔았어요.",
+      "choices": [
+        "최저가격제",
+        "최고가격제",
+        "보조금",
+        "보호무역"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "최고가격제",
+          "reason": "‘최고가격제’의 뜻은 ‘정부가 어떤 상품의 값이 일정 수준 위로 오르지 못하게 정하는 제도’이에요."
+        },
+        {
+          "choice": "보조금",
+          "reason": "‘보조금’의 뜻은 ‘정부가 특정 생산이나 소비를 늘리려고 대 주는 돈’이에요."
+        },
+        {
+          "choice": "보호무역",
+          "reason": "‘보호무역’의 뜻은 ‘관세나 수입 한도로 수입을 막아 국내 산업을 지키려는 무역 정책’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-c94d3c75c143",
+      "conceptId": "v1-harbor-c94d3c75c143",
+      "number": 9105,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "자유재",
+      "topic": "경제학",
+      "format": "single_choice",
+      "takeaway": "공기처럼 너무 많아서 대가를 치르지 않고 쓸 수 있는 재화",
+      "explanation": "공기처럼 너무 많아서 대가를 치르지 않고 쓸 수 있는 재화. 희소하지 않으면 경제적 선택의 대상이 되지 않는다는 점을 보여 줘요 바닷가의 바닷물이나 숨 쉬는 공기는 값을 내지 않고 써요 같은 물도 정수해 병에 담으면 값이 붙는 경제재가 돼요",
+      "whyItMatters": "희소하지 않으면 경제적 선택의 대상이 되지 않는다는 점을 보여 줘요",
+      "learning": {
+        "oneLine": "공기처럼 너무 많아서 대가를 치르지 않고 쓸 수 있는 재화",
+        "why": "희소하지 않으면 경제적 선택의 대상이 되지 않는다는 점을 보여 줘요",
+        "example": "바닷가의 바닷물이나 숨 쉬는 공기는 값을 내지 않고 써요",
+        "limit": "같은 물도 정수해 병에 담으면 값이 붙는 경제재가 돼요"
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Free_good",
+          "locator": "자유재",
+          "checkedAt": "2026-12-15",
+          "claim": "공기처럼 너무 많아서 대가를 치르지 않고 쓸 수 있는 재화",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-c94d3c75c143",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "자유재 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "바닷가 마을 사람들은 바닷물과 공기를 값을 치르지 않고 마음껏 써요. 이렇게 너무 많아서 대가 없이 쓰는 재화는?",
+      "hint": "희소하지 않아 고를 필요가 없어요.",
+      "choices": [
+        "자유재",
+        "자본재",
+        "필수재",
+        "희소성"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "자본재",
+          "reason": "‘자본재’의 뜻은 ‘다른 재화나 서비스를 만드는 데 쓰이는, 사람이 만든 물건’이에요."
+        },
+        {
+          "choice": "필수재",
+          "reason": "‘필수재’의 뜻은 ‘소득이 늘어도 수요가 그보다 적은 비율로만 늘어나는, 생활에 꼭 필요한 상품’이에요."
+        },
+        {
+          "choice": "희소성",
+          "reason": "‘희소성’의 뜻은 ‘원하는 것에 비해 쓸 수 있는 자원이 한정된 상태’이에요."
+        }
+      ]
+    }
+  ],
+  "retired": [
+    {
+      "id": "v1-harbor-87821c8c056a",
+      "conceptId": "v1-harbor-87821c8c056a",
+      "number": 1143,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "노동",
+      "topic": "경제학",
+      "format": "single_choice",
+      "takeaway": "사람이 몸과 머리를 써서 재화를 만들거나 서비스를 제공하는 생산요소",
+      "explanation": "사람이 몸과 머리를 써서 재화를 만들거나 서비스를 제공하는 생산요소. 토지, 자본과 함께 생산에 꼭 필요한 요소예요. 요리사가 음식을 만들고 교사가 수업을 해요. 같은 시간 일해도 기술과 숙련에 따라 만들어 내는 양이 달라요.",
+      "whyItMatters": "토지, 자본과 함께 생산에 꼭 필요한 요소예요.",
+      "learning": {
+        "oneLine": "사람이 몸과 머리를 써서 재화를 만들거나 서비스를 제공하는 생산요소",
+        "why": "토지, 자본과 함께 생산에 꼭 필요한 요소예요.",
+        "example": "요리사가 음식을 만들고 교사가 수업을 해요.",
+        "limit": "같은 시간 일해도 기술과 숙련에 따라 만들어 내는 양이 달라요."
+      },
+      "evidence": [
+        {
+          "label": "ko.wikipedia.org",
+          "url": "https://ko.wikipedia.org/wiki/노동_(경제학)",
+          "locator": "노동",
+          "checkedAt": "2026-12-15",
+          "claim": "사람이 몸과 머리를 써서 재화를 만들거나 서비스를 제공하는 생산요소",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-87821c8c056a",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "노동 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "요리사가 음식을 만들고 교사가 수업을 해요. 사람이 몸과 머리를 써서 생산에 보태는 이것을 뭐라고 할까요?",
+      "hint": "토지, 자본과 함께 생산에 필요해요.",
+      "choices": [
+        "노동",
+        "분업",
+        "소비",
+        "인센티브"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "분업",
+          "reason": "‘분업’의 뜻은 ‘일을 여러 단계로 나눠 사람마다 한 가지를 맡는 방식’이에요."
+        },
+        {
+          "choice": "소비",
+          "reason": "‘소비’의 뜻은 ‘필요나 욕구를 충족하려고 재화와 서비스를 사용하는 활동’이에요."
+        },
+        {
+          "choice": "인센티브",
+          "reason": "‘인센티브’의 뜻은 ‘사람의 행동을 어떤 방향으로 이끄는 보상이나 불이익’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-0e574713211b",
+      "conceptId": "v1-harbor-0e574713211b",
+      "number": 1193,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "임금",
+      "topic": "경제학",
+      "format": "single_choice",
+      "takeaway": "노동을 제공한 대가로 받는 돈",
+      "explanation": "노동을 제공한 대가로 받는 돈. 대부분 가계가 버는 소득의 가장 큰 부분이에요. 편의점에서 한 시간 일하고 시급을 받아요. 같은 임금이라도 물가가 오르면 살 수 있는 양이 줄어요.",
+      "whyItMatters": "대부분 가계가 버는 소득의 가장 큰 부분이에요.",
+      "learning": {
+        "oneLine": "노동을 제공한 대가로 받는 돈",
+        "why": "대부분 가계가 버는 소득의 가장 큰 부분이에요.",
+        "example": "편의점에서 한 시간 일하고 시급을 받아요.",
+        "limit": "같은 임금이라도 물가가 오르면 살 수 있는 양이 줄어요."
+      },
+      "evidence": [
+        {
+          "label": "ko.wikipedia.org",
+          "url": "https://ko.wikipedia.org/wiki/임금",
+          "locator": "임금",
+          "checkedAt": "2026-12-15",
+          "claim": "노동을 제공한 대가로 받는 돈",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-0e574713211b",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "임금 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "편의점에서 한 시간 일하고 시급을 받았어요. 노동을 제공한 대가로 받는 이 돈은?",
+      "hint": "일한 만큼 받아요.",
+      "choices": [
+        "임금",
+        "이자",
+        "임대료",
+        "보험금"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "이자",
+          "reason": "‘이자’의 뜻은 ‘돈을 빌리거나 맡긴 대가로 주고받는 금액’이에요."
+        },
+        {
+          "choice": "임대료",
+          "reason": "‘임대료’의 뜻은 ‘공간이나 물건을 빌려 쓰는 대가’이에요."
+        },
+        {
+          "choice": "보험금",
+          "reason": "‘보험금’의 뜻은 ‘보험 사고 등 약정 조건에 따라 지급받는 돈’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-7e9ea5f52668",
+      "conceptId": "v1-harbor-7e9ea5f52668",
+      "number": 1243,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "시장",
+      "topic": "경제학",
+      "format": "single_choice",
+      "takeaway": "사려는 사람과 팔려는 사람이 만나 상품을 거래하는 곳이나 관계",
+      "explanation": "사려는 사람과 팔려는 사람이 만나 상품을 거래하는 곳이나 관계. 값이 정해지고 자원이 나뉘는 무대예요. 전통시장뿐 아니라 온라인 쇼핑몰과 주식 거래도 시장이에요. 모든 거래가 공정하게 이뤄지지는 않아 규칙이 필요해요.",
+      "whyItMatters": "값이 정해지고 자원이 나뉘는 무대예요.",
+      "learning": {
+        "oneLine": "사려는 사람과 팔려는 사람이 만나 상품을 거래하는 곳이나 관계",
+        "why": "값이 정해지고 자원이 나뉘는 무대예요.",
+        "example": "전통시장뿐 아니라 온라인 쇼핑몰과 주식 거래도 시장이에요.",
+        "limit": "모든 거래가 공정하게 이뤄지지는 않아 규칙이 필요해요."
+      },
+      "evidence": [
+        {
+          "label": "ko.wikipedia.org",
+          "url": "https://ko.wikipedia.org/wiki/시장",
+          "locator": "시장",
+          "checkedAt": "2026-12-15",
+          "claim": "사려는 사람과 팔려는 사람이 만나 상품을 거래하는 곳이나 관계",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-7e9ea5f52668",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "시장 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "전통시장, 온라인 쇼핑몰, 주식 거래처럼 사려는 사람과 팔려는 사람이 만나 거래하는 곳이나 관계를 뭐라고 할까요?",
+      "hint": "값이 정해지는 곳이에요.",
+      "choices": [
+        "시장",
+        "가계",
+        "기업",
+        "화폐"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "가계",
+          "reason": "‘가계’의 뜻은 ‘소득을 벌어 소비하고 저축하는, 한집에서 살림을 함께 하는 경제 단위’이에요."
+        },
+        {
+          "choice": "기업",
+          "reason": "‘기업’의 뜻은 ‘사람과 자본을 모아 재화와 서비스를 만들어 팔고 이윤을 얻으려는 경제 주체’이에요."
+        },
+        {
+          "choice": "화폐",
+          "reason": "‘화폐’의 뜻은 ‘교환의 수단이자 가치의 잣대, 가치를 저장하는 수단으로 널리 받아들여지는 것’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-bdcdd05daff5",
+      "conceptId": "v1-harbor-bdcdd05daff5",
+      "number": 1244,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "가격",
+      "topic": "경제학",
+      "format": "single_choice",
+      "takeaway": "상품 한 단위를 얻으려고 내야 하는 돈의 양",
+      "explanation": "상품 한 단위를 얻으려고 내야 하는 돈의 양. 사는 쪽과 파는 쪽에게 얼마나 귀한지 알려 주는 신호예요. 사과 한 개에 1,000원이라고 붙어 있어요. 정부가 정하거나 묶어 두면 시장 신호가 흐려질 수 있어요.",
+      "whyItMatters": "사는 쪽과 파는 쪽에게 얼마나 귀한지 알려 주는 신호예요.",
+      "learning": {
+        "oneLine": "상품 한 단위를 얻으려고 내야 하는 돈의 양",
+        "why": "사는 쪽과 파는 쪽에게 얼마나 귀한지 알려 주는 신호예요.",
+        "example": "사과 한 개에 1,000원이라고 붙어 있어요.",
+        "limit": "정부가 정하거나 묶어 두면 시장 신호가 흐려질 수 있어요."
+      },
+      "evidence": [
+        {
+          "label": "ko.wikipedia.org",
+          "url": "https://ko.wikipedia.org/wiki/가격",
+          "locator": "가격",
+          "checkedAt": "2026-12-15",
+          "claim": "상품 한 단위를 얻으려고 내야 하는 돈의 양",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-bdcdd05daff5",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "가격 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "사과 한 개를 사려면 1,000원을 내야 해요. 상품 한 단위를 얻으려고 내야 하는 이 돈의 양은?",
+      "hint": "물건에 붙은 숫자예요.",
+      "choices": [
+        "가격",
+        "화폐",
+        "매출",
+        "임금"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "화폐",
+          "reason": "‘화폐’의 뜻은 ‘교환의 수단이자 가치의 잣대, 가치를 저장하는 수단으로 널리 받아들여지는 것’이에요."
+        },
+        {
+          "choice": "매출",
+          "reason": "‘매출’의 뜻은 ‘상품이나 서비스를 팔아 얻은 판매 대금’이에요."
+        },
+        {
+          "choice": "임금",
+          "reason": "‘임금’의 뜻은 ‘노동을 제공한 대가로 받는 돈’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-9d225759e1b9",
+      "conceptId": "v1-harbor-9d225759e1b9",
+      "number": 1245,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "광고",
+      "topic": "경제학",
+      "format": "single_choice",
+      "takeaway": "상품이나 서비스를 많은 사람에게 알려 사고 싶게 만드는 활동",
+      "explanation": "상품이나 서비스를 많은 사람에게 알려 사고 싶게 만드는 활동. 새 상품을 알리고 다른 회사와 경쟁하는 수단이에요. 새 음료를 TV와 SNS에서 홍보해요. 과장되거나 거짓된 광고는 법으로 막아요.",
+      "whyItMatters": "새 상품을 알리고 다른 회사와 경쟁하는 수단이에요.",
+      "learning": {
+        "oneLine": "상품이나 서비스를 많은 사람에게 알려 사고 싶게 만드는 활동",
+        "why": "새 상품을 알리고 다른 회사와 경쟁하는 수단이에요.",
+        "example": "새 음료를 TV와 SNS에서 홍보해요.",
+        "limit": "과장되거나 거짓된 광고는 법으로 막아요."
+      },
+      "evidence": [
+        {
+          "label": "ko.wikipedia.org",
+          "url": "https://ko.wikipedia.org/wiki/광고",
+          "locator": "광고",
+          "checkedAt": "2026-12-15",
+          "claim": "상품이나 서비스를 많은 사람에게 알려 사고 싶게 만드는 활동",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-9d225759e1b9",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "광고 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "새 음료를 TV와 SNS에서 홍보해 많은 사람이 사고 싶게 만들었어요. 이런 활동은?",
+      "hint": "알려야 팔려요.",
+      "choices": [
+        "광고",
+        "브랜드",
+        "묶음판매",
+        "구독"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "브랜드",
+          "reason": "‘브랜드’의 뜻은 ‘한 회사의 상품을 다른 회사 상품과 구별하게 해 주는 이름, 로고, 이미지’이에요."
+        },
+        {
+          "choice": "묶음판매",
+          "reason": "‘묶음판매’의 뜻은 ‘여러 상품을 하나로 묶어 판매하는 방식’이에요."
+        },
+        {
+          "choice": "구독",
+          "reason": "‘구독’의 뜻은 ‘일정 기간이나 주기마다 이용 대가를 내는 서비스 방식’이에요."
         }
       ]
     }

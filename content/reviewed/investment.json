@@ -1,84 +1,9 @@
 {
-  "version": "2026-12-15.investment2",
+  "version": "2026-12-15.investment3",
   "mode": "local-prototype-editorial",
   "published": false,
-  "sha256": "bbe98ce714f09798167af52a53e7b3014dfc4400100d59021e4b7084edac93c1",
+  "sha256": "4829fa785aa281c8b8a4bff5a8cd6f152c13548ae5f4e462e2dfb2ec891ee6e3",
   "questions": [
-    {
-      "id": "v1-harbor-de3e05503dbd",
-      "conceptId": "v1-harbor-de3e05503dbd",
-      "number": 1593,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "주가",
-      "topic": "투자",
-      "format": "single_choice",
-      "takeaway": "주식 한 주가 시장에서 거래되는 가격",
-      "explanation": "주식 한 주가 시장에서 거래되는 가격. 회사에 대한 투자자들의 기대가 숫자로 드러나요. 좋은 실적이 발표되자 한 주에 5만 원이던 값이 6만 원으로 올랐어요. 단기 가격은 실제 가치와 상관없이 크게 흔들릴 수 있어요.",
-      "whyItMatters": "회사에 대한 투자자들의 기대가 숫자로 드러나요.",
-      "learning": {
-        "oneLine": "주식 한 주가 시장에서 거래되는 가격",
-        "why": "회사에 대한 투자자들의 기대가 숫자로 드러나요.",
-        "example": "좋은 실적이 발표되자 한 주에 5만 원이던 값이 6만 원으로 올랐어요.",
-        "limit": "단기 가격은 실제 가치와 상관없이 크게 흔들릴 수 있어요."
-      },
-      "evidence": [
-        {
-          "label": "en.wikipedia.org",
-          "url": "https://en.wikipedia.org/wiki/Share_price",
-          "locator": "주가",
-          "checkedAt": "2026-12-15",
-          "claim": "주식 한 주가 시장에서 거래되는 가격",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-de3e05503dbd",
-        "motif": "ledger",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 0,
-        "brief": "주가 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "좋은 실적이 발표되자 한 주에 5만 원이던 값이 6만 원으로 올랐어요. 이 가격은?",
-      "hint": "주식 한 주의 값이에요.",
-      "choices": [
-        "주가",
-        "시가총액",
-        "수익률",
-        "호가"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "시가총액",
-          "reason": "‘시가총액’의 뜻은 ‘주가에 발행된 주식 수를 곱한 회사의 시장 가치’이에요."
-        },
-        {
-          "choice": "수익률",
-          "reason": "‘수익률’의 뜻은 ‘투자한 돈에 비해 얼마를 벌거나 잃었는지를 퍼센트로 나타낸 것’이에요."
-        },
-        {
-          "choice": "호가",
-          "reason": "‘호가’의 뜻은 ‘주식을 사거나 팔려는 사람이 부르는 가격’이에요."
-        }
-      ]
-    },
     {
       "id": "v1-harbor-d34a32c5d95a",
       "conceptId": "v1-harbor-d34a32c5d95a",
@@ -122,10 +47,10 @@
       },
       "art": {
         "id": "v1-harbor-d34a32c5d95a",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "증권계좌 카드",
         "status": "modular-vector-draft"
       },
@@ -197,10 +122,10 @@
       },
       "art": {
         "id": "v1-harbor-bb34ad70d7fc",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "코스피 카드",
         "status": "modular-vector-draft"
       },
@@ -272,10 +197,10 @@
       },
       "art": {
         "id": "v1-harbor-aa685116d274",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "코스닥 카드",
         "status": "modular-vector-draft"
       },
@@ -347,10 +272,10 @@
       },
       "art": {
         "id": "v1-harbor-a85094d8e4e8",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "우량주 카드",
         "status": "modular-vector-draft"
       },
@@ -422,10 +347,10 @@
       },
       "art": {
         "id": "v1-harbor-39099046f36a",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "시가총액 카드",
         "status": "modular-vector-draft"
       },
@@ -433,7 +358,7 @@
       "hint": "주가에 주식 수를 곱해요.",
       "choices": [
         "시가총액",
-        "주가",
+        "시가",
         "거래량",
         "매출"
       ],
@@ -441,8 +366,8 @@
       "quizTitle": "이 장면의 이름",
       "distractorNotes": [
         {
-          "choice": "주가",
-          "reason": "‘주가’의 뜻은 ‘주식 한 주가 시장에서 거래되는 가격’이에요."
+          "choice": "시가",
+          "reason": "‘시가’의 뜻은 ‘주식시장이 열린 뒤 그날 처음 거래된 가격’이에요."
         },
         {
           "choice": "거래량",
@@ -497,10 +422,10 @@
       },
       "art": {
         "id": "v1-harbor-05bb54e31675",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "상한가 카드",
         "status": "modular-vector-draft"
       },
@@ -572,10 +497,10 @@
       },
       "art": {
         "id": "v1-harbor-b14597241593",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "하한가 카드",
         "status": "modular-vector-draft"
       },
@@ -601,156 +526,6 @@
         {
           "choice": "호가",
           "reason": "‘호가’의 뜻은 ‘주식을 사거나 팔려는 사람이 부르는 가격’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-6d5c18d33a64",
-      "conceptId": "v1-harbor-6d5c18d33a64",
-      "number": 1601,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "매수",
-      "topic": "투자",
-      "format": "single_choice",
-      "takeaway": "주식 같은 자산을 사는 것",
-      "explanation": "주식 같은 자산을 사는 것. 투자는 사는 것에서 시작해요. 앱에서 사고 싶은 주식 10주를 주문해 계좌에 들어왔어요. 사는 순간 가격 하락 위험도 함께 떠안아요.",
-      "whyItMatters": "투자는 사는 것에서 시작해요.",
-      "learning": {
-        "oneLine": "주식 같은 자산을 사는 것",
-        "why": "투자는 사는 것에서 시작해요.",
-        "example": "앱에서 사고 싶은 주식 10주를 주문해 계좌에 들어왔어요.",
-        "limit": "사는 순간 가격 하락 위험도 함께 떠안아요."
-      },
-      "evidence": [
-        {
-          "label": "en.wikipedia.org",
-          "url": "https://en.wikipedia.org/wiki/Order_(exchange)",
-          "locator": "매수",
-          "checkedAt": "2026-12-15",
-          "claim": "주식 같은 자산을 사는 것",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-6d5c18d33a64",
-        "motif": "ledger",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 0,
-        "brief": "매수 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "앱에서 사고 싶은 주식 10주를 주문했더니 계좌에 들어왔어요. 이것은?",
-      "hint": "사는 거예요.",
-      "choices": [
-        "매수",
-        "매도",
-        "분산투자",
-        "배당"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "매도",
-          "reason": "‘매도’의 뜻은 ‘가지고 있는 주식 같은 자산을 파는 것’이에요."
-        },
-        {
-          "choice": "분산투자",
-          "reason": "‘분산투자’의 뜻은 ‘투자 대상을 나누어 특정 위험에 치우침을 줄이는 방법’이에요."
-        },
-        {
-          "choice": "배당",
-          "reason": "‘배당’의 뜻은 ‘회사가 이익 등을 주주에게 나누어 주는 것’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-da1c1020ab46",
-      "conceptId": "v1-harbor-da1c1020ab46",
-      "number": 1602,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "매도",
-      "topic": "투자",
-      "format": "single_choice",
-      "takeaway": "가지고 있는 주식 같은 자산을 파는 것",
-      "explanation": "가지고 있는 주식 같은 자산을 파는 것. 수익이나 손실이 확정되는 순간이에요. 올랐던 주식 10주를 팔아 돈이 계좌로 들어왔어요. 팔고 나서 더 오를 수도 있어요.",
-      "whyItMatters": "수익이나 손실이 확정되는 순간이에요.",
-      "learning": {
-        "oneLine": "가지고 있는 주식 같은 자산을 파는 것",
-        "why": "수익이나 손실이 확정되는 순간이에요.",
-        "example": "올랐던 주식 10주를 팔아 돈이 계좌로 들어왔어요.",
-        "limit": "팔고 나서 더 오를 수도 있어요."
-      },
-      "evidence": [
-        {
-          "label": "en.wikipedia.org",
-          "url": "https://en.wikipedia.org/wiki/Order_(exchange)",
-          "locator": "매도",
-          "checkedAt": "2026-12-15",
-          "claim": "가지고 있는 주식 같은 자산을 파는 것",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-da1c1020ab46",
-        "motif": "ledger",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 0,
-        "brief": "매도 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "올랐던 주식 10주를 팔아 돈이 계좌로 들어왔어요. 이것은?",
-      "hint": "파는 거예요.",
-      "choices": [
-        "매도",
-        "매수",
-        "배당",
-        "장기투자"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "매수",
-          "reason": "‘매수’의 뜻은 ‘주식 같은 자산을 사는 것’이에요."
-        },
-        {
-          "choice": "배당",
-          "reason": "‘배당’의 뜻은 ‘회사가 이익 등을 주주에게 나누어 주는 것’이에요."
-        },
-        {
-          "choice": "장기투자",
-          "reason": "‘장기투자’의 뜻은 ‘짧은 가격 변동에 흔들리지 않고 몇 년 이상 오래 들고 가는 투자’이에요."
         }
       ]
     },
@@ -797,20 +572,20 @@
       },
       "art": {
         "id": "v1-harbor-0625d24869df",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "장기투자 카드",
         "status": "modular-vector-draft"
       },
-      "prompt": "20대에 산 주식을 짧은 등락에 팔지 않고 20년 동안 그대로 두었어요. 이 투자 방식은?",
-      "hint": "오래 들고 가요.",
+      "prompt": "20대에 산 지수 펀드를, 중간에 크게 떨어졌을 때도 팔지 않고 25년 동안 그대로 두었어요. 이 투자 방식은?",
+      "hint": "시간이 핵심이에요.",
       "choices": [
         "장기투자",
         "분산투자",
-        "테마주",
-        "매도"
+        "적립식",
+        "손절매"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -820,12 +595,12 @@
           "reason": "‘분산투자’의 뜻은 ‘투자 대상을 나누어 특정 위험에 치우침을 줄이는 방법’이에요."
         },
         {
-          "choice": "테마주",
-          "reason": "‘테마주’의 뜻은 ‘같은 화제나 기대에 묶여 함께 움직이는 여러 회사의 주식’이에요."
+          "choice": "적립식",
+          "reason": "‘적립식’의 뜻은 ‘정해진 기간마다 일정 금액을 나눠 넣는 방식’이에요."
         },
         {
-          "choice": "매도",
-          "reason": "‘매도’의 뜻은 ‘가지고 있는 주식 같은 자산을 파는 것’이에요."
+          "choice": "손절매",
+          "reason": "‘손절매’의 뜻은 ‘더 큰 손실을 막으려고 산 값보다 낮은 가격에 주식을 파는 것’이에요."
         }
       ]
     },
@@ -872,35 +647,35 @@
       },
       "art": {
         "id": "v1-harbor-2d65c7b55fd9",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "원금손실 카드",
         "status": "modular-vector-draft"
       },
-      "prompt": "100만 원을 넣은 주식이 떨어져 팔고 나니 80만 원만 남았어요. 처음 넣은 돈보다 줄어든 이 상황은?",
-      "hint": "예금과 달리 투자에서는 생길 수 있어요.",
+      "prompt": "100만 원을 넣은 펀드를 1년 뒤 환매하니 87만 원이 돌아왔어요. 이 상황은?",
+      "hint": "처음 넣은 돈과 돌려받은 돈을 비교해요.",
       "choices": [
         "원금손실",
+        "평가손익",
         "하한가",
-        "연체",
-        "상한가"
+        "만기환급금"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
       "distractorNotes": [
         {
+          "choice": "평가손익",
+          "reason": "‘평가손익’의 뜻은 ‘가지고 있는 주식을 지금 가격으로 따졌을 때의 이익이나 손실’이에요."
+        },
+        {
           "choice": "하한가",
           "reason": "‘하한가’의 뜻은 ‘하루에 주가가 떨어질 수 있는 최대 한도, 한국은 전날 종가보다 30%’이에요."
         },
         {
-          "choice": "연체",
-          "reason": "‘연체’의 뜻은 ‘약속한 지급일을 지나도록 돈을 내지 않은 상태’이에요."
-        },
-        {
-          "choice": "상한가",
-          "reason": "‘상한가’의 뜻은 ‘하루에 주가가 오를 수 있는 최대 한도, 한국은 전날 종가보다 30%’이에요."
+          "choice": "만기환급금",
+          "reason": "‘만기환급금’의 뜻은 ‘보험 계약 기간이 끝났을 때 돌려받는 돈’이에요."
         }
       ]
     },
@@ -947,10 +722,10 @@
       },
       "art": {
         "id": "v1-harbor-a07e8ff3db93",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "수익률 카드",
         "status": "modular-vector-draft"
       },
@@ -958,7 +733,7 @@
       "hint": "번 돈을 퍼센트로 나타내요.",
       "choices": [
         "수익률",
-        "주가",
+        "평가손익",
         "금리",
         "배당"
       ],
@@ -966,8 +741,8 @@
       "quizTitle": "이 장면의 이름",
       "distractorNotes": [
         {
-          "choice": "주가",
-          "reason": "‘주가’의 뜻은 ‘주식 한 주가 시장에서 거래되는 가격’이에요."
+          "choice": "평가손익",
+          "reason": "‘평가손익’의 뜻은 ‘가지고 있는 주식을 지금 가격으로 따졌을 때의 이익이나 손실’이에요."
         },
         {
           "choice": "금리",
@@ -1022,10 +797,10 @@
       },
       "art": {
         "id": "v1-harbor-8135b5ba450d",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "호가 카드",
         "status": "modular-vector-draft"
       },
@@ -1033,7 +808,7 @@
       "hint": "사고팔려는 사람이 불러요.",
       "choices": [
         "호가",
-        "주가",
+        "시가",
         "상한가",
         "시가총액"
       ],
@@ -1041,8 +816,8 @@
       "quizTitle": "이 장면의 이름",
       "distractorNotes": [
         {
-          "choice": "주가",
-          "reason": "‘주가’의 뜻은 ‘주식 한 주가 시장에서 거래되는 가격’이에요."
+          "choice": "시가",
+          "reason": "‘시가’의 뜻은 ‘주식시장이 열린 뒤 그날 처음 거래된 가격’이에요."
         },
         {
           "choice": "상한가",
@@ -1097,10 +872,10 @@
       },
       "art": {
         "id": "v1-harbor-90e1e3f2f82a",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "거래량 카드",
         "status": "modular-vector-draft"
       },
@@ -1110,7 +885,7 @@
         "거래량",
         "시가총액",
         "수익률",
-        "잔액"
+        "호가"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -1124,8 +899,8 @@
           "reason": "‘수익률’의 뜻은 ‘투자한 돈에 비해 얼마를 벌거나 잃었는지를 퍼센트로 나타낸 것’이에요."
         },
         {
-          "choice": "잔액",
-          "reason": "‘잔액’의 뜻은 ‘계좌나 카드에 지금 남아 있는 돈’이에요."
+          "choice": "호가",
+          "reason": "‘호가’의 뜻은 ‘주식을 사거나 팔려는 사람이 부르는 가격’이에요."
         }
       ]
     },
@@ -1172,10 +947,10 @@
       },
       "art": {
         "id": "v1-harbor-2f123f67497b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "증권거래소 카드",
         "status": "modular-vector-draft"
       },
@@ -1247,10 +1022,10 @@
       },
       "art": {
         "id": "v1-harbor-4ce55c55685b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "테마주 카드",
         "status": "modular-vector-draft"
       },
@@ -1322,10 +1097,10 @@
       },
       "art": {
         "id": "v1-harbor-2f1b8cb68c27",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "주가수익비율 카드",
         "status": "modular-vector-draft"
       },
@@ -1397,10 +1172,10 @@
       },
       "art": {
         "id": "v1-harbor-5331458b4787",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "주가순자산비율 카드",
         "status": "modular-vector-draft"
       },
@@ -1472,10 +1247,10 @@
       },
       "art": {
         "id": "v1-harbor-37600cd51f6a",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "자기자본이익률 카드",
         "status": "modular-vector-draft"
       },
@@ -1547,10 +1322,10 @@
       },
       "art": {
         "id": "v1-harbor-e2c13aa6d3d5",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "배당수익률 카드",
         "status": "modular-vector-draft"
       },
@@ -1622,10 +1397,10 @@
       },
       "art": {
         "id": "v1-harbor-385d8c8481c5",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "무상증자 카드",
         "status": "modular-vector-draft"
       },
@@ -1697,10 +1472,10 @@
       },
       "art": {
         "id": "v1-harbor-cae3e08fe847",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "액면분할 카드",
         "status": "modular-vector-draft"
       },
@@ -1772,10 +1547,10 @@
       },
       "art": {
         "id": "v1-harbor-e32e9c8c71bf",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "물적분할 카드",
         "status": "modular-vector-draft"
       },
@@ -1847,10 +1622,10 @@
       },
       "art": {
         "id": "v1-harbor-8f8e2275916d",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "블록딜 카드",
         "status": "modular-vector-draft"
       },
@@ -1922,10 +1697,10 @@
       },
       "art": {
         "id": "v1-harbor-5b6d86d6398d",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "서킷브레이커 카드",
         "status": "modular-vector-draft"
       },
@@ -1997,10 +1772,10 @@
       },
       "art": {
         "id": "v1-harbor-a3fc154616c0",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "사이드카 카드",
         "status": "modular-vector-draft"
       },
@@ -2072,10 +1847,10 @@
       },
       "art": {
         "id": "v1-harbor-852564642984",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "공모주 청약 카드",
         "status": "modular-vector-draft"
       },
@@ -2147,10 +1922,10 @@
       },
       "art": {
         "id": "v1-harbor-5267e9e43870",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "리츠 카드",
         "status": "modular-vector-draft"
       },
@@ -2222,10 +1997,10 @@
       },
       "art": {
         "id": "v1-harbor-70975fb0f1eb",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "성장주 카드",
         "status": "modular-vector-draft"
       },
@@ -2297,10 +2072,10 @@
       },
       "art": {
         "id": "v1-harbor-a0fda2245929",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "가치주 카드",
         "status": "modular-vector-draft"
       },
@@ -2372,10 +2147,10 @@
       },
       "art": {
         "id": "v1-harbor-aa68280a47ed",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "리밸런싱 카드",
         "status": "modular-vector-draft"
       },
@@ -2447,10 +2222,10 @@
       },
       "art": {
         "id": "v1-harbor-bbf0a8dc363f",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "우선주 카드",
         "status": "modular-vector-draft"
       },
@@ -2522,10 +2297,10 @@
       },
       "art": {
         "id": "v1-harbor-83836be5ffb2",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "시장가 주문 카드",
         "status": "modular-vector-draft"
       },
@@ -2597,10 +2372,10 @@
       },
       "art": {
         "id": "v1-harbor-2c9bc77ae51e",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "자본자산가격결정모형 카드",
         "status": "modular-vector-draft"
       },
@@ -2672,10 +2447,10 @@
       },
       "art": {
         "id": "v1-harbor-a51321d99bad",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "베타 카드",
         "status": "modular-vector-draft"
       },
@@ -2747,10 +2522,10 @@
       },
       "art": {
         "id": "v1-harbor-9271d058dff2",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "알파 카드",
         "status": "modular-vector-draft"
       },
@@ -2822,10 +2597,10 @@
       },
       "art": {
         "id": "v1-harbor-0ecd9957fb4f",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "샤프 지수 카드",
         "status": "modular-vector-draft"
       },
@@ -2897,10 +2672,10 @@
       },
       "art": {
         "id": "v1-harbor-f6daff7207ea",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "현대 포트폴리오 이론 카드",
         "status": "modular-vector-draft"
       },
@@ -2972,10 +2747,10 @@
       },
       "art": {
         "id": "v1-harbor-bc94778d67d3",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "효율적 투자선 카드",
         "status": "modular-vector-draft"
       },
@@ -3047,10 +2822,10 @@
       },
       "art": {
         "id": "v1-harbor-8b6a09face4b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "체계적 위험 카드",
         "status": "modular-vector-draft"
       },
@@ -3122,10 +2897,10 @@
       },
       "art": {
         "id": "v1-harbor-e0dbc3cc9423",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "비체계적 위험 카드",
         "status": "modular-vector-draft"
       },
@@ -3197,10 +2972,10 @@
       },
       "art": {
         "id": "v1-harbor-00f3f1ed2f33",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "3요인 모형 카드",
         "status": "modular-vector-draft"
       },
@@ -3272,10 +3047,10 @@
       },
       "art": {
         "id": "v1-harbor-83d61be5a07a",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "모멘텀 효과 카드",
         "status": "modular-vector-draft"
       },
@@ -3347,10 +3122,10 @@
       },
       "art": {
         "id": "v1-harbor-311826fb98d4",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "랜덤워크 카드",
         "status": "modular-vector-draft"
       },
@@ -3422,10 +3197,10 @@
       },
       "art": {
         "id": "v1-harbor-ea075a4ab8b7",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "배당할인모형 카드",
         "status": "modular-vector-draft"
       },
@@ -3497,10 +3272,10 @@
       },
       "art": {
         "id": "v1-harbor-bf4b9bad52f5",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "현금흐름할인법 카드",
         "status": "modular-vector-draft"
       },
@@ -3572,10 +3347,10 @@
       },
       "art": {
         "id": "v1-harbor-81ed0611ffc4",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "가중평균자본비용 카드",
         "status": "modular-vector-draft"
       },
@@ -3647,10 +3422,10 @@
       },
       "art": {
         "id": "v1-harbor-bb80a86bf9e9",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "모딜리아니-밀러 정리 카드",
         "status": "modular-vector-draft"
       },
@@ -3722,10 +3497,10 @@
       },
       "art": {
         "id": "v1-harbor-4f68755d4f2c",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "처분효과 카드",
         "status": "modular-vector-draft"
       },
@@ -3797,10 +3572,10 @@
       },
       "art": {
         "id": "v1-harbor-1f1bbd3b8b9f",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "소수점 투자 카드",
         "status": "modular-vector-draft"
       },
@@ -3872,15 +3647,15 @@
       },
       "art": {
         "id": "v1-harbor-3219d7025fbb",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "해외주식 카드",
         "status": "modular-vector-draft"
       },
       "prompt": "미국 시장에 상장된 기술 회사 주식을 달러로 바꿔 샀어요. 이 주식은?",
-      "hint": "다른 나라 시장에 상장돼 있어요.",
+      "hint": "어느 나라 시장인지가 핵심이에요.",
       "choices": [
         "해외주식",
         "코스닥",
@@ -3947,10 +3722,10 @@
       },
       "art": {
         "id": "v1-harbor-2ced40456629",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "손절매 카드",
         "status": "modular-vector-draft"
       },
@@ -4022,10 +3797,10 @@
       },
       "art": {
         "id": "v1-harbor-578ec325b35d",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "시가 카드",
         "status": "modular-vector-draft"
       },
@@ -4097,10 +3872,10 @@
       },
       "art": {
         "id": "v1-harbor-00d92793bee1",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "종가 카드",
         "status": "modular-vector-draft"
       },
@@ -4172,10 +3947,10 @@
       },
       "art": {
         "id": "v1-harbor-1066c4fecc24",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "예수금 카드",
         "status": "modular-vector-draft"
       },
@@ -4247,20 +4022,20 @@
       },
       "art": {
         "id": "v1-harbor-31ecb0030212",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "개미 투자자 카드",
         "status": "modular-vector-draft"
       },
-      "prompt": "직장인이 월급 일부로 휴대전화 앱에서 직접 주식을 사고팔았어요. 이런 개인 투자자를 부르는 말은?",
-      "hint": "적은 돈으로 직접 투자해요.",
+      "prompt": "회사원 김 씨가 퇴근 뒤 휴대전화 앱으로 주식을 직접 사고팔아요. 시장에서 김 씨 같은 개인 투자자를 흔히 부르는 말은?",
+      "hint": "작지만 많아요.",
       "choices": [
         "개미 투자자",
         "외국인 투자자",
-        "보증인",
-        "보험계약자"
+        "보험설계사",
+        "예금주"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -4270,12 +4045,12 @@
           "reason": "‘외국인 투자자’의 뜻은 ‘다른 나라에 사는 개인이나 기관으로서 국내 주식에 투자하는 사람’이에요."
         },
         {
-          "choice": "보증인",
-          "reason": "‘보증인’의 뜻은 ‘다른 사람의 채무에 대해 보증 책임을 지는 사람’이에요."
+          "choice": "보험설계사",
+          "reason": "‘보험설계사’의 뜻은 ‘고객에게 맞는 보험을 설명하고 가입을 도와주는 사람’이에요."
         },
         {
-          "choice": "보험계약자",
-          "reason": "‘보험계약자’의 뜻은 ‘보험회사와 계약을 맺고 보험료를 내는 사람’이에요."
+          "choice": "예금주",
+          "reason": "‘예금주’의 뜻은 ‘은행 계좌의 주인으로 이름이 올라 있는 사람’이에요."
         }
       ]
     },
@@ -4322,10 +4097,10 @@
       },
       "art": {
         "id": "v1-harbor-59c73adae192",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "외국인 투자자 카드",
         "status": "modular-vector-draft"
       },
@@ -4397,20 +4172,20 @@
       },
       "art": {
         "id": "v1-harbor-3cd2df563166",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "차트 카드",
         "status": "modular-vector-draft"
       },
-      "prompt": "지난 1년 주가 흐름을 봉과 선으로 그린 그림을 봤어요. 이것은?",
-      "hint": "가격 흐름을 그림으로 보여 줘요.",
+      "prompt": "빨간 봉과 파란 봉이 이어진 그림을 보며 주가가 석 달째 내려가는 흐름을 확인했어요. 이 그림은?",
+      "hint": "흐름을 한눈에 보여 줘요.",
       "choices": [
         "차트",
         "거래량",
-        "시가총액",
-        "호가"
+        "호가",
+        "시가총액"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -4420,12 +4195,12 @@
           "reason": "‘거래량’의 뜻은 ‘정해진 기간 동안 사고팔린 주식의 수’이에요."
         },
         {
-          "choice": "시가총액",
-          "reason": "‘시가총액’의 뜻은 ‘주가에 발행된 주식 수를 곱한 회사의 시장 가치’이에요."
-        },
-        {
           "choice": "호가",
           "reason": "‘호가’의 뜻은 ‘주식을 사거나 팔려는 사람이 부르는 가격’이에요."
+        },
+        {
+          "choice": "시가총액",
+          "reason": "‘시가총액’의 뜻은 ‘주가에 발행된 주식 수를 곱한 회사의 시장 가치’이에요."
         }
       ]
     },
@@ -4472,10 +4247,10 @@
       },
       "art": {
         "id": "v1-harbor-70b55cac8e21",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "평가손익 카드",
         "status": "modular-vector-draft"
       },
@@ -4547,10 +4322,10 @@
       },
       "art": {
         "id": "v1-harbor-92a92954205b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "증권거래세 카드",
         "status": "modular-vector-draft"
       },
@@ -4622,10 +4397,10 @@
       },
       "art": {
         "id": "v1-harbor-1280e456d028",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "투자 성향 카드",
         "status": "modular-vector-draft"
       },
@@ -4697,20 +4472,20 @@
       },
       "art": {
         "id": "v1-harbor-a37fcec729b7",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "대형주 카드",
         "status": "modular-vector-draft"
       },
-      "prompt": "시가총액 순위 맨 위에 있는 반도체 회사 주식을 샀어요. 이런 주식은?",
-      "hint": "시장에서 비중이 커요.",
+      "prompt": "시가총액이 수백조 원이라 코스피 지수를 크게 움직이는 회사의 주식을 샀어요. 이런 주식은?",
+      "hint": "회사의 크기로 나눈 말이에요.",
       "choices": [
         "대형주",
         "소형주",
         "테마주",
-        "코스닥"
+        "공모주"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -4724,8 +4499,8 @@
           "reason": "‘테마주’의 뜻은 ‘같은 화제나 기대에 묶여 함께 움직이는 여러 회사의 주식’이에요."
         },
         {
-          "choice": "코스닥",
-          "reason": "‘코스닥’의 뜻은 ‘기술·벤처 기업 중심의 한국 주식시장, 또는 그 시장의 주가지수’이에요."
+          "choice": "공모주",
+          "reason": "‘공모주’의 뜻은 ‘회사가 상장하면서 일반 투자자에게 청약을 받아 파는 주식’이에요."
         }
       ]
     },
@@ -4772,20 +4547,20 @@
       },
       "art": {
         "id": "v1-harbor-70fd039911fb",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "소형주 카드",
         "status": "modular-vector-draft"
       },
       "prompt": "시가총액이 수백억 원인 작은 부품 회사 주식을 샀어요. 이런 주식은?",
-      "hint": "회사 규모가 작아요.",
+      "hint": "회사의 크기로 나눈 말이에요.",
       "choices": [
         "소형주",
         "대형주",
-        "우량주",
-        "테마주"
+        "테마주",
+        "공모주"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -4795,12 +4570,12 @@
           "reason": "‘대형주’의 뜻은 ‘시가총액이 커서 시장에서 큰 비중을 차지하는 회사의 주식’이에요."
         },
         {
-          "choice": "우량주",
-          "reason": "‘우량주’의 뜻은 ‘실적과 재무 상태가 좋고 오랫동안 안정적으로 성장해 온 대형 회사의 주식’이에요."
-        },
-        {
           "choice": "테마주",
           "reason": "‘테마주’의 뜻은 ‘같은 화제나 기대에 묶여 함께 움직이는 여러 회사의 주식’이에요."
+        },
+        {
+          "choice": "공모주",
+          "reason": "‘공모주’의 뜻은 ‘회사가 상장하면서 일반 투자자에게 청약을 받아 파는 주식’이에요."
         }
       ]
     },
@@ -4847,10 +4622,10 @@
       },
       "art": {
         "id": "v1-harbor-706c5bbf47b8",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "주주총회 카드",
         "status": "modular-vector-draft"
       },
@@ -4922,10 +4697,10 @@
       },
       "art": {
         "id": "v1-harbor-8ad4a961d843",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "의결권 카드",
         "status": "modular-vector-draft"
       },
@@ -4997,10 +4772,10 @@
       },
       "art": {
         "id": "v1-harbor-48c4fe48d149",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "매매수수료 카드",
         "status": "modular-vector-draft"
       },
@@ -5072,10 +4847,10 @@
       },
       "art": {
         "id": "v1-harbor-7a2106d58cda",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "보통주 카드",
         "status": "modular-vector-draft"
       },
@@ -5147,10 +4922,10 @@
       },
       "art": {
         "id": "v1-harbor-aedd5cdece29",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "지정가 주문 카드",
         "status": "modular-vector-draft"
       },
@@ -5222,10 +4997,10 @@
       },
       "art": {
         "id": "v1-harbor-6f09ed21f109",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "경기방어주 카드",
         "status": "modular-vector-draft"
       },
@@ -5297,10 +5072,10 @@
       },
       "art": {
         "id": "v1-harbor-e97569cd3e0e",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "경기민감주 카드",
         "status": "modular-vector-draft"
       },
@@ -5372,10 +5147,10 @@
       },
       "art": {
         "id": "v1-harbor-6a43d0728089",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "분할매수 카드",
         "status": "modular-vector-draft"
       },
@@ -5447,10 +5222,10 @@
       },
       "art": {
         "id": "v1-harbor-bf49bd0b2650",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "포트폴리오 카드",
         "status": "modular-vector-draft"
       },
@@ -5522,10 +5297,10 @@
       },
       "art": {
         "id": "v1-harbor-65b20b3c89b2",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "벤치마크 카드",
         "status": "modular-vector-draft"
       },
@@ -5597,10 +5372,10 @@
       },
       "art": {
         "id": "v1-harbor-fa7c8b8adde9",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "기관투자자 카드",
         "status": "modular-vector-draft"
       },
@@ -5672,10 +5447,10 @@
       },
       "art": {
         "id": "v1-harbor-4f8a5f8079b0",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "코넥스 카드",
         "status": "modular-vector-draft"
       },
@@ -5747,10 +5522,10 @@
       },
       "art": {
         "id": "v1-harbor-df9a8e525d61",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "배당성향 카드",
         "status": "modular-vector-draft"
       },
@@ -5822,10 +5597,10 @@
       },
       "art": {
         "id": "v1-harbor-e0c95863abfa",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "주당순이익 카드",
         "status": "modular-vector-draft"
       },
@@ -5897,10 +5672,10 @@
       },
       "art": {
         "id": "v1-harbor-7fac14a63fbd",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "공모가 카드",
         "status": "modular-vector-draft"
       },
@@ -5972,10 +5747,10 @@
       },
       "art": {
         "id": "v1-harbor-0f98c7e895ed",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "지분율 카드",
         "status": "modular-vector-draft"
       },
@@ -6047,10 +5822,10 @@
       },
       "art": {
         "id": "v1-harbor-2b24101d5559",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "스톡옵션 카드",
         "status": "modular-vector-draft"
       },
@@ -6122,10 +5897,10 @@
       },
       "art": {
         "id": "v1-harbor-ba9b481f7c76",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "동시호가 카드",
         "status": "modular-vector-draft"
       },
@@ -6197,10 +5972,10 @@
       },
       "art": {
         "id": "v1-harbor-bdf675ea1494",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "배당락 카드",
         "status": "modular-vector-draft"
       },
@@ -6272,10 +6047,10 @@
       },
       "art": {
         "id": "v1-harbor-5b32a010295d",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "차익거래가격결정이론 카드",
         "status": "modular-vector-draft"
       },
@@ -6347,10 +6122,10 @@
       },
       "art": {
         "id": "v1-harbor-718d7757a20c",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "소형주 효과 카드",
         "status": "modular-vector-draft"
       },
@@ -6422,10 +6197,10 @@
       },
       "art": {
         "id": "v1-harbor-c7dc04a4468b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "1월 효과 카드",
         "status": "modular-vector-draft"
       },
@@ -6497,10 +6272,10 @@
       },
       "art": {
         "id": "v1-harbor-c2e604d10da3",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "행동재무학 카드",
         "status": "modular-vector-draft"
       },
@@ -6572,10 +6347,10 @@
       },
       "art": {
         "id": "v1-harbor-485e14a6d038",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "군집행동 카드",
         "status": "modular-vector-draft"
       },
@@ -6647,10 +6422,10 @@
       },
       "art": {
         "id": "v1-harbor-9bf260ffea58",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "리스크 패리티 카드",
         "status": "modular-vector-draft"
       },
@@ -6722,10 +6497,10 @@
       },
       "art": {
         "id": "v1-harbor-d1b04f89d7bc",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "스마트 베타 카드",
         "status": "modular-vector-draft"
       },
@@ -6797,10 +6572,10 @@
       },
       "art": {
         "id": "v1-harbor-ad2526d0a96b",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "정보비율 카드",
         "status": "modular-vector-draft"
       },
@@ -6872,10 +6647,10 @@
       },
       "art": {
         "id": "v1-harbor-010fb708b1fe",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "트레이너 지수 카드",
         "status": "modular-vector-draft"
       },
@@ -6947,10 +6722,10 @@
       },
       "art": {
         "id": "v1-harbor-5b22c411b408",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "자본시장선 카드",
         "status": "modular-vector-draft"
       },
@@ -7022,10 +6797,10 @@
       },
       "art": {
         "id": "v1-harbor-b1cbf42ae067",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "증권시장선 카드",
         "status": "modular-vector-draft"
       },
@@ -7097,10 +6872,10 @@
       },
       "art": {
         "id": "v1-harbor-f4503685d046",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "켈리 기준 카드",
         "status": "modular-vector-draft"
       },
@@ -7172,10 +6947,10 @@
       },
       "art": {
         "id": "v1-harbor-029aa9a41078",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "평균회귀 카드",
         "status": "modular-vector-draft"
       },
@@ -7247,10 +7022,10 @@
       },
       "art": {
         "id": "v1-harbor-82c27de7419e",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "이벤트 스터디 카드",
         "status": "modular-vector-draft"
       },
@@ -7322,10 +7097,10 @@
       },
       "art": {
         "id": "v1-harbor-f63be7fc7882",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "과잉확신 편향 카드",
         "status": "modular-vector-draft"
       },
@@ -7397,10 +7172,10 @@
       },
       "art": {
         "id": "v1-harbor-5c0df60dfd72",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "안전마진 카드",
         "status": "modular-vector-draft"
       },
@@ -7472,10 +7247,10 @@
       },
       "art": {
         "id": "v1-harbor-eeacf61e4899",
-        "motif": "ledger",
+        "motif": "house",
         "companion": "ledger",
         "palette": "harbor",
-        "composition": 0,
+        "composition": 1,
         "brief": "적대적 인수합병 카드",
         "status": "modular-vector-draft"
       },
@@ -7501,6 +7276,458 @@
         {
           "choice": "공매도",
           "reason": "‘공매도’의 뜻은 ‘갖고 있지 않은 주식을 빌려서 먼저 판 뒤 나중에 사서 갚는 투자 방법’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-5a8de3db9f72",
+      "conceptId": "v1-harbor-5a8de3db9f72",
+      "number": 9301,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "상장",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "회사의 주식이 증권거래소에서 사고팔릴 수 있도록 등록되는 것",
+      "explanation": "회사의 주식이 증권거래소에서 사고팔릴 수 있도록 등록되는 것. 상장해야 누구나 거래소에서 그 회사 주식을 살 수 있어요 심사를 통과한 회사가 첫 거래일에 코스닥에서 거래를 시작했어요 상장 뒤에도 기준을 못 지키면 상장폐지될 수 있어요",
+      "whyItMatters": "상장해야 누구나 거래소에서 그 회사 주식을 살 수 있어요",
+      "learning": {
+        "oneLine": "회사의 주식이 증권거래소에서 사고팔릴 수 있도록 등록되는 것",
+        "why": "상장해야 누구나 거래소에서 그 회사 주식을 살 수 있어요",
+        "example": "심사를 통과한 회사가 첫 거래일에 코스닥에서 거래를 시작했어요",
+        "limit": "상장 뒤에도 기준을 못 지키면 상장폐지될 수 있어요"
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Listing_(finance)",
+          "locator": "상장",
+          "checkedAt": "2026-12-15",
+          "claim": "회사의 주식이 증권거래소에서 사고팔릴 수 있도록 등록되는 것",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-5a8de3db9f72",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "상장 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "거래소 심사를 통과한 바이오 회사의 주식이 오늘부터 코스닥에서 누구나 사고팔 수 있게 됐어요. 이것은?",
+      "hint": "이날부터 누구나 살 수 있어요.",
+      "choices": [
+        "상장",
+        "우량주",
+        "시가총액",
+        "공모주"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "우량주",
+          "reason": "‘우량주’의 뜻은 ‘실적과 재무 상태가 좋고 오랫동안 안정적으로 성장해 온 대형 회사의 주식’이에요."
+        },
+        {
+          "choice": "시가총액",
+          "reason": "‘시가총액’의 뜻은 ‘주가에 발행된 주식 수를 곱한 회사의 시장 가치’이에요."
+        },
+        {
+          "choice": "공모주",
+          "reason": "‘공모주’의 뜻은 ‘회사가 상장하면서 일반 투자자에게 청약을 받아 파는 주식’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-f15835418207",
+      "conceptId": "v1-harbor-f15835418207",
+      "number": 9302,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "액면가",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "회사 정관에 정해 둔 주식 한 주의 명목 금액",
+      "explanation": "회사 정관에 정해 둔 주식 한 주의 명목 금액. 회사 자본금을 정하는 기준일 뿐 실제 거래 가격과는 달라요 액면가 5천 원인 주식이 시장에서는 7만 원에 거래됐어요 액면가가 높다고 비싼 주식이라는 뜻은 아니에요",
+      "whyItMatters": "회사 자본금을 정하는 기준일 뿐 실제 거래 가격과는 달라요",
+      "learning": {
+        "oneLine": "회사 정관에 정해 둔 주식 한 주의 명목 금액",
+        "why": "회사 자본금을 정하는 기준일 뿐 실제 거래 가격과는 달라요",
+        "example": "액면가 5천 원인 주식이 시장에서는 7만 원에 거래됐어요",
+        "limit": "액면가가 높다고 비싼 주식이라는 뜻은 아니에요"
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Par_value",
+          "locator": "액면가",
+          "checkedAt": "2026-12-15",
+          "claim": "회사 정관에 정해 둔 주식 한 주의 명목 금액",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-f15835418207",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "액면가 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "회사 정관에 정한 한 주의 금액은 5천 원인데, 시장에서는 7만 원에 거래돼요. 이 5천 원은?",
+      "hint": "시장에서 거래되는 값이 아니에요.",
+      "choices": [
+        "액면가",
+        "시가",
+        "종가",
+        "시가총액"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "시가",
+          "reason": "‘시가’의 뜻은 ‘주식시장이 열린 뒤 그날 처음 거래된 가격’이에요."
+        },
+        {
+          "choice": "종가",
+          "reason": "‘종가’의 뜻은 ‘그날 주식시장이 끝날 때 마지막으로 정해진 가격’이에요."
+        },
+        {
+          "choice": "시가총액",
+          "reason": "‘시가총액’의 뜻은 ‘주가에 발행된 주식 수를 곱한 회사의 시장 가치’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-e2373c6e6248",
+      "conceptId": "v1-harbor-e2373c6e6248",
+      "number": 9303,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "공모주",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "회사가 상장하면서 일반 투자자에게 청약을 받아 파는 주식",
+      "explanation": "회사가 상장하면서 일반 투자자에게 청약을 받아 파는 주식. 상장 전에 정해진 값으로 살 기회예요 청약 증거금을 넣고 신청했더니 경쟁이 치열해 두 주만 받았어요 상장 뒤 공모가보다 떨어질 수도 있어요",
+      "whyItMatters": "상장 전에 정해진 값으로 살 기회예요",
+      "learning": {
+        "oneLine": "회사가 상장하면서 일반 투자자에게 청약을 받아 파는 주식",
+        "why": "상장 전에 정해진 값으로 살 기회예요",
+        "example": "청약 증거금을 넣고 신청했더니 경쟁이 치열해 두 주만 받았어요",
+        "limit": "상장 뒤 공모가보다 떨어질 수도 있어요"
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Initial_public_offering",
+          "locator": "공모주",
+          "checkedAt": "2026-12-15",
+          "claim": "회사가 상장하면서 일반 투자자에게 청약을 받아 파는 주식",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-e2373c6e6248",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "공모주 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "곧 상장할 회사가 일반 투자자에게 청약을 받아, 증거금을 넣고 신청한 사람들에게 정해진 값으로 나눠 판 주식은?",
+      "hint": "상장 전에 청약으로 받아요.",
+      "choices": [
+        "공모주",
+        "우량주",
+        "테마주",
+        "소형주"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "우량주",
+          "reason": "‘우량주’의 뜻은 ‘실적과 재무 상태가 좋고 오랫동안 안정적으로 성장해 온 대형 회사의 주식’이에요."
+        },
+        {
+          "choice": "테마주",
+          "reason": "‘테마주’의 뜻은 ‘같은 화제나 기대에 묶여 함께 움직이는 여러 회사의 주식’이에요."
+        },
+        {
+          "choice": "소형주",
+          "reason": "‘소형주’의 뜻은 ‘시가총액이 작은 회사의 주식’이에요."
+        }
+      ]
+    }
+  ],
+  "retired": [
+    {
+      "id": "v1-harbor-de3e05503dbd",
+      "conceptId": "v1-harbor-de3e05503dbd",
+      "number": 1593,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "주가",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "주식 한 주가 시장에서 거래되는 가격",
+      "explanation": "주식 한 주가 시장에서 거래되는 가격. 회사에 대한 투자자들의 기대가 숫자로 드러나요. 좋은 실적이 발표되자 한 주에 5만 원이던 값이 6만 원으로 올랐어요. 단기 가격은 실제 가치와 상관없이 크게 흔들릴 수 있어요.",
+      "whyItMatters": "회사에 대한 투자자들의 기대가 숫자로 드러나요.",
+      "learning": {
+        "oneLine": "주식 한 주가 시장에서 거래되는 가격",
+        "why": "회사에 대한 투자자들의 기대가 숫자로 드러나요.",
+        "example": "좋은 실적이 발표되자 한 주에 5만 원이던 값이 6만 원으로 올랐어요.",
+        "limit": "단기 가격은 실제 가치와 상관없이 크게 흔들릴 수 있어요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Share_price",
+          "locator": "주가",
+          "checkedAt": "2026-12-15",
+          "claim": "주식 한 주가 시장에서 거래되는 가격",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-de3e05503dbd",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "주가 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "좋은 실적이 발표되자 한 주에 5만 원이던 값이 6만 원으로 올랐어요. 이 가격은?",
+      "hint": "주식 한 주의 값이에요.",
+      "choices": [
+        "주가",
+        "시가총액",
+        "수익률",
+        "호가"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "시가총액",
+          "reason": "‘시가총액’의 뜻은 ‘주가에 발행된 주식 수를 곱한 회사의 시장 가치’이에요."
+        },
+        {
+          "choice": "수익률",
+          "reason": "‘수익률’의 뜻은 ‘투자한 돈에 비해 얼마를 벌거나 잃었는지를 퍼센트로 나타낸 것’이에요."
+        },
+        {
+          "choice": "호가",
+          "reason": "‘호가’의 뜻은 ‘주식을 사거나 팔려는 사람이 부르는 가격’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-6d5c18d33a64",
+      "conceptId": "v1-harbor-6d5c18d33a64",
+      "number": 1601,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "매수",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "주식 같은 자산을 사는 것",
+      "explanation": "주식 같은 자산을 사는 것. 투자는 사는 것에서 시작해요. 앱에서 사고 싶은 주식 10주를 주문해 계좌에 들어왔어요. 사는 순간 가격 하락 위험도 함께 떠안아요.",
+      "whyItMatters": "투자는 사는 것에서 시작해요.",
+      "learning": {
+        "oneLine": "주식 같은 자산을 사는 것",
+        "why": "투자는 사는 것에서 시작해요.",
+        "example": "앱에서 사고 싶은 주식 10주를 주문해 계좌에 들어왔어요.",
+        "limit": "사는 순간 가격 하락 위험도 함께 떠안아요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Order_(exchange)",
+          "locator": "매수",
+          "checkedAt": "2026-12-15",
+          "claim": "주식 같은 자산을 사는 것",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-6d5c18d33a64",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "매수 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "앱에서 사고 싶은 주식 10주를 주문했더니 계좌에 들어왔어요. 이것은?",
+      "hint": "사는 거예요.",
+      "choices": [
+        "매수",
+        "매도",
+        "분산투자",
+        "배당"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "매도",
+          "reason": "‘매도’의 뜻은 ‘가지고 있는 주식 같은 자산을 파는 것’이에요."
+        },
+        {
+          "choice": "분산투자",
+          "reason": "‘분산투자’의 뜻은 ‘투자 대상을 나누어 특정 위험에 치우침을 줄이는 방법’이에요."
+        },
+        {
+          "choice": "배당",
+          "reason": "‘배당’의 뜻은 ‘회사가 이익 등을 주주에게 나누어 주는 것’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-da1c1020ab46",
+      "conceptId": "v1-harbor-da1c1020ab46",
+      "number": 1602,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "매도",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "가지고 있는 주식 같은 자산을 파는 것",
+      "explanation": "가지고 있는 주식 같은 자산을 파는 것. 수익이나 손실이 확정되는 순간이에요. 올랐던 주식 10주를 팔아 돈이 계좌로 들어왔어요. 팔고 나서 더 오를 수도 있어요.",
+      "whyItMatters": "수익이나 손실이 확정되는 순간이에요.",
+      "learning": {
+        "oneLine": "가지고 있는 주식 같은 자산을 파는 것",
+        "why": "수익이나 손실이 확정되는 순간이에요.",
+        "example": "올랐던 주식 10주를 팔아 돈이 계좌로 들어왔어요.",
+        "limit": "팔고 나서 더 오를 수도 있어요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Order_(exchange)",
+          "locator": "매도",
+          "checkedAt": "2026-12-15",
+          "claim": "가지고 있는 주식 같은 자산을 파는 것",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-da1c1020ab46",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "매도 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "올랐던 주식 10주를 팔아 돈이 계좌로 들어왔어요. 이것은?",
+      "hint": "파는 거예요.",
+      "choices": [
+        "매도",
+        "매수",
+        "배당",
+        "장기투자"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "매수",
+          "reason": "‘매수’의 뜻은 ‘주식 같은 자산을 사는 것’이에요."
+        },
+        {
+          "choice": "배당",
+          "reason": "‘배당’의 뜻은 ‘회사가 이익 등을 주주에게 나누어 주는 것’이에요."
+        },
+        {
+          "choice": "장기투자",
+          "reason": "‘장기투자’의 뜻은 ‘짧은 가격 변동에 흔들리지 않고 몇 년 이상 오래 들고 가는 투자’이에요."
         }
       ]
     }
