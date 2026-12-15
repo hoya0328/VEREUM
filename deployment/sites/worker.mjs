@@ -106,10 +106,12 @@ export function createHostedWorker({
         if (!url.pathname.startsWith('/api/')) {
           if (!['GET', 'HEAD'].includes(request.method))
             return json(405, { error: { code: 'METHOD', message: '지원하지 않는 요청이에요.' } });
-          const path = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname);
+          // '/'는 index.html, 확장자 없는 주소(/edition)는 같은 이름의 .html로 열어요.
+          let path = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname);
+          if (!allowedAssets.has(path) && allowedAssets.has(path + '.html')) path += '.html';
           if (!allowedAssets.has(path) || !env.ASSETS?.fetch)
             throw new GameError('NOT_FOUND', '페이지를 찾을 수 없어요.', 404);
-          const asset = await env.ASSETS.fetch(request);
+          const asset = await env.ASSETS.fetch(new Request(new URL(path + url.search, url), request));
           const headers = new Headers(asset.headers);
           for (const [name, value] of Object.entries(securityHeaders)) headers.set(name, value);
           headers.set('Cache-Control', 'no-cache');
