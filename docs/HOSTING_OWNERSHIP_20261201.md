@@ -38,3 +38,13 @@
 ## 정정 후 검증
 
 207개 회귀·verify·활성1080합성·구문/비밀정보 검사를 통과했다. 이 중15개가 실제로 다른owner, viewer/editor대체, 만료/미래/누락 근거, 폐기된ID와 정상owner양성대조를 다룬다. 현재 build:hosted는예상대로거절되고새임시출력도만들지않는다. 실제로컬23테이블141행의값/해시는그대로다. 이통과결과가클라우드소유권이전이나게시중지를의미하지않는다.
+
+## 2026-12-15 호스팅 선택
+
+- 창업자 결정: Sites 대신 **Cloudflare Workers + D1**(기존 `deployment/sites` 구조 그대로)에 배포하고, Cloudflare Access로 창업자 본인만 접속하게 한다.
+- 확인 결과: 이 PC의 wrangler는 창업자 계정이 아닌 다른 Cloudflare 계정으로 로그인돼 있다(이메일 해시 불일치). 이 계정으로는 배포하지 않는다.
+- 다음 순서: 창업자 계정으로 Cloudflare에 가입·로그인 → `wrangler logout` 후 `wrangler login` → `wrangler whoami` 이메일 해시가 `requiredOwnerEmailSha256`와 같은지 확인 → 소유 확인 검사를 Cloudflare 계정 기준으로 맞춘 뒤 D1 생성, `build:hosted`, `test:hosted`, 배포, Access 정책 설정.
+- 2026-12-15 창업자 결정으로 지정 계정을 Cloudflare에 로그인된 창업자 계정으로 변경했다(`ownership.json`에는 해시만). `npm run hosting:verify`가 `wrangler whoami` 결과(토큰 없이 이메일·계정ID)를 `.tmp/hosting-owner-verification.json`에 남기고, `hosting:check`가 Cloudflare 계정ID·이메일 해시·30분 이내를 확인한다.
+- 같은 날 배포: D1 `vereum-private-pilot` 생성·마이그레이션, `build:hosted`(gzip 1.7MB, 자산 3080), `test:hosted` PASS, 전체 테스트 244/244, 배포 직전 소유 재확인 후 `wrangler deploy`. `/healthz` 200 확인. 호스팅 빌드가 묶을 수 있도록 `server/exploration-catalog.mjs`의 문항 파일 읽기를 고정 경로로 바꿨다.
+- 남은 일: Cloudflare Access로 창업자 본인만 접속하게 막기(대시보드에서 창업자가 직접). 그 전까지 주소를 아는 사람은 누구나 열 수 있다. Access 확인 후에만 README에 주소를 적는다.
+- 같은 날 창업자 결정: 웹 공개는 필요 없고 목표는 앱스토어 출시다. Access는 앱 안 브라우저에서 Cloudflare 로그인 보안 확인이 계속 실패해 걸지 못했고, 대신 `workers_dev: false`로 공개 주소를 껐다(Cloudflare 오류 1042, 404 확인). Worker·D1·코드는 남아 있으며 앱 출시 때 로그인 기능과 함께 다시 연다. 빌드 스크립트도 기본값을 꺼진 상태로 바꿨다.

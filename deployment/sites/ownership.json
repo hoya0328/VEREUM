@@ -1,5 +1,5 @@
 {
-  "requiredOwnerEmailSha256": "088671f267f6209fa5b11df4491542717a626619cf7b918131c473681de519eb",
+  "requiredOwnerEmailSha256": "deb4ef473dfd0a78d95cde6e14a296090cb90d657a6984c0efed78fd298a5833",
   "githubOwner": "hoya0328",
   "retiredProjectIds": ["appgprj_6b0da13843a08191bd44e0dcc35af4d6"],
   "verificationMaxAgeMs": 1800000

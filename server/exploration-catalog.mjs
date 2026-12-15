@@ -125,8 +125,9 @@ function appendHistoryCatalog(original) {
 }
 
 // 생활경제 270문항과 경제학 50문항. 은행에 있던 카드는 보관 목록에서 출제 목록으로 옮겨요(id·일련번호 유지).
-function appendReviewedBatch(original, file, count) {
-  const bank = JSON.parse(readFileSync(new URL('../content/reviewed/' + file, import.meta.url), 'utf8'));
+// 파일 경로는 호출하는 곳에 그대로 적어요. 호스팅 빌드가 그 경로를 보고 내용을 묶어 넣어요.
+function appendReviewedBatch(original, file, count, text) {
+  const bank = JSON.parse(text);
   assert.equal(bank.mode, 'local-prototype-editorial');
   assert.equal(bank.published, false);
   assert.equal(bank.sha256, checksum(bank.questions), file + ' checksum mismatch');
@@ -148,13 +149,17 @@ export const defaultExplorationCatalog = appendReviewedBatch(
     appendHistoryCatalog(loadDiscoveryCatalog(reviewedExplorationCatalog)),
     'harbor-batch.json',
     270,
+    readFileSync(new URL('../content/reviewed/harbor-batch.json', import.meta.url), 'utf8'),
   ),
   'economics.json',
   300,
+  readFileSync(new URL('../content/reviewed/economics.json', import.meta.url), 'utf8'),
   ),
   'finance.json',
   300,
+  readFileSync(new URL('../content/reviewed/finance.json', import.meta.url), 'utf8'),
   ),
   'investment.json',
   100,
+  readFileSync(new URL('../content/reviewed/investment.json', import.meta.url), 'utf8'),
 );

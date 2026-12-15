@@ -129,3 +129,13 @@ for (const [name, change] of [
     change(value);
     assert.throws(() => assertHostingOwner(value), HostingOwnershipError);
   });
+
+test('Cloudflare: only the founder login on the exact account passes', () => {
+  const x = input();
+  x.hosting = { provider: 'cloudflare', project_id: 'cf-account' };
+  x.verification = { provider: 'cloudflare', checkedAt: x.verification.checkedAt, email: OWNER, accounts: [{ id: 'cf-account' }] };
+  assert.equal(assertHostingOwner(x).projectId, 'cf-account');
+  assert.throws(() => assertHostingOwner({ ...x, verification: { ...x.verification, email: 'other@example.test' } }), HostingOwnershipError);
+  assert.throws(() => assertHostingOwner({ ...x, verification: { ...x.verification, accounts: [{ id: 'other' }] } }), HostingOwnershipError);
+  assert.throws(() => assertHostingOwner({ ...x, verification: { ...x.verification, checkedAt: '2026-11-30T00:00:00Z' } }), HostingOwnershipError);
+});
