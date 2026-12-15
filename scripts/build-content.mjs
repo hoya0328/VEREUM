@@ -7,6 +7,7 @@ import { compileReviewedBank } from './compile-reviewed.mjs';
 import { compileDiscoveryBank } from './compile-discovery.mjs';
 import { compileHistoryBank } from './compile-history.mjs';
 import { compileHarborBatch } from './compile-harbor.mjs';
+import { compileEconomics } from './compile-economics.mjs';
 const { questions, groups, register, version } = await loadContentDrafts();
 const root = new URL('../', import.meta.url);
 let discovery;
@@ -16,6 +17,7 @@ if (questions.every(readyForPrototype)) {
   discovery = await compileDiscoveryBank(root, questions);
   history = await compileHistoryBank(root);
   await compileHarborBatch(root);
+  await compileEconomics(root);
 }
 await mkdir('content/generated', { recursive: true });
 await mkdir('public/assets/cards', { recursive: true });

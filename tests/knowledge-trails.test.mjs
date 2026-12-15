@@ -87,10 +87,12 @@ test('지식 여정은기존6개와조선3개로구성하고 미수집/진행 �
     ),
   );
   const serialized = JSON.stringify(trails);
+  // Fixed editorial copy can contain everyday words that are also card titles (e.g. 가격표 ⊃ 가격).
+  const dynamic = JSON.stringify(trails.map(({ title, description, ...rest }) => rest));
   assert(!serialized.includes(hidden));
   for (const card of game.explorationCatalog.active) {
     assert(!serialized.includes(card.id), card.id);
-    assert(!serialized.includes(card.title), card.title);
+    assert(!dynamic.includes(card.title), card.title);
     assert(!serialized.includes(card.learning?.oneLine), card.title);
   }
   assert(!serialized.includes('correct'));
