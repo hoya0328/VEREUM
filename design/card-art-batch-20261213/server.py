@@ -1,5 +1,6 @@
 # 270장 카드 그림을 그리는 페이지를 열어 주고, 그림을 cards/에 저장해요. public/에는 쓰지 않아요.
 # 저장소 맨 위에서: python design/card-art-batch-20261213/server.py  →  /design/card-art-batch-20261213/render.html
+import hashlib
 import json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -37,9 +38,24 @@ def manifest():
         if q['title'] in specs:
             main, badge, color = specs.pop(q['title'])
             cards.append(dict(title=q['title'], tier=q['difficulty'], main=main, badge=badge, color=color, file=q['id']))
+    # 분야별 원고(2026-12-15~). 파일명은 compile-economics.mjs CATEGORIES의 카드 id와 같아요.
+    category_drafts = {
+        'economics': ('economics-20261215.json', 'economics-20261215-b2.json', 'economics-20261215-b3.json',
+                      'economics-20261215-b4.json', 'economics-20261215-b5.json', 'economics-20261215-b6.json'),
+        'finance': ('finance-20261215.json', 'finance-20261215-b2.json', 'finance-20261215-b3.json', 'finance-20261215-b4.json', 'finance-20261215-b5.json', 'finance-20261215-b6.json'),
+        'investment': ('investment-20261215.json', 'investment-20261215-b2.json'),
+    }
+    for category, names in category_drafts.items():
+        for name in names:
+            for tier, rows in load('content/drafts/' + name)['rows'].items():
+                for row in rows:
+                    main, badge, color = specs.pop(row[0])
+                    key = json.dumps([category, row[0]], ensure_ascii=False, separators=(',', ':'))
+                    cards.append(dict(title=row[0], tier=tier, main=main, badge=badge, color=color,
+                                      file='v1-harbor-' + hashlib.sha256(key.encode()).hexdigest()[:12]))
     assert not specs, f'specs without a draft: {list(specs)}'
-    assert len(cards) == 349 and len({c['file'] for c in cards}) == 349
-    assert len({(c['main'], c['badge']) for c in cards}) == 349, 'two cards share the same picture'
+    assert len(cards) == 1049 and len({c['file'] for c in cards}) == 1049
+    assert len({(c['main'], c['badge']) for c in cards}) == 1049, 'two cards share the same picture'
     return cards
 
 

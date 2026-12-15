@@ -154,9 +154,9 @@ if (localEditorial) {
   );
   const bank = JSON.parse(await readFile('content/reviewed/bank.json', 'utf8'));
   assert.deepEqual(bank.questions, questions, 'Bank must match the editorial source exactly');
-  assert.equal(defaultExplorationCatalog.active.length, 378);
+  assert.equal(defaultExplorationCatalog.active.length, 1078);
   assert.equal(defaultExplorationCatalog.archived.length, 614);
-  assert.equal(checkCatalogChoiceFairness(defaultExplorationCatalog.active).nameQuestions, 378);
+  assert.equal(checkCatalogChoiceFairness(defaultExplorationCatalog.active).nameQuestions, 1078);
   const discovery = JSON.parse(await readFile('content/reviewed/discovery.json', 'utf8'));
   const rebuiltDiscovery = await buildDiscoveryBank(new URL('../', import.meta.url), questions);
   assert.deepEqual(discovery, rebuiltDiscovery.bank, 'Rebuild discovery content after editing source');

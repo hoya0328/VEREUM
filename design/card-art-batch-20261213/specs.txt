@@ -347,3 +347,703 @@
 경국대전|book|crown|indigo
 사초|scroll|pen|steel
 사고|roof|lock|indigo
+희소성|drop|minus|amber
+균형가격|scale|tag|teal
+대체재|swap|cart|orange
+보완재|puzzle|plus|green
+분업|gear|hands|steel
+인센티브|target|gift|coral
+효용|heart|check|pink
+생산요소|factory|tree|brown
+화폐|bill|swap|green
+중앙은행|bank|crown|indigo
+보이지 않는 손|ghost|tag|violet
+환율|globe|swap|cyan
+호황|lineUp|flame|orange
+자유무역|ship|check|blue
+보호무역|wall|stop|steel
+시장실패|scale|cross|red
+수요 법칙|lineDown|tag|sky
+수요의 가격탄력성|updown|tag|lime
+한계비용|stairs|plus|olive
+정상재|bag|up|mint
+열등재|porridge|down|brown
+소비자잉여|ticket|gift|magenta
+생산자잉여|store|plus|green
+가격상한제|roof|tag|coral
+가격하한제|anchor|coin|blue
+완전경쟁시장|crowd|scale|teal
+독점적 경쟁|store|diamond|purple
+생산가능곡선|seesaw|gear|indigo
+총수요|cart|globe|orange
+마찰적 실업|signpost|person|sky
+구조적 실업|puzzle|cross|steel
+경기적 실업|factory|down|red
+공개시장운영|docs|bank|blue
+절대우위|podium|up|amber
+사중손실|coins|ghost|purple
+내시 균형|pair|lock|violet
+필립스 곡선|thermometer|people|rose
+승수효과|coins|renew|lime
+신용창조|bills|renew|teal
+피구세|cloud|stamp|olive
+코즈 정리|doc|pair|sky
+오쿤의 법칙|people|barsDown|coral
+테일러 준칙|clipboard|percent|indigo
+래퍼 곡선|barsPeak|percent|amber
+리카도 대등정리|piggy|scale|rose
+구매력평가|basket|globe|green
+불가능한 삼위일체|pie|cross|magenta
+GDP 디플레이터|gauge|factory|orange
+자연실업률|gauge|person|teal
+지니계수|barsUp|people|purple
+공급 법칙|lineUp|factory|green
+명목GDP|barsUp|tag|orange
+실질GDP|barsUp|scale|teal
+1인당 GDP|person|barsUp|sky
+보조금|gift|bank|lime
+암시장|mask|tag|black
+재정적자|bank|minus|red
+국가채무|sack|chain|brown
+고정환율제|globe|lock|indigo
+변동환율제|globe|updown|cyan
+덤핑|ship|tag|red
+수입할당제|ship|stop|steel
+중상주의|crown|coins|amber
+인적자본|brain|book|violet
+하이퍼인플레이션|thermometer|flame|orange
+시장경제|store|crowd|green
+진입장벽|wall|lock|brown
+수확체감의 법칙|stairs|down|olive
+경제적 이윤|seesaw|coin|teal
+자연독점|faucet|crown|blue
+가격수용자|tag|person|sky
+대체효과|swap|tag|orange
+소득효과|wallet|minus|coral
+소득탄력성|wallet|updown|lime
+공급의 가격탄력성|updown|factory|mint
+한계소비성향|cart|percent|pink
+비용인상 인플레이션|drop|up|amber
+지급준비율|safe|percent|indigo
+본원통화|bank|bills|teal
+국제수지|openbook|globe|cyan
+평가절하|coin|down|brown
+총공급|factory|globe|orange
+배출권거래제|cloud|swap|green
+조세 귀착|receipt|people|rose
+무차별곡선|heart|seesaw|pink
+우월전략|trophy|check|amber
+파레토 효율|pie|check|teal
+주인-대리인 문제|pair|warn|coral
+신호 보내기|megaphone|star|yellow
+지대추구|magnet|crown|purple
+효율임금|bill|bolt|lime
+화폐수량설|coins|scale|steel
+피셔 효과|percent|thermometer|red
+솔로우 모형|tree|gear|olive
+총요소생산성|gear|star|violet
+J커브 효과|hook|barsUp|cyan
+헥셔-올린 모형|globe|people|blue
+마셜-러너 조건|seesaw|percent|magenta
+맬서스 트랩|porridge|crowd|brown
+넛지|signpost|hands|mint
+물물교환|swap|bag|amber
+가계|house|wallet|coral
+기업|factory|person|blue
+정부지출|bank|cart|indigo
+경제성장|tree|up|green
+사유재산권|key|house|brown
+계획경제|clipboard|factory|red
+혼합경제|store|bank|teal
+민영화|bank|swap|sky
+사치재|diamond|up|purple
+필수재|drop|heart|cyan
+누진세|stairs|coins|orange
+간접세|receipt|tag|lime
+직접세|envelope|percent|steel
+다국적기업|globe|factory|blue
+세계화|planet|swap|teal
+경제활동참가율|crowd|check|sky
+실망실업자|person|down|steel
+노동생산성|stopwatch|gear|green
+교역조건|seesaw|globe|cyan
+유치산업 보호론|shield|factory|mint
+한계수입|coin|plus|amber
+독점금지법|scale|crown|red
+평균비용|pie|coin|olive
+손익분기점|target|coins|indigo
+초과수요|crowd|up|coral
+초과공급|boxes|down|brown
+예산선|wallet|lineDown|lime
+역진세|receipt|down|rose
+인플레이션 목표제|target|percent|violet
+자유무역협정|doc|ship|blue
+내생적 성장이론|bulb|up|yellow
+합리적 기대|brain|magnifier|violet
+루카스 비판|clipboard|cross|magenta
+시간 불일치|clock|swap|rose
+애로의 불가능성 정리|envelope|cross|purple
+중위투표자 정리|envelope|people|indigo
+공공선택이론|megaphone|bank|olive
+거래비용|pair|coins|amber
+쿠르노 모형|factory|pair|teal
+베르트랑 모형|tag|pair|orange
+굴절수요곡선|lineDown|bolt|red
+쿠즈네츠 곡선|barsPeak|people|magenta
+로렌츠 곡선|seesaw|people|pink
+세이의 법칙|factory|cart|green
+화폐의 중립성|coin|lock|steel
+브레턴우즈 체제|coin|chain|amber
+트리핀 딜레마|globe|warn|cyan
+루이스 전환점|signpost|people|brown
+창조적 파괴|hammer|star|orange
+노동|hammer|person|orange
+자본재|factory|gear|steel
+수요곡선|lineDown|cart|sky
+공급곡선|lineUp|boxes|green
+공기업|bank|factory|teal
+규제완화|lock|up|mint
+기업가정신|rocket|person|coral
+경기순환|wave|renew|blue
+부가가치세|receipt|plus|lime
+법인세|factory|receipt|indigo
+소득세|wallet|receipt|amber
+탄소세|cloud|receipt|olive
+재분배|pie|hands|pink
+기축통화|bill|crown|green
+국제통화기금|globe|bank|blue
+리쇼어링|factory|back|brown
+행동경제학|brain|coin|violet
+통화정책|bank|percent|indigo
+긴축재정|wallet|lock|red
+독립재|cart|split|sky
+생산함수|gear|lineUp|teal
+장기평균비용|lineDown|factory|olive
+경기종합지수|gauge|barsUp|cyan
+해외직접투자|plane|factory|blue
+관세동맹|shield|globe|purple
+조세부담률|receipt|percent|steel
+재정승수|bank|renew|lime
+빈곤의 덫|hole|coin|brown
+인구배당|people|up|green
+중진국 함정|stairs|stop|orange
+금본위제|coin|seal|amber
+클럽재|ticket|people|magenta
+공유자원|wave|coins|cyan
+한계대체율|swap|heart|pink
+등량곡선|gear|scale|indigo
+엥겔곡선|lineUp|wallet|coral
+규모에 대한 수확|factory|up|amber
+최소효율규모|factory|target|teal
+가격선도|flag|tag|red
+반복게임|dice|renew|violet
+팃포탯|pair|swap|orange
+선별|funnel|people|blue
+부채 디플레이션|sack|down|red
+균형재정승수|scale|renew|mint
+콘드라티예프 파동|wave|bulb|yellow
+노동가치설|diamond|hammer|brown
+한계혁명|star|plus|purple
+환경쿠즈네츠 곡선|tree|barsDown|green
+오버슈팅|rocket|swap|cyan
+특별인출권|basket|coins|magenta
+임금|coins|person|green
+실업|person|stop|steel
+재화|box|hands|orange
+서비스|hands|heart|pink
+토지|tree|house|olive
+경쟁|flag|people|red
+무역적자|ship|minus|red
+무역흑자|ship|plus|green
+경제주체|people|house|sky
+기본소득|wallet|people|mint
+실업급여|shield|person|blue
+복지국가|house|heart|teal
+공정무역|sprout|seal|brown
+공유경제|key|people|cyan
+스타트업|rocket|bulb|violet
+크라우드펀딩|people|coins|amber
+공공요금|bulb|receipt|yellow
+수요의 교차탄력성|tags|swap|coral
+정보의 비대칭|seesaw|bulb|purple
+한계생산|eggs|plus|orange
+통화승수|coins|bubbles|indigo
+실질환율|globe|scale|blue
+산업내무역|car|swap|teal
+비관세장벽|shield|stop|olive
+반덤핑관세|receipt|shield|red
+세이프가드|shield|ship|amber
+수요독점|crown|cart|magenta
+조업중단점|factory|stop|red
+화폐수요|wallet|hands|lime
+기능적 소득분배|pie|crowd|amber
+무임승차자 문제|bulb|person|cyan
+수직적 통합|stairs|factory|blue
+수평적 통합|factory|chain|teal
+IS-LM 모형|lineUp|lineDown|indigo
+유동성 선호설|coins|lock|purple
+항상소득가설|wallet|lineUp|green
+생애주기가설|clock|sack|amber
+상대소득가설|people|scale|pink
+가속도 원리|gear|rocket|orange
+토빈의 q|factory|scale|violet
+먼델-플레밍 모형|globe|percent|cyan
+이자율 평형조건|scale|percent|blue
+발라사-새뮤얼슨 효과|globe|tag|coral
+스톨퍼-새뮤얼슨 정리|tag|people|green
+립진스키 정리|factory|barsUp|steel
+레온티에프 역설|seesaw|question|purple
+네덜란드 병|flame|factory|orange
+민스키 모멘트|house|down|red
+티부 가설|house|swap|mint
+바그너 법칙|bank|barsUp|indigo
+시장|store|people|orange
+가격|tag|coin|amber
+광고|megaphone|heart|coral
+브랜드|tag|star|purple
+협동조합|hands|house|green
+도시화|tower|people|blue
+인구고령화|person|hourglass|steel
+대공황|barsDown|crowd|brown
+석유파동|drop|flame|orange
+외환위기|bill|warn|red
+뉴딜 정책|bridge|hammer|teal
+마셜 플랜|ship|gift|sky
+지역화폐|bill|house|mint
+암호화폐|laptop|coin|violet
+파업|crowd|stop|red
+아웃소싱|boxes|truck|indigo
+명목환율|bill|updown|green
+평균가변비용|receipt|scale|olive
+정부실패|bank|warn|red
+가격결정자|tag|crown|magenta
+GDP 갭|gap|barsUp|cyan
+외환보유액|safe|globe|amber
+통화스와프|bills|swap|blue
+관리변동환율제|updown|hands|teal
+구성의 오류|crowd|question|purple
+오프쇼어링|factory|plane|sky
+글로벌 가치사슬|chain|globe|indigo
+집적경제|tower|magnet|violet
+근로장려세제|receipt|hands|lime
+절대빈곤|dish|minus|brown
+상대빈곤|seesaw|minus|steel
+두뇌유출|brain|plane|coral
+효율적 시장가설|news|barsUp|blue
+시뇨리지|stamp|bill|amber
+음의 소득세|wallet|plus|mint
+최적통화지역|bill|globe|purple
+이력현상|stairs|hourglass|purple
+베버리지 곡선|lineDown|people|cyan
+자본축적의 황금률|piggy|star|yellow
+수렴가설|rocket|barsUp|green
+야성적 충동|heart|rocket|red
+케인스의 미인대회|trophy|crowd|pink
+정책무력성 정리|bank|stop|steel
+금융억압|percent|down|olive
+빅푸시 이론|factory|rocket|orange
+종속이론|chain|ship|brown
+중력모형|planet|ship|indigo
+신무역이론|cars|globe|magenta
+실물경기변동이론|gear|wave|teal
+앳킨슨 지수|scale|crowd|violet
+금융|coins|hands|green
+시중은행|bank|people|blue
+저축은행|piggy|bank|teal
+증권회사|lineUp|tower|indigo
+보험회사|umbrella|bank|sky
+예금자보호제도|safe|shield|green
+금융감독원|magnifier|bank|steel
+수표|doc|pen|amber
+계좌이체|phone|swap|cyan
+인터넷은행|phone|bank|violet
+핀테크|phone|gear|mint
+간편결제|phone|check|lime
+국채|scroll|bank|olive
+회사채|scroll|factory|brown
+생명보험|umbrella|heart|pink
+손해보험|umbrella|flame|orange
+금융실명제|card|person|purple
+직접금융|factory|hands|amber
+간접금융|bank|bridge|sky
+상호금융|hands|piggy|green
+콜금리|clock|percent|cyan
+양도성예금증서|doc|swap|teal
+코픽스|percent|house|indigo
+자본시장|tower|coins|blue
+예대율|piggy|percent|olive
+부실채권|doc|down|red
+대손충당금|safe|warn|brown
+워크아웃|wrench|factory|orange
+개인회생|sprout|person|green
+불완전판매|megaphone|question|coral
+자금세탁|faucet|bill|steel
+주택연금|house|calendar|amber
+퇴직연금|calendar|piggy|violet
+방카슈랑스|bank|umbrella|pink
+BIS 자기자본비율|bank|gauge|blue
+바젤협약|globe|scroll|indigo
+그림자 금융|ghost|coins|purple
+시스템 리스크|net|warn|red
+대마불사|tower|crown|amber
+최종대부자|bank|hands|teal
+스트레스 테스트|thermometer|bank|orange
+거시건전성 정책|house|shield|steel
+신용부도스와프|shield|swap|magenta
+자산유동화증권|boxes|scroll|lime
+커버드본드|house|scroll|mint
+은산분리|bank|wall|olive
+금융포용|phone|people|cyan
+신용스프레드|gap|percent|pink
+수익률 곡선|lineUp|clock|violet
+이자보상배율|coins|gauge|green
+통장|book|bank|blue
+현금|bills|hands|green
+금리|percent|coins|amber
+예금금리|percent|piggy|teal
+대출금리|percent|hands|orange
+금리인상|percent|up|red
+금리인하|percent|minus|sky
+주택담보대출|house|key|indigo
+전세자금대출|apartment|key|cyan
+연금저축|piggy|calendar|violet
+현금자동입출금기|store|bills|steel
+공동인증서|seal|laptop|mint
+일회용 비밀번호|lock|phone|lime
+대포통장|book|mask|coral
+파산|hammer|factory|brown
+선불충전금|wallet|phone|pink
+모바일뱅킹|phone|coins|purple
+어음|doc|clock|olive
+금융위원회|bank|scroll|indigo
+예금보험공사|shield|piggy|blue
+오픈뱅킹|key|bank|cyan
+마이데이터|phone|pie|violet
+환매조건부채권|scroll|renew|teal
+단기금융시장|hourglass|coins|amber
+외환시장|bills|globe|green
+파생상품|tree|lineUp|magenta
+선물|calendar|doc|orange
+옵션|ticket|key|pink
+헤지|wall|lineDown|steel
+채무조정|scale|calendar|brown
+적합성 원칙|target|person|mint
+가상자산|coin|laptop|purple
+개인형 퇴직연금|piggy|person|sky
+신탁|safe|family|olive
+스와프|swap|percent|indigo
+차익거래|seesaw|tags|lime
+캐리 트레이드|plane|coins|teal
+마진콜|phone|warn|red
+반대매매|lineDown|hammer|coral
+공매도|lineDown|coins|magenta
+증거금|safe|coin|amber
+듀레이션|stopwatch|scroll|violet
+전환사채|scroll|swap|cyan
+신주인수권부사채|scroll|ticket|blue
+경기대응완충자본|wave|shield|green
+스테이블코인|coin|anchor|mint
+중앙은행 디지털화폐|coin|bank|sky
+한계기업|factory|snail|brown
+마이크로크레딧|sprout|coin|orange
+재보험|umbrella|people|pink
+은행|bank|coins|blue
+지폐|bills|star|green
+동전|coin|cart|amber
+잔액|wallet|magnifier|teal
+입금|piggy|plus|lime
+출금|piggy|minus|orange
+계좌번호|card|pen|indigo
+예금주|person|card|cyan
+이체한도|swap|stop|red
+대출한도|hands|stop|brown
+보험계약자|pen|umbrella|violet
+피보험자|person|umbrella|sky
+금융상품|shelf|coins|mint
+파밍|hook|laptop|coral
+휴면예금|piggy|moon|purple
+가계대출|family|hands|olive
+연회비|card|calendar|pink
+지급결제|check|bank|steel
+대부업|store|percent|red
+서민금융|people|umbrella|green
+금융소비자보호법|scroll|person|blue
+신용회복위원회|sprout|scale|mint
+법정관리|scale|factory|steel
+보금자리론|house|anchor|teal
+개인종합자산관리계좌|basket|shield|indigo
+랩어카운트|gift|lineUp|violet
+P2P 대출|people|swap|cyan
+선구매 후결제|cart|calendar|orange
+부채비율|pie|scale|brown
+지방채|scroll|signpost|olive
+채권수익률|scroll|percent|amber
+신용거래|lineUp|hands|magenta
+금융지주회사|tower|bank|purple
+가계부채|house|sack|red
+콜옵션|ticket|up|green
+풋옵션|ticket|down|red
+무위험이자율|shield|percent|sky
+위험 프리미엄|dice|plus|orange
+기간 프리미엄|hourglass|percent|violet
+부채담보부증권|boxes|stairs|magenta
+서브프라임 모기지|house|warn|coral
+글로벌 금융위기|globe|lineDown|red
+글래스-스티걸법|wall|bank|steel
+볼커 룰|bank|dice|indigo
+도드-프랭크법|scroll|shield|blue
+관치금융|bank|flag|brown
+금융자유화|bank|balloon|lime
+신용평가회사|star|magnifier|amber
+금융정보분석원|magnifier|bill|teal
+신용경색|faucet|stop|purple
+청약통장|apartment|book|blue
+이자소득|percent|wallet|green
+비과세|receipt|stop|mint
+교통카드|bus|card|cyan
+상품권|gift|tag|pink
+카드포인트|card|star|amber
+캐시백|card|renew|lime
+연체이자|calendar|warn|red
+신용정보|doc|person|indigo
+비대면 계좌개설|phone|person|teal
+가족카드|family|card|orange
+해외결제|plane|card|sky
+종잣돈|sprout|sack|olive
+자유적금|piggy|balloon|violet
+저축률|pie|piggy|purple
+보험설계사|umbrella|pen|coral
+외화예금|globe|piggy|steel
+총부채상환비율|scale|house|brown
+금리인하요구권|percent|megaphone|green
+위법계약해지권|scissors|doc|red
+예금담보대출|piggy|lock|teal
+보험계약대출|umbrella|hands|sky
+중금리대출|percent|scale|amber
+신용보증기금|factory|seal|blue
+전세보증보험|apartment|shield|mint
+깡통전세|apartment|warn|orange
+기업어음|factory|doc|olive
+펀드 환매|basket|renew|violet
+기준가격|tag|calendar|indigo
+운용보수|gear|percent|brown
+특수채|scroll|bolt|cyan
+은행채|bank|doc|pink
+정책금융|flag|coins|steel
+메자닌|stairs|boxes|purple
+상환전환우선주|crown|swap|magenta
+신종자본증권|scroll|hourglass|blue
+조건부자본증권|scroll|scissors|red
+리보 금리|tower|percent|steel
+기한이익상실|hourglass|warn|orange
+크로스디폴트|chain|warn|magenta
+유동성커버리지비율|drop|gauge|cyan
+순안정자금조달비율|anchor|gauge|teal
+정리계획|doc|bank|olive
+베일인|bank|scissors|amber
+베일아웃|bank|up|sky
+중앙청산소|scale|swap|indigo
+헤르슈타트 리스크|clock|bank|coral
+쌍둥이 위기|pair|flame|red
+금융 전염|globe|bubbles|purple
+금융 가속기|rocket|lineDown|lime
+원금보장|safe|check|green
+분실신고|card|phone|red
+저금통|piggy|bell|pink
+용돈기입장|openbook|coin|amber
+계좌해지|book|scissors|steel
+결제 알림|phone|bell|cyan
+신용카드 한도|card|gauge|orange
+소액결제|phone|receipt|lime
+금융 문해력|brain|coins|violet
+자동차보험|car|umbrella|blue
+여행자보험|plane|umbrella|sky
+보험금 청구|receipt|umbrella|teal
+수수료 면제|receipt|check|mint
+국민연금|people|calendar|indigo
+청구할인|receipt|scissors|magenta
+실손보험|medical|umbrella|coral
+손해율|umbrella|pie|brown
+보험사기|mask|umbrella|red
+언더라이팅|clipboard|person|olive
+면책기간|calendar|stop|orange
+변액보험|umbrella|lineUp|purple
+종신보험|umbrella|family|indigo
+정기보험|umbrella|hourglass|cyan
+연금보험|umbrella|calendar|amber
+종합자산관리계좌|wallet|clock|teal
+머니마켓펀드|basket|hourglass|sky
+발행어음|tower|doc|violet
+할부항변권|calendar|shield|pink
+대출 청약철회권|doc|renew|lime
+선결제|card|stopwatch|green
+예금보험료|shield|coins|steel
+한국예탁결제원|safe|swap|blue
+납입면제|medical|shield|mint
+블랙-숄즈 모형|ticket|gear|indigo
+풋-콜 패리티|seesaw|ticket|violet
+내재변동성|wave|ticket|magenta
+델타 헤지|ticket|scale|teal
+위험가치|gauge|sack|red
+부도확률|dice|factory|orange
+부도시손실률|pie|down|brown
+위험가중자산|scale|boxes|olive
+자본보전완충자본|shield|wall|amber
+시스템적 중요 은행|bank|net|purple
+총손실흡수능력|bank|drop|cyan
+담보부익일물금리|moon|percent|sky
+실시간총액결제|bolt|bank|lime
+결제완결성|lock|check|green
+차등보험료율|stairs|shield|coral
+머튼 모형|factory|ticket|steel
+기대신용손실|magnifier|sack|pink
+마이너스통장|book|minus|red
+무통장입금|coins|bank|green
+원리금|sack|plus|amber
+화재보험|house|umbrella|orange
+암보험|medical|bill|pink
+펫보험|heart|umbrella|teal
+상해보험|cross|umbrella|coral
+운전자보험|car|shield|indigo
+해외송금|globe|plane|sky
+거래내역|scroll|clock|steel
+영업점|store|key|blue
+고용보험|wrench|umbrella|lime
+우체국예금|envelope|safe|red
+환율우대|plane|tag|violet
+계좌 비밀번호|lock|book|purple
+단체보험|crowd|umbrella|cyan
+브릿지론|bridge|coins|orange
+금융리스|medical|key|teal
+새마을금고|house|safe|green
+신용협동조합|hands|coins|amber
+공시이율|megaphone|percent|sky
+예정이율|percent|calendar|violet
+보험계약 부활|umbrella|renew|lime
+특판예금|safe|star|pink
+프로젝트 파이낸싱|apartment|coins|amber
+신디케이트론|bank|chain|indigo
+팩토링|receipt|coins|teal
+할부금융|car|calendar|cyan
+여신전문금융회사|card|tower|purple
+보증보험|doc|shield|steel
+순이자마진|bank|pie|green
+교차판매|cart|card|magenta
+볼록성|lineUp|bill|indigo
+자산부채관리|seesaw|calendar|teal
+총수익스와프|swap|lineUp|violet
+신용연계증권|doc|chain|orange
+헤어컷|scissors|safe|red
+신용가치조정|swap|warn|amber
+내부등급법|bank|clipboard|blue
+운영리스크|gear|warn|coral
+기대부족분|down|pie|magenta
+감마|gauge|bolt|lime
+변동성 스마일|ticket|wave|pink
+이항옵션모형|tree|ticket|green
+아메리칸 옵션|ticket|clock|sky
+금융안정위원회|globe|shield|indigo
+바젤은행감독위원회|bank|magnifier|steel
+다이아몬드-딥비그 모형|crowd|bank|red
+경기순응성|wave|bank|purple
+만기불일치|hourglass|scale|cyan
+주가|tag|lineUp|green
+증권계좌|wallet|barsUp|blue
+코스피|barsUp|flag|indigo
+코스닥|barsUp|rocket|violet
+우량주|crown|barsUp|amber
+시가총액|scale|tower|teal
+상한가|up|stop|red
+하한가|down|stop|blue
+매수|cart|lineUp|green
+매도|hands|tag|orange
+장기투자|tree|clock|lime
+원금손실|down|sack|coral
+수익률|up|percent|mint
+호가|megaphone|tag|pink
+거래량|barsPeak|swap|cyan
+증권거래소|barsUp|bank|steel
+테마주|balloon|tags|magenta
+주가수익비율|tag|coins|violet
+주가순자산비율|tag|book|teal
+자기자본이익률|sprout|percent|green
+배당수익률|gift|coins|amber
+무상증자|gift|docs|pink
+액면분할|split|doc|cyan
+물적분할|split|factory|orange
+블록딜|boxes|swap|indigo
+서킷브레이커|bolt|stop|red
+사이드카|gauge|clock|amber
+공모주 청약|ticket|bell|lime
+리츠|coins|apartment|blue
+성장주|sprout|rocket|green
+가치주|diamond|magnifier|purple
+리밸런싱|renew|scale|teal
+우선주|coins|crown|magenta
+시장가 주문|bolt|cart|orange
+자본자산가격결정모형|lineUp|scale|indigo
+베타|seesaw|wave|violet
+알파|trophy|up|amber
+샤프 지수|gauge|target|green
+현대 포트폴리오 이론|pie|basket|teal
+효율적 투자선|mountain|target|cyan
+체계적 위험|warn|globe|red
+비체계적 위험|factory|flame|orange
+3요인 모형|puzzle|barsUp|purple
+모멘텀 효과|rocket|lineUp|magenta
+랜덤워크|dice|lineDown|sky
+배당할인모형|coins|hourglass|lime
+현금흐름할인법|faucet|hourglass|blue
+가중평균자본비용|scale|pie|steel
+모딜리아니-밀러 정리|pie|split|indigo
+처분효과|brain|scissors|pink
+소수점 투자|coin|pie|sky
+해외주식|globe|barsUp|blue
+손절매|scissors|down|red
+시가|clock|tag|amber
+종가|moon|tag|indigo
+예수금|clock|wallet|teal
+개미 투자자|person|phone|lime
+외국인 투자자|plane|barsUp|violet
+차트|barsUp|magnifier|green
+평가손익|scale|lineUp|cyan
+증권거래세|receipt|stamp|steel
+투자 성향|clipboard|heart|pink
+대형주|crown|tower|indigo
+소형주|coin|sprout|lime
+주주총회|podium|people|purple
+의결권|hands|check|teal
+매매수수료|swap|receipt|orange
+보통주|doc|crown|blue
+지정가 주문|target|tag|green
+경기방어주|shield|barsDown|teal
+경기민감주|wave|barsUp|orange
+분할매수|stairs|cart|lime
+포트폴리오|basket|eggs|amber
+벤치마크|flag|lineUp|sky
+기관투자자|bank|sack|indigo
+코넥스|sprout|bank|mint
+배당성향|pie|gift|magenta
+주당순이익|coin|doc|green
+공모가|ticket|tag|violet
+지분율|people|pie|steel
+스톡옵션|key|lineUp|purple
+동시호가|bell|clock|amber
+배당락|gift|down|coral
+차익거래가격결정이론|gear|check|indigo
+소형주 효과|sprout|trophy|green
+1월 효과|up|calendar|sky
+행동재무학|brain|lineUp|violet
+군집행동|fish|crowd|cyan
+리스크 패리티|seesaw|shield|teal
+스마트 베타|bulb|barsUp|amber
+정보비율|flag|gauge|blue
+트레이너 지수|percent|seesaw|magenta
+자본시장선|lineUp|safe|indigo
+증권시장선|lineUp|seesaw|purple
+켈리 기준|dice|pie|red
+평균회귀|magnet|wave|orange
+이벤트 스터디|news|magnifier|steel
+과잉확신 편향|brain|crown|pink
+안전마진|diamond|shield|green
+적대적 인수합병|rhino|tower|red
