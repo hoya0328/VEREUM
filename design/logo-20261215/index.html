@@ -1,0 +1,203 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VEREUM 로고 시안 5종 (2026-12-15)</title>
+<!-- 로고 시안. 앱에는 아직 적용하지 않았어요. 저장소 맨 위에서 서버를 띄우고 /design/logo-20261215/ 로 열어요. -->
+<style>
+  @font-face { font-family: 'Vereum Editorial'; src: url('../../public/assets/fonts/cormorant-garamond.woff') format('woff'); font-weight: 300 700; }
+  :root { --canvas: #090a0b; --surface: #141518; --ink: #f2f0eb; --ink-3: #9d9b95; --paper: #f2f0eb; --paper-ink: #0b0c0e; }
+  body { margin: 0; background: var(--canvas); color: var(--ink); font: 15px/1.6 'Pretendard', 'Malgun Gothic', system-ui, sans-serif; word-break: keep-all; }
+  main { max-width: 1080px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .lead { color: var(--ink-3); margin: 0 0 36px; }
+  section { border-top: 1px solid #27292e; padding: 32px 0; display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: center; }
+  section h2 { font-size: 18px; margin: 0 0 6px; }
+  section p { margin: 0; color: var(--ink-3); font-size: 14px; }
+  .icon { width: 200px; height: 200px; border-radius: 46px; overflow: hidden; box-shadow: 0 24px 60px #000c; }
+  .row { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+  .small { display: flex; gap: 14px; align-items: end; }
+  .small svg { border-radius: 22%; }
+  .lock { display: flex; align-items: center; gap: 14px; padding: 18px 22px; border-radius: 16px; background: var(--surface); }
+  .lock.paper { background: var(--paper); color: var(--paper-ink); }
+  .word { font: 600 26px/1 'Vereum Editorial', Georgia, serif; letter-spacing: .34em; margin-right: -.34em; }
+  .word.sans { font: 800 22px/1 'Pretendard', system-ui, sans-serif; letter-spacing: .18em; }
+  @media (max-width: 640px) { section { grid-template-columns: 1fr; } }
+</style>
+<main>
+  <h1>VEREUM 로고 시안 5종</h1>
+  <p class="lead">앱 아이콘(크게·작게)과 글자 로고 조합을 함께 봐요. 검정 바탕과 세리프 글자, 분야 네 가지 색을 그대로 써요.</p>
+
+  <!-- 창업자 선택(2026-12-15): 1번. 가운데 빛을 작은 크기에서도 보이는 포인트로 다듬은 안 -->
+  <section class="pick">
+    <div class="icon"><svg viewBox="0 0 200 200" width="200" height="200" aria-label="1번 다듬은 앱 아이콘"><use href="#v2"/></svg></div>
+    <div>
+      <h2>1번 다듬은 안 (선택)</h2>
+      <p>카드 두 장이 펼쳐진 V의 열린 틈 위로 따뜻한 빛 별이 떠올라요. 별을 크게 키우고 둘레에 은은한 빛무리를 둘러, 29px 아이콘에서도 별이 먼저 보이게 했어요. 별만 따로 떼어 앱 안의 작은 표시(새 카드, 불러오는 중)로도 쓸 수 있어요.</p>
+      <div class="row">
+        <div class="small"><svg viewBox="0 0 200 200" width="80" height="80"><use href="#v2"/></svg><svg viewBox="0 0 200 200" width="60" height="60"><use href="#v2"/></svg><svg viewBox="0 0 200 200" width="40" height="40"><use href="#v2"/></svg><svg viewBox="0 0 200 200" width="29" height="29"><use href="#v2"/></svg></div>
+        <div class="lock"><svg viewBox="0 0 200 200" width="44" height="44"><use href="#v2m"/></svg><span class="word">VEREUM</span></div>
+        <div class="lock paper"><svg viewBox="0 0 200 200" width="44" height="44"><use href="#v2md"/></svg><span class="word">VEREUM</span></div>
+        <div class="lock"><svg viewBox="0 0 200 200" width="28" height="28"><use href="#star"/></svg><span style="font-size:14px">별만 떼어 쓴 표시</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="icon"><svg viewBox="0 0 200 200" width="200" height="200" aria-label="시안 1 앱 아이콘">
+      <defs>
+        <radialGradient id="g1" cx="50%" cy="78%" r="60%"><stop offset="0" stop-color="#f2f0eb" stop-opacity=".55"/><stop offset=".45" stop-color="#f2f0eb" stop-opacity=".08"/><stop offset="1" stop-color="#f2f0eb" stop-opacity="0"/></radialGradient>
+        <linearGradient id="c1a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2c31"/><stop offset="1" stop-color="#141518"/></linearGradient>
+      </defs>
+      <rect width="200" height="200" fill="#090a0b"/>
+      <circle cx="100" cy="150" r="90" fill="url(#g1)"/>
+      <g transform="rotate(-24 100 150)"><rect x="62" y="40" width="54" height="112" rx="9" fill="url(#c1a)" stroke="#f2f0eb" stroke-width="3"/></g>
+      <g transform="rotate(24 100 150)"><rect x="84" y="40" width="54" height="112" rx="9" fill="url(#c1a)" stroke="#f2f0eb" stroke-width="3"/></g>
+      <path d="M100 118 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z" fill="#f2f0eb"/>
+    </svg></div>
+    <div>
+      <h2>1. 펼쳐지는 카드</h2>
+      <p>두 장의 카드가 아래 한 점에서 펼쳐지며 V를 만들고, 그 사이에서 작은 빛이 나요. "정답을 알게 된 순간 카드가 열린다"는 장면이에요. 기존 브랜드 노트의 "V를 여는 두 면"을 이어받았어요.</p>
+      <div class="row">
+        <div class="small"><svg viewBox="0 0 200 200" width="60" height="60"><use href="#s1"/></svg><svg viewBox="0 0 200 200" width="40" height="40"><use href="#s1"/></svg><svg viewBox="0 0 200 200" width="29" height="29"><use href="#s1"/></svg></div>
+        <div class="lock"><svg viewBox="0 0 200 200" width="36" height="36"><use href="#m1"/></svg><span class="word">VEREUM</span></div>
+        <div class="lock paper"><svg viewBox="0 0 200 200" width="36" height="36"><use href="#m1d"/></svg><span class="word">VEREUM</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="icon"><svg viewBox="0 0 200 200" width="200" height="200" aria-label="시안 2 앱 아이콘"><use href="#s2"/></svg></div>
+    <div>
+      <h2>2. 모은 카드 부채</h2>
+      <p>분야 색 카드 네 장이 부채처럼 펼쳐지고, 그 위를 V자 홈이 가르고 지나가요. 앱의 핵심인 "모음"이 바로 보이고, 네 분야 색을 그대로 써요. 아이콘 목록에서 가장 눈에 띄는 안이에요.</p>
+      <div class="row">
+        <div class="small"><svg viewBox="0 0 200 200" width="60" height="60"><use href="#s2"/></svg><svg viewBox="0 0 200 200" width="40" height="40"><use href="#s2"/></svg><svg viewBox="0 0 200 200" width="29" height="29"><use href="#s2"/></svg></div>
+        <div class="lock"><svg viewBox="0 0 200 200" width="40" height="40" style="border-radius:22%"><use href="#s2"/></svg><span class="word sans">VEREUM</span></div>
+        <div class="lock paper"><svg viewBox="0 0 200 200" width="40" height="40" style="border-radius:22%"><use href="#s2"/></svg><span class="word sans">VEREUM</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="icon"><svg viewBox="0 0 200 200" width="200" height="200" aria-label="시안 3 앱 아이콘"><use href="#s3"/></svg></div>
+    <div>
+      <h2>3. 카드 속 V</h2>
+      <p>한 장의 카드 안에 세리프 V를 새긴 모노그램이에요. 밝은 바탕에 검은 카드가 놓여 있어 수집용 카드나 책 표지 같은 느낌이 나요. 앱의 세리프 글자와 가장 잘 이어지고, 차분하고 고급스러워요.</p>
+      <div class="row">
+        <div class="small"><svg viewBox="0 0 200 200" width="60" height="60"><use href="#s3"/></svg><svg viewBox="0 0 200 200" width="40" height="40"><use href="#s3"/></svg><svg viewBox="0 0 200 200" width="29" height="29"><use href="#s3"/></svg></div>
+        <div class="lock"><svg viewBox="0 0 200 200" width="40" height="40"><use href="#m3"/></svg><span class="word">VEREUM</span></div>
+        <div class="lock paper"><svg viewBox="0 0 200 200" width="40" height="40"><use href="#m3"/></svg><span class="word">VEREUM</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="icon"><svg viewBox="0 0 200 200" width="200" height="200" aria-label="시안 4 앱 아이콘"><use href="#s4"/></svg></div>
+    <div>
+      <h2>4. 정답 체크 V</h2>
+      <p>V를 정답 표시(✓)처럼 오른쪽 획을 길게 그렸어요. "맞혔다"는 순간이 곧 브랜드예요. 획 끝이 카드 모서리처럼 살짝 접혀 있어 정답이 카드가 된다는 뜻을 담았어요. 굵고 단순해서 아주 작은 크기에서도 또렷해요.</p>
+      <div class="row">
+        <div class="small"><svg viewBox="0 0 200 200" width="60" height="60"><use href="#s4"/></svg><svg viewBox="0 0 200 200" width="40" height="40"><use href="#s4"/></svg><svg viewBox="0 0 200 200" width="29" height="29"><use href="#s4"/></svg></div>
+        <div class="lock"><svg viewBox="0 0 200 200" width="40" height="40"><use href="#m4"/></svg><span class="word sans">VEREUM</span></div>
+        <div class="lock paper"><svg viewBox="0 0 200 200" width="40" height="40"><use href="#m4d"/></svg><span class="word sans">VEREUM</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="icon"><svg viewBox="0 0 200 200" width="200" height="200" aria-label="시안 5 앱 아이콘"><use href="#s5"/></svg></div>
+    <div>
+      <h2>5. 이어지는 별자리 V</h2>
+      <p>네 분야 색 점이 가는 선으로 이어져 V 모양 별자리가 돼요. 하나씩 알게 된 말이 모여 그림이 되는, 앱의 "모음"과 "함께 알아두면 좋은 말"을 함께 보여줘요. 검은 밤하늘 느낌이라 지금 앱 화면과 가장 자연스럽게 붙어요.</p>
+      <div class="row">
+        <div class="small"><svg viewBox="0 0 200 200" width="60" height="60"><use href="#s5"/></svg><svg viewBox="0 0 200 200" width="40" height="40"><use href="#s5"/></svg><svg viewBox="0 0 200 200" width="29" height="29"><use href="#s5"/></svg></div>
+        <div class="lock"><svg viewBox="0 0 200 200" width="40" height="40"><use href="#m5"/></svg><span class="word">VEREUM</span></div>
+        <div class="lock paper"><svg viewBox="0 0 200 200" width="40" height="40"><use href="#m5d"/></svg><span class="word">VEREUM</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 작은 크기와 글자 조합에서 다시 쓰는 기호들 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 1번 다듬은 안: 빛 별 -->
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset=".35" stop-color="#ffcf73" stop-opacity=".28"/><stop offset="1" stop-color="#ffcf73" stop-opacity="0"/></radialGradient>
+    <linearGradient id="starfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6dc"/><stop offset="1" stop-color="#ffc85c"/></linearGradient>
+    <linearGradient id="cardfill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2d33"/><stop offset="1" stop-color="#131417"/></linearGradient>
+    <g id="star"><path d="M100 46 C104 80 120 96 154 100 C120 104 104 120 100 154 C96 120 80 104 46 100 C80 96 96 80 100 46Z" fill="url(#starfill)"/></g>
+    <g id="v2cards" stroke-width="8">
+      <g transform="rotate(-18 100 172)"><rect x="62" y="66" width="50" height="106" rx="10" fill="url(#cardfill)" stroke="#f2f0eb"/></g>
+      <g transform="rotate(18 100 172)"><rect x="88" y="66" width="50" height="106" rx="10" fill="url(#cardfill)" stroke="#f2f0eb"/></g>
+    </g>
+    <g id="v2">
+      <rect width="200" height="200" fill="#090a0b"/>
+      <use href="#v2cards"/>
+      <circle cx="100" cy="50" r="64" fill="url(#halo)"/>
+      <g transform="translate(100 50) scale(.66) translate(-100 -100)"><use href="#star"/></g>
+    </g>
+    <g id="v2m">
+      <use href="#v2cards"/>
+      <circle cx="100" cy="50" r="58" fill="url(#halo)"/>
+      <g transform="translate(100 50) scale(.66) translate(-100 -100)"><use href="#star"/></g>
+    </g>
+    <g id="v2md">
+      <g stroke-width="7">
+        <g transform="rotate(-18 100 172)"><rect x="62" y="66" width="50" height="106" rx="10" fill="#f2f0eb" stroke="#0b0c0e"/></g>
+        <g transform="rotate(18 100 172)"><rect x="88" y="66" width="50" height="106" rx="10" fill="#f2f0eb" stroke="#0b0c0e"/></g>
+      </g>
+      <g transform="translate(100 50) scale(.66) translate(-100 -100)"><path d="M100 46 C104 80 120 96 154 100 C120 104 104 120 100 154 C96 120 80 104 46 100 C80 96 96 80 100 46Z" fill="#e9a52c"/></g>
+    </g>
+    <g id="m1">
+      <g transform="rotate(-24 100 160)"><rect x="60" y="26" width="58" height="130" rx="10" fill="none" stroke="#f2f0eb" stroke-width="10"/></g>
+      <g transform="rotate(24 100 160)"><rect x="82" y="26" width="58" height="130" rx="10" fill="none" stroke="#f2f0eb" stroke-width="10"/></g>
+    </g>
+    <g id="m1d">
+      <g transform="rotate(-24 100 160)"><rect x="60" y="26" width="58" height="130" rx="10" fill="none" stroke="#0b0c0e" stroke-width="10"/></g>
+      <g transform="rotate(24 100 160)"><rect x="82" y="26" width="58" height="130" rx="10" fill="none" stroke="#0b0c0e" stroke-width="10"/></g>
+    </g>
+    <g id="s1"><rect width="200" height="200" fill="#090a0b"/><g transform="translate(0 8)"><use href="#m1"/></g></g>
+    <g id="s2">
+      <rect width="200" height="200" fill="#090a0b"/>
+      <g transform="translate(100 160)">
+        <g transform="rotate(-27)"><rect x="-21" y="-118" width="42" height="74" rx="8" fill="#f2762e"/></g>
+        <g transform="rotate(-9)"><rect x="-21" y="-122" width="42" height="74" rx="8" fill="#9a6bff"/></g>
+        <g transform="rotate(9)"><rect x="-21" y="-122" width="42" height="74" rx="8" fill="#f0609a"/></g>
+        <g transform="rotate(27)"><rect x="-21" y="-118" width="42" height="74" rx="8" fill="#35c46a"/></g>
+      </g>
+      <path d="M58 52 L100 132 L142 52" fill="none" stroke="#090a0b" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="m3">
+      <rect x="44" y="16" width="112" height="168" rx="16" fill="#090a0b" stroke="#c9a46a" stroke-width="6"/>
+      <text x="100" y="138" text-anchor="middle" font-family="Vereum Editorial, Georgia, serif" font-size="118" font-weight="600" fill="#f2f0eb">V</text>
+    </g>
+    <!-- 4: 오른쪽 획이 긴 체크 V. 끝은 접힌 카드 모서리 -->
+    <g id="m4">
+      <path d="M38 96 L82 150 L160 40" fill="none" stroke="#f2f0eb" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M146 26 L176 26 L176 56 Z" fill="#35c46a"/>
+    </g>
+    <g id="m4d">
+      <path d="M38 96 L82 150 L160 40" fill="none" stroke="#0b0c0e" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M146 26 L176 26 L176 56 Z" fill="#35c46a"/>
+    </g>
+    <g id="s4"><rect width="200" height="200" fill="#090a0b"/><g transform="translate(14 22) scale(.86)"><use href="#m4"/></g></g>
+    <!-- 5: 네 분야 색 점을 이은 V 별자리 -->
+    <g id="m5">
+      <polyline points="40,48 70,104 100,160 132,98 162,42" fill="none" stroke="#f2f0eb" stroke-opacity=".55" stroke-width="5" stroke-linejoin="round"/>
+      <line x1="70" y1="104" x2="132" y2="98" stroke="#f2f0eb" stroke-opacity=".22" stroke-width="3" stroke-dasharray="4 7"/>
+      <circle cx="40" cy="48" r="13" fill="#35c46a"/><circle cx="70" cy="104" r="10" fill="#f0609a"/>
+      <circle cx="100" cy="160" r="17" fill="#f2f0eb"/><circle cx="132" cy="98" r="10" fill="#9a6bff"/><circle cx="162" cy="42" r="13" fill="#f2762e"/>
+    </g>
+    <g id="m5d">
+      <polyline points="40,48 70,104 100,160 132,98 162,42" fill="none" stroke="#0b0c0e" stroke-opacity=".5" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="40" cy="48" r="13" fill="#35c46a"/><circle cx="70" cy="104" r="10" fill="#f0609a"/>
+      <circle cx="100" cy="160" r="17" fill="#0b0c0e"/><circle cx="132" cy="98" r="10" fill="#9a6bff"/><circle cx="162" cy="42" r="13" fill="#f2762e"/>
+    </g>
+    <g id="s5">
+      <rect width="200" height="200" fill="#090a0b"/>
+      <circle cx="30" cy="150" r="1.6" fill="#f2f0eb" opacity=".5"/><circle cx="168" cy="160" r="1.4" fill="#f2f0eb" opacity=".4"/><circle cx="110" cy="30" r="1.4" fill="#f2f0eb" opacity=".45"/><circle cx="150" cy="120" r="1.2" fill="#f2f0eb" opacity=".35"/>
+      <g transform="translate(10 6) scale(.9)"><use href="#m5"/></g>
+    </g>
+    <g id="s3"><rect width="200" height="200" fill="#f2f0eb"/><g transform="translate(16 12) scale(.84)"><use href="#m3"/></g></g>
+  </defs>
+</svg>

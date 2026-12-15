@@ -322,7 +322,7 @@ export function editionHome(game, id) {
     week: weekDays.map((d) => ({ day: d, done: doneDays.has(d), today: d === day, sunday: d === weekDays[6] })),
     streak: streakOf(game, id, day),
     weekly: weeklySummary(game, id, day),
-    nearSet: near ? { regionId: near.regionId, setNo: near.setNo, have: near.have, total: near.cards.length, cards: near.cards.map((c) => owned.has(c.id)) } : null,
+    nearSet: near ? { regionId: near.regionId, setNo: near.setNo, have: near.have, total: near.cards.length, cards: near.cards.map((c) => (owned.has(c.id) ? { id: c.id, title: c.title } : null)) } : null,
     recall: recallCandidate(game, id, day),
   };
 }
