@@ -1,6 +1,6 @@
 // 화면 그리기 전담 파일이에요. 서버에서 받은 데이터를 넣으면 HTML 문자열만 돌려줘요(순수 함수).
 // 인라인 style·script는 절대 쓰지 않아요(서버 보안 정책 style-src 'self'). 사용자 글은 항상 esc()로 감싸요.
-import { CATEGORIES, TIERS, escapeHtml as esc, cardBack, cardFront, emptySlot, cardNumber } from './edition-card.js';
+import { CATEGORIES, TIERS, escapeHtml as esc, cardBack, cardFront, emptySlot, cardNumber, ownArt } from './edition-card.js';
 
 export const REGION_ORDER = ['harbor', 'civic', 'science', 'history'];
 const DAYS = ['월', '화', '수', '목', '금', '토', '일']; // 한 주 막대는 월요일부터
@@ -24,7 +24,8 @@ export const splitPrompt = (prompt) => {
 
 const tag = (regionId, difficulty) => `<span class="tag" data-region="${regionId}"><i></i>${CATEGORIES[regionId]} ${TIERS[difficulty].name}</span>`;
 const bar = (value, max) => `<progress value="${value}" max="${max}" aria-label="${value}/${max}">${value}/${max}</progress>`;
-const boxes = (cards) => `<div class="boxes">${cards.map((on) => `<i class="${on ? 'on' : ''}"></i>`).join('')}</div>`;
+// 모은 칸은 그 카드 그림을, 빈 칸은 점선만 보여줘요(아직 안 모은 카드 이름은 숨겨요).
+const boxes = (cards) => `<div class="boxes">${cards.map((card) => (card ? `<i class="on">${card.id && ownArt(card) ? `<img src="${ownArt(card)}" alt="${esc(card.title ?? '')}">` : ''}</i>` : '<i></i>')).join('')}</div>`;
 const logoHead = '<div class="head"><span class="logo">VEREUM</span></div>';
 
 // 누르면 카드 상세로 가는 카드 앞면
@@ -194,6 +195,7 @@ const leaveHead = (round, e, c) => `<div class="head"><button type="button" clas
 export function quiz(e, round) {
   const { situation, ask } = splitPrompt(e.prompt);
   return `<div class="scroll quiz" data-region="${e.card.regionId}">${leaveHead(round, e, e.card)}
+    <div class="prize">${cardBack({ regionId: e.card.regionId, difficulty: e.card.difficulty })}<span>맞히면 이 카드를 모아요</span></div>
     ${situation ? `<section class="story"><small>이런 일이 있었어요</small><p class="situation">${esc(situation)}</p></section>` : ''}
     <h1 class="ask">${esc(ask)}</h1>
     <div class="choices" role="group" aria-label="보기">${e.choices.map((c, i) => `<button type="button" data-action="pick" data-choice="${i}" ${e.answers.includes(i) ? 'disabled' : ''}><i>${'ABCD'[i]}</i><span>${esc(c)}</span></button>`).join('')}</div>
@@ -214,7 +216,7 @@ export function result(e, { round, setCards, peek, last } = {}) {
     ${learnPanels(c, { ...(e.learning ?? {}), oneLine: e.learning?.oneLine ?? e.summary })}
     ${won ? `<details class="memo-box"><summary>이 말을 어디서 쓸지 한 줄 남기기</summary><textarea data-memo data-card="${esc(c.id)}" data-revision="0" maxlength="600" aria-label="내 메모" placeholder="예: 마트에서 단위가격부터 본다"></textarea><p class="muted memo-status" role="status"></p></details>` : ''}
     ${newCard && setCards && setCards.have === setCards.cards.length ? `<div class="complete" role="status"><b>${CATEGORIES[c.regionId]} ${setCards.setNo}번 묶음을 모두 모았어요</b><span>${setCards.cards.length}장이 한 묶음으로 이어졌어요.</span></div>` : ''}
-    ${won && setCards ? `<div class="progress"><header><b>${CATEGORIES[c.regionId]} ${setCards.setNo}번 묶음</b><span>${setCards.have}/${setCards.cards.length}장</span></header>${boxes(setCards.cards)}</div>` : ''}
+    ${won && setCards ? `<div class="progress"><header><b>${CATEGORIES[c.regionId]} ${setCards.setNo}번 묶음</b><span>${setCards.have}/${setCards.cards.length}장</span></header>${boxes(setCards.members ? setCards.members.map((m) => m.owned && m) : setCards.cards)}</div>` : ''}
     ${peek?.line ? peekBox(peek, '다음 이야기') : ''}
     ${sourceLine(e)}</div>
     <div class="dock"><button type="button" class="primary" data-action="after-result">${next}</button>${!round && peek?.canMore ? '<button type="button" class="ghost" data-action="go" data-to="today">오늘은 여기까지</button>' : ''}${newCard ? `<button type="button" class="textbtn center" data-action="share-card" data-title="${esc(c.title)}">이 카드 공유하기</button>` : ''}</div>`;
