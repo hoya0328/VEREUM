@@ -1079,3 +1079,703 @@ P2P 대출|people|swap|cyan
 상장|store|bell|magenta
 액면가|doc|seal|steel
 공모주|people|ticket|rose
+거래정지|stop|barsFlat|red
+관리종목|warn|clipboard|amber
+시간외거래|moon|clock|indigo
+목표주가|target|up|green
+모의투자|laptop|coins|sky
+최대주주|crown|pie|amber
+투자경고종목|megaphone|up|orange
+강세장|rocket|up|green
+약세장|snail|barsDown|steel
+증권 애널리스트|magnifier|barsPeak|teal
+우리사주|people|factory|blue
+예약 주문|calendar|clock|violet
+체결|hands|swap|teal
+시세차익|tag|plus|lime
+배당주|tree|coins|green
+동전주|coin|dice|olive
+감자|scissors|pie|coral
+공개매수|megaphone|cart|cyan
+인적분할|split|people|purple
+기업인수목적회사|box|puzzle|steel
+보호예수|lock|calendar|indigo
+유통주식|wave|boxes|sky
+어닝 서프라이즈|gift|barsUp|magenta
+컨센서스|crowd|target|mint
+인버스 ETF|seesaw|down|violet
+미수거래|hourglass|wallet|red
+기술적 분석|lineUp|magnifier|cyan
+기본적 분석|clipboard|scale|brown
+이동평균선|wave|lineUp|teal
+골든크로스|star|lineUp|amber
+거래대금|bills|barsUp|green
+배당소득세|stamp|coins|orange
+주가매출비율|percent|store|blue
+꼬리위험|iceberg|warn|steel
+최대낙폭|mountain|down|red
+소르티노 지수|gauge|down|mint
+변동성 끌림|anchor|updown|indigo
+홈 바이어스|house|globe|coral
+칼마 지수|gauge|mountain|purple
+최소분산 포트폴리오|shield|pie|teal
+접점 포트폴리오|target|lineUp|magenta
+실적발표 후 주가 표류|balloon|lineUp|sky
+차입매수|chain|factory|brown
+포이즌필|drop|shield|lime
+황금낙하산|umbrella|crown|yellow
+백기사|shield|hands|blue
+차등의결권|seal|crown|violet
+잔여이익모형|scale|coins|teal
+블랙-리터만 모형|brain|pie|indigo
+저변동성 이상현상|snail|trophy|mint
+단타|stopwatch|swap|orange
+물타기|faucet|down|blue
+집중투자|basket|bolt|red
+익절|scissors|up|green
+신고가|mountain|star|amber
+신저가|barsDown|down|indigo
+정규장|clock|store|teal
+휴장일|store|moon|steel
+금 투자|diamond|safe|yellow
+로보어드바이저|gear|pie|cyan
+작전주|mask|barsUp|red
+비상장주식|lock|tag|brown
+나스닥|laptop|barsUp|violet
+S&P 500|tower|barsUp|blue
+다우존스 산업평균지수|factory|lineUp|indigo
+배당 재투자|sprout|renew|lime
+주식 선물하기|gift|phone|pink
+정리매매|hourglass|tag|coral
+내부자거래|ghost|doc|purple
+배당기준일|calendar|clipboard|amber
+주식담보대출|key|bills|teal
+권리락|ticket|scissors|orange
+오버행|cloud|boxes|steel
+주식 양도소득세|receipt|swap|olive
+순매수|cart|plus|green
+변동성지수|thermometer|updown|red
+순환매|renew|factory|cyan
+유동성공급자|faucet|swap|sky
+상장지수증권|scroll|barsUp|violet
+타깃데이트펀드|hourglass|pie|mint
+주식매수청구권|hands|bill|purple
+자본잠식|iceberg|minus|brown
+대차거래|boxes|renew|indigo
+프로그램 매매|laptop|gear|teal
+커버드콜|umbrella|coins|blue
+매수-매도 호가 차이|tags|gap|amber
+고빈도매매|bolt|stopwatch|yellow
+다크풀|moon|drop|indigo
+선행매매|runway|person|red
+마켓 임팩트|hammer|barsUp|coral
+유동성 프리미엄|drop|coins|sky
+주식 프리미엄 퍼즐|puzzle|percent|magenta
+페어 트레이딩|pair|seesaw|teal
+기업가치배수|factory|magnifier|steel
+버핏 지수|globe|gauge|green
+쉴러 PER|hourglass|barsFlat|olive
+주주행동주의|megaphone|people|orange
+스튜어드십 코드|shield|doc|blue
+ESG 투자|sprout|shield|green
+코리아 디스카운트|flag|down|red
+등락률|percent|updown|red
+모바일 트레이딩 시스템|phone|barsUp|blue
+홈 트레이딩 시스템|laptop|lineUp|indigo
+관심종목|star|clipboard|yellow
+양봉|barsUp|up|red
+음봉|barsDown|lineDown|blue
+투자의견|megaphone|barsUp|orange
+투자위험등급|thermometer|warn|coral
+황제주|crown|coin|amber
+환차익|swap|globe|green
+전업 투자자|person|laptop|teal
+니케이 225|flag|barsUp|rose
+상하이 종합지수|tower|lineUp|red
+가치투자|diamond|hourglass|teal
+종목 코드|tag|doc|steel
+균등배정|pie|family|mint
+목표 수익률|target|flag|lime
+자산배분|pie|safe|violet
+코스피200|podium|barsUp|sky
+액면병합|boxes|box|brown
+유사투자자문|megaphone|warn|rose
+증권신고서|doc|stamp|olive
+수요예측|clipboard|people|cyan
+주주환원|gift|hands|pink
+역발상 투자|swap|crowd|purple
+시가총액 가중|scale|barsUp|indigo
+동일가중|seesaw|pie|green
+환매수수료|hourglass|coin|orange
+선취수수료|scissors|ticket|amber
+헤지펀드|shield|rocket|steel
+엔젤투자|hands|sprout|sky
+벤처캐피털|rocket|coins|violet
+비례배정|pie|stairs|blue
+총주주수익률|trophy|percent|amber
+배당귀족|crown|calendar|purple
+몬테카를로 시뮬레이션|dice|lineUp|magenta
+내재가치|diamond|scale|cyan
+이익수익률|percent|bill|teal
+페드 모델|seesaw|scroll|green
+주가이익성장비율|sprout|gauge|lime
+피오트로스키 F-점수|clipboard|check|blue
+알트만 Z-점수|gauge|lineDown|red
+마법공식|bulb|star|yellow
+가치함정|hook|diamond|coral
+거래량 가중 평균가격|scale|barsFlat|sky
+아이스버그 주문|iceberg|tag|cyan
+콘탱고|stairs|up|olive
+백워데이션|stairs|back|brown
+네 마녀의 날|calendar|bolt|magenta
+윈도 드레싱|store|star|pink
+갭 상승|lineUp|gap|orange
+정정 주문|pen|tag|blue
+호가창|stairs|tags|indigo
+레버리지 ETF|rocket|bolt|red
+주당배당금|coin|percent|green
+분기배당|calendar|coin|teal
+장외시장|hands|store|brown
+따상|balloon|up|pink
+추격매수|runway|lineUp|coral
+패닉셀|ghost|down|purple
+월배당 ETF|calendar|bills|mint
+투자주의종목|warn|bell|yellow
+대장주|flag|crown|red
+수혜주|umbrella|sprout|sky
+현금 비중|pie|bills|lime
+평균 단가|scale|tags|steel
+교환사채|scroll|key|olive
+섹터 ETF|basket|factory|blue
+테마 ETF|basket|bulb|violet
+의무보유확약|lock|clock|indigo
+담보유지비율|gauge|lock|orange
+상장주식수|boxes|doc|cyan
+중간배당|calendar|gift|amber
+주식배당|gift|doc|rose
+변동성 완화장치|thermometer|stop|teal
+연기금|piggy|people|green
+퀀트 투자|gear|barsUp|sky
+과잉반응|megaphone|down|red
+주말 효과|calendar|lineDown|brown
+프리마켓|clock|globe|cyan
+지주회사|tower|chain|steel
+지수 편입|clipboard|plus|lime
+청산가치|scale|hammer|olive
+세타|hourglass|down|indigo
+베가|wave|gauge|violet
+스트래들|updown|ticket|magenta
+스트랭글|split|ticket|pink
+프로텍티브 풋|shield|lineDown|blue
+칼라 전략|chain|updown|teal
+바벨 전략|seesaw|rocket|amber
+시간가중수익률|clock|barsUp|green
+금액가중수익률|coins|clock|orange
+버터플라이 스프레드|mountain|ticket|purple
+팩터 투자|puzzle|check|cyan
+퀄리티 팩터|diamond|check|mint
+합병 차익거래|pair|chain|coral
+롱숏 전략|updown|swap|rose
+글로벌 매크로|globe|lineUp|blue
+면역 전략|shield|bank|sky
+강세 스프레드|stairs|ticket|green
+계약|hands|doc|blue
+청약|megaphone|pen|sky
+승낙|hands|stamp|green
+미성년자|person|lock|yellow
+법정대리인|family|stamp|teal
+손해배상|car|bills|red
+상속|house|family|amber
+유언|scroll|lock|purple
+혼인|heart|stamp|rose
+이혼|heart|split|indigo
+양육비|family|coins|mint
+친권|family|shield|orange
+소유권|key|lock|green
+증여|gift|heart|pink
+매매|swap|bill|cyan
+내용증명|envelope|stamp|steel
+동산|car|box|brown
+착오|magnifier|question|orange
+소멸시효|hourglass|scroll|olive
+임대차|apartment|calendar|blue
+대항력|apartment|lock|indigo
+우선변제권|podium|coins|amber
+불법행위|car|warn|red
+과실상계|scale|minus|teal
+채무불이행|truck|calendar|coral
+한정승인|safe|scale|violet
+상속포기|house|stop|brown
+재산분할|pie|house|rose
+점유|hands|box|lime
+저당권|house|bank|steel
+위임|hands|clipboard|sky
+도급|hammer|house|orange
+해제|scissors|scroll|red
+위자료|heart|bills|pink
+유류분|pie|scroll|purple
+취득시효|hourglass|mountain|green
+유치권|wrench|lock|cyan
+부당이득|phone|back|yellow
+하자담보책임|car|magnifier|coral
+신의성실의 원칙|heart|scale|teal
+반사회질서 법률행위|scale|stop|magenta
+표현대리|stamp|ghost|indigo
+무권대리|stamp|cross|brown
+상계|scale|bills|lime
+채권자대위권|person|key|blue
+채권자취소권|house|back|olive
+사용자책임|truck|person|orange
+성년후견|person|shield|violet
+실종선고|ship|question|steel
+임차권등기명령|apartment|stamp|mint
+성년|person|star|blue
+약혼|diamond|heart|pink
+사실혼|house|people|rose
+입양|family|heart|orange
+부양의무|family|house|teal
+상속인|person|house|amber
+차용증|doc|coins|green
+채권자|person|coins|yellow
+대리|person|stamp|indigo
+임대인|key|coin|sky
+임차인|apartment|person|mint
+원상회복|back|box|lime
+해지|scissors|calendar|coral
+무효|doc|cross|red
+취소|stamp|back|purple
+공유|pie|person|cyan
+부동산|house|mountain|green
+묵시적 갱신|renew|calendar|teal
+소액임차인|apartment|coin|yellow
+공탁|bank|safe|steel
+이행지체|hourglass|bills|orange
+이행불능|box|cross|red
+해약금|bills|scissors|amber
+기한의 이익|calendar|hourglass|blue
+법정이율|percent|bank|indigo
+주물과 종물|house|box|brown
+상속분|pie|tags|violet
+기여분|heart|pie|rose
+한정후견|person|hands|teal
+친양자|family|seal|pink
+면접교섭권|family|calendar|sky
+동시이행항변권|swap|hands|cyan
+대물변제|laptop|swap|lime
+유증|scroll|gift|purple
+위험부담|house|flame|orange
+사정변경의 원칙|scale|warn|indigo
+통정허위표시|mask|pair|magenta
+비진의표시|mask|pen|violet
+강박|warn|pen|red
+선의취득|bag|check|green
+지상권|roof|mountain|brown
+지역권|signpost|mountain|olive
+전세권|apartment|seal|steel
+법정지상권|house|scale|amber
+공작물책임|store|warn|coral
+대습상속|family|back|teal
+상속회복청구권|house|magnifier|blue
+정지조건|flag|check|mint
+시효중단|hourglass|stop|yellow
+특별한정승인|safe|calendar|purple
+위임장|doc|hands|blue
+인감증명서|stamp|doc|red
+등기권리증|doc|house|amber
+고의|warn|car|red
+과실|phone|car|orange
+배우자|heart|person|pink
+친족|family|tree|green
+협의이혼|heart|hands|teal
+재판상 이혼|split|scale|indigo
+후견인|umbrella|person|sky
+유실물|wallet|question|yellow
+상속재산|safe|scroll|amber
+주소|house|flag|cyan
+서명|pen|doc|violet
+채무자|person|bills|mint
+가족관계증명서|family|doc|lime
+상린관계|tree|wall|green
+무주물 선점|fish|hands|sky
+인지|person|check|blue
+파양|family|scissors|steel
+부재자|house|question|olive
+특유재산|wallet|person|purple
+일상가사대리권|basket|hands|orange
+연대채무|chain|bills|red
+소비대차|sack|back|yellow
+사용대차|ticket|back|teal
+임치|box|lock|brown
+조합|store|hands|coral
+화해|hands|scale|mint
+현상광고|megaphone|gift|pink
+가등기|doc|flag|indigo
+사무관리|faucet|hands|cyan
+사기|mask|car|magenta
+부합|tree|mountain|lime
+가공|tree|hammer|brown
+부진정연대채무|chain|person|violet
+검색의 항변권|magnifier|safe|steel
+이중매매|house|pair|orange
+명의신탁|house|mask|purple
+수령지체|truck|lock|amber
+변제자대위|bills|key|blue
+구상권|bills|back|teal
+손익상계|scale|plus|green
+제3자를 위한 계약|doc|gift|rose
+계약체결상의 과실|doc|flame|red
+쌍방대리|person|split|indigo
+복대리|person|people|sky
+해제조건|calendar|scissors|olive
+물권적 청구권|mountain|shield|coral
+공동저당|apartment|chain|cyan
+가족|family|star|pink
+성과 본|tree|family|brown
+법률행위|doc|check|blue
+의사표시|megaphone|person|sky
+권리능력|person|crown|yellow
+의사능력|brain|check|violet
+행위능력|person|pen|teal
+변제|bills|check|green
+물권|box|crown|amber
+혼인적령|heart|calendar|rose
+물건|box|bolt|orange
+선의|eggs|question|mint
+상속순위|stairs|family|indigo
+친생자|heart|family|pink
+최고|bell|calendar|coral
+계약 자유의 원칙|doc|star|lime
+천연과실|tree|basket|green
+법정과실|house|coins|amber
+부부재산약정|heart|safe|purple
+혼인무효|heart|cross|red
+중혼|heart|pair|magenta
+친생부인|family|cross|steel
+제척기간|clock|lock|indigo
+권리남용|hammer|warn|orange
+추인|stamp|check|teal
+종류채권|sack|tags|yellow
+특정물|diamond|tag|sky
+분할채무|split|bills|lime
+불가분채무|car|chain|violet
+선택채권|laptop|question|cyan
+과실책임주의|scale|person|brown
+이행보조자|box|person|coral
+시효이익의 포기|hourglass|hands|olive
+선량한 관리자의 주의|shield|box|blue
+필요비|faucet|bills|teal
+유익비|store|up|green
+불법원인급여|dice|bills|red
+비채변제|bills|question|amber
+경개|renew|doc|purple
+혼동|person|swap|indigo
+대상청구권|flame|umbrella|orange
+일부무효|doc|minus|rose
+공동불법행위|car|people|red
+책임능력|brain|scale|yellow
+감독자책임|family|warn|sky
+동물점유자책임|snake|warn|brown
+이행인수|house|bills|steel
+채권의 준점유자|card|mask|magenta
+제한능력자|shield|family|steel
+무효행위의 전환|doc|up|mint
+자연인|person|heart|sky
+태아|heart|star|pink
+매도인|person|tag|orange
+매수인|person|cart|teal
+대금|coins|tag|amber
+차임|key|calendar|violet
+소유자|key|person|indigo
+청구권|megaphone|bills|coral
+의무|person|chain|steel
+기한|calendar|flag|green
+중도금|pie|coins|lime
+잔금|key|coins|yellow
+대여금|coins|back|mint
+계약서|docs|pen|blue
+날인|seal|doc|red
+사단법인|people|flag|purple
+손해배상액의 예정|bills|calendar|orange
+매매 예약|calendar|house|sky
+상속재산분할|family|pie|indigo
+유언집행자|person|scroll|steel
+자필증서 유언|pen|scroll|brown
+공정증서 유언|scroll|stamp|violet
+유언의 철회|scroll|cross|red
+부담부 증여|house|hands|green
+공용부분|stairs|people|lime
+대지권|apartment|mountain|olive
+공유물분할|mountain|split|coral
+위약벌|bills|warn|red
+대리권 남용|person|mask|magenta
+동산질권|diamond|lock|amber
+권리질권|card|lock|indigo
+양도담보|gear|lock|steel
+소유권유보|box|key|teal
+상계적상|bills|scale|green
+부종성|anchor|chain|violet
+근보증|shield|bills|sky
+포괄적 유증|scroll|pie|purple
+구분소유권|apartment|crown|brown
+임차권 양도|key|hands|lime
+차임증감청구권|house|updown|yellow
+법인|tower|person|blue
+경계|wall|flag|brown
+재단법인|safe|tower|amber
+정관|book|tower|teal
+성년의제|heart|up|pink
+사인증여|gift|scroll|magenta
+전유부분|apartment|check|cyan
+계약인수|docs|hands|blue
+가등기담보|house|seal|orange
+특별연고자|people|heart|pink
+당사자|person|pair|sky
+재산|safe|coins|green
+건물|apartment|flag|amber
+합의|bubbles|check|teal
+양육권|family|key|pink
+증인|magnifier|person|indigo
+공증|seal|stamp|violet
+반환|box|back|mint
+소송|hammer|doc|brown
+판결|hammer|check|red
+사망|flame|moon|steel
+서면|pen|check|blue
+혈족|family|drop|rose
+인척|pair|family|magenta
+촌수|family|target|orange
+동거|roof|heart|coral
+단순승인|gift|check|lime
+통상손해|truck|bills|cyan
+특별손해|factory|warn|purple
+가압류|lock|house|yellow
+점유보조자|store|person|olive
+대항요건|envelope|bell|green
+수반성|chain|swap|amber
+혼화|sack|swap|teal
+지연손해금|clock|bills|pink
+변제기|calendar|wallet|indigo
+변제충당|receipt|split|violet
+상속결격|scroll|stop|mint
+존속기간|house|hourglass|brown
+공동상속|family|scroll|red
+자주점유|mountain|crown|steel
+불공정한 법률행위|seesaw|warn|blue
+점유취득시효|mountain|hourglass|rose
+등기부취득시효|book|hourglass|magenta
+물상보증인|shield|house|orange
+제3취득자|house|cart|coral
+물상대위|flame|coins|lime
+이행거절|stop|hands|cyan
+재산분리|safe|split|purple
+실효의 원칙|clock|cross|yellow
+법정추인|coins|check|olive
+교차청약|envelope|swap|sky
+의사실현|key|check|green
+합유|people|store|amber
+총유|mountain|people|teal
+전득자|swap|house|pink
+도달주의|envelope|check|indigo
+공시의 원칙|megaphone|house|violet
+공신의 원칙|magnifier|check|mint
+간접점유|apartment|people|cyan
+기억|brain|box|sky
+감정|heart|bubbles|green
+동기|rocket|flag|amber
+스트레스|thermometer|bolt|teal
+습관|renew|clock|pink
+성격|person|bolt|indigo
+지능|brain|bulb|violet
+학습|openbook|up|mint
+주의|magnifier|target|brown
+지각|magnifier|eggs|red
+수면|moon|cloud|steel
+꿈|cloud|moon|blue
+공감|hands|pair|rose
+자존감|person|trophy|magenta
+불안|cloud|warn|orange
+무의식|iceberg|ghost|coral
+몰입|clock|target|lime
+고전적 조건형성|bell|drop|cyan
+조작적 조건형성|box|gear|purple
+강화|trophy|plus|yellow
+처벌|stop|down|olive
+소거|bell|cross|sky
+단기기억|stopwatch|phone|green
+장기기억|safe|book|amber
+작업기억|brain|gear|teal
+인지부조화|brain|split|pink
+동조|people|person|indigo
+복종|megaphone|bolt|violet
+방관자 효과|crowd|person|mint
+기본적 귀인 오류|person|magnifier|brown
+자기충족적 예언|star|up|red
+플라시보 효과|medical|check|steel
+학습된 무력감|wall|person|blue
+메타인지|brain|star|rose
+고정관념 위협|shield|warn|magenta
+가용성 휴리스틱|news|scale|orange
+대표성 휴리스틱|tags|person|coral
+더닝-크루거 효과|person|up|lime
+점화 효과|bulb|bolt|cyan
+맥락 의존 기억|wave|book|purple
+간섭|brain|bolt|yellow
+망각곡선|lineDown|down|olive
+간격 효과|calendar|star|sky
+인출 연습 효과|clipboard|up|green
+처리 수준 이론|stairs|check|amber
+자기결정성 이론|puzzle|signpost|teal
+과잉정당화 효과|coins|heart|pink
+근접발달영역|stairs|hands|indigo
+대상영속성|gift|question|violet
+사회적 태만|people|snail|mint
+우울|cloud|umbrella|indigo
+분노|flame|bolt|violet
+행복|heart|balloon|mint
+호기심|magnifier|gift|brown
+상상|cloud|rocket|red
+직관|bulb|check|steel
+사춘기|sprout|up|blue
+태도|scale|heart|rose
+설득|megaphone|bubbles|magenta
+칭찬|trophy|star|orange
+모방|pair|person|coral
+외향성|people|megaphone|lime
+내향성|openbook|house|cyan
+트라우마|car|bolt|purple
+회복탄력성|sprout|check|yellow
+마음챙김|wave|sprout|olive
+착시|eggs|check|sky
+관찰학습|magnifier|pair|green
+일반화|tags|check|amber
+변별|bell|scale|teal
+조성|stairs|target|pink
+부호화|box|check|indigo
+인출|key|box|violet
+섬광기억|bolt|news|mint
+설단현상|bubbles|hourglass|brown
+일화기억|calendar|heart|red
+의미기억|book|globe|steel
+절차기억|gear|heart|blue
+투사|person|plus|rose
+합리화|scale|shield|magenta
+승화|flame|trophy|orange
+억압|safe|lock|coral
+내재적 동기|puzzle|heart|lime
+외재적 동기|coins|gift|cyan
+변동비율 강화계획|dice|coins|purple
+고정간격 강화계획|calendar|down|yellow
+잠재학습|signpost|check|olive
+통찰학습|bulb|box|sky
+오정보 효과|car|news|green
+계열위치효과|clipboard|star|amber
+청킹|phone|box|teal
+칵테일파티 효과|bubbles|bell|pink
+변화맹|person|renew|indigo
+무주의맹|ghost|target|violet
+베버의 법칙|scale|up|mint
+신호탐지이론|shield|target|brown
+지각 항등성|person|clock|red
+하향처리|openbook|down|steel
+감각 순응|down|cloud|blue
+욕구위계|stairs|bolt|rose
+질투|heart|flame|blue
+외로움|person|moon|rose
+수치심|mask|person|magenta
+죄책감|scale|check|orange
+첫인상|person|warn|coral
+애착|hands|star|lime
+놀이|puzzle|balloon|cyan
+갈등|split|bolt|purple
+협동|hands|people|yellow
+공격성|bolt|flame|olive
+이타심|drop|gift|sky
+낙관주의|up|sprout|green
+자기통제|lock|star|amber
+미루기|hourglass|calendar|teal
+지루함|clock|cloud|pink
+감사|gift|openbook|indigo
+사회적 지지|hands|bolt|violet
+자기효능감|trophy|person|mint
+통제 소재|dice|person|brown
+집단사고|people|check|red
+집단 극화|people|bolt|steel
+사회적 촉진|people|star|blue
+몰개성화|mask|people|rose
+문간에 발 들여놓기|house|stairs|magenta
+단순 노출 효과|heart|renew|orange
+후광 효과|star|crown|coral
+투쟁-도피 반응|bolt|heart|lime
+일반 적응 증후군|thermometer|stairs|cyan
+A유형 성격|stopwatch|flame|purple
+기질|sprout|gift|yellow
+자아중심성|person|gear|olive
+보존 개념|drop|scale|sky
+도식|puzzle|book|green
+상호성 규범|gift|renew|amber
+정교화 가능성 모형|signpost|megaphone|teal
+행위자-관찰자 편향|magnifier|star|pink
+자기고양 편향|trophy|shield|indigo
+공정한 세상 가설|scale|star|violet
+접촉 가설|people|puzzle|mint
+사회 교환 이론|scale|bolt|brown
+사랑의 삼각형 이론|heart|lock|red
+사회비교 이론|scale|down|steel
+낮은 공 기법|car|coins|blue
+면전에서 문 닫기 기법|stop|check|rose
+정서 2요인 이론|heart|bolt|magenta
+제임스-랑게 이론|heart|drop|orange
+캐넌-바드 이론|brain|heart|coral
+안면 피드백 가설|mask|heart|lime
+여키스-도슨 법칙|thermometer|target|cyan
+상호결정론|renew|gear|purple
+뉴런|bolt|gear|teal
+호르몬|drop|bolt|pink
+최면|clock|moon|indigo
+중독|phone|lock|violet
+공포증|warn|stairs|mint
+환각|ghost|bubbles|brown
+시각|magnifier|bolt|red
+실험|scale|question|steel
+설문조사|clipboard|bolt|blue
+통증|bolt|warn|rose
+미각|lemon|drop|magenta
+낮잠|moon|check|orange
+악몽|ghost|moon|coral
+불면증|moon|star|lime
+심리치료|bubbles|heart|cyan
+놀람|gift|star|purple
+혐오|stop|warn|yellow
+편도체|brain|warn|olive
+해마|brain|down|sky
+전두엽|brain|target|green
+신경전달물질|drop|check|amber
+일주기 리듬|moon|bolt|teal
+렘수면|moon|heart|pink
+내성|up|plus|indigo
+금단 증상|stop|star|violet
+상관관계|lineDown|up|mint
+무선 배정|dice|split|brown
+이중 맹검|mask|lock|red
+사례 연구|magnifier|book|steel
+인지행동치료|brain|renew|blue
+노출 치료|stairs|heart|rose
+공황발작|heart|warn|magenta
+강박장애|lock|renew|orange
+양극성 장애|cloud|split|coral
+신경가소성|brain|sprout|lime
+분할뇌|brain|key|cyan
+브로카 영역|bubbles|megaphone|purple
+거울 뉴런|pair|check|yellow
+조현병|ghost|check|olive
+해리성 정체성 장애|mask|split|sky
+체계적 둔감화|stairs|wave|green
+자유연상|bubbles|cloud|amber
+내담자 중심 치료|hands|bubbles|teal
+종단 연구|calendar|sprout|pink
+횡단 연구|people|down|indigo
+제3변인 문제|ghost|split|violet
+호손 효과|bulb|heart|mint
+수요 특성|clipboard|down|brown
+생물심리사회 모델|puzzle|people|red
+사전 동의|clipboard|question|steel

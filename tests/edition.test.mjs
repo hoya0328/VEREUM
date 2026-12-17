@@ -105,7 +105,7 @@ test('edition: round peeks leak no title, answer, number or card id', (t) => {
   assert(round.peek.line.length > 0 && !('title' in round.peek) && !('cardId' in round.peek));
   const shelf = game.editionShelf(id);
   assert(shelf.cards.filter((c) => !c.owned).every((c) => !('title' in c)));
-  assert.equal(shelf.cards.length, 1078);
+  assert.equal(shelf.cards.length, 1778);
 });
 
 test('edition: legacy lives, losses and in-flight encounters are untouched', (t) => {
@@ -234,7 +234,7 @@ test('edition: a 30-day player who wins everything never errors keeps every earn
     advance(86_400_000);
   }
   const home = game.editionHome(id);
-  assert(earned <= 1078 && earned > 150, `earned ${earned}`);
+  assert(earned <= 1778 && earned > 150, `earned ${earned}`);
   assert.equal(game.editionShelf(id).cards.filter((c) => c.owned).length, earned);
   assert(home.streak.best >= Math.min(30, 8), 'long streak counted');
   assert.equal(game.all('SELECT * FROM explore_losses WHERE player_id=?', id).length, 0, 'no loss rows were ever written');

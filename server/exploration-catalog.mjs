@@ -148,6 +148,8 @@ export const defaultExplorationCatalog = appendReviewedBatch(
   appendReviewedBatch(
   appendReviewedBatch(
   appendReviewedBatch(
+  appendReviewedBatch(
+  appendReviewedBatch(
     appendHistoryCatalog(loadDiscoveryCatalog(reviewedExplorationCatalog)),
     'harbor-batch.json',
     270,
@@ -162,6 +164,14 @@ export const defaultExplorationCatalog = appendReviewedBatch(
   readFileSync(new URL('../content/reviewed/finance.json', import.meta.url), 'utf8'),
   ),
   'investment.json',
-  100,
+  300,
   readFileSync(new URL('../content/reviewed/investment.json', import.meta.url), 'utf8'),
+  ),
+  'civil-law.json',
+  300,
+  readFileSync(new URL('../content/reviewed/civil-law.json', import.meta.url), 'utf8'),
+  ),
+  'psychology.json',
+  200,
+  readFileSync(new URL('../content/reviewed/psychology.json', import.meta.url), 'utf8'),
 );
