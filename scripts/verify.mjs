@@ -19,7 +19,7 @@ for (const [label, args] of steps) {
   const result = spawnSync(process.execPath, args, {
     stdio: 'inherit',
     windowsHide: true,
-    timeout: 60000,
+    timeout: 180000, // the full-pool discovery QA passed 60s once the pool reached 1578 questions
   });
   if (result.error || result.status !== 0) {
     console.error('Verification failed: ' + label);
