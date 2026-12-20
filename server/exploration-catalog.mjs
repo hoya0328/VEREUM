@@ -144,7 +144,7 @@ function appendReviewedBatch(original, [file, count, text]) {
 }
 
 // 붙이는 순서가 곧 출제 순서예요. 새 범주는 맨 아래에 한 묶음 더해요.
-// 경로는 readFileSync(new URL('...')) 글자 그대로 적어야 호스팅 빌드(build-hosted.mjs)가 내용을 묶어 넣어요.
+// 파일 읽기는 고정 경로 그대로 적어야 호스팅 빌드(build-hosted.mjs)가 내용을 묶어 넣어요.
 const reviewedBatches = [
   [
     'harbor-batch.json',
