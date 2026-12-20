@@ -124,9 +124,8 @@ function appendHistoryCatalog(original) {
   );
 }
 
-// 생활경제 270문항과 경제학 50문항. 은행에 있던 카드는 보관 목록에서 출제 목록으로 옮겨요(id·일련번호 유지).
-// 파일 경로는 호출하는 곳에 그대로 적어요. 호스팅 빌드가 그 경로를 보고 내용을 묶어 넣어요.
-function appendReviewedBatch(original, file, count, text) {
+// 검수된 묶음 하나를 출제 목록에 붙여요. 은행에 있던 카드는 보관 목록에서 출제 목록으로 옮겨요(id·일련번호 유지).
+function appendReviewedBatch(original, [file, count, text]) {
   const bank = JSON.parse(text);
   assert.equal(bank.mode, 'local-prototype-editorial');
   assert.equal(bank.published, false);
@@ -144,34 +143,42 @@ function appendReviewedBatch(original, file, count, text) {
   );
 }
 
-export const defaultExplorationCatalog = appendReviewedBatch(
-  appendReviewedBatch(
-  appendReviewedBatch(
-  appendReviewedBatch(
-  appendReviewedBatch(
-  appendReviewedBatch(
-    appendHistoryCatalog(loadDiscoveryCatalog(reviewedExplorationCatalog)),
+// 붙이는 순서가 곧 출제 순서예요. 새 범주는 맨 아래에 한 묶음 더해요.
+// 경로는 readFileSync(new URL('...')) 글자 그대로 적어야 호스팅 빌드(build-hosted.mjs)가 내용을 묶어 넣어요.
+const reviewedBatches = [
+  [
     'harbor-batch.json',
     270,
     readFileSync(new URL('../content/reviewed/harbor-batch.json', import.meta.url), 'utf8'),
-  ),
-  'economics.json',
-  300,
-  readFileSync(new URL('../content/reviewed/economics.json', import.meta.url), 'utf8'),
-  ),
-  'finance.json',
-  300,
-  readFileSync(new URL('../content/reviewed/finance.json', import.meta.url), 'utf8'),
-  ),
-  'investment.json',
-  300,
-  readFileSync(new URL('../content/reviewed/investment.json', import.meta.url), 'utf8'),
-  ),
-  'civil-law.json',
-  300,
-  readFileSync(new URL('../content/reviewed/civil-law.json', import.meta.url), 'utf8'),
-  ),
-  'psychology.json',
-  200,
-  readFileSync(new URL('../content/reviewed/psychology.json', import.meta.url), 'utf8'),
+  ],
+  [
+    'economics.json',
+    300,
+    readFileSync(new URL('../content/reviewed/economics.json', import.meta.url), 'utf8'),
+  ],
+  [
+    'finance.json',
+    300,
+    readFileSync(new URL('../content/reviewed/finance.json', import.meta.url), 'utf8'),
+  ],
+  [
+    'investment.json',
+    300,
+    readFileSync(new URL('../content/reviewed/investment.json', import.meta.url), 'utf8'),
+  ],
+  [
+    'civil-law.json',
+    300,
+    readFileSync(new URL('../content/reviewed/civil-law.json', import.meta.url), 'utf8'),
+  ],
+  [
+    'psychology.json',
+    200,
+    readFileSync(new URL('../content/reviewed/psychology.json', import.meta.url), 'utf8'),
+  ],
+];
+
+export const defaultExplorationCatalog = reviewedBatches.reduce(
+  appendReviewedBatch,
+  appendHistoryCatalog(loadDiscoveryCatalog(reviewedExplorationCatalog)),
 );
