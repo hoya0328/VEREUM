@@ -21,7 +21,7 @@ Read PROJECT_STATE.md and docs/HANDOFF.md first. Existing planning and generated
 - Security findings and the intentionally failing legacy-boundary probe are documented in docs/SECURITY_REVIEW_20261030.md. Do not claim full security clearance from passing regression tests.
 
 - The question banks remain editorial-provisional, gradeCalibrated:false and unpublished. Edit canonical editorial JSON, then run npm run content:build, npm run verify and npm run test:9000. Verify includes the current 1778-question pool. Do not rerun worktree-only prepare-editorial over final main integration edits. Keep pending card identity hidden across state, recovery, seen and export.
-- Latest bounded security review: docs/SECURITY_REVIEW_20261104.md. Guest/account-recovery and production security limitations remain. Historical findings are preserved; passing tests is not full security clearance.
+- Latest bounded security review: docs/SECURITY_REVIEW_20261220.md (secrets/history/private paths; old commits still contain the founder email). Guest/account limits: docs/SECURITY_REVIEW_20261104.md. Guest/account-recovery and production security limitations remain. Historical findings are preserved; passing tests is not full security clearance.
 
 - Optional Sites hosting uses deployment/sites, owner-private access, checked snapshots and D1 CAS. Never upload .data or reset the hosted snapshot to bypass failures. The local runtime still needs no external dependencies. Source credentials remain in session memory/hidden stdin only.
 
