@@ -16,7 +16,7 @@
 | 비공개 파일 제공 차단 | PASS | 임시 서버에서 `/server.mjs`, `/server/*`, `/.data/`, `/.openai/hosting.json`, `/tests/*`, `/package.json`, `/AGENTS.md`, `/content/reviewed/discovery.json`, `/design/**/server.py`, `/.git/config`, `%2e%2e`·`..%2f`·`..%5c` 경로 탐색이 모두 404 |
 | 보안 헤더 | PASS | `Content-Security-Policy`(default-src 'self'), `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer` |
 | 옛 경계(생명 0일 때 새 문제 생성) | PASS | `npm run security:probe`: 옛 경로 4개 모두 410, 생명·포인트 변화 없음 |
-| 호스팅 묶음 경계 | PASS | `npm run test:hosted`: 소유자 2명 양성 확인, 익명 비공개 접근 거부, 다른 사람의 문제 거부, 오래된 쓰기 차단, 교차 출처 차단, 비공개 파일 차단 |
+| 호스팅 묶음 경계 | PASS | `npm run build:hosted` 뒤 `npm run test:hosted`(처음 기록은 예전 빌드 기준이었고, 배포 전에 새 빌드로 다시 확인): 소유자 2명 양성 확인, 익명 비공개 접근 거부, 다른 사람의 문제 거부, 오래된 쓰기 차단, 교차 출처 차단, 비공개 파일 차단 |
 | 회귀 | PASS | 테스트 244/244, `check`(활성 1778), `verify` PASS |
 
 ## 하지 않은 것
