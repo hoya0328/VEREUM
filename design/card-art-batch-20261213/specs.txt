@@ -1779,3 +1779,103 @@ A유형 성격|stopwatch|flame|purple
 수요 특성|clipboard|down|brown
 생물심리사회 모델|puzzle|people|red
 사전 동의|clipboard|question|steel
+기분|cloud|wave|teal
+자신감|trophy|heart|pink
+수줍음|person|ghost|indigo
+열등감|stairs|scale|violet
+자기애|crown|heart|mint
+배고픔|porridge|clock|amber
+우정|hands|key|coral
+슬픔|cloud|drop|sky
+청각|bell|wave|lime
+후각|lemon|cloud|rose
+촉각|hands|thermometer|cyan
+망각|book|question|orange
+창의성|bulb|gear|purple
+소속감|people|hands|green
+언어|bubbles|book|yellow
+번아웃|flame|down|blue
+감각기억|stopwatch|bolt|magenta
+재인|magnifier|bulb|red
+회상|openbook|question|steel
+정서지능|heart|bulb|olive
+다중지능|brain|puzzle|brown
+지능지수|gauge|bulb|teal
+옹알이|bubbles|balloon|pink
+빅파이브|pie|star|indigo
+자기개념|person|flag|violet
+정체성 위기|signpost|question|mint
+낯선 상황 실험|house|star|amber
+반동형성|swap|star|coral
+전위|target|swap|sky
+범불안장애|cloud|heart|lime
+사회불안장애|crowd|warn|rose
+외상 후 스트레스 장애|bolt|shield|cyan
+사후 확신 편향|back|check|orange
+역행성 기억상실|hourglass|back|purple
+순행성 기억상실|hourglass|star|green
+유동지능|puzzle|bolt|yellow
+결정지능|book|star|blue
+플린 효과|barsUp|bulb|magenta
+시각 절벽|gap|person|red
+양안 부등|pair|magnifier|steel
+게슈탈트 원리|boxes|puzzle|olive
+심리사회적 발달 단계|stairs|key|brown
+도덕 발달 단계|scale|stairs|teal
+인지적 평가|scale|key|pink
+기능적 고정|box|star|indigo
+마음 갖춤새|wrench|star|violet
+언어 상대성 가설|bubbles|globe|mint
+확산적 사고|bulb|split|amber
+맛 혐오 학습|porridge|warn|coral
+자발적 회복|renew|bell|sky
+노화|hourglass|person|cyan
+애도|flame|heart|orange
+비만|scale|porridge|purple
+운동|stopwatch|heart|green
+명상|person|sprout|yellow
+카페인|porridge|bolt|blue
+알코올|drop|star|magenta
+색맹|magnifier|heart|red
+포만감|porridge|check|steel
+본능|sprout|star|olive
+사랑|heart|key|brown
+시차증|plane|clock|teal
+몽유병|moon|person|pink
+성실성|calendar|key|indigo
+기억술|openbook|key|violet
+리더십|flag|star|mint
+수면 무호흡증|moon|stop|amber
+거식증|scale|flag|coral
+자폐 스펙트럼 장애|puzzle|person|sky
+주의력결핍 과잉행동장애|bolt|clock|lime
+거짓말 탐지기|gauge|question|rose
+각성제|bolt|up|cyan
+진정제|drop|down|orange
+자연선택|tree|check|purple
+교감신경계|bolt|star|green
+부교감신경계|moon|key|yellow
+중추신경계|brain|tower|blue
+시냅스|bolt|gap|magenta
+뇌하수체|crown|drop|red
+소뇌|brain|flag|steel
+시상하부|thermometer|brain|olive
+망막|magnifier|key|brown
+후성유전학|chain|key|teal
+유전율|percent|people|pink
+반응 범위|sprout|updown|indigo
+유전자-환경 상관|chain|house|violet
+뇌량|bridge|brain|mint
+베르니케 영역|bubbles|magnifier|amber
+활동 전위|bolt|lineUp|coral
+재흡수|renew|drop|sky
+수초|chain|shield|lime
+망상체|net|bell|rose
+뇌전도|wave|heart|cyan
+기능적 자기공명영상|brain|seal|orange
+맹점|magnifier|gap|purple
+삼원색 이론|pie|heart|green
+대립과정 이론|seesaw|swap|yellow
+장소 이론|bell|stairs|blue
+전정 감각|seesaw|renew|magenta
+고유수용감각|hands|person|red

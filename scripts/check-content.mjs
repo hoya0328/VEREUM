@@ -154,10 +154,10 @@ if (localEditorial) {
   );
   const bank = JSON.parse(await readFile('content/reviewed/bank.json', 'utf8'));
   assert.deepEqual(bank.questions, questions, 'Bank must match the editorial source exactly');
-  assert.equal(defaultExplorationCatalog.active.length, 1778);
+  assert.equal(defaultExplorationCatalog.active.length, 1878);
   // 614 + 너무 쉬워 교체한 브론즈 32장(2026-12-15).
   assert.equal(defaultExplorationCatalog.archived.length, 646);
-  assert.equal(checkCatalogChoiceFairness(defaultExplorationCatalog.active).nameQuestions, 1778);
+  assert.equal(checkCatalogChoiceFairness(defaultExplorationCatalog.active).nameQuestions, 1878);
   const discovery = JSON.parse(await readFile('content/reviewed/discovery.json', 'utf8'));
   const rebuiltDiscovery = await buildDiscoveryBank(new URL('../', import.meta.url), questions);
   assert.deepEqual(discovery, rebuiltDiscovery.bank, 'Rebuild discovery content after editing source');

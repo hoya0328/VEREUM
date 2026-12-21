@@ -27,7 +27,7 @@ export const CATEGORIES = [
   { key: 'finance', version: '2026-12-15.finance7', drafts: ['finance-20261215.json', 'finance-20261215-b2.json', 'finance-20261215-b3.json', 'finance-20261215-b4.json', 'finance-20261215-b5.json', 'finance-20261215-b6.json', 'finance-20261215-r1.json'], before: ['economics'] },
   { key: 'investment', version: '2026-12-16.investment7', drafts: ['investment-20261215.json', 'investment-20261215-b2.json', 'investment-20261215-r1.json', 'investment-20261215-b3.json', 'investment-20261215-b4.json', 'investment-20261215-b5.json', 'investment-20261215-b6.json'], before: ['economics', 'finance'] },
   { key: 'civil-law', version: '2026-12-16.civil-law6', drafts: ['civil-law-20261216.json', 'civil-law-20261216-b2.json', 'civil-law-20261216-b3.json', 'civil-law-20261216-b4.json', 'civil-law-20261216-b5.json', 'civil-law-20261216-b6.json'], before: ['economics', 'finance', 'investment'] },
-  { key: 'psychology', version: '2026-12-16.psychology4', drafts: ['psychology-20261216.json', 'psychology-20261216-b2.json', 'psychology-20261216-b3.json', 'psychology-20261216-b4.json'], before: ['economics', 'finance', 'investment', 'civil-law'] },
+  { key: 'psychology', version: '2026-12-21.psychology6', drafts: ['psychology-20261216.json', 'psychology-20261216-b2.json', 'psychology-20261216-b3.json', 'psychology-20261216-b4.json', 'psychology-20261216-b5.json', 'psychology-20261216-b6.json'], before: ['economics', 'finance', 'investment', 'civil-law'] },
 ];
 const readJson = async (path, root) => JSON.parse(await readFile(new URL(path, root), 'utf8'));
 const hash = (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex');

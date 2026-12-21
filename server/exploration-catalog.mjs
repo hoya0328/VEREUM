@@ -173,7 +173,7 @@ const reviewedBatches = [
   ],
   [
     'psychology.json',
-    200,
+    300,
     readFileSync(new URL('../content/reviewed/psychology.json', import.meta.url), 'utf8'),
   ],
 ];
