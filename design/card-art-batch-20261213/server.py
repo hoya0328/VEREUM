@@ -47,7 +47,7 @@ def manifest():
         'investment': ('investment-20261215.json', 'investment-20261215-b2.json', 'investment-20261215-r1.json', 'investment-20261215-b3.json', 'investment-20261215-b4.json', 'investment-20261215-b5.json', 'investment-20261215-b6.json'),
         # 너무 쉬워 바꾼 브론즈(2026-12-15). 생활경제 교체 카드 id는 compile-harbor.mjs처럼 'harbor-batch' 키로 만들어요.
         'civil-law': ('civil-law-20261216.json', 'civil-law-20261216-b2.json', 'civil-law-20261216-b3.json', 'civil-law-20261216-b4.json', 'civil-law-20261216-b5.json', 'civil-law-20261216-b6.json'),
-        'psychology': ('psychology-20261216.json', 'psychology-20261216-b2.json', 'psychology-20261216-b3.json', 'psychology-20261216-b4.json'),
+        'psychology': ('psychology-20261216.json', 'psychology-20261216-b2.json', 'psychology-20261216-b3.json', 'psychology-20261216-b4.json', 'psychology-20261216-b5.json', 'psychology-20261216-b6.json'),
         'harbor-batch': ('harbor-20261215-r1.json',),
     }
     for category, names in category_drafts.items():
@@ -59,8 +59,8 @@ def manifest():
                     cards.append(dict(title=row[0], tier=tier, main=main, badge=badge, color=color,
                                       file='v1-harbor-' + hashlib.sha256(key.encode()).hexdigest()[:12]))
     assert not specs, f'specs without a draft: {list(specs)}'
-    assert len(cards) == 1781 and len({c['file'] for c in cards}) == 1781
-    assert len({(c['main'], c['badge']) for c in cards}) == 1781, 'two cards share the same picture'
+    assert len(cards) == 1881 and len({c['file'] for c in cards}) == 1881
+    assert len({(c['main'], c['badge']) for c in cards}) == 1881, 'two cards share the same picture'
     return cards
 
 
