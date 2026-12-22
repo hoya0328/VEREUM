@@ -31,7 +31,7 @@ const pick = (pool, ...seed) =>
 const meaningOf = (card) => card.learning?.oneLine ?? card.summary ?? null; // 카드의 한 줄 뜻
 export const firstSentence = (prompt) => (String(prompt).match(/^.*?[.?!](?=\s|$)/s)?.[0] ?? String(prompt)).trim();
 
-const dayNumber = (day) => Date.parse(`${day}T00:00:00Z`) / 86_400_000;
+export const dayNumber = (day) => Date.parse(`${day}T00:00:00Z`) / 86_400_000;
 const dayString = (n) => new Date(n * 86_400_000).toISOString().slice(0, 10);
 export const weekMonday = (day) => dayString(dayNumber(day) - ((new Date(`${day}T00:00:00Z`).getUTCDay() + 6) % 7));
 
@@ -43,8 +43,12 @@ export function installEdition(game) {
     round_id TEXT NOT NULL REFERENCES edition_rounds(id), idx INTEGER NOT NULL, card_id TEXT NOT NULL,
     encounter_id TEXT, PRIMARY KEY(round_id,idx)
   ); CREATE INDEX IF NOT EXISTS edition_rounds_by_player ON edition_rounds(player_id,day);
+  CREATE INDEX IF NOT EXISTS explore_encounters_by_card_player ON explore_encounters(card_id,player_id,created_at);
   CREATE TABLE IF NOT EXISTS edition_mends(
     player_id TEXT NOT NULL REFERENCES players(id), day TEXT NOT NULL, made_on TEXT NOT NULL, PRIMARY KEY(player_id,day)
+  );
+  CREATE TABLE IF NOT EXISTS edition_pref_log(
+    player_id TEXT NOT NULL REFERENCES players(id), day TEXT NOT NULL, categories TEXT NOT NULL, PRIMARY KEY(player_id,day)
   );
   CREATE TABLE IF NOT EXISTS edition_prefs(
     player_id TEXT PRIMARY KEY REFERENCES players(id), categories TEXT NOT NULL, updated_at INTEGER NOT NULL
@@ -94,9 +98,8 @@ function lowestTier(cards) {
   return [];
 }
 
-// 관심 분야(비어 있으면 전체). 고른 분야에 남은 카드가 없으면 전체에서 골라요.
 // 이 문제를 처음 만났을 때 첫 답으로 맞힌 사람의 비율(%). 사람마다 첫 만남 하나만 세요.
-// shortcut: card_id 색인 없이 훑어요. 사용자가 많아지면 card_id 색인이나 집계 표를 더해요.
+// card_id 색인(explore_encounters_by_card_player)으로 그 카드의 줄만 읽어요.
 export function solvedRate(game, cardId) {
   const row = game.one(
     `SELECT COUNT(*) AS n, SUM(phase='won' AND answers_json NOT LIKE '%,%') AS ok FROM explore_encounters e
@@ -108,31 +111,50 @@ export function solvedRate(game, cardId) {
 }
 
 // 내일 오늘의 한 장이 나올 분야. 카드 이름·등급은 알려 주지 않아요.
-export function tomorrowOf(game, id, day) {
-  const r = dailyCategory(game, id, dayString(dayNumber(day) + 1), pools(game, id));
+export function tomorrowOf(game, id, day, p = pools(game, id)) {
+  const r = dailyCategory(game, id, dayString(dayNumber(day) + 1), p);
   return r ? { regionId: r } : null;
 }
 
+// 관심 분야(비어 있으면 전체). 고른 분야에 남은 카드가 없으면 전체에서 골라요.
+const parseFavorites = (row) => (row ? JSON.parse(row.categories).filter((c) => CATEGORY_IDS.includes(c)) : []);
 export function favoritesOf(game, id) {
-  const row = game.one('SELECT categories FROM edition_prefs WHERE player_id=?', id);
-  return row ? JSON.parse(row.categories).filter((c) => CATEGORY_IDS.includes(c)) : [];
+  return parseFavorites(game.one('SELECT categories FROM edition_prefs WHERE player_id=?', id));
 }
 
 export function setFavorites(game, id, categories) {
   game.player(id);
   if (!Array.isArray(categories) || categories.length > CATEGORY_IDS.length || new Set(categories).size !== categories.length || !categories.every((c) => CATEGORY_IDS.includes(c)))
     fail('INVALID_CATEGORIES', '분야를 다시 골라 주세요.', 400);
+  const favorites = CATEGORY_IDS.filter((c) => categories.includes(c));
   game.run(
     'INSERT INTO edition_prefs(player_id,categories,updated_at) VALUES(?,?,?) ON CONFLICT(player_id) DO UPDATE SET categories=excluded.categories,updated_at=excluded.updated_at',
     id,
-    JSON.stringify(CATEGORY_IDS.filter((c) => categories.includes(c))),
+    JSON.stringify(favorites),
     game.now(),
   );
-  return { favorites: favoritesOf(game, id) };
+  // 날짜별로도 남겨요: 오늘의 한 장은 그날이 시작될 때의 관심 분야로 정해져서, 바꿔도 오늘 문제는 그대로예요.
+  game.run(
+    'INSERT INTO edition_pref_log(player_id,day,categories) VALUES(?,?,?) ON CONFLICT(player_id,day) DO UPDATE SET categories=excluded.categories',
+    id,
+    serviceDay(game.now()),
+    JSON.stringify(favorites),
+  );
+  return { favorites };
 }
 
-const preferred = (game, id, sectors) => {
-  const fav = favoritesOf(game, id).filter((c) => sectors.includes(c));
+// `day`의 오늘의 한 장에 쓰는 관심 분야. 그날 바꾼 값은 다음 날부터 적용해요(같은 날 다시 뽑기 방지).
+// 아직 문제를 하나도 만나지 않은 새 사용자(튜토리얼에서 고른 경우)만 바로 적용해요.
+function favoritesOn(game, id, day) {
+  const logged = game.one('SELECT categories FROM edition_pref_log WHERE player_id=? AND day<? ORDER BY day DESC LIMIT 1', id, day);
+  if (logged) return parseFavorites(logged);
+  const current = game.one('SELECT categories,updated_at FROM edition_prefs WHERE player_id=?', id);
+  if (!current || serviceDay(current.updated_at) < day) return parseFavorites(current);
+  return game.one('SELECT 1 FROM explore_encounters WHERE player_id=? LIMIT 1', id) ? [] : parseFavorites(current);
+}
+
+const preferred = (favorites, sectors) => {
+  const fav = favorites.filter((c) => sectors.includes(c));
   return fav.length ? fav : sectors;
 };
 
@@ -142,7 +164,7 @@ function dailyCategory(game, id, day, { fresh, missed }) {
   const open = CATEGORY_IDS.filter((r) => fresh.some((c) => groupOf(c) === r));
   const sectors = open.length ? open : CATEGORY_IDS.filter((r) => missed.some((c) => groupOf(c) === r));
   if (!sectors.length) return null;
-  const choices = preferred(game, id, sectors);
+  const choices = preferred(favoritesOn(game, id, day), sectors);
   return choices[hashOf(id, day, 'daily-category') % choices.length];
 }
 
@@ -162,7 +184,7 @@ function pickDaily(game, id, day) {
 // 예전에 놓친 카드는 마지막 칸에 최대 1장만 넣어서, 놓친 카드도 다시 얻을 수 있게 해요.
 function planRound(game, id, regionId, day, salt = '') {
   const { fresh, missed } = pools(game, id);
-  const sectors = regionId ? [regionId] : preferred(game, id, CATEGORY_IDS.filter((r) => fresh.some((c) => groupOf(c) === r) || missed.some((c) => groupOf(c) === r)));
+  const sectors = regionId ? [regionId] : preferred(favoritesOf(game, id), CATEGORY_IDS.filter((r) => fresh.some((c) => groupOf(c) === r) || missed.some((c) => groupOf(c) === r)));
   if (!sectors.length) return [];
   const start = regionId ? 0 : hashOf(id, day, 'round', salt) % sectors.length;
   const taken = new Set();
@@ -315,7 +337,8 @@ const sets = (game, regionId) =>
 export function editionHome(game, id) {
   game.player(id);
   const day = serviceDay(game.now());
-  const { owned, fresh } = pools(game, id);
+  const allPools = pools(game, id);
+  const { owned, fresh } = allPools;
   const dayEncounter = game.dailyEncounter(id, day);
   const doneDaily = dayEncounter && TERMINAL.includes(dayEncounter.phase);
   let daily;
@@ -405,7 +428,7 @@ export function editionHome(game, id) {
     recall: recallCandidate(game, id, day),
     favorites: favoritesOf(game, id),
     // 오늘 몫을 끝낸 뒤에만 내일 올 분야를 알려 줘요. 카드 이름·등급은 숨겨요.
-    tomorrow: doneDaily ? tomorrowOf(game, id, day) : null,
+    tomorrow: doneDaily ? tomorrowOf(game, id, day, allPools) : null,
   };
 }
 

@@ -356,3 +356,19 @@ test('edition: a broken streak can be mended once a month after reviewing cards,
   assert.equal(game.editionHome(id).streak.current, 3, 'the mended day itself is not counted');
   assert.equal(game.export(id).editionStreakMends.length, 1);
 });
+
+test('edition: favorites changed after the first card apply to the daily from the next day, so today cannot be rerolled', (t) => {
+  const { game, id, advance } = setup(t);
+  finishDaily(game, id); // no favorites: any category
+  advance(24 * 3600_000);
+  const shown = game.editionHome(id).daily;
+  assert.equal(shown.state, 'new');
+  const other = EDITION_CATEGORIES.map((c) => c.id).find((c) => c !== shown.regionId);
+  game.editionFavorites(id, [other]);
+  const again = game.editionHome(id);
+  assert.equal(again.daily.headline, shown.headline, "today's daily stays the same after changing favorites");
+  const opened = game.editionDaily(id).encounter;
+  assert.equal(categoryOf(JSON.parse(game.encounter(id, opened.id).question_json)), shown.regionId);
+  advance(24 * 3600_000);
+  assert.equal(game.editionHome(id).daily.regionId, other, 'the new favorite applies from the next day');
+});

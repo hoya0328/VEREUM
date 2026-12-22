@@ -178,6 +178,7 @@ test('edition screens: a mendable streak offers the review, and the review end c
   assert.doesNotMatch(view.today({ ...base, streak: { current: 0, best: 4, todayDone: false, mend: null } }), /mend-start/);
   assert.match(view.reviewEnd({ total: 3, again: 0, mended: 4 }), /연속 기록을 되살렸어요\. 4일째예요/);
   assert.doesNotMatch(view.reviewEnd({ total: 3, again: 0 }), /되살렸어요/);
+  assert.match(view.reviewEnd({ total: 3, again: 0, mendFailed: true }), /되살리지 못했어요/);
 });
 
 test('edition screens: the last intro page offers favorite categories', () => {
