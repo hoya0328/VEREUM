@@ -128,11 +128,11 @@ async function showShelf({ keep = false } = {}) {
   paint(view.shelf(S.shelf, S.filter), { keep });
 }
 
-async function showMe() {
+async function showMe({ keep = false } = {}) {
   if (!S.home) await loadHome();
   S.screen = 'me';
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  paint(view.me(S.home, loadReadingSize(), themeChoice(), { sfx: sfxOn(), standalone, canInstall: S.canInstall }));
+  paint(view.me(S.home, loadReadingSize(), themeChoice(), { sfx: sfxOn(), standalone, canInstall: S.canInstall }), { keep });
 }
 
 async function showWeek(weekId = S.home?.weekly.weekId) {
@@ -375,6 +375,15 @@ const ACTIONS = Object.assign(Object.create(null), {
   },
   'reading-size': (el) => (applyReadingSize(el.dataset.size), showMe()),
   theme: (el) => (setTheme(el.dataset.themeId), showMe()),
+  // 관심 분야: 누를 때마다 켜고 끄고, 서버가 저장한 값으로 다시 그려요.
+  async favorite(el) {
+    const now = new Set(S.home.favorites ?? []);
+    if (now.has(el.dataset.category)) now.delete(el.dataset.category);
+    else now.add(el.dataset.category);
+    await api('/edition/favorites', { categories: [...now] });
+    await loadHome();
+    return showMe({ keep: true });
+  },
   sfx(el) {
     setSfx(el.dataset.on === '1');
     chime('ok');

@@ -71,6 +71,7 @@ test('edition screens: streak copy, set completion banner and share button', () 
   assert.match(view.streakLine({ current: 0, best: 5, todayDone: false }), /최고 기록은 5일/);
   assert.equal(view.streakLine({ current: 2, best: 2, todayDone: false }), '2일째. 오늘 한 장이면 이어져요');
   assert.match(view.streakLine({ current: 7, best: 7, todayDone: true }), /일주일/);
+  assert.equal(view.streakLine({ current: 2, best: 2, todayDone: false, restUsed: true }), '2일째. 오늘 한 장이면 이어져요. 이번 주 쉬는 날을 썼어요');
   const card = { id: 'c', regionId: 'civic', difficulty: 'bronze', title: '공약', number: 3 };
   const e = { phase: 'won', answers: [0], card, reward: { card: true }, learning: {} };
   const full = view.result(e, { setCards: { setNo: 1, have: 6, cards: Array(6).fill(true) } });

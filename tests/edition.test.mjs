@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ExplorationGame } from '../server/exploration.mjs';
 import { defaultExplorationCatalog } from '../server/exploration-catalog.mjs';
-import { EDITION_RULES, weekMonday, firstSentence } from '../server/edition.mjs';
+import { EDITION_RULES, weekMonday, firstSentence, solvedRate } from '../server/edition.mjs';
 import { EDITION_CATEGORIES, categoryOf } from '../server/edition-categories.mjs';
 
 const epoch = Date.parse('2026-12-09T03:00:00Z'); // Wednesday, Korea time
@@ -192,23 +192,27 @@ test('edition: a player with spent lives and a waiting card can still play; old 
   assert.equal(snapshot(), before, 'edition play never rewrites lives, losses or the legacy cooldown');
 });
 
-test('edition: streak counts consecutive finished days, survives an unplayed today, and restarts without penalty', (t) => {
+test('edition: streak counts consecutive finished days, survives an unplayed today, rests one day a week, and restarts without penalty', (t) => {
   const { game, id, advance: ms } = setup(t);
   const advance = (n) => ms(n * 86_400_000);
   const play = () => missFully(game, id, game.editionDaily(id).encounter);
-  assert.deepEqual(game.editionHome(id).streak, { current: 0, best: 0, todayDone: false });
+  assert.deepEqual(game.editionHome(id).streak, { current: 0, best: 0, todayDone: false, restUsed: false });
   play();
-  assert.deepEqual(game.editionHome(id).streak, { current: 1, best: 1, todayDone: true });
+  assert.deepEqual(game.editionHome(id).streak, { current: 1, best: 1, todayDone: true, restUsed: false });
   advance(1);
-  assert.deepEqual(game.editionHome(id).streak, { current: 1, best: 1, todayDone: false }, 'today unplayed keeps yesterday\'s run');
+  assert.deepEqual(game.editionHome(id).streak, { current: 1, best: 1, todayDone: false, restUsed: false }, 'today unplayed keeps yesterday\'s run');
   play();
   advance(1);
   play();
-  assert.equal(game.editionHome(id).streak.current, 3);
-  advance(2);
-  assert.deepEqual(game.editionHome(id).streak, { current: 0, best: 3, todayDone: false });
+  assert.equal(game.editionHome(id).streak.current, 3); // Wed-Fri
+  advance(2); // Sunday; Saturday was skipped
+  assert.deepEqual(game.editionHome(id).streak, { current: 3, best: 3, todayDone: false, restUsed: true }, 'one missed day a week is a rest day');
   play();
-  assert.deepEqual(game.editionHome(id).streak, { current: 1, best: 3, todayDone: true });
+  assert.deepEqual(game.editionHome(id).streak, { current: 4, best: 4, todayDone: true, restUsed: true });
+  advance(3); // Wednesday; Monday and Tuesday both missed
+  assert.deepEqual(game.editionHome(id).streak, { current: 0, best: 4, todayDone: false, restUsed: false });
+  play();
+  assert.deepEqual(game.editionHome(id).streak, { current: 1, best: 4, todayDone: true, restUsed: false });
 });
 
 test('edition: a 30-day player who wins everything never errors keeps every earned card on the shelf and a 30-day streak', (t) => {
@@ -287,4 +291,46 @@ test('edition: impossible week ids are a 400, and a later win replaces an earlie
   const { game, id } = setup(t);
   for (const bad of ['2026-13-01', '0000-00-00', '2026-00-00', '9999-99-99'])
     assert.throws(() => game.editionWeek(id, bad), (e) => e.status === 400, bad);
+});
+
+test('edition: favorite categories steer the daily and random rounds, and tomorrow shows only its category', (t) => {
+  const { game, id, advance } = setup(t);
+  assert.deepEqual(game.editionHome(id).favorites, []);
+  for (const bad of [null, 'psychology', ['nope'], ['psychology', 'psychology'], ['harbor']])
+    assert.throws(() => game.editionFavorites(id, bad), (e) => e.code === 'INVALID_CATEGORIES');
+  assert.deepEqual(game.editionFavorites(id, ['psychology', 'economics']).favorites, ['economics', 'psychology'], 'stored in category order');
+  assert.deepEqual(game.editionFavorites(id, ['psychology']).favorites, ['psychology']);
+  const home = game.editionHome(id);
+  assert.equal(home.tomorrow, null, 'no preview before today is done');
+  assert.equal(home.daily.regionId, 'psychology');
+  finishDaily(game, id);
+  const after = game.editionHome(id);
+  assert.deepEqual(after.tomorrow, { regionId: 'psychology' }, 'tomorrow names a category only');
+  const round = game.editionRound(id, null).round;
+  let next = game.editionNext(id, round.id);
+  while (next.encounter) {
+    assert.equal(categoryOf(JSON.parse(game.encounter(id, next.encounter.id).question_json)), 'psychology');
+    win(game, id, next.encounter);
+    next = game.editionNext(id, round.id);
+  }
+  advance(24 * 3600_000);
+  assert.equal(game.editionHome(id).daily.regionId, after.tomorrow.regionId, 'the preview matches the next daily');
+  assert.deepEqual(game.editionFavorites(id, []).favorites, [], 'clearing means every category');
+});
+
+test('edition: solved rate counts each player first meeting, and stays hidden under the minimum sample', (t) => {
+  const { game, id } = setup(t);
+  const e = finishDaily(game, id);
+  const card = game.encounter(id, e.id).card_id;
+  assert.equal(e.solvedRate, null, 'one player is not enough');
+  const meet = (player, phase, answers, at) =>
+    game.run("INSERT INTO explore_encounters(id,player_id,card_id,region_id,mode,day,phase,question_json,answers_json,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
+      crypto.randomUUID(), player, card, 'harbor', 'edition-round', '2026-12-09', phase, '{}', answers, at);
+  for (let i = 1; i < 10; i++) {
+    const p = game.identify(String(i).repeat(64).slice(0, 64));
+    meet(p, i <= 3 ? 'won' : 'lost', i <= 3 ? '[1]' : '[0,2]', 1);
+    meet(p, 'won', '[1]', 2); // a later replay never counts
+  }
+  meet(game.identify('a'.repeat(64)), 'won', '[0,1]', 1); // won with the hint: not first-try
+  assert.equal(solvedRate(game, card), 36, '4 of 11 first meetings were first-try wins');
 });

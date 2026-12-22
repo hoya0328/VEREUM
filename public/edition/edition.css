@@ -195,6 +195,12 @@ textarea { width: 100%; background: var(--surface-2); border: 1px solid var(--co
 .chips { display: flex; gap: 8px; overflow-x: auto; margin: 18px -22px 0; padding: 0 22px; scrollbar-width: none; }
 .chips button { flex: none; min-height: var(--tap); padding: 0 16px; border-radius: 99px; background: var(--surface-1); font-size: 14px; color: var(--ink-3); }
 .chips button[aria-pressed='true'] { background: var(--ink); color: var(--canvas); font-weight: 700; }
+.chips.wrap { flex-wrap: wrap; overflow: visible; margin: 12px 0 0; padding: 0; }
+.next-day { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; color: var(--ink-2); }
+.next-day i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.next-day b { color: var(--ink); }
+.solved { margin: 6px 0 0; text-align: center; font-size: 14px; color: var(--ink-3); }
+.solved b { color: var(--ink); }
 .set { margin-top: 26px; }
 .set header span { font-size: 13px; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }

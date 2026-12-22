@@ -13,6 +13,7 @@ export const EDITION_RULES = Object.freeze({
   setSize: 6,
   recallAfterDays: 7,
   recentCards: 6,
+  solvedRateMinPlayers: 10, // 이보다 적게 풀린 문제는 비율을 숨겨요(몇 명만으로 단정하지 않게)
 });
 export const isEditionMode = (mode) => typeof mode === 'string' && mode.startsWith('edition-');
 
@@ -41,6 +42,9 @@ export function installEdition(game) {
     round_id TEXT NOT NULL REFERENCES edition_rounds(id), idx INTEGER NOT NULL, card_id TEXT NOT NULL,
     encounter_id TEXT, PRIMARY KEY(round_id,idx)
   ); CREATE INDEX IF NOT EXISTS edition_rounds_by_player ON edition_rounds(player_id,day);
+  CREATE TABLE IF NOT EXISTS edition_prefs(
+    player_id TEXT PRIMARY KEY REFERENCES players(id), categories TEXT NOT NULL, updated_at INTEGER NOT NULL
+  );
   CREATE TABLE IF NOT EXISTS edition_recall(
     player_id TEXT NOT NULL REFERENCES players(id), card_id TEXT NOT NULL, day TEXT NOT NULL,
     PRIMARY KEY(player_id,card_id,day)
@@ -86,16 +90,69 @@ function lowestTier(cards) {
   return [];
 }
 
+// 관심 분야(비어 있으면 전체). 고른 분야에 남은 카드가 없으면 전체에서 골라요.
+// 이 문제를 처음 만났을 때 첫 답으로 맞힌 사람의 비율(%). 사람마다 첫 만남 하나만 세요.
+// shortcut: card_id 색인 없이 훑어요. 사용자가 많아지면 card_id 색인이나 집계 표를 더해요.
+export function solvedRate(game, cardId) {
+  const row = game.one(
+    `SELECT COUNT(*) AS n, SUM(phase='won' AND answers_json NOT LIKE '%,%') AS ok FROM explore_encounters e
+     WHERE card_id=? AND phase IN (${TERMINAL_SQL}) AND created_at=(SELECT MIN(created_at) FROM explore_encounters x
+       WHERE x.player_id=e.player_id AND x.card_id=e.card_id AND x.phase IN (${TERMINAL_SQL}))`,
+    cardId,
+  );
+  return row.n >= EDITION_RULES.solvedRateMinPlayers ? Math.round((100 * row.ok) / row.n) : null;
+}
+
+export function favoritesOf(game, id) {
+  const row = game.one('SELECT categories FROM edition_prefs WHERE player_id=?', id);
+  return row ? JSON.parse(row.categories).filter((c) => CATEGORY_IDS.includes(c)) : [];
+}
+
+export function setFavorites(game, id, categories) {
+  game.player(id);
+  if (!Array.isArray(categories) || categories.length > CATEGORY_IDS.length || new Set(categories).size !== categories.length || !categories.every((c) => CATEGORY_IDS.includes(c)))
+    fail('INVALID_CATEGORIES', '분야를 다시 골라 주세요.', 400);
+  game.run(
+    'INSERT INTO edition_prefs(player_id,categories,updated_at) VALUES(?,?,?) ON CONFLICT(player_id) DO UPDATE SET categories=excluded.categories,updated_at=excluded.updated_at',
+    id,
+    JSON.stringify(CATEGORY_IDS.filter((c) => categories.includes(c))),
+    game.now(),
+  );
+  return { favorites: favoritesOf(game, id) };
+}
+
+const preferred = (game, id, sectors) => {
+  const fav = favoritesOf(game, id).filter((c) => sectors.includes(c));
+  return fav.length ? fav : sectors;
+};
+
+// 오늘의 한 장은 날마다 분야를 하나 정하고(관심 분야 우선) 그 안에서 가장 쉬운 새 카드를 골라요.
+// 분야가 먼저 정해지니 내일 올 분야를 미리 알려 줄 수 있어요.
+function dailyCategory(game, id, day, { fresh, missed }) {
+  const open = CATEGORY_IDS.filter((r) => fresh.some((c) => groupOf(c) === r));
+  const sectors = open.length ? open : CATEGORY_IDS.filter((r) => missed.some((c) => groupOf(c) === r));
+  if (!sectors.length) return null;
+  const choices = preferred(game, id, sectors);
+  return choices[hashOf(id, day, 'daily-category') % choices.length];
+}
+
 function pickDaily(game, id, day) {
-  const { fresh, missed } = pools(game, id);
-  return pick(lowestTier(fresh), id, day, 'daily') ?? pick(lowestTier(missed), id, day, 'daily-missed');
+  const p = pools(game, id);
+  const sector = dailyCategory(game, id, day, p);
+  const inSector = (c) => groupOf(c) === sector;
+  return (
+    pick(lowestTier(p.fresh.filter(inSector)), id, day, 'daily') ??
+    pick(lowestTier(p.missed.filter(inSector)), id, day, 'daily-missed') ??
+    pick(lowestTier(p.fresh), id, day, 'daily') ??
+    pick(lowestTier(p.missed), id, day, 'daily-missed')
+  );
 }
 
 // 한 판(3문제): 1번 브론즈, 2번 실버, 3번 골드를 한 분야(또는 돌아가며 여러 분야)의 새 카드에서 뽑아요.
 // 예전에 놓친 카드는 마지막 칸에 최대 1장만 넣어서, 놓친 카드도 다시 얻을 수 있게 해요.
 function planRound(game, id, regionId, day, salt = '') {
   const { fresh, missed } = pools(game, id);
-  const sectors = regionId ? [regionId] : CATEGORY_IDS.filter((r) => fresh.some((c) => groupOf(c) === r) || missed.some((c) => groupOf(c) === r));
+  const sectors = regionId ? [regionId] : preferred(game, id, CATEGORY_IDS.filter((r) => fresh.some((c) => groupOf(c) === r) || missed.some((c) => groupOf(c) === r)));
   if (!sectors.length) return [];
   const start = regionId ? 0 : hashOf(id, day, 'round', salt) % sectors.length;
   const taken = new Set();
@@ -336,24 +393,35 @@ export function editionHome(game, id) {
     weekly: weeklySummary(game, id, day),
     nearSet: near ? { regionId: near.regionId, setNo: near.setNo, have: near.have, total: near.cards.length, cards: near.cards.map((c) => (owned.has(c.id) ? { id: c.id, title: c.title } : null)) } : null,
     recall: recallCandidate(game, id, day),
+    favorites: favoritesOf(game, id),
+    // 오늘 몫을 끝낸 뒤에만 내일 올 분야를 알려 줘요. 카드 이름·등급은 숨겨요.
+    tomorrow: doneDaily ? (() => { const r = dailyCategory(game, id, dayString(dayNumber(day) + 1), pools(game, id)); return r ? { regionId: r } : null; })() : null,
   };
 }
 
 // 한국 날짜 기준으로 하루 이상 문제를 끝낸 날이 며칠 이어졌는지 세요. 오늘 아직 안 했어도
 // 어제까지의 기록은 안 끊겨요. 벌칙은 없고 숫자만 있어요.
+// 주(월~일)마다 하루는 빠져도 기록이 이어져요(쉬는 날). 쉬는 날은 날수에 더하지 않아요.
 export function streakOf(game, id, day) {
   const days = new Set(
     game.all(`SELECT DISTINCT day FROM explore_encounters WHERE player_id=? AND phase IN (${TERMINAL_SQL}) AND day<=?`, id, day).map((r) => r.day),
   );
-  const runFrom = (start, step) => {
+  // end에서 거꾸로 세요. 빠진 날은 그 주에 처음이고 바로 앞날을 했으면 쉬는 날로 넘겨요.
+  const back = (end) => {
     let n = 0;
-    for (let d = dayNumber(start); days.has(dayString(d)); d += step) n++;
-    return n;
+    const rested = new Set();
+    for (let d = dayNumber(end); ; d -= 1) {
+      const s = dayString(d);
+      if (days.has(s)) n++;
+      else if (!rested.has(weekMonday(s)) && days.has(dayString(d - 1))) rested.add(weekMonday(s));
+      else break;
+    }
+    return { n, rested };
   };
-  let best = 0;
-  for (const d of days) if (!days.has(dayString(dayNumber(d) - 1))) best = Math.max(best, runFrom(d, 1));
-  const current = runFrom(days.has(day) ? day : dayString(dayNumber(day) - 1), -1);
-  return { current, best: Math.max(best, current), todayDone: days.has(day) };
+  const now = back(days.has(day) ? day : dayString(dayNumber(day) - 1));
+  let best = now.n;
+  for (const d of days) if (!days.has(dayString(dayNumber(d) + 1))) best = Math.max(best, back(d).n);
+  return { current: now.n, best, todayDone: days.has(day), restUsed: now.rested.has(weekMonday(day)) };
 }
 
 // ---- 모음(주인에게만 보여요. 못 얻은 카드의 이름은 절대 안 보내요) ------------------------
