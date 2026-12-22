@@ -331,6 +331,12 @@ export function review({ card, step, total, revealed }) {
       : '<button type="button" class="primary" data-action="review-reveal">정답 보기</button>'}</div>`;
 }
 
+// 카드 공유 문구. 한 번에 맞혔고 맞힌 사람 비율이 있으면 자랑거리로 덧붙여요.
+export function shareCardText(card, e = null) {
+  const base = `VEREUM에서 ‘${card.title}’ 카드를 모았어요.`;
+  return e?.firstCorrect && e.solvedRate != null ? `${base} 처음 고른 답으로 맞힌 사람은 ${e.solvedRate}%예요.` : base;
+}
+
 export function reviewEnd({ total, again, mended = null }) {
   return `<div class="scroll">${logoHead}
     <h1 class="headline">${total}장을 다시 읽었어요</h1>

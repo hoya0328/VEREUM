@@ -418,7 +418,7 @@ const ACTIONS = Object.assign(Object.create(null), {
   // 내가 얻은 카드만: 이름·번호·등급이 이미지에 들어가요.
   async 'share-card'() {
     const d = S.screen === 'result' ? S.encounter.card : S.detail;
-    return shareImage(await renderCardImage(d), `vereum-${d.number}.png`, `VEREUM에서 ‘${d.title}’ 카드를 모았어요.`, { savedMessage: '카드 이미지를 저장했어요' });
+    return shareImage(await renderCardImage(d), `vereum-${d.number}.png`, view.shareCardText(d, S.screen === 'result' ? S.encounter : null), { savedMessage: '카드 이미지를 저장했어요' });
   },
   // 개수만: 공유 문구와 이미지에 말이나 정답이 드러나지 않아요.
   async share(el) {
