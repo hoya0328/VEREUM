@@ -169,3 +169,13 @@ test('edition screens: the review clue masks spaced variants of the title and ig
   assert.equal(view.maskTitle('가격은 단위가 아니에요.', '단위가격'), '가격은 단위가 아니에요.');
   assert.equal(view.maskTitle('그대로', ''), '그대로');
 });
+
+test('edition screens: a mendable streak offers the review, and the review end confirms it', () => {
+  const base = { day: '2026-12-09', daily: { state: 'none' }, rounds: { open: false, active: null, used: 0, max: 2 }, sectors: [], shelf: { owned: 3, total: 108, recent: [] }, week: Array(7).fill({ day: 'x', done: false }), weekly: { count: 0, status: 'preview', publishDay: '2026-12-13' }, nearSet: null, recall: null };
+  const html = view.today({ ...base, streak: { current: 0, best: 4, todayDone: false, mend: { restores: 4, cards: 3 } } });
+  assert.match(html, /data-action="mend-start"/);
+  assert.match(html, /카드 3장을 복습하면 4일 기록을 되살려요/);
+  assert.doesNotMatch(view.today({ ...base, streak: { current: 0, best: 4, todayDone: false, mend: null } }), /mend-start/);
+  assert.match(view.reviewEnd({ total: 3, again: 0, mended: 4 }), /연속 기록을 되살렸어요\. 4일째예요/);
+  assert.doesNotMatch(view.reviewEnd({ total: 3, again: 0 }), /되살렸어요/);
+});

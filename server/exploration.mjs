@@ -39,6 +39,7 @@ import {
   nextInRound,
   editionHome,
   setFavorites,
+  mendStreak,
   solvedRate,
   editionShelf,
   editionWeek,
@@ -683,6 +684,9 @@ export class ExplorationGame extends Game {
   }
   editionHome(id) {
     return editionHome(this, id);
+  }
+  editionMend(id) {
+    return this.transaction(() => mendStreak(this, id));
   }
   editionFavorites(id, categories) {
     return this.transaction(() => setFavorites(this, id, categories));
