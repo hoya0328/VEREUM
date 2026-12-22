@@ -186,3 +186,11 @@ test('edition screens: the last intro page offers favorite categories', () => {
   assert.match(html, /data-category="finance" aria-pressed="true"/);
   assert.doesNotMatch(view.intro(1), /intro-fav/);
 });
+
+test('edition screens: share text adds the solved rate only for a first-try win', () => {
+  const card = { title: '희소성' };
+  assert.equal(view.shareCardText(card), 'VEREUM에서 ‘희소성’ 카드를 모았어요.');
+  assert.equal(view.shareCardText(card, { firstCorrect: true, solvedRate: 37 }), 'VEREUM에서 ‘희소성’ 카드를 모았어요. 처음 고른 답으로 맞힌 사람은 37%예요.');
+  assert.doesNotMatch(view.shareCardText(card, { firstCorrect: false, solvedRate: 37 }), /37%/);
+  assert.doesNotMatch(view.shareCardText(card, { firstCorrect: true, solvedRate: null }), /%/);
+});
