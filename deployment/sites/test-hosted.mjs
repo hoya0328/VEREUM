@@ -196,7 +196,7 @@ assert.equal(badWrite.response.status, 403);
 
 // 계정: 가입하면 카드가 이어지고, 옛 손님 쿠키는 끊기고, 다른 기기에서 로그인돼요.
 const nextCookie = (result) => result.response.headers.get('set-cookie').split(';')[0];
-const credentials = { email: 'hosted-reader@example.com', password: 'quiet-river-42' };
+const credentials = { email: 'hosted-reader@example.com', key: 'a1'.repeat(32) };
 const joined = await request('/api/account/signup', {
   cookie: cookieA,
   body: { ...credentials, agree: true },
@@ -210,7 +210,7 @@ assert.equal(
 assert.equal((await request('/api/account', { cookie: cookieA })).response.status, 404);
 const wrongLogin = await request('/api/account/login', {
   cookie: cookieB,
-  body: { ...credentials, password: 'wrong-pass-1' },
+  body: { ...credentials, key: 'b2'.repeat(32) },
 });
 assert.equal(wrongLogin.response.status, 401);
 assert.equal(wrongLogin.response.headers.get('set-cookie'), null);

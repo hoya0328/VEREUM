@@ -1,6 +1,6 @@
 // 이메일 계정. 손님(guest) 기록에 이메일·비밀번호를 붙여요. 기록의 주인은 그대로 players.id 하나예요.
-// 비밀번호·복구 코드·세션 토큰은 해시만 저장해요.
-import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+// 비밀번호는 기기 밖으로 나오지 않아요. 비밀번호 열쇠·복구 코드·세션 토큰은 해시만 저장해요.
+import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { GameError } from './game.mjs';
 
 const SESSION_LIFE = 365 * 86400000;
@@ -24,21 +24,17 @@ export function installAccounts(game) {
   );`);
 }
 
-// ---- 비밀번호 -----------------------------------------------------------------------------
+// ---- 비밀번호 열쇠 --------------------------------------------------------------------------
 
-// OWASP 권장 조합(N=2^14, r=8, p=5). 메모리 16MB라 호스팅 Worker에서도 돌아가요.
-const COST = { N: 16384, r: 8, p: 5 };
-const derive = (password, salt) => scryptSync(password.normalize('NFKC'), salt, 32, COST);
-function hashPassword(password) {
-  const salt = randomBytes(16);
-  return `scrypt1$${salt.toString('base64url')}$${derive(password, salt).toString('base64url')}`;
-}
-// 없는 이메일도 같은 시간이 걸리게 가짜 해시로 계산해요.
-const DECOY = `scrypt1$${'A'.repeat(22)}$${'A'.repeat(43)}`;
-function passwordMatches(password, stored) {
-  const [, salt, hash] = (stored ?? DECOY).split('$');
-  const same = timingSafeEqual(derive(password, Buffer.from(salt, 'base64url')), Buffer.from(hash, 'base64url'));
-  return Boolean(stored) && same;
+// 무거운 계산은 기기에서 끝내고(public/edition/password-key.js) 256비트 열쇠만 받아요. 호스팅 Worker의 무료 CPU
+// 한도로는 서버에서 scrypt를 돌릴 수 없었어요. 열쇠를 그대로 저장하면 DB를 본 사람이 로그인할 수 있어서 한 번 더 해시해요.
+const hashKey = (key, salt = randomBytes(16).toString('hex')) => `key1$${salt}$${digest(`${salt}:${key}`)}`;
+const keyMatches = (key, stored) =>
+  Boolean(stored) && timingSafeEqual(Buffer.from(hashKey(key, stored.split('$')[1])), Buffer.from(stored));
+function readKey(value) {
+  if (typeof value !== 'string' || !/^[a-f0-9]{64}$/.test(value))
+    fail('INVALID_KEY', '앱을 새로 열고 다시 해 주세요.');
+  return value;
 }
 
 function readEmail(value) {
@@ -47,15 +43,6 @@ function readEmail(value) {
     fail('INVALID_EMAIL', '이메일 주소를 확인해 주세요.');
   return email;
 }
-function readNewPassword(value, email) {
-  if (typeof value !== 'string' || value.length < 8 || value.length > 128)
-    fail('WEAK_PASSWORD', '비밀번호는 8자 이상 128자 이하로 정해 주세요.');
-  if (new Set(value).size < 4 || value.toLowerCase() === email)
-    fail('WEAK_PASSWORD', '쉽게 맞힐 수 있는 비밀번호예요. 다르게 정해 주세요.');
-  return value;
-}
-// 긴 문자열로 해시 계산을 오래 끌지 못하게 막아요.
-const readPassword = (value) => (typeof value === 'string' && value.length <= 128 ? value : '');
 
 const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const newRecoveryCode = () =>
@@ -137,11 +124,11 @@ function confirmLeavingGuest(game, playerId, targetId, body) {
 // 돌려주는 session: 문자열이면 새 쿠키, null이면 쿠키 지우기.
 
 export function signUp(game, playerId, body) {
-  const email = readEmail(body.email), password = readNewPassword(body.password, email);
+  const email = readEmail(body.email), key = readKey(body.key);
   if (body.agree !== true) fail('CONSENT_REQUIRED', '만 14세 이상 확인과 개인정보 안내에 동의해 주세요.');
   if (accountOf(game, playerId)) fail('ALREADY_SIGNED_UP', '이미 계정에 연결된 기록이에요.', 409);
   spendFor(game, email);
-  const recoveryCode = newRecoveryCode(), passwordHash = hashPassword(password);
+  const recoveryCode = newRecoveryCode(), passwordHash = hashKey(key);
   return game.transaction(() => {
     if (game.one('SELECT 1 FROM accounts WHERE email=?', email))
       fail('EMAIL_TAKEN', '이미 가입한 이메일이에요. 로그인해 주세요.', 409);
@@ -160,10 +147,10 @@ export function signUp(game, playerId, body) {
 }
 
 export function logIn(game, playerId, body) {
-  const email = readEmail(body.email);
+  const email = readEmail(body.email), key = readKey(body.key);
   spendFor(game, email);
   const row = game.one('SELECT player_id,password_hash FROM accounts WHERE email=?', email);
-  if (!passwordMatches(readPassword(body.password), row?.password_hash))
+  if (!keyMatches(key, row?.password_hash))
     fail('LOGIN_FAILED', '이메일이나 비밀번호가 맞지 않아요.', 401);
   forgive(game, email);
   confirmLeavingGuest(game, playerId, row.player_id, body);
@@ -181,8 +168,8 @@ export function logOut(game, playerId, token) {
 }
 
 // 비밀번호가 바뀌면 다른 기기는 모두 로그아웃되고, 복구 코드도 새로 나와요.
-function replacePassword(game, playerId, password) {
-  const recoveryCode = newRecoveryCode(), passwordHash = hashPassword(password);
+function replacePassword(game, playerId, key) {
+  const recoveryCode = newRecoveryCode(), passwordHash = hashKey(key);
   return game.transaction(() => {
     game.run(
       'UPDATE accounts SET password_hash=?,recovery_hash=? WHERE player_id=?',
@@ -194,21 +181,21 @@ function replacePassword(game, playerId, password) {
     return { value: { ...accountStatus(game, playerId), recoveryCode }, session: openSession(game, playerId) };
   });
 }
-function verifyOwner(game, playerId, password) {
-  const row = requireAccount(game, playerId);
+function verifyOwner(game, playerId, value) {
+  const row = requireAccount(game, playerId), key = readKey(value);
   spendFor(game, row.email);
-  if (!passwordMatches(readPassword(password), row.password_hash))
+  if (!keyMatches(key, row.password_hash))
     fail('WRONG_PASSWORD', '지금 비밀번호가 맞지 않아요.', 403);
   forgive(game, row.email);
 }
 export function changePassword(game, playerId, body) {
-  const { email } = requireAccount(game, playerId);
-  const next = readNewPassword(body.next, email);
-  verifyOwner(game, playerId, body.password);
+  requireAccount(game, playerId);
+  const next = readKey(body.nextKey);
+  verifyOwner(game, playerId, body.key);
   return replacePassword(game, playerId, next);
 }
 export function resetPassword(game, playerId, body) {
-  const email = readEmail(body.email), next = readNewPassword(body.next, email);
+  const email = readEmail(body.email), next = readKey(body.nextKey);
   spendFor(game, email);
   const row = game.one(
     'SELECT player_id FROM accounts WHERE email=? AND recovery_hash=?',
@@ -224,7 +211,7 @@ export function resetPassword(game, playerId, body) {
 // 계정과 학습 기록을 모두 지워요. player_id가 있는 표를 찾아서 지우니 새 표가 생겨도 빠지지 않아요.
 export function deleteAccount(game, playerId, body) {
   if (body.confirm !== true) fail('CONFIRM_REQUIRED', '지우면 되돌릴 수 없다는 안내를 확인해 주세요.');
-  verifyOwner(game, playerId, body.password);
+  verifyOwner(game, playerId, body.key);
   return game.transaction(() => {
     game.db.exec('PRAGMA defer_foreign_keys=ON');
     game.run('DELETE FROM edition_round_items WHERE round_id IN(SELECT id FROM edition_rounds WHERE player_id=?)', playerId);
