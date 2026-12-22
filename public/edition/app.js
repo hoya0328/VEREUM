@@ -7,6 +7,7 @@ import { loadReadingSize, applyReadingSize } from '../reading-preferences.js';
 import { frameSprite } from './edition-card.js';
 import * as view from './screens.js';
 import * as accountView from './account-screens.js';
+import { checkNewPassword, passwordKey } from './password-key.js';
 import { renderCardImage, renderWeekImage } from './share-image.js';
 import { themeChoice, setTheme } from './theme.js';
 import { chime, sfxOn, setSfx } from './sfx.js';
@@ -364,16 +365,27 @@ const keepCode = ({ recoveryCode }) => {
 };
 const signedOut = () => (store.remove('vereum-edition-seen'), restart());
 const FORMS = {
-  signup: async (values) => keepCode(await api('/account/signup', values)),
-  async login(values) {
-    await api('/account/login', values);
+  async signup({ email, password, agree }) {
+    checkNewPassword(email, password);
+    return keepCode(await api('/account/signup', { email, key: await passwordKey(email, password), agree }));
+  },
+  async login({ email, password, leaveGuest }) {
+    await api('/account/login', { email, key: await passwordKey(email, password), leaveGuest });
     store.set('vereum-edition-seen', '1');
     return restart();
   },
-  reset: async (values) => keepCode(await api('/account/reset', values)),
-  password: async (values) => keepCode(await api('/account/password', values)),
-  async delete(values) {
-    await api('/account/delete', values);
+  async reset({ email, code, next, leaveGuest }) {
+    checkNewPassword(email, next);
+    return keepCode(await api('/account/reset', { email, code, nextKey: await passwordKey(email, next), leaveGuest }));
+  },
+  async password({ password, next }) {
+    const { email } = (await api('/account')).account;
+    checkNewPassword(email, next);
+    return keepCode(await api('/account/password', { key: await passwordKey(email, password), nextKey: await passwordKey(email, next) }));
+  },
+  async delete({ password, confirm }) {
+    const { email } = (await api('/account')).account;
+    await api('/account/delete', { key: await passwordKey(email, password), confirm });
     return signedOut();
   },
 };
