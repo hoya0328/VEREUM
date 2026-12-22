@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>VEREUM 앱스토어 소개 페이지 (초안)</title>
+    <link rel="stylesheet" href="../../public/assets/fonts/pretendard-subset.css" />
+    <style>
+      :root { --ink: #0b0c0e; --sub: #55565b; --page: #ffffff; --line: #dcd8cf; }
+      * { box-sizing: border-box; margin: 0; }
+      body { background: var(--page); color: var(--ink); font: 400 17px/1.65 Pretendard, 'Malgun Gothic', sans-serif; word-break: keep-all; }
+      .wrap { max-width: 1040px; margin: 0 auto; padding-inline: 24px; }
+      .draft { padding: 12px 24px; background: var(--ink); color: #f2f0eb; font-size: 14px; text-align: center; }
+      header { display: flex; align-items: center; gap: 24px; padding-block: 44px 32px; }
+      header img { width: 118px; height: 118px; border-radius: 26px; flex: none; }
+      h1 { font-size: 34px; line-height: 1.2; font-weight: 800; letter-spacing: -.02em; }
+      header p { font-size: 18px; color: var(--sub); margin-top: 4px; }
+      .get { display: inline-block; margin-top: 12px; padding: 7px 18px; border-radius: 99px; background: #ebe8e1; color: var(--sub); font-size: 15px; font-weight: 700; }
+
+      /* 포스터 한 장 = 440×956. 3배로 찍으면 앱스토어 6.9인치 규격 1320×2868이에요. */
+      .posters { display: flex; gap: 16px; overflow-x: auto; padding: 0 max(24px, calc((100vw - 1040px) / 2 + 24px)) 24px; scroll-snap-type: x proximity; }
+      body:not(.capture) .poster { zoom: .62; }
+      .poster { flex: none; width: 440px; height: 956px; background: var(--bg); color: var(--ink); overflow: hidden; scroll-snap-align: center; display: flex; flex-direction: column; align-items: center; }
+      .poster figcaption { height: 196px; display: flex; align-items: center; text-align: center; font-size: 39px; line-height: 1.24; font-weight: 800; letter-spacing: -.035em; padding-top: 14px; }
+      .poster img { width: 350px; border: 8px solid #0b0c0e; border-radius: 46px; background: #0b0c0e; }
+
+      section { padding-block: 30px; border-top: 1px solid var(--line); }
+      h2 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 12px; }
+      section p + p, section p + ul { margin-top: 14px; }
+      section ul + p { margin-top: 14px; }
+      section .body { max-width: 640px; }
+      ul { padding-left: 20px; display: grid; gap: 6px; }
+      dl { display: grid; grid-template-columns: 130px 1fr; gap: 10px 16px; }
+      dt { color: var(--sub); }
+      dd { margin: 0; }
+      @media (max-width: 560px) { header { gap: 16px; } header img { width: 88px; height: 88px; border-radius: 20px; } h1 { font-size: 27px; } header p { font-size: 16px; } dl { grid-template-columns: 1fr; gap: 2px; } dd { margin-bottom: 12px; } }
+    </style>
+  </head>
+  <body>
+    <p class="draft">앱스토어에 올릴 모습을 미리 본 초안이에요. 아직 앱스토어에 등록하지 않았어요.</p>
+    <header class="wrap">
+      <img src="../../public/assets/edition/app-icon-512.png" alt="VEREUM 앱 아이콘" />
+      <div>
+        <h1>VEREUM</h1>
+        <p>하루 한 장, 아는 말이 카드가 돼요</p>
+        <span class="get">출시 준비 중</span>
+      </div>
+    </header>
+    <main>
+      <div class="posters" tabindex="0" role="region" aria-label="앱 화면 5장">
+        <figure class="poster" style="--bg: #35c46a"><figcaption>하루 한 문제,<br />3분이면 충분해요</figcaption><img src="shot-1.webp" alt="오늘의 한 장이 있는 첫 화면" /></figure>
+        <figure class="poster" style="--bg: #4a8dff"><figcaption>외우지 말고,<br />상황으로 알아봐요</figcaption><img src="shot-2.webp" alt="짧은 이야기와 보기 네 개가 있는 문제 화면" /></figure>
+        <figure class="poster" style="--bg: #f2b02e"><figcaption>맞히면 그림 카드가<br />내 것이 돼요</figcaption><img src="shot-3.webp" alt="새 골드 카드를 얻은 화면" /></figure>
+        <figure class="poster" style="--bg: #9a6bff"><figcaption>경제학부터 심리학까지<br />1500장</figcaption><img src="shot-4.webp" alt="모은 카드를 분야별로 보는 화면" /></figure>
+        <figure class="poster" style="--bg: #f0609a"><figcaption>이어서 알면 좋은 말도<br />함께 보여 줘요</figcaption><img src="shot-5.webp" alt="카드 뜻과 이어지는 카드를 보는 화면" /></figure>
+      </div>
+      <div class="wrap">
+        <section>
+          <h2>소개</h2>
+          <div class="body">
+            <p>하루 한 문제로 교양을 쌓는 카드 수집 앱이에요. 일상 속 장면을 읽고 알맞은 말을 고르면, 그 말이 그림 카드가 되어 내 모음에 담겨요. 경제학·금융·투자·민법·심리학 다섯 분야, 1500장의 카드가 기다리고 있어요.</p>
+            <ul>
+              <li>매일 새 문제 하나. 바쁜 날엔 이것만 해도 돼요.</li>
+              <li>더 풀고 싶으면 3문제씩 두 번까지 이어 풀어요.</li>
+              <li>틀려도 괜찮아요. 놓친 카드는 나중에 다시 풀어 얻을 수 있어요.</li>
+              <li>카드를 얻고 3일, 7일, 30일 뒤에 한 번씩 떠올려 봐요.</li>
+              <li>연속 기록은 일주일에 하루 쉬어도 이어져요.</li>
+              <li>가입 없이 시작하고, 가입하면 다른 폰에서도 이어져요.</li>
+              <li>광고가 없어요.</li>
+            </ul>
+            <p>투자와 금융 카드는 개념을 설명할 뿐, 투자 권유가 아니에요.</p>
+          </div>
+        </section>
+        <section>
+          <h2>정보</h2>
+          <dl>
+            <dt>카테고리</dt><dd>교육</dd>
+            <dt>언어</dt><dd>한국어</dd>
+            <dt>연령 등급</dt><dd>4+ 예상. 등록할 때 설문으로 정해져요</dd>
+            <dt>개인정보</dt><dd>이메일(가입할 때만), 학습 기록</dd>
+            <dt>검색어</dt><dd>상식, 교양, 퀴즈, 경제 공부, 금융 공부, 투자 공부, 심리학, 민법, 하루 한 문제, 카드 수집</dd>
+          </dl>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

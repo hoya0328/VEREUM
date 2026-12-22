@@ -6,6 +6,7 @@ import { createApiClient } from '../api-client.js';
 import { loadReadingSize, applyReadingSize } from '../reading-preferences.js';
 import { frameSprite } from './edition-card.js';
 import * as view from './screens.js';
+import * as accountView from './account-screens.js';
 import { renderCardImage, renderWeekImage } from './share-image.js';
 import { themeChoice, setTheme } from './theme.js';
 import { chime, sfxOn, setSfx } from './sfx.js';
@@ -131,9 +132,10 @@ async function showShelf({ keep = false } = {}) {
 
 async function showMe({ keep = false } = {}) {
   if (!S.home) await loadHome();
+  const { account } = await api('/account');
   S.screen = 'me';
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  paint(view.me(S.home, loadReadingSize(), themeChoice(), { sfx: sfxOn(), standalone, canInstall: S.canInstall }), { keep });
+  paint(view.me(S.home, loadReadingSize(), themeChoice(), { sfx: sfxOn(), standalone, canInstall: S.canInstall, account }), { keep });
 }
 
 async function showWeek(weekId = S.home?.weekly.weekId) {
@@ -345,6 +347,65 @@ async function shareImage(blob, name, text, { copyText = false, savedMessage }) 
   toast(savedMessage);
 }
 
+// ---- 계정: 가입·로그인·관리. 비밀번호와 복구 코드는 이 브라우저에 저장하지 않아요 ------------
+
+const showForm = (name, html) => ((S.screen = name), paint(html));
+const ownedCards = async () => (S.home ?? (await loadHome())).shelf.owned;
+async function showAccount() {
+  const { account } = await api('/account');
+  return account ? showForm('account', accountView.account(account)) : showMe();
+}
+// 기록의 주인이 바뀌면 들고 있던 상태를 버리고 처음부터 다시 불러와요.
+const restart = () => location.replace('/edition.html');
+const keepCode = ({ recoveryCode }) => {
+  store.set('vereum-edition-seen', '1');
+  S.recoveryCode = recoveryCode;
+  return showForm('recovery-code', accountView.recoveryCode(recoveryCode));
+};
+const signedOut = () => (store.remove('vereum-edition-seen'), restart());
+const FORMS = {
+  signup: async (values) => keepCode(await api('/account/signup', values)),
+  async login(values) {
+    await api('/account/login', values);
+    store.set('vereum-edition-seen', '1');
+    return restart();
+  },
+  reset: async (values) => keepCode(await api('/account/reset', values)),
+  password: async (values) => keepCode(await api('/account/password', values)),
+  async delete(values) {
+    await api('/account/delete', values);
+    return signedOut();
+  },
+};
+
+root.addEventListener('submit', (event) => {
+  const form = event.target.closest('[data-form]');
+  if (!form) return;
+  event.preventDefault();
+  const error = form.querySelector('.form-error');
+  const show = (message) => {
+    error.textContent = message;
+    error.hidden = false;
+  };
+  const invalid = form.querySelector(':invalid');
+  for (const input of form.elements) input.toggleAttribute?.('aria-invalid', false);
+  if (invalid) {
+    invalid.setAttribute('aria-invalid', 'true');
+    invalid.focus();
+    return show(invalid.type === 'checkbox' ? '내용을 확인하고 체크해 주세요.' : !invalid.value ? '비어 있는 칸을 채워 주세요.' : invalid.name === 'email' ? '이메일 주소를 확인해 주세요.' : '비밀번호는 8자 이상으로 정해 주세요.');
+  }
+  error.hidden = true;
+  const values = Object.fromEntries([...form.elements].filter((x) => x.name).map((x) => [x.name, x.type === 'checkbox' ? x.checked : x.value]));
+  guarded(async () => {
+    try {
+      await FORMS[form.dataset.form](values);
+    } catch (reason) {
+      show(reason.message);
+      if (reason.code === 'GUEST_RECORDS') form.querySelector('.leave-guest').hidden = false;
+    }
+  });
+});
+
 // ---- 클릭 처리: data-action 이름 → 할 일. 작업 중이면 통째로 무시돼요 ----------------------
 
 const ACTIONS = Object.assign(Object.create(null), {
@@ -369,6 +430,19 @@ const ACTIONS = Object.assign(Object.create(null), {
     if (S.introFav.length) await api('/edition/favorites', { categories: S.introFav });
     if (S.introLevel !== 'bronze') await api('/edition/level', { tier: S.introLevel });
     return startDaily();
+  },
+  'account-back': () => (store.get('vereum-edition-seen') || S.home?.shelf.owned ? showMe() : showToday()),
+  'account-done': restart,
+  'show-password'(el) {
+    const on = el.getAttribute('aria-pressed') !== 'true';
+    el.setAttribute('aria-pressed', String(on));
+    el.textContent = on ? '비밀번호 숨기기' : '비밀번호 보기';
+    for (const input of el.form.querySelectorAll('[autocomplete$="password"]')) input.type = on ? 'text' : 'password';
+  },
+  'copy-code': () => navigator.clipboard.writeText(S.recoveryCode).then(() => toast('복구 코드를 복사했어요'), () => toast('복사하지 못했어요. 코드를 직접 적어 주세요.', true)),
+  async logout() {
+    await api('/account/logout', {});
+    return signedOut();
   },
   'dismiss-welcome': () => (store.set('vereum-edition-seen', '1'), showToday({ keep: true, reuse: true })),
   'start-daily': startDaily,
@@ -441,7 +515,14 @@ const ACTIONS = Object.assign(Object.create(null), {
 });
 
 // 하단 탭과 뒤로가기가 쓰는 화면 목록. 없는 이름이 와도 안전하게 null 객체로 만들어요.
-const GO = Object.assign(Object.create(null), { today: showToday, shelf: showShelf, me: showMe, week: () => showWeek() });
+const GO = Object.assign(Object.create(null), { today: showToday, shelf: showShelf, me: showMe, week: () => showWeek(),
+  signup: async () => showForm('signup', accountView.signup(await ownedCards())),
+  login: () => showForm('login', accountView.login()),
+  reset: () => showForm('reset', accountView.reset()),
+  account: showAccount,
+  password: () => showForm('password', accountView.changePassword()),
+  delete: async () => showForm('delete', accountView.removeAccount(await ownedCards())),
+});
 
 root.addEventListener('click', (event) => {
   const el = event.target.closest('[data-action]');

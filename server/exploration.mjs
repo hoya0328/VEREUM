@@ -29,6 +29,7 @@ import {
   recoverRecords,
   acceptRecoveryClaim,
 } from './record-recovery.mjs';
+import { accountSession, accountStatus, installAccounts } from './accounts.mjs';
 import { installContentFeedback, submitContentFeedback } from './content-feedback.mjs';
 import {
   installEdition,
@@ -86,6 +87,7 @@ export class ExplorationGame extends Game {
         installContentFeedback(this);
         installTrailPreferences(this);
         installEdition(this);
+        installAccounts(this);
         this.db.exec('PRAGMA user_version=3');
       });
     } catch (error) {
@@ -94,7 +96,7 @@ export class ExplorationGame extends Game {
     }
   }
   identify(token, options = {}) {
-    const existing = super.identify(token, { create: false });
+    const existing = super.identify(token, { create: false }) ?? accountSession(this, token);
     if (existing) return existing;
     return (
       acceptRecoveryClaim(this, token) ?? (options.create === false ? null : super.identify(token))
@@ -768,6 +770,7 @@ export class ExplorationGame extends Game {
     const legacy = super.export(id);
     return {
       ...legacy,
+      ...accountStatus(this, id),
       activity: legacy.activity.map((row) =>
         hidden.has(row.concept_id) ? { ...row, concept_id: null } : row,
       ),

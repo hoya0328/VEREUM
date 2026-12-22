@@ -1,11 +1,25 @@
 import { GameError } from './game.mjs';
+import * as accounts from './accounts.mjs';
+
+const ACCOUNT_ACTIONS = {
+  '/api/account/signup': accounts.signUp,
+  '/api/account/login': accounts.logIn,
+  '/api/account/password': accounts.changePassword,
+  '/api/account/reset': accounts.resetPassword,
+  '/api/account/delete': accounts.deleteAccount,
+};
 
 // Both transports use the same ownership and learning dispatch.
-export function dispatchApi({ game, id, method, path, body = {} }) {
+// session: 새 로그인 토큰(문자열) 또는 쿠키 지우기(null). 없으면 쿠키는 그대로예요.
+export function dispatchApi({ game, id, token, method, path, body = {} }) {
+  if (method === 'POST' && path === '/api/account/logout') return accounts.logOut(game, id, token);
+  if (method === 'POST' && Object.hasOwn(ACCOUNT_ACTIONS, path))
+    return ACCOUNT_ACTIONS[path](game, id, body);
   const req = { method };
   const headers = {};
   let value;
-  if (req.method === 'POST' && path === '/api/records/key') value = game.issueRecordKey(id, body);
+  if (req.method === 'GET' && path === '/api/account') value = accounts.accountStatus(game, id);
+  else if (req.method === 'POST' && path === '/api/records/key') value = game.issueRecordKey(id, body);
   else if (req.method === 'GET' && path === '/api/edition/home') value = game.editionHome(id);
   else if (req.method === 'GET' && path === '/api/edition/shelf') value = game.editionShelf(id);
   else if (req.method === 'POST' && path === '/api/edition/daily') value = game.editionDaily(id);

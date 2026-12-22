@@ -31,7 +31,7 @@ function json(status, value, extra = {}) {
   });
 }
 function cookie(token, local) {
-  return `aneun_guest=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=31536000${local ? '' : '; Secure'}`;
+  return `aneun_guest=${token ?? ''}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${token ? 31536000 : 0}${local ? '' : '; Secure'}`;
 }
 async function readBody(request) {
   if (
@@ -194,10 +194,12 @@ export function createHostedWorker({
             const result = dispatchApi({
               game,
               id,
+              token: candidate,
               method: request.method,
               path: url.pathname,
               body,
             });
+            if (result.session !== undefined) headers['Set-Cookie'] = cookie(result.session, local);
             return { status: 200, value: result.value, headers: { ...headers, ...result.headers } };
           } catch (error) {
             if (!(error instanceof GameError)) throw error;

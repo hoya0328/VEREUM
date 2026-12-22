@@ -194,6 +194,32 @@ const badWrite = await request('/api/explore/cards/' + question.id + '/journal',
 });
 assert.equal(badWrite.response.status, 403);
 
+// 계정: 가입하면 카드가 이어지고, 옛 손님 쿠키는 끊기고, 다른 기기에서 로그인돼요.
+const nextCookie = (result) => result.response.headers.get('set-cookie').split(';')[0];
+const credentials = { email: 'hosted-reader@example.com', password: 'quiet-river-42' };
+const joined = await request('/api/account/signup', {
+  cookie: cookieA,
+  body: { ...credentials, agree: true },
+});
+assert.equal(joined.response.status, 200, JSON.stringify(joined.data));
+const session = nextCookie(joined);
+assert.equal(
+  (await request('/api/explore/state', { cookie: session })).data.recordScope,
+  a.data.recordScope,
+);
+assert.equal((await request('/api/account', { cookie: cookieA })).response.status, 404);
+const wrongLogin = await request('/api/account/login', {
+  cookie: cookieB,
+  body: { ...credentials, password: 'wrong-pass-1' },
+});
+assert.equal(wrongLogin.response.status, 401);
+assert.equal(wrongLogin.response.headers.get('set-cookie'), null);
+const secondDevice = await request('/api/account/login', { cookie: cookieB, body: credentials });
+assert.equal(secondDevice.response.status, 200, JSON.stringify(secondDevice.data));
+const signedOut = await request('/api/account/logout', { cookie: nextCookie(secondDevice), body: {} });
+assert.match(signedOut.response.headers.get('set-cookie'), /^aneun_guest=;.*Max-Age=0/);
+assert.equal((await request('/api/account', { cookie: session })).data.account.email, credentials.email);
+
 const pristine = db.prepare('SELECT checksum,revision FROM vereum_hosted_state').get();
 db.prepare('UPDATE vereum_hosted_state SET checksum=?').run('invalid-test-checksum');
 const corrupted = await request('/api/explore/state', { cookie: cookieA });
@@ -238,6 +264,7 @@ console.log(
     parallelCorrectReplies: parallel.length,
     awardedOnce: true,
     privateNotebookIsolated: true,
+    accountSignupLoginLogout: true,
     concurrentReadReplies: concurrentReads.length,
     readsDoNotWriteSnapshots: true,
     corruptAndOversizedSnapshotsFailClosed: true,

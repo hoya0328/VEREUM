@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ExplorationGame } from '../server/exploration.mjs';
 import { defaultExplorationCatalog } from '../server/exploration-catalog.mjs';
+import { account, accountPanel, changePassword, login, recoveryCode, removeAccount, reset, signup } from '../public/edition/account-screens.js';
 import * as view from '../public/edition/screens.js';
 
 function world() {
@@ -83,7 +84,13 @@ test('edition screens: streak copy, set completion banner and share button', () 
 
 test('edition screens: onboarding steps, shelf search and set count, stats, share-image sizing', async () => {
   const start = view.start();
-  assert(start.includes('data-action="intro" data-step="1"') && start.includes('가입 없이') && start.includes('/?ui=legacy') && !start.includes(' style='));
+  assert(start.includes('data-action="intro" data-step="1"') && start.includes('가입 없이') && start.includes('data-to="login"') && !start.includes(' style='));
+  assert(login().includes('/?ui=legacy'), '예전 기록 키를 가진 사람의 길');
+  const hostile = '<img src=x>@example.com';
+  for (const html of [signup(3), login(), reset(), changePassword(), removeAccount(3), recoveryCode('A-B'), account({ email: hostile, createdAt: 0 }), accountPanel({ email: hostile })]) {
+    NO_INLINE(html, 'account');
+    assert(!html.includes('<img src=x>'));
+  }
   for (const step of [1, 2, 3]) {
     const page = view.intro(step);
     assert(page.includes(`3장 중 ${step}번째`) && !page.includes(' style='), `intro ${step}`);

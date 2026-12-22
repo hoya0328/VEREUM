@@ -1,6 +1,7 @@
 // 화면 그리기 전담 파일이에요. 서버에서 받은 데이터를 넣으면 HTML 문자열만 돌려줘요(순수 함수).
 // 인라인 style·script는 절대 쓰지 않아요(서버 보안 정책 style-src 'self'). 사용자 글은 항상 esc()로 감싸요.
 import { CATEGORIES, TIERS, escapeHtml as esc, cardBack, cardFront, emptySlot, cardNumber, ownArt } from './edition-card.js';
+import { accountPanel } from './account-screens.js';
 
 export const REGION_ORDER = ['economics', 'finance', 'investment', 'civil-law', 'psychology'];
 const DAYS = ['월', '화', '수', '목', '금', '토', '일']; // 한 주 막대는 월요일부터
@@ -161,8 +162,8 @@ export function start() {
     <h1 class="headline">하루에 한 장,<br>새로 알게 된 말을 카드로 모아요.</h1>
     <p class="lede">경제학, 금융, 투자, 민법, 심리학. 1분짜리 이야기 하나면 오늘의 카드가 생겨요.</p></div>
     <div class="dock"><button type="button" class="primary" data-action="intro" data-step="1">시작하기</button>
-    <a class="ghost" href="/?ui=legacy">이미 쓰던 기록이 있어요</a>
-    <p class="fine">가입 없이 바로 시작해요. 기록은 이 브라우저에 저장돼요.</p></div>`;
+    <button type="button" class="ghost" data-action="go" data-to="login">이미 계정이 있어요</button>
+    <p class="fine">가입 없이 시작하고, 나중에 가입해도 카드가 이어져요.</p></div>`;
 }
 
 const INTRO = [
@@ -383,12 +384,12 @@ export function week(w, { canPrev, canNext }) {
 const FAQ = [
   ['하루에 몇 문제까지 풀 수 있어요?', '오늘의 한 장 하나와, 3문제씩 두 번까지예요. 다음 날 새로 열려요.'],
   ['틀리면 어떻게 되나요?', '힌트를 보고 한 번 더 고를 수 있어요. 그래도 어려우면 해설만 읽어도 돼요. 벌이나 기다리는 시간은 없고, 놓친 카드는 나중에 다시 만날 수 있어요.'],
-  ['기록은 어디에 저장돼요?', '가입 없이 이 브라우저에 연결돼 저장돼요. 브라우저 데이터를 지우면 이어 가기 어려우니, 아래 ‘내 기록 내려받기’로 따로 보관해 두세요.'],
+  ['기록은 어디에 저장돼요?', '가입하면 계정에 저장돼서 폰을 바꿔도 이어져요. 가입하지 않으면 이 기기에만 이어져서, 브라우저 데이터를 지우면 되찾기 어려워요.'],
   ['하루 빠지면 연속 기록이 끊기나요?', '한 주(월요일~일요일)에 하루는 빠져도 이어져요. 쉬는 날은 날수에 더하지 않아요. 이틀 연달아 빠지면 다시 1일부터 시작하고, 벌칙은 없어요.'],
-  ['다른 기기에서 이어 하려면요?', '기존 화면의 기록 키로 옮길 수 있어요. 아래 ‘기록 키와 복구는 기존 화면에서’를 눌러 주세요.'],
+  ['다른 기기에서 이어 하려면요?', '회원가입한 뒤 다른 기기에서 같은 이메일로 로그인해 주세요. 모은 카드와 연속 기록이 그대로 보여요.'],
 ];
 
-export function me(home, readingSize, theme = 'system', { sfx = false, standalone = false, canInstall = false } = {}) {
+export function me(home, readingSize, theme = 'system', { sfx = false, standalone = false, canInstall = false, account = null } = {}) {
   const stat = (value, label) => `<div><b>${value}</b>${label}</div>`;
   const bars = REGION_ORDER.map((r) => {
     const s = home.sectors.find((x) => x.regionId === r);
@@ -402,6 +403,8 @@ export function me(home, readingSize, theme = 'system', { sfx = false, standalon
   return `<div class="scroll">${logoHead}<h1 class="headline">나</h1>
     ${weekStrip(home.week)}
     <div class="stats">${stat(`${home.weekly.count}개`, '이번 주 만난 말')}${stat(`${home.shelf.owned}장`, '모은 카드')}${stat(`${home.streak?.current ?? 0}일`, '이어 온 날')}${stat(`${home.streak?.best ?? 0}일`, '가장 길게 이은 날')}</div>
+    <h2 class="me-h">계정</h2>
+    ${accountPanel(account)}
     <h2 class="me-h">분야별</h2>
     <div class="bars">${bars}</div>
     <h2 class="me-h">관심 분야</h2>

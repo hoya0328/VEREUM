@@ -225,8 +225,8 @@ textarea { width: 100%; background: var(--surface-2); border: 1px solid var(--co
 .seg button[aria-pressed='true'] { background: var(--ink); color: var(--canvas); }
 .sample-text { margin-top: 10px; font-size: calc(16px * var(--read)); line-height: 1.65; color: var(--ink-2); }
 .list { margin-top: 10px; background: var(--surface-1); border-radius: 22px; padding: 0 18px; }
-.list a:last-child { border-bottom: 0; }
-.list a { display: flex; align-items: center; min-height: 54px; border-bottom: 1px solid var(--line); font-size: 15px; text-decoration: none; }
+.list :is(a, button):last-child { border-bottom: 0; }
+.list :is(a, button) { display: flex; align-items: center; min-height: 54px; border-bottom: 1px solid var(--line); font-size: 15px; text-decoration: none; }
 .cover { margin: 16px 0 8px; border-radius: 20px; background: var(--paper); color: var(--paper-ink); padding: 20px; }
 .cover small { display: block; font-size: 12px; font-weight: 700; }
 .cover strong { display: block; font-size: 76px; line-height: 1.05; font-weight: 850; letter-spacing: -.05em; margin-top: 22px; font-variant-numeric: tabular-nums; }
@@ -362,3 +362,24 @@ button, summary, a { touch-action: manipulation; -webkit-tap-highlight-color: tr
 .stowed b { color: var(--accent, #e8b04a); }
 @keyframes stowed { from { opacity: 0; transform: scale(.6); } }
 @media (prefers-reduced-motion: reduce) { .stow { display: none; } .stowed { animation: none; } }
+
+/* 회원가입·로그인·계정. 글자 16px 미만이면 iPhone이 화면을 확대해서 16px를 지켜요. */
+.account form { display: grid; gap: 16px; margin-top: 22px; }
+.account form + .textbtn { margin-top: 16px; }
+.field { display: grid; gap: 7px; font-size: 14px; color: var(--ink-2); }
+.field input { width: 100%; min-height: var(--tap-primary); padding: 0 16px; border-radius: var(--r-ctl); border: 1px solid var(--control); background: var(--surface-1); color: var(--ink); font: inherit; font-size: 16px; }
+.field input::placeholder { color: var(--ink-3); }
+.field input[aria-invalid='true'] { border-color: var(--danger); }
+.field small { font-size: 13px; color: var(--ink-3); }
+.account form .textbtn { margin: -8px 0; justify-self: start; }
+.agree { display: flex; align-items: center; gap: 12px; min-height: var(--tap); font-size: 14px; line-height: 1.5; color: var(--ink-2); cursor: pointer; }
+.agree input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--ink); }
+.form-error { color: var(--danger); font-size: 14px; line-height: 1.5; }
+.danger { color: var(--danger); }
+.code { margin: 24px 0 14px; padding: 24px 12px; border-radius: 22px; background: var(--surface-1); text-align: center; font-size: 19px; font-weight: 700; letter-spacing: .04em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; user-select: all; }
+.account > .ghost { margin-top: 14px; }
+.join .primary { margin-top: 14px; }
+.join .textbtn { width: 100%; text-align: center; margin-top: 4px; }
+.privacy h2 { margin-top: 24px; }
+.privacy h2 + p { margin-top: 6px; color: var(--ink-2); line-height: 1.7; }
+.list button { width: 100%; text-align: left; }
