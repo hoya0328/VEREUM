@@ -1,4 +1,5 @@
 import { cardMetadata } from './exploration-bank.mjs';
+import { categoryOf } from './edition-categories.mjs';
 
 export function concealsCardIdentity(question, phase) {
   return question.id.startsWith('v1-') && !['won', 'lost', 'revealed'].includes(phase);
@@ -11,6 +12,7 @@ export function encounterCard(question, encounter) {
     title: '아직 열리지 않은 지식 카드',
     number: null,
     regionId: question.regionId,
+    category: categoryOf(question),
     difficulty: question.difficulty,
     quizTitle: question.quizTitle,
     recoveryEncounterId: encounter.id,

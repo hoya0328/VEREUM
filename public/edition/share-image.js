@@ -2,7 +2,7 @@
 // 정답·사용자 정보·다른 카드는 절대 안 그려요. 서버로 보내지도 않아요.
 import { CATEGORIES, TIERS, cardNumber, ownArt } from './edition-card.js';
 
-const ACCENT = { harbor: '#35c46a', civic: '#f0609a', science: '#9a6bff', history: '#f2762e' };
+const ACCENT = { economics: '#35c46a', finance: '#4a8dff', investment: '#f2b02e', 'civil-law': '#9a6bff', psychology: '#f0609a', harbor: '#35c46a', civic: '#f0609a', science: '#9a6bff', history: '#f2762e' };
 
 export const fitFont = (title) => (title.length <= 3 ? 250 : title.length <= 5 ? 190 : 150);
 

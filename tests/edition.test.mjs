@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { ExplorationGame } from '../server/exploration.mjs';
 import { defaultExplorationCatalog } from '../server/exploration-catalog.mjs';
 import { EDITION_RULES, weekMonday, firstSentence } from '../server/edition.mjs';
+import { EDITION_CATEGORIES, categoryOf } from '../server/edition-categories.mjs';
 
 const epoch = Date.parse('2026-12-09T03:00:00Z'); // Wednesday, Korea time
 function setup(t, start = epoch) {
@@ -31,6 +32,7 @@ test('edition: no avatar needed, daily is stable and matches the preview headlin
   assert.equal(home.daily.state, 'new');
   const opened = game.editionDaily(id).encounter;
   assert.equal(opened.mode, 'edition-daily');
+  assert(categoryOf(JSON.parse(game.encounter(id, opened.id).question_json)), 'the daily card comes from one of the five categories');
   assert(opened.prompt.startsWith(home.daily.headline.slice(0, 10)), 'preview line is the real first sentence');
   assert.equal(game.editionDaily(id).encounter.id, opened.id, 'same encounter on repeat');
   assert.equal(game.editionHome(id).daily.state, 'open');
@@ -49,7 +51,7 @@ test('edition: wrong answers cost no life and add no cooldown; missed card can b
   // The missed card returns in a round of its sector, and a correct answer awards the card.
   const missed = JSON.parse(game.encounter(id, game.dailyEncounter(id).id).question_json);
   assert.equal(game.ownedCard(id, missed.id), undefined);
-  const round = game.editionRound(id, missed.regionId).round;
+  const round = game.editionRound(id, categoryOf(missed)).round;
   const seen = [];
   let next = game.editionNext(id, round.id);
   while (next.encounter) {
@@ -66,9 +68,9 @@ test('edition: round needs the daily first, is stable, capped per day and exhaus
   const { game, id, advance } = setup(t);
   assert.throws(() => game.editionRound(id, null), (e) => e.code === 'DAILY_FIRST');
   finishDaily(game, id);
-  const a = game.editionRound(id, 'harbor').round;
+  const a = game.editionRound(id, 'economics').round;
   assert.equal(a.total, EDITION_RULES.roundSize);
-  assert.equal(game.editionRound(id, 'harbor').round.id, a.id, 'an unfinished round is resumed');
+  assert.equal(game.editionRound(id, 'economics').round.id, a.id, 'an unfinished round is resumed');
   const run = (round) => {
     let n = game.editionNext(id, round.id);
     const seen = [];
@@ -97,15 +99,17 @@ test('edition: round peeks leak no title, answer, number or card id', (t) => {
   finishDaily(game, id);
   const home = game.editionHome(id);
   const raw = JSON.stringify(home.sectors);
+  const names = new Set(EDITION_CATEGORIES.map((c) => c.topic)); // 범주 이름은 원래 보이는 값이에요
   for (const c of defaultExplorationCatalog.active) {
     assert(!raw.includes(c.id), 'no card id in sectors');
-    assert(!raw.includes(`"${c.title}"`), 'no title in sectors');
+    if (!names.has(c.title)) assert(!raw.includes(`"${c.title}"`), 'no title in sectors');
   }
-  const round = game.editionRound(id, 'civic').round;
+  const round = game.editionRound(id, 'psychology').round;
   assert(round.peek.line.length > 0 && !('title' in round.peek) && !('cardId' in round.peek));
   const shelf = game.editionShelf(id);
   assert(shelf.cards.filter((c) => !c.owned).every((c) => !('title' in c)));
-  assert.equal(shelf.cards.length, 1878);
+  assert.equal(shelf.cards.length, 1500, 'only the five categories are shown');
+  assert(shelf.cards.every((c) => EDITION_CATEGORIES.some((k) => k.id === c.regionId)));
 });
 
 test('edition: legacy lives, losses and in-flight encounters are untouched', (t) => {

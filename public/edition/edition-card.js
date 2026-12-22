@@ -1,7 +1,13 @@
 // 카드 모양 HTML을 만드는 순수 함수들이에요(인라인 style 없음, 보안 정책에 안전). 모든 화면과 테스트가 같이 써요.
 import { ART } from './art-ids.js';
 
+// 새 화면의 범주 5개(server/edition-categories.mjs와 같은 id). 아래 넷은 예전에 모은 카드를 보여 줄 때만 써요.
 export const CATEGORIES = Object.freeze({
+  economics: '경제학',
+  finance: '금융',
+  investment: '투자',
+  'civil-law': '민법',
+  psychology: '심리학',
   harbor: '생활경제',
   civic: '사회·미디어',
   science: '우주·항공',

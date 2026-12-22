@@ -18,7 +18,17 @@ const TERMINAL = ['won', 'lost', 'revealed']; // 문제가 끝난 상태들
 
 // 지금 화면이 알고 있는 것들. 서버가 진짜 주인이라 새로 받으면 덮어써요.
 const S = { home: null, screen: 'today', encounter: null, round: null, shelf: null, filter: 'all', detail: null, week: null, weekId: null, recallOpen: false, busy: false };
-const api = createApiClient({ getRecordScope: () => S.home?.recordScope });
+const request = createApiClient({ getRecordScope: () => S.home?.recordScope });
+// 카드에 범주(category)가 있으면 화면은 지역 대신 범주로 묶어요.
+const regroup = (x) => {
+  if (Array.isArray(x)) x.forEach(regroup);
+  else if (x && typeof x === 'object') {
+    if (typeof x.category === 'string') x.regionId = x.category;
+    Object.values(x).forEach(regroup);
+  }
+  return x;
+};
+const api = async (...args) => regroup(await request(...args));
 
 document.body.insertAdjacentHTML('afterbegin', frameSprite());
 applyReadingSize(loadReadingSize());

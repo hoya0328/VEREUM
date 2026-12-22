@@ -65,6 +65,10 @@ def manifest():
 
 
 CARDS = manifest()
+# 범주 카드 뒷면(2026-12-22): 물건 하나만, 배지 없음. ?backs로 열면 이것만 그려요.
+BACKS = [dict(file=f'back-{k}', title=f'{k} 뒷면', main=m, badge=None, color=c) for k, m, c in (
+    ('economics', 'barsUp', 'green'), ('finance', 'bank', 'blue'), ('investment', 'lineUp', 'amber'),
+    ('civil-law', 'scale', 'violet'), ('psychology', 'brain', 'pink'))]
 ACTIVE = [dict(title=q['title'], tier=q['difficulty'], id=q['id'])
           for q in load('content/reviewed/discovery.json')['questions'] if q['regionId'] == 'harbor']
 
@@ -80,7 +84,8 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         if urlparse(self.path).path == '/design/manifest.json':
-            data = json.dumps(dict(cards=CARDS, active=ACTIVE), ensure_ascii=False).encode()
+            cards = BACKS if 'backs' in parse_qs(urlparse(self.path).query, keep_blank_values=True) else CARDS
+            data = json.dumps(dict(cards=cards, active=ACTIVE), ensure_ascii=False).encode()
             self.send_response(200)
             self.send_header('Content-Type', 'application/json; charset=utf-8')
             self.send_header('Content-Length', str(len(data)))
@@ -92,7 +97,7 @@ class Handler(SimpleHTTPRequestHandler):
     def do_POST(self):
         name = parse_qs(urlparse(self.path).query).get('n', [''])[0]
         data = self.rfile.read(int(self.headers.get('Content-Length', 0)))
-        if name not in {c['file'] for c in CARDS} or data[8:12] != b'WEBP':
+        if name not in {c['file'] for c in CARDS + BACKS} or data[8:12] != b'WEBP':
             return self.send_error(400)
         OUT.mkdir(exist_ok=True)
         (OUT / f'{name}.webp').write_bytes(data)

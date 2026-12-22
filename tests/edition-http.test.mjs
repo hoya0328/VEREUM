@@ -41,7 +41,7 @@ test('edition over real HTTP: page and assets, guest bootstrap, origin checks an
   assert.equal(done.phase, 'won');
   const after = await (await call('/api/edition/home')).json();
   assert.equal(after.rounds.open, true);
-  const round = await (await call('/api/edition/rounds', { regionId: 'history' })).json();
+  const round = await (await call('/api/edition/rounds', { regionId: 'psychology' })).json();
   assert.equal(round.round.total, 3);
   assert.equal((await call('/api/edition/rounds', { regionId: 'unknown' })).status, 400);
   const other = await fetch(base + '/api/edition/rounds/' + round.round.id, { headers: { cookie: 'aneun_guest=' + 'a'.repeat(64) } });
