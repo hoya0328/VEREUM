@@ -1,8 +1,8 @@
 {
-  "version": "2026-12-16.civil-law6",
+  "version": "2026-12-22.civil-law7",
   "mode": "local-prototype-editorial",
   "published": false,
-  "sha256": "cd95a4b2f759731256ce903a2a7dfe13d85a12019951f6f5878fd363ef8d756b",
+  "sha256": "f3edb276f682479ac14fb964af0ea2b7a814609b0a1a96d27eef2fc9aefc3d6f",
   "questions": [
     {
       "id": "v1-harbor-d3195923fb66",
@@ -510,7 +510,7 @@
         "상속",
         "증여",
         "유언",
-        "이혼"
+        "부양의무"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -524,8 +524,8 @@
           "reason": "‘유언’의 뜻은 ‘죽은 뒤 재산 등을 어떻게 할지 법이 정한 방식으로 남기는 뜻’이에요."
         },
         {
-          "choice": "이혼",
-          "reason": "‘이혼’의 뜻은 ‘부부가 혼인 관계를 법적으로 끝내는 것’이에요."
+          "choice": "부양의무",
+          "reason": "‘부양의무’의 뜻은 ‘가족이 스스로 생활하기 어려운 다른 가족의 생활을 돕는 법적 의무’이에요."
         }
       ]
     },
@@ -658,7 +658,7 @@
       "hint": "신고해야 법적인 부부가 돼요.",
       "choices": [
         "혼인",
-        "이혼",
+        "사실혼",
         "친권",
         "상속"
       ],
@@ -666,8 +666,8 @@
       "quizTitle": "이 장면의 이름",
       "distractorNotes": [
         {
-          "choice": "이혼",
-          "reason": "‘이혼’의 뜻은 ‘부부가 혼인 관계를 법적으로 끝내는 것’이에요."
+          "choice": "사실혼",
+          "reason": "‘사실혼’의 뜻은 ‘부부로 함께 살지만 혼인신고를 하지 않은 관계’이에요."
         },
         {
           "choice": "친권",
@@ -676,156 +676,6 @@
         {
           "choice": "상속",
           "reason": "‘상속’의 뜻은 ‘사람이 사망하면 그 사람의 재산과 빚이 가족 등에게 넘어가는 것’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-8dd73998d4ab",
-      "conceptId": "v1-harbor-8dd73998d4ab",
-      "number": 1902,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "이혼",
-      "topic": "민법",
-      "format": "single_choice",
-      "takeaway": "부부가 혼인 관계를 법적으로 끝내는 것",
-      "explanation": "부부가 혼인 관계를 법적으로 끝내는 것. 재산 분할, 양육 같은 문제를 함께 정해요. 합의한 부부가 숙려 기간 뒤 법원 확인을 받아 신고했어요. 자녀가 있으면 숙려 기간이 더 길어요.",
-      "whyItMatters": "재산 분할, 양육 같은 문제를 함께 정해요.",
-      "learning": {
-        "oneLine": "부부가 혼인 관계를 법적으로 끝내는 것",
-        "why": "재산 분할, 양육 같은 문제를 함께 정해요.",
-        "example": "합의한 부부가 숙려 기간 뒤 법원 확인을 받아 신고했어요.",
-        "limit": "자녀가 있으면 숙려 기간이 더 길어요."
-      },
-      "evidence": [
-        {
-          "label": "www.law.go.kr",
-          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C834%EC%A1%B0",
-          "locator": "이혼",
-          "checkedAt": "2026-12-15",
-          "claim": "부부가 혼인 관계를 법적으로 끝내는 것",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-8dd73998d4ab",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "이혼 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "부부가 더는 함께 살지 않기로 하고, 법원의 확인을 받아 신고해 부부 관계를 끝냈어요. 이것은?",
-      "hint": "혼인을 끝내요.",
-      "choices": [
-        "이혼",
-        "혼인",
-        "증여",
-        "유언"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "혼인",
-          "reason": "‘혼인’의 뜻은 ‘법률이 정한 신고로 성립하는 부부 관계’이에요."
-        },
-        {
-          "choice": "증여",
-          "reason": "‘증여’의 뜻은 ‘대가 없이 재산을 주기로 하고 상대가 받기로 하는 계약’이에요."
-        },
-        {
-          "choice": "유언",
-          "reason": "‘유언’의 뜻은 ‘죽은 뒤 재산 등을 어떻게 할지 법이 정한 방식으로 남기는 뜻’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-14f0c282f128",
-      "conceptId": "v1-harbor-14f0c282f128",
-      "number": 1903,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "양육비",
-      "topic": "민법",
-      "format": "single_choice",
-      "takeaway": "자녀를 키우는 데 드는 비용, 또는 따로 사는 부모가 나눠 내는 그 돈",
-      "explanation": "자녀를 키우는 데 드는 비용, 또는 따로 사는 부모가 나눠 내는 그 돈. 부모 모두 자녀를 키울 책임이 있어요. 이혼 뒤 아빠가 매달 아이 몫으로 돈을 보냈어요. 안 주면 법원 명령 등으로 받아 낼 수 있어요.",
-      "whyItMatters": "부모 모두 자녀를 키울 책임이 있어요.",
-      "learning": {
-        "oneLine": "자녀를 키우는 데 드는 비용, 또는 따로 사는 부모가 나눠 내는 그 돈",
-        "why": "부모 모두 자녀를 키울 책임이 있어요.",
-        "example": "이혼 뒤 아빠가 매달 아이 몫으로 돈을 보냈어요.",
-        "limit": "안 주면 법원 명령 등으로 받아 낼 수 있어요."
-      },
-      "evidence": [
-        {
-          "label": "www.law.go.kr",
-          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C837%EC%A1%B0",
-          "locator": "양육비",
-          "checkedAt": "2026-12-15",
-          "claim": "자녀를 키우는 데 드는 비용, 또는 따로 사는 부모가 나눠 내는 그 돈",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-14f0c282f128",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "양육비 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "이혼 뒤 아이를 키우지 않는 아빠가 아이가 자라는 데 드는 돈을 매달 엄마에게 보내기로 했어요. 이 돈은?",
-      "hint": "아이를 키우는 데 드는 돈이에요.",
-      "choices": [
-        "양육비",
-        "위약금",
-        "보증금",
-        "계약금"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "위약금",
-          "reason": "‘위약금’의 뜻은 ‘약속을 어긴 경우 내기로 정한 금액’이에요."
-        },
-        {
-          "choice": "보증금",
-          "reason": "‘보증금’의 뜻은 ‘계약 의무 등을 담보하려고 맡겨두는 돈’이에요."
-        },
-        {
-          "choice": "계약금",
-          "reason": "‘계약금’의 뜻은 ‘계약을 맺으며 먼저 지급하는 돈’이에요."
         }
       ]
     },
@@ -3830,81 +3680,6 @@
       ]
     },
     {
-      "id": "v1-harbor-607c7999e521",
-      "conceptId": "v1-harbor-607c7999e521",
-      "number": 1944,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "약혼",
-      "topic": "민법",
-      "format": "single_choice",
-      "takeaway": "장래에 혼인하기로 하는 약속",
-      "explanation": "장래에 혼인하기로 하는 약속. 약속을 깬 쪽에 손해배상을 청구할 근거가 돼요. 양가 상견례 뒤 결혼하기로 약속했어요. 억지로 결혼하라고 강제할 수는 없어요.",
-      "whyItMatters": "약속을 깬 쪽에 손해배상을 청구할 근거가 돼요.",
-      "learning": {
-        "oneLine": "장래에 혼인하기로 하는 약속",
-        "why": "약속을 깬 쪽에 손해배상을 청구할 근거가 돼요.",
-        "example": "양가 상견례 뒤 결혼하기로 약속했어요.",
-        "limit": "억지로 결혼하라고 강제할 수는 없어요."
-      },
-      "evidence": [
-        {
-          "label": "www.law.go.kr",
-          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C800%EC%A1%B0",
-          "locator": "약혼",
-          "checkedAt": "2026-12-15",
-          "claim": "장래에 혼인하기로 하는 약속",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-607c7999e521",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "약혼 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "두 사람이 장래에 결혼하기로 서로 약속했어요. 아직 신고는 하지 않은 이 약속은?",
-      "hint": "결혼 전에 하는 약속이에요.",
-      "choices": [
-        "약혼",
-        "혼인",
-        "사실혼",
-        "입양"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "혼인",
-          "reason": "‘혼인’의 뜻은 ‘법률이 정한 신고로 성립하는 부부 관계’이에요."
-        },
-        {
-          "choice": "사실혼",
-          "reason": "‘사실혼’의 뜻은 ‘부부로 함께 살지만 혼인신고를 하지 않은 관계’이에요."
-        },
-        {
-          "choice": "입양",
-          "reason": "‘입양’의 뜻은 ‘법적 절차로 친부모가 아닌 사람과 부모·자녀 관계를 맺는 것’이에요."
-        }
-      ]
-    },
-    {
       "id": "v1-harbor-68ce059fc8f9",
       "conceptId": "v1-harbor-68ce059fc8f9",
       "number": 1945,
@@ -3959,8 +3734,8 @@
       "choices": [
         "사실혼",
         "혼인",
-        "약혼",
-        "입양"
+        "협의이혼",
+        "근친혼"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -3970,87 +3745,12 @@
           "reason": "‘혼인’의 뜻은 ‘법률이 정한 신고로 성립하는 부부 관계’이에요."
         },
         {
-          "choice": "약혼",
-          "reason": "‘약혼’의 뜻은 ‘장래에 혼인하기로 하는 약속’이에요."
+          "choice": "협의이혼",
+          "reason": "‘협의이혼’의 뜻은 ‘부부가 합의해 법원 확인을 받고 신고하는 이혼’이에요."
         },
         {
-          "choice": "입양",
-          "reason": "‘입양’의 뜻은 ‘법적 절차로 친부모가 아닌 사람과 부모·자녀 관계를 맺는 것’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-27cc99faa1f1",
-      "conceptId": "v1-harbor-27cc99faa1f1",
-      "number": 1946,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "입양",
-      "topic": "민법",
-      "format": "single_choice",
-      "takeaway": "법적 절차로 친부모가 아닌 사람과 부모·자녀 관계를 맺는 것",
-      "explanation": "법적 절차로 친부모가 아닌 사람과 부모·자녀 관계를 맺는 것. 보호가 필요한 아이에게 가정을 만들어 줘요. 아이를 키우던 부부가 법적인 부모가 됐어요. 미성년자를 입양하려면 가정법원의 허가가 필요해요.",
-      "whyItMatters": "보호가 필요한 아이에게 가정을 만들어 줘요.",
-      "learning": {
-        "oneLine": "법적 절차로 친부모가 아닌 사람과 부모·자녀 관계를 맺는 것",
-        "why": "보호가 필요한 아이에게 가정을 만들어 줘요.",
-        "example": "아이를 키우던 부부가 법적인 부모가 됐어요.",
-        "limit": "미성년자를 입양하려면 가정법원의 허가가 필요해요."
-      },
-      "evidence": [
-        {
-          "label": "www.law.go.kr",
-          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C867%EC%A1%B0",
-          "locator": "입양",
-          "checkedAt": "2026-12-15",
-          "claim": "법적 절차로 친부모가 아닌 사람과 부모·자녀 관계를 맺는 것",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-27cc99faa1f1",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "입양 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "아이를 낳지 않았지만 법적인 절차를 거쳐 그 아이의 부모가 되었어요. 이렇게 법으로 부모와 자녀 관계를 만드는 것은?",
-      "hint": "핏줄이 아니어도 가족이 돼요.",
-      "choices": [
-        "입양",
-        "혼인",
-        "친권",
-        "상속"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "혼인",
-          "reason": "‘혼인’의 뜻은 ‘법률이 정한 신고로 성립하는 부부 관계’이에요."
-        },
-        {
-          "choice": "친권",
-          "reason": "‘친권’의 뜻은 ‘부모가 미성년 자녀를 보호·교양하고 재산을 관리하는 권리와 의무’이에요."
-        },
-        {
-          "choice": "상속",
-          "reason": "‘상속’의 뜻은 ‘사람이 사망하면 그 사람의 재산과 빚이 가족 등에게 넘어가는 것’이에요."
+          "choice": "근친혼",
+          "reason": "‘근친혼’의 뜻은 ‘8촌 이내 혈족처럼 민법이 정한 가까운 친족 사이의 혼인’이에요."
         }
       ]
     },
@@ -4109,7 +3809,7 @@
       "choices": [
         "부양의무",
         "친권",
-        "양육비",
+        "양육권",
         "상속"
       ],
       "correct": 0,
@@ -4120,8 +3820,8 @@
           "reason": "‘친권’의 뜻은 ‘부모가 미성년 자녀를 보호·교양하고 재산을 관리하는 권리와 의무’이에요."
         },
         {
-          "choice": "양육비",
-          "reason": "‘양육비’의 뜻은 ‘자녀를 키우는 데 드는 비용, 또는 따로 사는 부모가 나눠 내는 그 돈’이에요."
+          "choice": "양육권",
+          "reason": "‘양육권’의 뜻은 ‘이혼 뒤 자녀를 데리고 직접 키울 수 있는 권리’이에요."
         },
         {
           "choice": "상속",
@@ -4201,81 +3901,6 @@
         {
           "choice": "미성년자",
           "reason": "‘미성년자’의 뜻은 ‘만 19세가 되지 않은 사람’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-3ff7f57215bc",
-      "conceptId": "v1-harbor-3ff7f57215bc",
-      "number": 1949,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "차용증",
-      "topic": "민법",
-      "format": "single_choice",
-      "takeaway": "돈을 빌린 사실과 금액, 갚을 날 등을 적은 문서",
-      "explanation": "돈을 빌린 사실과 금액, 갚을 날 등을 적은 문서. 나중에 돈을 빌려준 사실을 증명하는 증거가 돼요. 500만 원을 빌려주며 친구의 서명을 받은 문서를 받았어요. 문서가 없어도 계좌이체 기록 등으로 증명할 수 있어요.",
-      "whyItMatters": "나중에 돈을 빌려준 사실을 증명하는 증거가 돼요.",
-      "learning": {
-        "oneLine": "돈을 빌린 사실과 금액, 갚을 날 등을 적은 문서",
-        "why": "나중에 돈을 빌려준 사실을 증명하는 증거가 돼요.",
-        "example": "500만 원을 빌려주며 친구의 서명을 받은 문서를 받았어요.",
-        "limit": "문서가 없어도 계좌이체 기록 등으로 증명할 수 있어요."
-      },
-      "evidence": [
-        {
-          "label": "www.law.go.kr",
-          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C598%EC%A1%B0",
-          "locator": "차용증",
-          "checkedAt": "2026-12-15",
-          "claim": "돈을 빌린 사실과 금액, 갚을 날 등을 적은 문서",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-3ff7f57215bc",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "차용증 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "친구에게 500만 원을 빌려주면서 빌린 금액과 갚을 날짜를 적고 친구의 서명을 받은 문서는?",
-      "hint": "빌린 사실을 적은 문서예요.",
-      "choices": [
-        "차용증",
-        "내용증명",
-        "계약금",
-        "위약금"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "내용증명",
-          "reason": "‘내용증명’의 뜻은 ‘보낸 글의 내용과 날짜를 우체국이 증명해 주는 우편’이에요."
-        },
-        {
-          "choice": "계약금",
-          "reason": "‘계약금’의 뜻은 ‘계약을 맺으며 먼저 지급하는 돈’이에요."
-        },
-        {
-          "choice": "위약금",
-          "reason": "‘위약금’의 뜻은 ‘약속을 어긴 경우 내기로 정한 금액’이에요."
         }
       ]
     },
@@ -4709,7 +4334,7 @@
       "choices": [
         "해지",
         "취소",
-        "이혼",
+        "원상회복",
         "무효"
       ],
       "correct": 0,
@@ -4720,8 +4345,8 @@
           "reason": "‘취소’의 뜻은 ‘일단 효력이 있는 법률행위를 처음부터 없던 것으로 만드는 의사표시’이에요."
         },
         {
-          "choice": "이혼",
-          "reason": "‘이혼’의 뜻은 ‘부부가 혼인 관계를 법적으로 끝내는 것’이에요."
+          "choice": "원상회복",
+          "reason": "‘원상회복’의 뜻은 ‘계약이 없어진 뒤 서로 받은 것을 돌려줘 원래 상태로 되돌리는 것’이에요."
         },
         {
           "choice": "무효",
@@ -4860,7 +4485,7 @@
         "취소",
         "무효",
         "해지",
-        "이혼"
+        "원상회복"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -4874,8 +4499,8 @@
           "reason": "‘해지’의 뜻은 ‘계속되는 계약을 앞으로만 끝내는 것’이에요."
         },
         {
-          "choice": "이혼",
-          "reason": "‘이혼’의 뜻은 ‘부부가 혼인 관계를 법적으로 끝내는 것’이에요."
+          "choice": "원상회복",
+          "reason": "‘원상회복’의 뜻은 ‘계약이 없어진 뒤 서로 받은 것을 돌려줘 원래 상태로 되돌리는 것’이에요."
         }
       ]
     },
@@ -7558,7 +7183,7 @@
       "hint": "일을 맡겼다는 증거예요.",
       "choices": [
         "위임장",
-        "차용증",
+        "가족관계증명서",
         "내용증명",
         "유언"
       ],
@@ -7566,8 +7191,8 @@
       "quizTitle": "이 장면의 이름",
       "distractorNotes": [
         {
-          "choice": "차용증",
-          "reason": "‘차용증’의 뜻은 ‘돈을 빌린 사실과 금액, 갚을 날 등을 적은 문서’이에요."
+          "choice": "가족관계증명서",
+          "reason": "‘가족관계증명서’의 뜻은 ‘본인의 부모, 배우자, 자녀 등 가족관계를 공적으로 증명하는 서류’이에요."
         },
         {
           "choice": "내용증명",
@@ -7634,7 +7259,7 @@
       "choices": [
         "인감증명서",
         "내용증명",
-        "차용증",
+        "가족관계증명서",
         "위임장"
       ],
       "correct": 0,
@@ -7645,8 +7270,8 @@
           "reason": "‘내용증명’의 뜻은 ‘보낸 글의 내용과 날짜를 우체국이 증명해 주는 우편’이에요."
         },
         {
-          "choice": "차용증",
-          "reason": "‘차용증’의 뜻은 ‘돈을 빌린 사실과 금액, 갚을 날 등을 적은 문서’이에요."
+          "choice": "가족관계증명서",
+          "reason": "‘가족관계증명서’의 뜻은 ‘본인의 부모, 배우자, 자녀 등 가족관계를 공적으로 증명하는 서류’이에요."
         },
         {
           "choice": "위임장",
@@ -7710,7 +7335,7 @@
         "등기권리증",
         "내용증명",
         "인감증명서",
-        "차용증"
+        "위임장"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -7724,8 +7349,8 @@
           "reason": "‘인감증명서’의 뜻은 ‘미리 신고한 도장이 본인 것임을 행정기관이 확인해 주는 서류’이에요."
         },
         {
-          "choice": "차용증",
-          "reason": "‘차용증’의 뜻은 ‘돈을 빌린 사실과 금액, 갚을 날 등을 적은 문서’이에요."
+          "choice": "위임장",
+          "reason": "‘위임장’의 뜻은 ‘다른 사람에게 일을 맡겨 대리권을 준다는 내용을 적은 문서’이에요."
         }
       ]
     },
@@ -7880,81 +7505,6 @@
       ]
     },
     {
-      "id": "v1-harbor-6e93b195dff7",
-      "conceptId": "v1-harbor-6e93b195dff7",
-      "number": 1998,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "배우자",
-      "topic": "민법",
-      "format": "single_choice",
-      "takeaway": "혼인으로 맺어진 남편이나 아내",
-      "explanation": "혼인으로 맺어진 남편이나 아내. 상속과 부양에서 가장 가까운 가족으로 보호받아요. 혼인신고 뒤 아내가 법적인 상대방이 됐어요. 이혼하면 이 지위를 잃어요.",
-      "whyItMatters": "상속과 부양에서 가장 가까운 가족으로 보호받아요.",
-      "learning": {
-        "oneLine": "혼인으로 맺어진 남편이나 아내",
-        "why": "상속과 부양에서 가장 가까운 가족으로 보호받아요.",
-        "example": "혼인신고 뒤 아내가 법적인 상대방이 됐어요.",
-        "limit": "이혼하면 이 지위를 잃어요."
-      },
-      "evidence": [
-        {
-          "label": "www.law.go.kr",
-          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C812%EC%A1%B0",
-          "locator": "배우자",
-          "checkedAt": "2026-12-15",
-          "claim": "혼인으로 맺어진 남편이나 아내",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-6e93b195dff7",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "배우자 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "혼인신고를 해 법적으로 부부가 된 상대방을 법에서 부르는 말은?",
-      "hint": "부부는 서로 부양할 의무가 있어요.",
-      "choices": [
-        "배우자",
-        "채권자",
-        "상속인",
-        "법정대리인"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "채권자",
-          "reason": "‘채권자’의 뜻은 ‘다른 사람에게 돈이나 행위를 요구할 권리를 가진 사람’이에요."
-        },
-        {
-          "choice": "상속인",
-          "reason": "‘상속인’의 뜻은 ‘돌아가신 분의 재산과 빚을 물려받는 사람’이에요."
-        },
-        {
-          "choice": "법정대리인",
-          "reason": "‘법정대리인’의 뜻은 ‘법률에 따라 미성년자 등을 대신해 법률행위를 하거나 동의하는 사람’이에요."
-        }
-      ]
-    },
-    {
       "id": "v1-harbor-2d11ab3f18e6",
       "conceptId": "v1-harbor-2d11ab3f18e6",
       "number": 1999,
@@ -8009,7 +7559,7 @@
       "choices": [
         "친족",
         "상속인",
-        "배우자",
+        "직계비속",
         "보증인"
       ],
       "correct": 0,
@@ -8020,8 +7570,8 @@
           "reason": "‘상속인’의 뜻은 ‘돌아가신 분의 재산과 빚을 물려받는 사람’이에요."
         },
         {
-          "choice": "배우자",
-          "reason": "‘배우자’의 뜻은 ‘혼인으로 맺어진 남편이나 아내’이에요."
+          "choice": "직계비속",
+          "reason": "‘직계비속’의 뜻은 ‘자녀, 손자녀처럼 자기로부터 아래로 곧게 이어지는 혈족’이에요."
         },
         {
           "choice": "보증인",
@@ -8085,7 +7635,7 @@
         "협의이혼",
         "재판상 이혼",
         "사실혼",
-        "약혼"
+        "혼인"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -8099,8 +7649,8 @@
           "reason": "‘사실혼’의 뜻은 ‘부부로 함께 살지만 혼인신고를 하지 않은 관계’이에요."
         },
         {
-          "choice": "약혼",
-          "reason": "‘약혼’의 뜻은 ‘장래에 혼인하기로 하는 약속’이에요."
+          "choice": "혼인",
+          "reason": "‘혼인’의 뜻은 ‘법률이 정한 신고로 성립하는 부부 관계’이에요."
         }
       ]
     },
@@ -8160,7 +7710,7 @@
         "재판상 이혼",
         "협의이혼",
         "해지",
-        "약혼"
+        "혼인"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -8174,8 +7724,8 @@
           "reason": "‘해지’의 뜻은 ‘계속되는 계약을 앞으로만 끝내는 것’이에요."
         },
         {
-          "choice": "약혼",
-          "reason": "‘약혼’의 뜻은 ‘장래에 혼인하기로 하는 약속’이에요."
+          "choice": "혼인",
+          "reason": "‘혼인’의 뜻은 ‘법률이 정한 신고로 성립하는 부부 관계’이에요."
         }
       ]
     },
@@ -8255,81 +7805,6 @@
       ]
     },
     {
-      "id": "v1-harbor-ecde5608e835",
-      "conceptId": "v1-harbor-ecde5608e835",
-      "number": 2003,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "유실물",
-      "topic": "민법",
-      "format": "single_choice",
-      "takeaway": "주인이 잃어버린 물건",
-      "explanation": "주인이 잃어버린 물건. 주운 사람은 주인에게 돌려주거나 경찰에 맡겨야 해요. 길에서 주운 지갑을 경찰서에 맡겼어요. 경찰에 맡기고 공고한 뒤 6개월 안에 주인이 나타나지 않으면 주운 사람이 가질 수 있어요.",
-      "whyItMatters": "주운 사람은 주인에게 돌려주거나 경찰에 맡겨야 해요.",
-      "learning": {
-        "oneLine": "주인이 잃어버린 물건",
-        "why": "주운 사람은 주인에게 돌려주거나 경찰에 맡겨야 해요.",
-        "example": "길에서 주운 지갑을 경찰서에 맡겼어요.",
-        "limit": "경찰에 맡기고 공고한 뒤 6개월 안에 주인이 나타나지 않으면 주운 사람이 가질 수 있어요."
-      },
-      "evidence": [
-        {
-          "label": "www.law.go.kr",
-          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C253%EC%A1%B0",
-          "locator": "유실물",
-          "checkedAt": "2026-12-15",
-          "claim": "주인이 잃어버린 물건",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-ecde5608e835",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "유실물 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "길에서 주운 지갑처럼, 주인이 잃어버린 물건을 법에서 부르는 말은?",
-      "hint": "주운 사람은 7일 안에 주인에게 돌려주거나 경찰에 맡겨야 해요.",
-      "choices": [
-        "유실물",
-        "부동산",
-        "증여",
-        "보증금"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "부동산",
-          "reason": "‘부동산’의 뜻은 ‘토지와 그 정착물’이에요."
-        },
-        {
-          "choice": "증여",
-          "reason": "‘증여’의 뜻은 ‘대가 없이 재산을 주기로 하고 상대가 받기로 하는 계약’이에요."
-        },
-        {
-          "choice": "보증금",
-          "reason": "‘보증금’의 뜻은 ‘계약 의무 등을 담보하려고 맡겨두는 돈’이에요."
-        }
-      ]
-    },
-    {
       "id": "v1-harbor-e62d67c9c9f3",
       "conceptId": "v1-harbor-e62d67c9c9f3",
       "number": 2004,
@@ -8401,156 +7876,6 @@
         {
           "choice": "상속인",
           "reason": "‘상속인’의 뜻은 ‘돌아가신 분의 재산과 빚을 물려받는 사람’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-f2e6921d5ed8",
-      "conceptId": "v1-harbor-f2e6921d5ed8",
-      "number": 2005,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "주소",
-      "topic": "민법",
-      "format": "single_choice",
-      "takeaway": "사람이 생활의 근거로 삼는 곳",
-      "explanation": "사람이 생활의 근거로 삼는 곳. 빚을 갚을 장소나 부재자인지를 정하는 기준이 돼요. 부산으로 이사해 그곳을 생활의 중심으로 삼았어요. 주민등록지와 꼭 같지는 않아요.",
-      "whyItMatters": "빚을 갚을 장소나 부재자인지를 정하는 기준이 돼요.",
-      "learning": {
-        "oneLine": "사람이 생활의 근거로 삼는 곳",
-        "why": "빚을 갚을 장소나 부재자인지를 정하는 기준이 돼요.",
-        "example": "부산으로 이사해 그곳을 생활의 중심으로 삼았어요.",
-        "limit": "주민등록지와 꼭 같지는 않아요."
-      },
-      "evidence": [
-        {
-          "label": "www.law.go.kr",
-          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C18%EC%A1%B0",
-          "locator": "주소",
-          "checkedAt": "2026-12-15",
-          "claim": "사람이 생활의 근거로 삼는 곳",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-f2e6921d5ed8",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "주소 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "직장 때문에 부산으로 이사해 그곳을 생활의 중심으로 삼고 살고 있어요. 민법에서 이렇게 생활의 근거가 되는 곳을 부르는 말은?",
-      "hint": "동시에 두 곳 이상일 수도 있어요.",
-      "choices": [
-        "주소",
-        "부동산",
-        "원산지",
-        "관리비"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "부동산",
-          "reason": "‘부동산’의 뜻은 ‘토지와 그 정착물’이에요."
-        },
-        {
-          "choice": "원산지",
-          "reason": "‘원산지’의 뜻은 ‘상품이 생산되거나 충분한 가공을 거친 지역’이에요."
-        },
-        {
-          "choice": "관리비",
-          "reason": "‘관리비’의 뜻은 ‘건물과 공용 시설 관리 등에 드는 비용’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-b6bee8c4fe22",
-      "conceptId": "v1-harbor-b6bee8c4fe22",
-      "number": 2006,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "서명",
-      "topic": "민법",
-      "format": "single_choice",
-      "takeaway": "본인이 직접 자기 이름을 써서 문서 내용을 인정하는 것",
-      "explanation": "본인이 직접 자기 이름을 써서 문서 내용을 인정하는 것. 누가 동의했는지 증명해 줘요. 계약서 끝에 이름을 직접 썼어요. 보증 계약은 보증인의 서명이나 기명날인이 있는 서면이어야 효력이 생겨요.",
-      "whyItMatters": "누가 동의했는지 증명해 줘요.",
-      "learning": {
-        "oneLine": "본인이 직접 자기 이름을 써서 문서 내용을 인정하는 것",
-        "why": "누가 동의했는지 증명해 줘요.",
-        "example": "계약서 끝에 이름을 직접 썼어요.",
-        "limit": "보증 계약은 보증인의 서명이나 기명날인이 있는 서면이어야 효력이 생겨요."
-      },
-      "evidence": [
-        {
-          "label": "www.law.go.kr",
-          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C428%EC%A1%B0%EC%9D%982",
-          "locator": "서명",
-          "checkedAt": "2026-12-15",
-          "claim": "본인이 직접 자기 이름을 써서 문서 내용을 인정하는 것",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-b6bee8c4fe22",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "서명 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "계약서 끝에 도장을 찍는 대신 자기 이름을 손으로 직접 써넣었어요. 이렇게 이름을 자필로 쓰는 것은?",
-      "hint": "도장을 찍는 것과 비슷한 역할을 해요.",
-      "choices": [
-        "서명",
-        "내용증명",
-        "차용증",
-        "청약"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "내용증명",
-          "reason": "‘내용증명’의 뜻은 ‘보낸 글의 내용과 날짜를 우체국이 증명해 주는 우편’이에요."
-        },
-        {
-          "choice": "차용증",
-          "reason": "‘차용증’의 뜻은 ‘돈을 빌린 사실과 금액, 갚을 날 등을 적은 문서’이에요."
-        },
-        {
-          "choice": "청약",
-          "reason": "‘청약’의 뜻은 ‘상대가 받아들이기만 하면 계약이 성립하도록 먼저 내놓는 확정적인 제안’이에요."
         }
       ]
     },
@@ -11255,81 +10580,6 @@
       ]
     },
     {
-      "id": "v1-harbor-3c26f15c2ac2",
-      "conceptId": "v1-harbor-3c26f15c2ac2",
-      "number": 2043,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "가족",
-      "topic": "민법",
-      "format": "single_choice",
-      "takeaway": "민법이 정한 배우자, 직계혈족, 형제자매 등의 범위",
-      "explanation": "민법이 정한 배우자, 직계혈족, 형제자매 등의 범위. 법에서 가족이라는 말이 누구를 가리키는지 분명히 해 줘요. 함께 살며 생계를 같이하는 시어머니가 며느리의 가족에 들어갔어요. 배우자 쪽 직계혈족과 형제자매, 직계혈족의 배우자는 생계를 같이할 때만 들어가요.",
-      "whyItMatters": "법에서 가족이라는 말이 누구를 가리키는지 분명히 해 줘요.",
-      "learning": {
-        "oneLine": "민법이 정한 배우자, 직계혈족, 형제자매 등의 범위",
-        "why": "법에서 가족이라는 말이 누구를 가리키는지 분명히 해 줘요.",
-        "example": "함께 살며 생계를 같이하는 시어머니가 며느리의 가족에 들어갔어요.",
-        "limit": "배우자 쪽 직계혈족과 형제자매, 직계혈족의 배우자는 생계를 같이할 때만 들어가요."
-      },
-      "evidence": [
-        {
-          "label": "www.law.go.kr",
-          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C779%EC%A1%B0",
-          "locator": "가족",
-          "checkedAt": "2026-12-15",
-          "claim": "민법이 정한 배우자, 직계혈족, 형제자매 등의 범위",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-3c26f15c2ac2",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "가족 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "민법은 배우자, 부모와 자녀 같은 직계혈족, 형제자매를 이 범위에 넣어요. 며느리와 시부모처럼 배우자 쪽 관계는 생계를 같이할 때만 들어가요. 이 범위를 부르는 말은?",
-      "hint": "친족보다 좁은 범위예요.",
-      "choices": [
-        "가족",
-        "약혼",
-        "법정대리인",
-        "전입신고"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "약혼",
-          "reason": "‘약혼’의 뜻은 ‘장래에 혼인하기로 하는 약속’이에요."
-        },
-        {
-          "choice": "법정대리인",
-          "reason": "‘법정대리인’의 뜻은 ‘법률에 따라 미성년자 등을 대신해 법률행위를 하거나 동의하는 사람’이에요."
-        },
-        {
-          "choice": "전입신고",
-          "reason": "‘전입신고’의 뜻은 ‘거주지를 옮긴 사실을 관할 기관에 신고하는 것’이에요."
-        }
-      ]
-    },
-    {
       "id": "v1-harbor-d1013e7ca11b",
       "conceptId": "v1-harbor-d1013e7ca11b",
       "number": 2044,
@@ -12283,20 +11533,20 @@
       "hint": "낳은 자녀예요.",
       "choices": [
         "친생자",
-        "입양",
-        "배우자",
+        "후견인",
+        "피상속인",
         "상속인"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
       "distractorNotes": [
         {
-          "choice": "입양",
-          "reason": "‘입양’의 뜻은 ‘법적 절차로 친부모가 아닌 사람과 부모·자녀 관계를 맺는 것’이에요."
+          "choice": "후견인",
+          "reason": "‘후견인’의 뜻은 ‘미성년자나 판단 능력이 부족한 사람을 보호하고 대리하는 사람’이에요."
         },
         {
-          "choice": "배우자",
-          "reason": "‘배우자’의 뜻은 ‘혼인으로 맺어진 남편이나 아내’이에요."
+          "choice": "피상속인",
+          "reason": "‘피상속인’의 뜻은 ‘사망해서 자기 재산과 빚을 상속인에게 남기는 사람’이에요."
         },
         {
           "choice": "상속인",
@@ -15134,7 +14384,7 @@
       "choices": [
         "법인",
         "자연인",
-        "가족",
+        "태아",
         "친족"
       ],
       "correct": 0,
@@ -15145,8 +14395,8 @@
           "reason": "‘자연인’의 뜻은 ‘살아서 태어난 사람으로서 권리와 의무를 가지는 주체’이에요."
         },
         {
-          "choice": "가족",
-          "reason": "‘가족’의 뜻은 ‘민법이 정한 배우자, 직계혈족, 형제자매 등의 범위’이에요."
+          "choice": "태아",
+          "reason": "‘태아’의 뜻은 ‘엄마 배 속에 있는, 아직 태어나지 않은 아이’이에요."
         },
         {
           "choice": "친족",
@@ -15830,231 +15080,6 @@
       ]
     },
     {
-      "id": "v1-harbor-4ffbf016354d",
-      "conceptId": "v1-harbor-4ffbf016354d",
-      "number": 2104,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "중도금",
-      "topic": "민법",
-      "format": "single_choice",
-      "takeaway": "계약금과 잔금 사이에 나눠 내는 대금",
-      "explanation": "계약금과 잔금 사이에 나눠 내는 대금. 큰 거래를 나눠서 치르게 해요. 계약 한 달 뒤 집값 일부를 냈어요. 어느 한쪽이라도 이 돈을 내는 등 이행을 시작하면 계약금을 포기하거나 두 배로 돌려주는 방식으로는 해제할 수 없어요.",
-      "whyItMatters": "큰 거래를 나눠서 치르게 해요.",
-      "learning": {
-        "oneLine": "계약금과 잔금 사이에 나눠 내는 대금",
-        "why": "큰 거래를 나눠서 치르게 해요.",
-        "example": "계약 한 달 뒤 집값 일부를 냈어요.",
-        "limit": "어느 한쪽이라도 이 돈을 내는 등 이행을 시작하면 계약금을 포기하거나 두 배로 돌려주는 방식으로는 해제할 수 없어요."
-      },
-      "evidence": [
-        {
-          "label": "www.law.go.kr",
-          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C565%EC%A1%B0",
-          "locator": "중도금",
-          "checkedAt": "2026-12-15",
-          "claim": "계약금과 잔금 사이에 나눠 내는 대금",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-4ffbf016354d",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "중도금 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "집을 사면서 계약금을 낸 뒤, 잔금을 치르기 전에 중간에 나눠 내는 돈은?",
-      "hint": "이 돈을 내고 나면 계약금만으로는 물러설 수 없어요.",
-      "choices": [
-        "중도금",
-        "계약금",
-        "위약금",
-        "보증금"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "계약금",
-          "reason": "‘계약금’의 뜻은 ‘계약을 맺으며 먼저 지급하는 돈’이에요."
-        },
-        {
-          "choice": "위약금",
-          "reason": "‘위약금’의 뜻은 ‘약속을 어긴 경우 내기로 정한 금액’이에요."
-        },
-        {
-          "choice": "보증금",
-          "reason": "‘보증금’의 뜻은 ‘계약 의무 등을 담보하려고 맡겨두는 돈’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-2db404e0fcdc",
-      "conceptId": "v1-harbor-2db404e0fcdc",
-      "number": 2105,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "잔금",
-      "topic": "민법",
-      "format": "single_choice",
-      "takeaway": "대금 가운데 마지막에 치르는 나머지 돈",
-      "explanation": "대금 가운데 마지막에 치르는 나머지 돈. 이 돈과 함께 집과 등기 서류를 넘겨받아요. 이삿날 나머지 집값을 치르고 열쇠를 받았어요. 판 사람은 이 돈을 받을 때 등기 서류를 넘겨야 해요.",
-      "whyItMatters": "이 돈과 함께 집과 등기 서류를 넘겨받아요.",
-      "learning": {
-        "oneLine": "대금 가운데 마지막에 치르는 나머지 돈",
-        "why": "이 돈과 함께 집과 등기 서류를 넘겨받아요.",
-        "example": "이삿날 나머지 집값을 치르고 열쇠를 받았어요.",
-        "limit": "판 사람은 이 돈을 받을 때 등기 서류를 넘겨야 해요."
-      },
-      "evidence": [
-        {
-          "label": "www.law.go.kr",
-          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C568%EC%A1%B0",
-          "locator": "잔금",
-          "checkedAt": "2026-12-15",
-          "claim": "대금 가운데 마지막에 치르는 나머지 돈",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-2db404e0fcdc",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "잔금 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "집을 사면서 계약금과 중도금을 내고, 열쇠와 등기 서류를 받는 날 마지막으로 치르는 나머지 돈은?",
-      "hint": "마지막에 치러요.",
-      "choices": [
-        "잔금",
-        "중도금",
-        "계약금",
-        "보증금"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "중도금",
-          "reason": "‘중도금’의 뜻은 ‘계약금과 잔금 사이에 나눠 내는 대금’이에요."
-        },
-        {
-          "choice": "계약금",
-          "reason": "‘계약금’의 뜻은 ‘계약을 맺으며 먼저 지급하는 돈’이에요."
-        },
-        {
-          "choice": "보증금",
-          "reason": "‘보증금’의 뜻은 ‘계약 의무 등을 담보하려고 맡겨두는 돈’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-ac56edd5d07f",
-      "conceptId": "v1-harbor-ac56edd5d07f",
-      "number": 2106,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "경계",
-      "topic": "민법",
-      "format": "single_choice",
-      "takeaway": "이웃한 땅이 서로 나뉘는 선",
-      "explanation": "이웃한 땅이 서로 나뉘는 선. 땅 주인끼리의 다툼을 줄여요. 이웃과 함께 땅 사이에 경계표를 세웠어요. 경계표를 세우는 비용은 이웃과 반씩 내요.",
-      "whyItMatters": "땅 주인끼리의 다툼을 줄여요.",
-      "learning": {
-        "oneLine": "이웃한 땅이 서로 나뉘는 선",
-        "why": "땅 주인끼리의 다툼을 줄여요.",
-        "example": "이웃과 함께 땅 사이에 경계표를 세웠어요.",
-        "limit": "경계표를 세우는 비용은 이웃과 반씩 내요."
-      },
-      "evidence": [
-        {
-          "label": "www.law.go.kr",
-          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C237%EC%A1%B0",
-          "locator": "경계",
-          "checkedAt": "2026-12-15",
-          "claim": "이웃한 땅이 서로 나뉘는 선",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-ac56edd5d07f",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "경계 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "내 땅과 이웃 땅이 어디서 나뉘는지를 정한 선은?",
-      "hint": "땅과 땅 사이의 선이에요.",
-      "choices": [
-        "경계",
-        "주소",
-        "공유",
-        "등기부등본"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "주소",
-          "reason": "‘주소’의 뜻은 ‘사람이 생활의 근거로 삼는 곳’이에요."
-        },
-        {
-          "choice": "공유",
-          "reason": "‘공유’의 뜻은 ‘한 물건을 여러 사람이 지분으로 나눠 가지는 것’이에요."
-        },
-        {
-          "choice": "등기부등본",
-          "reason": "‘등기부등본’의 뜻은 ‘부동산의 주인과 담보 같은 권리 관계를 나라가 기록해 둔 공적 장부’이에요."
-        }
-      ]
-    },
-    {
       "id": "v1-harbor-07b49b4a8c01",
       "conceptId": "v1-harbor-07b49b4a8c01",
       "number": 2107,
@@ -16130,81 +15155,6 @@
       ]
     },
     {
-      "id": "v1-harbor-7c0373b1c3e8",
-      "conceptId": "v1-harbor-7c0373b1c3e8",
-      "number": 2108,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "계약서",
-      "topic": "민법",
-      "format": "single_choice",
-      "takeaway": "계약 당사자가 합의한 내용을 적은 문서",
-      "explanation": "계약 당사자가 합의한 내용을 적은 문서. 나중에 무엇을 약속했는지 다툼이 생길 때 증거가 돼요. 집값과 이삿날을 적은 매매 계약서를 한 부씩 나눠 가졌어요. 대부분의 계약은 문서 없이 말로만 해도 성립해요.",
-      "whyItMatters": "나중에 무엇을 약속했는지 다툼이 생길 때 증거가 돼요.",
-      "learning": {
-        "oneLine": "계약 당사자가 합의한 내용을 적은 문서",
-        "why": "나중에 무엇을 약속했는지 다툼이 생길 때 증거가 돼요.",
-        "example": "집값과 이삿날을 적은 매매 계약서를 한 부씩 나눠 가졌어요.",
-        "limit": "대부분의 계약은 문서 없이 말로만 해도 성립해요."
-      },
-      "evidence": [
-        {
-          "label": "www.law.go.kr",
-          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C563%EC%A1%B0",
-          "locator": "계약서",
-          "checkedAt": "2026-12-15",
-          "claim": "계약 당사자가 합의한 내용을 적은 문서",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-7c0373b1c3e8",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "계약서 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "집을 사고팔면서 집값, 넘겨줄 날짜 같은 약속 내용을 적고 두 사람이 서명해 한 부씩 나눠 가진 문서는?",
-      "hint": "약속을 글로 남겨요.",
-      "choices": [
-        "계약서",
-        "차용증",
-        "위임장",
-        "인감증명서"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "차용증",
-          "reason": "‘차용증’의 뜻은 ‘돈을 빌린 사실과 금액, 갚을 날 등을 적은 문서’이에요."
-        },
-        {
-          "choice": "위임장",
-          "reason": "‘위임장’의 뜻은 ‘다른 사람에게 일을 맡겨 대리권을 준다는 내용을 적은 문서’이에요."
-        },
-        {
-          "choice": "인감증명서",
-          "reason": "‘인감증명서’의 뜻은 ‘미리 신고한 도장이 본인 것임을 행정기관이 확인해 주는 서류’이에요."
-        }
-      ]
-    },
-    {
       "id": "v1-harbor-9474069db3bc",
       "conceptId": "v1-harbor-9474069db3bc",
       "number": 2109,
@@ -16258,7 +15208,7 @@
       "hint": "도장을 찍어요.",
       "choices": [
         "날인",
-        "서명",
+        "공증",
         "내용증명",
         "인감증명서"
       ],
@@ -16266,8 +15216,8 @@
       "quizTitle": "이 장면의 이름",
       "distractorNotes": [
         {
-          "choice": "서명",
-          "reason": "‘서명’의 뜻은 ‘본인이 직접 자기 이름을 써서 문서 내용을 인정하는 것’이에요."
+          "choice": "공증",
+          "reason": "‘공증’의 뜻은 ‘공증인이 문서나 사실이 진짜임을 공적으로 증명하는 일’이에요."
         },
         {
           "choice": "내용증명",
@@ -18830,156 +17780,6 @@
       ]
     },
     {
-      "id": "v1-harbor-9f64775d4349",
-      "conceptId": "v1-harbor-9f64775d4349",
-      "number": 2144,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "재산",
-      "topic": "민법",
-      "format": "single_choice",
-      "takeaway": "돈으로 값을 매길 수 있는 물건과 권리의 모음",
-      "explanation": "돈으로 값을 매길 수 있는 물건과 권리의 모음. 상속이나 이혼 때 나눌 대상을 정해요. 할아버지가 남긴 집과 예금을 정리했어요. 갚아야 할 빚도 상속에서는 함께 넘어가요.",
-      "whyItMatters": "상속이나 이혼 때 나눌 대상을 정해요.",
-      "learning": {
-        "oneLine": "돈으로 값을 매길 수 있는 물건과 권리의 모음",
-        "why": "상속이나 이혼 때 나눌 대상을 정해요.",
-        "example": "할아버지가 남긴 집과 예금을 정리했어요.",
-        "limit": "갚아야 할 빚도 상속에서는 함께 넘어가요."
-      },
-      "evidence": [
-        {
-          "label": "www.law.go.kr",
-          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C1005%EC%A1%B0",
-          "locator": "재산",
-          "checkedAt": "2026-12-15",
-          "claim": "돈으로 값을 매길 수 있는 물건과 권리의 모음",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-9f64775d4349",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "재산 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "집, 예금, 자동차, 남에게 받을 돈처럼 돈으로 값을 매길 수 있는 것들을 한데 묶어 부르는 말은?",
-      "hint": "상속이나 이혼 때 나누는 대상이에요.",
-      "choices": [
-        "재산",
-        "물권",
-        "채권자",
-        "가족"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "물권",
-          "reason": "‘물권’의 뜻은 ‘물건을 직접 지배하고 모든 사람에게 주장할 수 있는 권리’이에요."
-        },
-        {
-          "choice": "채권자",
-          "reason": "‘채권자’의 뜻은 ‘다른 사람에게 돈이나 행위를 요구할 권리를 가진 사람’이에요."
-        },
-        {
-          "choice": "가족",
-          "reason": "‘가족’의 뜻은 ‘민법이 정한 배우자, 직계혈족, 형제자매 등의 범위’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-3c3100e12434",
-      "conceptId": "v1-harbor-3c3100e12434",
-      "number": 2145,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "건물",
-      "topic": "민법",
-      "format": "single_choice",
-      "takeaway": "땅 위에 지어 지붕과 기둥, 벽을 갖춘 구조물",
-      "explanation": "땅 위에 지어 지붕과 기둥, 벽을 갖춘 구조물. 땅과 따로 등기하고 거래할 수 있어요. 땅은 그대로 두고 그 위의 상가만 팔았어요. 짓다 만 건물은 지붕과 벽이 갖춰져야 독립된 건물로 봐요.",
-      "whyItMatters": "땅과 따로 등기하고 거래할 수 있어요.",
-      "learning": {
-        "oneLine": "땅 위에 지어 지붕과 기둥, 벽을 갖춘 구조물",
-        "why": "땅과 따로 등기하고 거래할 수 있어요.",
-        "example": "땅은 그대로 두고 그 위의 상가만 팔았어요.",
-        "limit": "짓다 만 건물은 지붕과 벽이 갖춰져야 독립된 건물로 봐요."
-      },
-      "evidence": [
-        {
-          "label": "www.law.go.kr",
-          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C99%EC%A1%B0",
-          "locator": "건물",
-          "checkedAt": "2026-12-15",
-          "claim": "땅 위에 지어 지붕과 기둥, 벽을 갖춘 구조물",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-3c3100e12434",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "건물 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "땅 위에 지어 지붕과 벽을 갖춘 것으로, 민법에서는 땅과 별개의 부동산으로 따로 사고팔 수 있는 것은?",
-      "hint": "땅과 따로 등기부가 있어요.",
-      "choices": [
-        "건물",
-        "유실물",
-        "채권자",
-        "대여금"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "유실물",
-          "reason": "‘유실물’의 뜻은 ‘주인이 잃어버린 물건’이에요."
-        },
-        {
-          "choice": "채권자",
-          "reason": "‘채권자’의 뜻은 ‘다른 사람에게 돈이나 행위를 요구할 권리를 가진 사람’이에요."
-        },
-        {
-          "choice": "대여금",
-          "reason": "‘대여금’의 뜻은 ‘빌려준 돈’이에요."
-        }
-      ]
-    },
-    {
       "id": "v1-harbor-a9dceeeb1f99",
       "conceptId": "v1-harbor-a9dceeeb1f99",
       "number": 2146,
@@ -19108,99 +17908,24 @@
       "hint": "친권자와 따로 정할 수도 있어요.",
       "choices": [
         "양육권",
-        "입양",
-        "양육비",
+        "친권",
+        "후견인",
         "부양의무"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
       "distractorNotes": [
         {
-          "choice": "입양",
-          "reason": "‘입양’의 뜻은 ‘법적 절차로 친부모가 아닌 사람과 부모·자녀 관계를 맺는 것’이에요."
+          "choice": "친권",
+          "reason": "‘친권’의 뜻은 ‘부모가 미성년 자녀를 보호·교양하고 재산을 관리하는 권리와 의무’이에요."
         },
-        {
-          "choice": "양육비",
-          "reason": "‘양육비’의 뜻은 ‘자녀를 키우는 데 드는 비용, 또는 따로 사는 부모가 나눠 내는 그 돈’이에요."
-        },
-        {
-          "choice": "부양의무",
-          "reason": "‘부양의무’의 뜻은 ‘가족이 스스로 생활하기 어려운 다른 가족의 생활을 돕는 법적 의무’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-c5088d471e7d",
-      "conceptId": "v1-harbor-c5088d471e7d",
-      "number": 2148,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "증인",
-      "topic": "민법",
-      "format": "single_choice",
-      "takeaway": "어떤 사실을 직접 보고 들어 확인해 주는 사람",
-      "explanation": "어떤 사실을 직접 보고 들어 확인해 주는 사람. 유언이 진짜인지 확인하는 데 쓰여요. 녹음 유언에 이웃 한 명이 참여했어요. 미성년자나 유언으로 이익을 받는 사람은 될 수 없어요.",
-      "whyItMatters": "유언이 진짜인지 확인하는 데 쓰여요.",
-      "learning": {
-        "oneLine": "어떤 사실을 직접 보고 들어 확인해 주는 사람",
-        "why": "유언이 진짜인지 확인하는 데 쓰여요.",
-        "example": "녹음 유언에 이웃 한 명이 참여했어요.",
-        "limit": "미성년자나 유언으로 이익을 받는 사람은 될 수 없어요."
-      },
-      "evidence": [
-        {
-          "label": "www.law.go.kr",
-          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C1072%EC%A1%B0",
-          "locator": "증인",
-          "checkedAt": "2026-12-15",
-          "claim": "어떤 사실을 직접 보고 들어 확인해 주는 사람",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-c5088d471e7d",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "증인 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "할아버지가 유언을 남길 때 옆에서 보고 들은 것을 확인해 주기로 한 사람은?",
-      "hint": "미성년자는 이 역할을 맡을 수 없어요.",
-      "choices": [
-        "증인",
-        "후견인",
-        "상속인",
-        "보증인"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
         {
           "choice": "후견인",
           "reason": "‘후견인’의 뜻은 ‘미성년자나 판단 능력이 부족한 사람을 보호하고 대리하는 사람’이에요."
         },
         {
-          "choice": "상속인",
-          "reason": "‘상속인’의 뜻은 ‘돌아가신 분의 재산과 빚을 물려받는 사람’이에요."
-        },
-        {
-          "choice": "보증인",
-          "reason": "‘보증인’의 뜻은 ‘다른 사람의 채무에 대해 보증 책임을 지는 사람’이에요."
+          "choice": "부양의무",
+          "reason": "‘부양의무’의 뜻은 ‘가족이 스스로 생활하기 어려운 다른 가족의 생활을 돕는 법적 의무’이에요."
         }
       ]
     },
@@ -19259,7 +17984,7 @@
       "choices": [
         "공증",
         "날인",
-        "서명",
+        "내용증명",
         "등기권리증"
       ],
       "correct": 0,
@@ -19270,312 +17995,12 @@
           "reason": "‘날인’의 뜻은 ‘문서에 도장을 찍는 것’이에요."
         },
         {
-          "choice": "서명",
-          "reason": "‘서명’의 뜻은 ‘본인이 직접 자기 이름을 써서 문서 내용을 인정하는 것’이에요."
+          "choice": "내용증명",
+          "reason": "‘내용증명’의 뜻은 ‘보낸 글의 내용과 날짜를 우체국이 증명해 주는 우편’이에요."
         },
         {
           "choice": "등기권리증",
           "reason": "‘등기권리증’의 뜻은 ‘등기를 마친 사람에게 등기소가 내주는 권리 증명 서류로, 지금은 '등기필정보 및 등기완료통지서'로 나와요.’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-6b91db7f9567",
-      "conceptId": "v1-harbor-6b91db7f9567",
-      "number": 2150,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "반환",
-      "topic": "민법",
-      "format": "single_choice",
-      "takeaway": "받은 물건이나 돈을 원래 주인에게 되돌려주는 것",
-      "explanation": "받은 물건이나 돈을 원래 주인에게 되돌려주는 것. 빌린 사람의 가장 기본적인 의무예요. 빌린 자전거를 기간이 끝나 친구에게 돌려줬어요. 빌린 돈은 받은 그 지폐가 아니라 같은 금액을 돌려주면 돼요.",
-      "whyItMatters": "빌린 사람의 가장 기본적인 의무예요.",
-      "learning": {
-        "oneLine": "받은 물건이나 돈을 원래 주인에게 되돌려주는 것",
-        "why": "빌린 사람의 가장 기본적인 의무예요.",
-        "example": "빌린 자전거를 기간이 끝나 친구에게 돌려줬어요.",
-        "limit": "빌린 돈은 받은 그 지폐가 아니라 같은 금액을 돌려주면 돼요."
-      },
-      "evidence": [
-        {
-          "label": "www.law.go.kr",
-          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C613%EC%A1%B0",
-          "locator": "반환",
-          "checkedAt": "2026-12-15",
-          "claim": "받은 물건이나 돈을 원래 주인에게 되돌려주는 것",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-6b91db7f9567",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "반환 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "친구에게 빌린 자전거를 약속한 날이 되어 친구에게 되돌려주었어요. 이렇게 받은 물건을 원래 주인에게 되돌려주는 것은?",
-      "hint": "빌린 물건은 기간이 끝나면 이렇게 해야 해요.",
-      "choices": [
-        "반환",
-        "해지",
-        "최고",
-        "증여"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "해지",
-          "reason": "‘해지’의 뜻은 ‘계속되는 계약을 앞으로만 끝내는 것’이에요."
-        },
-        {
-          "choice": "최고",
-          "reason": "‘최고’의 뜻은 ‘상대에게 일정한 행위를 하라고 요구하는 것’이에요."
-        },
-        {
-          "choice": "증여",
-          "reason": "‘증여’의 뜻은 ‘대가 없이 재산을 주기로 하고 상대가 받기로 하는 계약’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-5c3f037dd426",
-      "conceptId": "v1-harbor-5c3f037dd426",
-      "number": 2151,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "소송",
-      "topic": "민법",
-      "format": "single_choice",
-      "takeaway": "다툼을 법원에 맡겨 판단을 받는 절차",
-      "explanation": "다툼을 법원에 맡겨 판단을 받는 절차. 스스로 해결하지 못한 다툼을 끝내요. 빌려준 돈을 돌려 달라고 법원에 냈어요. 시간과 비용이 들어요.",
-      "whyItMatters": "스스로 해결하지 못한 다툼을 끝내요.",
-      "learning": {
-        "oneLine": "다툼을 법원에 맡겨 판단을 받는 절차",
-        "why": "스스로 해결하지 못한 다툼을 끝내요.",
-        "example": "빌려준 돈을 돌려 달라고 법원에 냈어요.",
-        "limit": "시간과 비용이 들어요."
-      },
-      "evidence": [
-        {
-          "label": "www.law.go.kr",
-          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EC%82%AC%EC%86%8C%EC%86%A1%EB%B2%95/%EC%A0%9C248%EC%A1%B0",
-          "locator": "소송",
-          "checkedAt": "2026-12-15",
-          "claim": "다툼을 법원에 맡겨 판단을 받는 절차",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-5c3f037dd426",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "소송 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "빌려준 돈을 돌려받지 못한 사람이 법원에 판단을 구하는 절차를 시작했어요. 이 절차는?",
-      "hint": "원고와 피고가 맞서요.",
-      "choices": [
-        "소송",
-        "합의",
-        "최고",
-        "변제"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "합의",
-          "reason": "‘합의’의 뜻은 ‘당사자들의 의사가 서로 일치하는 것’이에요."
-        },
-        {
-          "choice": "최고",
-          "reason": "‘최고’의 뜻은 ‘상대에게 일정한 행위를 하라고 요구하는 것’이에요."
-        },
-        {
-          "choice": "변제",
-          "reason": "‘변제’의 뜻은 ‘채무자가 약속한 대로 이행해 빚을 없애는 것’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-d2ab0d512068",
-      "conceptId": "v1-harbor-d2ab0d512068",
-      "number": 2152,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "판결",
-      "topic": "민법",
-      "format": "single_choice",
-      "takeaway": "법원이 소송에 대해 내리는 판단",
-      "explanation": "법원이 소송에 대해 내리는 판단. 다툼에 결론을 내려요. 법원이 빌린 돈을 갚으라고 했어요. 정해진 기간 안에 위 법원에 다시 다툴 수 있어요.",
-      "whyItMatters": "다툼에 결론을 내려요.",
-      "learning": {
-        "oneLine": "법원이 소송에 대해 내리는 판단",
-        "why": "다툼에 결론을 내려요.",
-        "example": "법원이 빌린 돈을 갚으라고 했어요.",
-        "limit": "정해진 기간 안에 위 법원에 다시 다툴 수 있어요."
-      },
-      "evidence": [
-        {
-          "label": "www.law.go.kr",
-          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EC%82%AC%EC%86%8C%EC%86%A1%EB%B2%95/%EC%A0%9C198%EC%A1%B0",
-          "locator": "판결",
-          "checkedAt": "2026-12-15",
-          "claim": "법원이 소송에 대해 내리는 판단",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-d2ab0d512068",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "판결 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "빌려준 돈 소송에서 법원이 \"피고는 원고에게 300만 원을 지급하라\"고 판단을 내렸어요. 이 판단은?",
-      "hint": "불복하면 항소할 수 있어요.",
-      "choices": [
-        "판결",
-        "합의",
-        "공증",
-        "최고"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "합의",
-          "reason": "‘합의’의 뜻은 ‘당사자들의 의사가 서로 일치하는 것’이에요."
-        },
-        {
-          "choice": "공증",
-          "reason": "‘공증’의 뜻은 ‘공증인이 문서나 사실이 진짜임을 공적으로 증명하는 일’이에요."
-        },
-        {
-          "choice": "최고",
-          "reason": "‘최고’의 뜻은 ‘상대에게 일정한 행위를 하라고 요구하는 것’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-d685793f77a0",
-      "conceptId": "v1-harbor-d685793f77a0",
-      "number": 2153,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "사망",
-      "topic": "민법",
-      "format": "single_choice",
-      "takeaway": "사람의 생명이 끝나는 것",
-      "explanation": "사람의 생명이 끝나는 것. 상속이 시작되는 때를 정해요. 아버지가 돌아가시자 상속이 시작됐어요. 행방을 모르면 법원의 선고로 죽은 것으로 볼 수 있어요.",
-      "whyItMatters": "상속이 시작되는 때를 정해요.",
-      "learning": {
-        "oneLine": "사람의 생명이 끝나는 것",
-        "why": "상속이 시작되는 때를 정해요.",
-        "example": "아버지가 돌아가시자 상속이 시작됐어요.",
-        "limit": "행방을 모르면 법원의 선고로 죽은 것으로 볼 수 있어요."
-      },
-      "evidence": [
-        {
-          "label": "www.law.go.kr",
-          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C997%EC%A1%B0",
-          "locator": "사망",
-          "checkedAt": "2026-12-15",
-          "claim": "사람의 생명이 끝나는 것",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-d685793f77a0",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "사망 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "사람이 숨을 거두면 그때부터 상속이 시작되고, 그 사람은 더 이상 권리의 주인이 될 수 없어요. 이 일은?",
-      "hint": "실종선고를 받으면 이것으로 봐요.",
-      "choices": [
-        "사망",
-        "성년",
-        "혼인",
-        "입양"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "성년",
-          "reason": "‘성년’의 뜻은 ‘만 19세가 되어 혼자서 완전한 법률행위를 할 수 있는 상태’이에요."
-        },
-        {
-          "choice": "혼인",
-          "reason": "‘혼인’의 뜻은 ‘법률이 정한 신고로 성립하는 부부 관계’이에요."
-        },
-        {
-          "choice": "입양",
-          "reason": "‘입양’의 뜻은 ‘법적 절차로 친부모가 아닌 사람과 부모·자녀 관계를 맺는 것’이에요."
         }
       ]
     },
@@ -19708,7 +18133,7 @@
       "hint": "입양한 자녀도 법에서는 여기에 들어가요.",
       "choices": [
         "혈족",
-        "배우자",
+        "인척",
         "후견인",
         "보증인"
       ],
@@ -19716,8 +18141,8 @@
       "quizTitle": "이 장면의 이름",
       "distractorNotes": [
         {
-          "choice": "배우자",
-          "reason": "‘배우자’의 뜻은 ‘혼인으로 맺어진 남편이나 아내’이에요."
+          "choice": "인척",
+          "reason": "‘인척’의 뜻은 ‘혼인으로 생긴, 배우자 쪽 혈족이나 혈족의 배우자’이에요."
         },
         {
           "choice": "후견인",
@@ -19876,81 +18301,6 @@
         {
           "choice": "혼인적령",
           "reason": "‘혼인적령’의 뜻은 ‘혼인할 수 있는 최소 나이’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-df985009d0ed",
-      "conceptId": "v1-harbor-df985009d0ed",
-      "number": 2158,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "동거",
-      "topic": "민법",
-      "format": "single_choice",
-      "takeaway": "부부가 한집에서 함께 사는 것",
-      "explanation": "부부가 한집에서 함께 사는 것. 부부 공동생활의 바탕이 돼요. 결혼한 부부가 한집에서 함께 살았어요. 일 때문에 잠시 떨어져 사는 것은 괜찮아요.",
-      "whyItMatters": "부부 공동생활의 바탕이 돼요.",
-      "learning": {
-        "oneLine": "부부가 한집에서 함께 사는 것",
-        "why": "부부 공동생활의 바탕이 돼요.",
-        "example": "결혼한 부부가 한집에서 함께 살았어요.",
-        "limit": "일 때문에 잠시 떨어져 사는 것은 괜찮아요."
-      },
-      "evidence": [
-        {
-          "label": "www.law.go.kr",
-          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C826%EC%A1%B0",
-          "locator": "동거",
-          "checkedAt": "2026-12-15",
-          "claim": "부부가 한집에서 함께 사는 것",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-df985009d0ed",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "동거 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "부부는 함께 살며 서로 돕고 생활비를 함께 내야 해요. 이 중 부부가 한집에서 함께 사는 것은?",
-      "hint": "정당한 이유로 잠시 떨어져 사는 것은 서로 참아야 해요.",
-      "choices": [
-        "동거",
-        "부양의무",
-        "사실혼",
-        "약혼"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "부양의무",
-          "reason": "‘부양의무’의 뜻은 ‘가족이 스스로 생활하기 어려운 다른 가족의 생활을 돕는 법적 의무’이에요."
-        },
-        {
-          "choice": "사실혼",
-          "reason": "‘사실혼’의 뜻은 ‘부부로 함께 살지만 혼인신고를 하지 않은 관계’이에요."
-        },
-        {
-          "choice": "약혼",
-          "reason": "‘약혼’의 뜻은 ‘장래에 혼인하기로 하는 약속’이에요."
         }
       ]
     },
@@ -22501,6 +20851,3308 @@
         {
           "choice": "실효의 원칙",
           "reason": "‘실효의 원칙’의 뜻은 ‘오랫동안 권리를 행사하지 않아 상대가 믿게 되면 그 권리 행사를 허용하지 않는 원칙’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-7007aa9cb708",
+      "conceptId": "v1-harbor-7007aa9cb708",
+      "number": 9601,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "이혼숙려기간",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "협의이혼을 신청한 부부가 법원의 이혼 의사 확인을 받기 전에 기다려야 하는 기간",
+      "explanation": "협의이혼을 신청한 부부가 법원의 이혼 의사 확인을 받기 전에 기다려야 하는 기간. 성급한 이혼을 막고, 자녀 양육 문제를 미리 생각해 보게 해요. 초등학생 아이가 있는 부부가 이혼을 신청했더니 석 달 뒤로 확인 날짜가 잡혔어요. 폭력처럼 급히 이혼해야 할 사정이 있으면 줄이거나 면제받을 수 있고, 재판상 이혼에는 적용되지 않아요.",
+      "whyItMatters": "성급한 이혼을 막고, 자녀 양육 문제를 미리 생각해 보게 해요.",
+      "learning": {
+        "oneLine": "협의이혼을 신청한 부부가 법원의 이혼 의사 확인을 받기 전에 기다려야 하는 기간",
+        "why": "성급한 이혼을 막고, 자녀 양육 문제를 미리 생각해 보게 해요.",
+        "example": "초등학생 아이가 있는 부부가 이혼을 신청했더니 석 달 뒤로 확인 날짜가 잡혔어요.",
+        "limit": "폭력처럼 급히 이혼해야 할 사정이 있으면 줄이거나 면제받을 수 있고, 재판상 이혼에는 적용되지 않아요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C836%EC%A1%B0%EC%9D%982%EC%A1%B0",
+          "locator": "이혼숙려기간",
+          "checkedAt": "2026-12-15",
+          "claim": "협의이혼을 신청한 부부가 법원의 이혼 의사 확인을 받기 전에 기다려야 하는 기간",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-7007aa9cb708",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "이혼숙려기간 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "미성년 자녀가 있는 부부가 합의해서 이혼하려고 가정법원에 신청했더니, 안내를 받은 날부터 석 달이 지나야 이혼 의사를 확인해 준다고 했어요. 한 번 더 생각해 보라고 법이 정해 둔 이 기다림을 부르는 말은?",
+      "hint": "자녀가 없으면 한 달이에요.",
+      "choices": [
+        "이혼숙려기간",
+        "양육권",
+        "협의이혼",
+        "혼인적령"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "양육권",
+          "reason": "‘양육권’의 뜻은 ‘이혼 뒤 자녀를 데리고 직접 키울 수 있는 권리’이에요."
+        },
+        {
+          "choice": "협의이혼",
+          "reason": "‘협의이혼’의 뜻은 ‘부부가 합의해 법원 확인을 받고 신고하는 이혼’이에요."
+        },
+        {
+          "choice": "혼인적령",
+          "reason": "‘혼인적령’의 뜻은 ‘혼인할 수 있는 최소 나이’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-a92d13b8aa4e",
+      "conceptId": "v1-harbor-a92d13b8aa4e",
+      "number": 9602,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "피상속인",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "사망해서 자기 재산과 빚을 상속인에게 남기는 사람",
+      "explanation": "사망해서 자기 재산과 빚을 상속인에게 남기는 사람. 상속 순위와 상속분은 모두 이 사람을 기준으로 정해요. 돌아가신 할머니의 예금과 집이 자녀들에게 넘어갔어요. 살아 있을 때 재산을 넘기면 상속이 아니라 증여예요.",
+      "whyItMatters": "상속 순위와 상속분은 모두 이 사람을 기준으로 정해요.",
+      "learning": {
+        "oneLine": "사망해서 자기 재산과 빚을 상속인에게 남기는 사람",
+        "why": "상속 순위와 상속분은 모두 이 사람을 기준으로 정해요.",
+        "example": "돌아가신 할머니의 예금과 집이 자녀들에게 넘어갔어요.",
+        "limit": "살아 있을 때 재산을 넘기면 상속이 아니라 증여예요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C997%EC%A1%B0",
+          "locator": "피상속인",
+          "checkedAt": "2026-12-15",
+          "claim": "사망해서 자기 재산과 빚을 상속인에게 남기는 사람",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-a92d13b8aa4e",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "피상속인 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "아버지가 돌아가신 뒤 상속 서류를 보니, 재산을 물려받는 자녀들을 가리키는 말과 함께, 세상을 떠나 재산과 빚을 남긴 아버지를 가리키는 말도 적혀 있었어요. 아버지 쪽을 부르는 이 말은?",
+      "hint": "물려받는 쪽이 아니라 물려주는 쪽이에요.",
+      "choices": [
+        "피상속인",
+        "상속인",
+        "법정대리인",
+        "매도인"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "상속인",
+          "reason": "‘상속인’의 뜻은 ‘돌아가신 분의 재산과 빚을 물려받는 사람’이에요."
+        },
+        {
+          "choice": "법정대리인",
+          "reason": "‘법정대리인’의 뜻은 ‘법률에 따라 미성년자 등을 대신해 법률행위를 하거나 동의하는 사람’이에요."
+        },
+        {
+          "choice": "매도인",
+          "reason": "‘매도인’의 뜻은 ‘매매 계약에서 물건을 파는 사람’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-19b25182a8fa",
+      "conceptId": "v1-harbor-19b25182a8fa",
+      "number": 9603,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "직계비속",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "자녀, 손자녀처럼 자기로부터 아래로 곧게 이어지는 혈족",
+      "explanation": "자녀, 손자녀처럼 자기로부터 아래로 곧게 이어지는 혈족. 상속 1순위가 이들이라 상속과 부양 문제에서 자주 나와요. 할머니가 돌아가시자 아들과 딸이 1순위 상속인이 됐어요. 가까운 촌수가 먼저 상속해서, 자녀가 살아 있으면 손자녀는 보통 상속인이 되지 않아요.",
+      "whyItMatters": "상속 1순위가 이들이라 상속과 부양 문제에서 자주 나와요.",
+      "learning": {
+        "oneLine": "자녀, 손자녀처럼 자기로부터 아래로 곧게 이어지는 혈족",
+        "why": "상속 1순위가 이들이라 상속과 부양 문제에서 자주 나와요.",
+        "example": "할머니가 돌아가시자 아들과 딸이 1순위 상속인이 됐어요.",
+        "limit": "가까운 촌수가 먼저 상속해서, 자녀가 살아 있으면 손자녀는 보통 상속인이 되지 않아요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C1000%EC%A1%B0",
+          "locator": "직계비속",
+          "checkedAt": "2026-12-15",
+          "claim": "자녀, 손자녀처럼 자기로부터 아래로 곧게 이어지는 혈족",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-19b25182a8fa",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "직계비속 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "아버지가 돌아가시자 아들과 딸이 1순위 상속인이 됐어요. 민법은 자녀, 손자녀처럼 나에게서 아래로 곧게 이어지는 혈족을 따로 부르는데, 그 말은?",
+      "hint": "자녀, 손자녀, 증손자녀로 내려가요.",
+      "choices": [
+        "직계비속",
+        "직계존속",
+        "방계혈족",
+        "인척"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "직계존속",
+          "reason": "‘직계존속’의 뜻은 ‘부모, 조부모처럼 자기로부터 위로 곧게 이어지는 혈족’이에요."
+        },
+        {
+          "choice": "방계혈족",
+          "reason": "‘방계혈족’의 뜻은 ‘형제자매, 삼촌, 사촌처럼 같은 조상에서 갈라져 나온 혈족’이에요."
+        },
+        {
+          "choice": "인척",
+          "reason": "‘인척’의 뜻은 ‘혼인으로 생긴, 배우자 쪽 혈족이나 혈족의 배우자’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-c638b4d18aae",
+      "conceptId": "v1-harbor-c638b4d18aae",
+      "number": 9604,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "직계존속",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "부모, 조부모처럼 자기로부터 위로 곧게 이어지는 혈족",
+      "explanation": "부모, 조부모처럼 자기로부터 위로 곧게 이어지는 혈족. 자녀나 손자녀 같은 직계비속이 없으면 상속 2순위가 되고, 서로 부양할 의무도 있어요. 자녀 없이 세상을 떠난 사람의 재산을 배우자와 어머니가 함께 상속했어요. 형제자매나 삼촌처럼 옆으로 갈라진 친척은 들어가지 않아요.",
+      "whyItMatters": "자녀나 손자녀 같은 직계비속이 없으면 상속 2순위가 되고, 서로 부양할 의무도 있어요.",
+      "learning": {
+        "oneLine": "부모, 조부모처럼 자기로부터 위로 곧게 이어지는 혈족",
+        "why": "자녀나 손자녀 같은 직계비속이 없으면 상속 2순위가 되고, 서로 부양할 의무도 있어요.",
+        "example": "자녀 없이 세상을 떠난 사람의 재산을 배우자와 어머니가 함께 상속했어요.",
+        "limit": "형제자매나 삼촌처럼 옆으로 갈라진 친척은 들어가지 않아요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C1000%EC%A1%B0",
+          "locator": "직계존속",
+          "checkedAt": "2026-12-15",
+          "claim": "부모, 조부모처럼 자기로부터 위로 곧게 이어지는 혈족",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-c638b4d18aae",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "직계존속 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "결혼하지 않았고 자녀도 없던 사람이 세상을 떠나자, 부모님이 상속인이 됐어요. 민법은 부모, 조부모처럼 나에게서 위로 곧게 이어지는 혈족을 따로 부르는데, 그 말은?",
+      "hint": "부모, 조부모, 증조부모로 올라가요.",
+      "choices": [
+        "직계존속",
+        "직계비속",
+        "방계혈족",
+        "인척"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "직계비속",
+          "reason": "‘직계비속’의 뜻은 ‘자녀, 손자녀처럼 자기로부터 아래로 곧게 이어지는 혈족’이에요."
+        },
+        {
+          "choice": "방계혈족",
+          "reason": "‘방계혈족’의 뜻은 ‘형제자매, 삼촌, 사촌처럼 같은 조상에서 갈라져 나온 혈족’이에요."
+        },
+        {
+          "choice": "인척",
+          "reason": "‘인척’의 뜻은 ‘혼인으로 생긴, 배우자 쪽 혈족이나 혈족의 배우자’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-806f6fbd1b3f",
+      "conceptId": "v1-harbor-806f6fbd1b3f",
+      "number": 9605,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "방계혈족",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "형제자매, 삼촌, 사촌처럼 같은 조상에서 갈라져 나온 혈족",
+      "explanation": "형제자매, 삼촌, 사촌처럼 같은 조상에서 갈라져 나온 혈족. 형제자매는 상속 3순위, 그 밖의 4촌 이내 방계혈족은 4순위가 되고, 8촌 이내면 친족이에요. 가까운 가족이 아무도 없이 세상을 떠난 사람의 재산을 삼촌이 상속했어요. 4촌보다 먼 친척은 상속인이 되지 않아요.",
+      "whyItMatters": "형제자매는 상속 3순위, 그 밖의 4촌 이내 방계혈족은 4순위가 되고, 8촌 이내면 친족이에요.",
+      "learning": {
+        "oneLine": "형제자매, 삼촌, 사촌처럼 같은 조상에서 갈라져 나온 혈족",
+        "why": "형제자매는 상속 3순위, 그 밖의 4촌 이내 방계혈족은 4순위가 되고, 8촌 이내면 친족이에요.",
+        "example": "가까운 가족이 아무도 없이 세상을 떠난 사람의 재산을 삼촌이 상속했어요.",
+        "limit": "4촌보다 먼 친척은 상속인이 되지 않아요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C768%EC%A1%B0",
+          "locator": "방계혈족",
+          "checkedAt": "2026-12-15",
+          "claim": "형제자매, 삼촌, 사촌처럼 같은 조상에서 갈라져 나온 혈족",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-806f6fbd1b3f",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "방계혈족 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "배우자도, 자녀·손자녀도, 부모·조부모도, 형제자매도 없이 세상을 떠난 사람의 재산을 삼촌이 상속했어요. 삼촌이나 사촌처럼 같은 조상에서 갈라져 옆으로 이어진 친척을 민법에서 부르는 말은?",
+      "hint": "위아래가 아니라 옆으로 이어져요.",
+      "choices": [
+        "방계혈족",
+        "직계비속",
+        "직계존속",
+        "인척"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "직계비속",
+          "reason": "‘직계비속’의 뜻은 ‘자녀, 손자녀처럼 자기로부터 아래로 곧게 이어지는 혈족’이에요."
+        },
+        {
+          "choice": "직계존속",
+          "reason": "‘직계존속’의 뜻은 ‘부모, 조부모처럼 자기로부터 위로 곧게 이어지는 혈족’이에요."
+        },
+        {
+          "choice": "인척",
+          "reason": "‘인척’의 뜻은 ‘혼인으로 생긴, 배우자 쪽 혈족이나 혈족의 배우자’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-d9dc75b6d717",
+      "conceptId": "v1-harbor-d9dc75b6d717",
+      "number": 9606,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "근친혼",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "8촌 이내 혈족처럼 민법이 정한 가까운 친족 사이의 혼인",
+      "explanation": "8촌 이내 혈족처럼 민법이 정한 가까운 친족 사이의 혼인. 가족 질서와 건강 문제를 고려해 민법이 금지해요. 서로 좋아하게 된 두 사람이 6촌 사이라는 것을 알고 혼인을 포기했어요. 혈족뿐 아니라 일정 범위의 인척 사이, 입양으로 생긴 친족 사이에도 금지돼요.",
+      "whyItMatters": "가족 질서와 건강 문제를 고려해 민법이 금지해요.",
+      "learning": {
+        "oneLine": "8촌 이내 혈족처럼 민법이 정한 가까운 친족 사이의 혼인",
+        "why": "가족 질서와 건강 문제를 고려해 민법이 금지해요.",
+        "example": "서로 좋아하게 된 두 사람이 6촌 사이라는 것을 알고 혼인을 포기했어요.",
+        "limit": "혈족뿐 아니라 일정 범위의 인척 사이, 입양으로 생긴 친족 사이에도 금지돼요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C809%EC%A1%B0",
+          "locator": "근친혼",
+          "checkedAt": "2026-12-15",
+          "claim": "8촌 이내 혈족처럼 민법이 정한 가까운 친족 사이의 혼인",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-d9dc75b6d717",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "근친혼 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "서로 좋아하게 된 두 사람이 알고 보니 6촌 친척 사이였어요. 민법은 8촌 이내 혈족끼리는 결혼할 수 없게 하는데, 이렇게 가까운 친척 사이의 결혼을 부르는 말은?",
+      "hint": "피가 가까운 사이의 결혼이에요.",
+      "choices": [
+        "근친혼",
+        "사실혼",
+        "협의이혼",
+        "혼인적령"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "사실혼",
+          "reason": "‘사실혼’의 뜻은 ‘부부로 함께 살지만 혼인신고를 하지 않은 관계’이에요."
+        },
+        {
+          "choice": "협의이혼",
+          "reason": "‘협의이혼’의 뜻은 ‘부부가 합의해 법원 확인을 받고 신고하는 이혼’이에요."
+        },
+        {
+          "choice": "혼인적령",
+          "reason": "‘혼인적령’의 뜻은 ‘혼인할 수 있는 최소 나이’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-468e2e2b0171",
+      "conceptId": "v1-harbor-468e2e2b0171",
+      "number": 9607,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "전대차",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "빌린 물건을 빌린 사람이 다시 다른 사람에게 빌려주는 계약",
+      "explanation": "빌린 물건을 빌린 사람이 다시 다른 사람에게 빌려주는 계약. 임대인 동의 없이 하면 임대인이 계약을 해지할 수 있어서, 집이나 상가를 빌린 사람이 특히 조심해야 해요. 원룸 세입자가 해외 연수를 가면서 집주인 동의를 받아 방을 친구에게 다시 빌려줬어요. 동의를 받아 다시 빌려준 경우 다시 빌린 사람은 원래 임대인에게도 직접 의무를 져요.",
+      "whyItMatters": "임대인 동의 없이 하면 임대인이 계약을 해지할 수 있어서, 집이나 상가를 빌린 사람이 특히 조심해야 해요.",
+      "learning": {
+        "oneLine": "빌린 물건을 빌린 사람이 다시 다른 사람에게 빌려주는 계약",
+        "why": "임대인 동의 없이 하면 임대인이 계약을 해지할 수 있어서, 집이나 상가를 빌린 사람이 특히 조심해야 해요.",
+        "example": "원룸 세입자가 해외 연수를 가면서 집주인 동의를 받아 방을 친구에게 다시 빌려줬어요.",
+        "limit": "동의를 받아 다시 빌려준 경우 다시 빌린 사람은 원래 임대인에게도 직접 의무를 져요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C629%EC%A1%B0",
+          "locator": "전대차",
+          "checkedAt": "2026-12-15",
+          "claim": "빌린 물건을 빌린 사람이 다시 다른 사람에게 빌려주는 계약",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-468e2e2b0171",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "전대차 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "상가를 빌려 장사하던 사람이 건물 주인의 동의 없이 그 가게를 다른 사람에게 다시 빌려주고 월세를 받았어요. 민법은 이런 경우 건물 주인이 계약을 끝낼 수 있게 해요. 빌린 물건을 다시 남에게 빌려주는 이 거래를 부르는 말은?",
+      "hint": "빌린 사람이 빌려주는 사람이 돼요.",
+      "choices": [
+        "전대차",
+        "대리",
+        "공유",
+        "증여"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "대리",
+          "reason": "‘대리’의 뜻은 ‘다른 사람이 본인 이름으로 법률행위를 하고 그 효과가 본인에게 생기는 제도’이에요."
+        },
+        {
+          "choice": "공유",
+          "reason": "‘공유’의 뜻은 ‘한 물건을 여러 사람이 지분으로 나눠 가지는 것’이에요."
+        },
+        {
+          "choice": "증여",
+          "reason": "‘증여’의 뜻은 ‘대가 없이 재산을 주기로 하고 상대가 받기로 하는 계약’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-dbad40cfe827",
+      "conceptId": "v1-harbor-dbad40cfe827",
+      "number": 9608,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "유언능력",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "유언을 혼자서 유효하게 할 수 있는 자격",
+      "explanation": "유언을 혼자서 유효하게 할 수 있는 자격. 미성년자라도 만 17세가 되면 부모 동의 없이 유언할 수 있어요. 만 17세 학생이 혼자 손으로 쓰고 도장을 찍은 유언장이 효력을 인정받았어요. 만 17세가 안 되면 부모가 동의해도 할 수 없고, 할 때 의사능력은 있어야 해요.",
+      "whyItMatters": "미성년자라도 만 17세가 되면 부모 동의 없이 유언할 수 있어요.",
+      "learning": {
+        "oneLine": "유언을 혼자서 유효하게 할 수 있는 자격",
+        "why": "미성년자라도 만 17세가 되면 부모 동의 없이 유언할 수 있어요.",
+        "example": "만 17세 학생이 혼자 손으로 쓰고 도장을 찍은 유언장이 효력을 인정받았어요.",
+        "limit": "만 17세가 안 되면 부모가 동의해도 할 수 없고, 할 때 의사능력은 있어야 해요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C1061%EC%A1%B0",
+          "locator": "유언능력",
+          "checkedAt": "2026-12-15",
+          "claim": "유언을 혼자서 유효하게 할 수 있는 자격",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-dbad40cfe827",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "유언능력 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "만 17세 고등학생이 부모 동의 없이 혼자 손으로 쓴 문서가 유효하다고 인정됐어요. 미성년자라 보통의 계약은 혼자 확정적으로 할 수 없지만, 죽은 뒤 재산을 어떻게 나눌지 정하는 이 일만큼은 만 17세부터 혼자 할 수 있어요. 이처럼 나이로 정해진, 이 일을 혼자 유효하게 할 수 있는 자격은?",
+      "hint": "만 17세가 안 되면 부모가 동의해도 할 수 없어요.",
+      "choices": [
+        "유언능력",
+        "행위능력",
+        "의사능력",
+        "권리능력"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "행위능력",
+          "reason": "‘행위능력’의 뜻은 ‘혼자서 유효한 법률행위를 할 수 있는 능력’이에요."
+        },
+        {
+          "choice": "의사능력",
+          "reason": "‘의사능력’의 뜻은 ‘자기 행위의 의미와 결과를 이해하는 정신 능력’이에요."
+        },
+        {
+          "choice": "권리능력",
+          "reason": "‘권리능력’의 뜻은 ‘권리와 의무를 가질 수 있는 자격’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-2cc308969d90",
+      "conceptId": "v1-harbor-2cc308969d90",
+      "number": 9609,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "동시사망",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "두 사람 이상이 같은 사고로 숨지고 누가 먼저인지 알 수 없을 때 같은 때 숨진 것으로 추정하는 규칙",
+      "explanation": "두 사람 이상이 같은 사고로 숨지고 누가 먼저인지 알 수 없을 때 같은 때 숨진 것으로 추정하는 규칙. 사망 순서에 따라 상속인이 크게 달라지는 다툼을 정리해 줘요. 같은 사고로 숨진 부부는 서로의 재산을 상속하지 않고, 각자의 상속인에게 재산이 넘어갔어요. 추정이라서 사망 순서를 증명하면 뒤집을 수 있어요.",
+      "whyItMatters": "사망 순서에 따라 상속인이 크게 달라지는 다툼을 정리해 줘요.",
+      "learning": {
+        "oneLine": "두 사람 이상이 같은 사고로 숨지고 누가 먼저인지 알 수 없을 때 같은 때 숨진 것으로 추정하는 규칙",
+        "why": "사망 순서에 따라 상속인이 크게 달라지는 다툼을 정리해 줘요.",
+        "example": "같은 사고로 숨진 부부는 서로의 재산을 상속하지 않고, 각자의 상속인에게 재산이 넘어갔어요.",
+        "limit": "추정이라서 사망 순서를 증명하면 뒤집을 수 있어요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C30%EC%A1%B0",
+          "locator": "동시사망",
+          "checkedAt": "2026-12-15",
+          "claim": "두 사람 이상이 같은 사고로 숨지고 누가 먼저인지 알 수 없을 때 같은 때 숨진 것으로 추정하는 규칙",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-2cc308969d90",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "동시사망 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "아버지와 아들이 같은 사고로 함께 숨졌는데, 누가 먼저 숨졌는지 알 수 없었어요. 민법은 이럴 때 두 사람이 같은 때 숨진 것으로 추정해 서로 상속하지 않게 해요. 이 규칙을 부르는 말은?",
+      "hint": "누가 먼저인지 모를 때 써요.",
+      "choices": [
+        "동시사망",
+        "간주",
+        "상속순위",
+        "권리능력"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "간주",
+          "reason": "‘간주’의 뜻은 ‘사실이 그렇지 않더라도 법이 그렇다고 확정해 다루는 것으로, 조문에서는 흔히 \"~로 본다\"라고 써요’이에요."
+        },
+        {
+          "choice": "상속순위",
+          "reason": "‘상속순위’의 뜻은 ‘상속인이 되는 차례’이에요."
+        },
+        {
+          "choice": "권리능력",
+          "reason": "‘권리능력’의 뜻은 ‘권리와 의무를 가질 수 있는 자격’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-a1432a512224",
+      "conceptId": "v1-harbor-a1432a512224",
+      "number": 9610,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "정당방위",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "남의 불법행위로부터 자기나 다른 사람의 이익을 지키려고 어쩔 수 없이 손해를 입힌 경우 배상 책임을 지지 않는 것",
+      "explanation": "남의 불법행위로부터 자기나 다른 사람의 이익을 지키려고 어쩔 수 없이 손해를 입힌 경우 배상 책임을 지지 않는 것. 부당한 공격에 맞선 사람이 오히려 배상하는 일을 막아요. 강도를 막다가 강도의 옷을 찢었지만 물어 주지 않아도 됐어요. 지키는 데 필요한 정도를 넘으면 책임이 생길 수 있어요.",
+      "whyItMatters": "부당한 공격에 맞선 사람이 오히려 배상하는 일을 막아요.",
+      "learning": {
+        "oneLine": "남의 불법행위로부터 자기나 다른 사람의 이익을 지키려고 어쩔 수 없이 손해를 입힌 경우 배상 책임을 지지 않는 것",
+        "why": "부당한 공격에 맞선 사람이 오히려 배상하는 일을 막아요.",
+        "example": "강도를 막다가 강도의 옷을 찢었지만 물어 주지 않아도 됐어요.",
+        "limit": "지키는 데 필요한 정도를 넘으면 책임이 생길 수 있어요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C761%EC%A1%B0",
+          "locator": "정당방위",
+          "checkedAt": "2026-12-15",
+          "claim": "남의 불법행위로부터 자기나 다른 사람의 이익을 지키려고 어쩔 수 없이 손해를 입힌 경우 배상 책임을 지지 않는 것",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-a1432a512224",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "정당방위 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "골목에서 갑자기 주먹을 휘두르며 달려든 사람을 막으려고 밀쳤다가 그 사람 안경이 깨졌어요. 남의 불법행위로부터 나를 지키려고 어쩔 수 없이 손해를 입힌 경우라 민법상 배상 책임이 없었어요. 이 사유는?",
+      "hint": "공격을 막다가 생긴 손해예요.",
+      "choices": [
+        "정당방위",
+        "긴급피난",
+        "자력구제",
+        "고의"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "긴급피난",
+          "reason": "‘긴급피난’의 뜻은 ‘급박한 위험을 피하려고 어쩔 수 없이 남에게 손해를 입힌 경우 배상 책임을 지지 않는 것’이에요."
+        },
+        {
+          "choice": "자력구제",
+          "reason": "‘자력구제’의 뜻은 ‘점유를 빼앗기거나 방해받을 때 법원의 도움 없이 자기 힘으로 막거나 되찾는 것’이에요."
+        },
+        {
+          "choice": "고의",
+          "reason": "‘고의’의 뜻은 ‘결과가 생길 것을 알면서도 그 행위를 하는 마음 상태’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-f8384fc21491",
+      "conceptId": "v1-harbor-f8384fc21491",
+      "number": 9611,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "긴급피난",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "급박한 위험을 피하려고 어쩔 수 없이 남에게 손해를 입힌 경우 배상 책임을 지지 않는 것",
+      "explanation": "급박한 위험을 피하려고 어쩔 수 없이 남에게 손해를 입힌 경우 배상 책임을 지지 않는 것. 위험한 순간 피할 수밖에 없었던 행동까지 책임지게 하지 않아요. 불이 난 집에서 탈출하려고 이웃집 창문을 깼는데 배상 책임을 지지 않았어요. 다른 방법이 있었거나 필요 이상으로 손해를 입혔다면 책임이 생길 수 있어요.",
+      "whyItMatters": "위험한 순간 피할 수밖에 없었던 행동까지 책임지게 하지 않아요.",
+      "learning": {
+        "oneLine": "급박한 위험을 피하려고 어쩔 수 없이 남에게 손해를 입힌 경우 배상 책임을 지지 않는 것",
+        "why": "위험한 순간 피할 수밖에 없었던 행동까지 책임지게 하지 않아요.",
+        "example": "불이 난 집에서 탈출하려고 이웃집 창문을 깼는데 배상 책임을 지지 않았어요.",
+        "limit": "다른 방법이 있었거나 필요 이상으로 손해를 입혔다면 책임이 생길 수 있어요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C761%EC%A1%B0",
+          "locator": "긴급피난",
+          "checkedAt": "2026-12-15",
+          "claim": "급박한 위험을 피하려고 어쩔 수 없이 남에게 손해를 입힌 경우 배상 책임을 지지 않는 것",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-f8384fc21491",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "긴급피난 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "불이 난 건물에서 빠져나오려고 옆 가게 유리문을 깨고 나왔어요. 누가 공격한 게 아니라 급박한 위험을 피하려고 어쩔 수 없이 손해를 입힌 경우라 민법상 배상 책임이 없었어요. 이 사유는?",
+      "hint": "공격이 아니라 위험을 피했어요.",
+      "choices": [
+        "긴급피난",
+        "정당방위",
+        "자력구제",
+        "원상회복"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "정당방위",
+          "reason": "‘정당방위’의 뜻은 ‘남의 불법행위로부터 자기나 다른 사람의 이익을 지키려고 어쩔 수 없이 손해를 입힌 경우 배상 책임을 지지 않는 것’이에요."
+        },
+        {
+          "choice": "자력구제",
+          "reason": "‘자력구제’의 뜻은 ‘점유를 빼앗기거나 방해받을 때 법원의 도움 없이 자기 힘으로 막거나 되찾는 것’이에요."
+        },
+        {
+          "choice": "원상회복",
+          "reason": "‘원상회복’의 뜻은 ‘계약이 없어진 뒤 서로 받은 것을 돌려줘 원래 상태로 되돌리는 것’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-b6f50e5ce10c",
+      "conceptId": "v1-harbor-b6f50e5ce10c",
+      "number": 9612,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "자력구제",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "점유를 빼앗기거나 방해받을 때 법원의 도움 없이 자기 힘으로 막거나 되찾는 것",
+      "explanation": "점유를 빼앗기거나 방해받을 때 법원의 도움 없이 자기 힘으로 막거나 되찾는 것. 급한 순간 국가의 도움을 기다리면 되찾기 어려운 경우를 위해 예외적으로 인정해요. 가방을 낚아채 달아나는 사람을 바로 쫓아가 가방을 되찾았어요. 동산은 현장이나 쫓아가는 중에, 부동산은 빼앗긴 직후에만 할 수 있고, 그 뒤에는 법적 절차를 밟아야 해요.",
+      "whyItMatters": "급한 순간 국가의 도움을 기다리면 되찾기 어려운 경우를 위해 예외적으로 인정해요.",
+      "learning": {
+        "oneLine": "점유를 빼앗기거나 방해받을 때 법원의 도움 없이 자기 힘으로 막거나 되찾는 것",
+        "why": "급한 순간 국가의 도움을 기다리면 되찾기 어려운 경우를 위해 예외적으로 인정해요.",
+        "example": "가방을 낚아채 달아나는 사람을 바로 쫓아가 가방을 되찾았어요.",
+        "limit": "동산은 현장이나 쫓아가는 중에, 부동산은 빼앗긴 직후에만 할 수 있고, 그 뒤에는 법적 절차를 밟아야 해요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C209%EC%A1%B0",
+          "locator": "자력구제",
+          "checkedAt": "2026-12-15",
+          "claim": "점유를 빼앗기거나 방해받을 때 법원의 도움 없이 자기 힘으로 막거나 되찾는 것",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-b6f50e5ce10c",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "자력구제 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "자전거를 훔쳐 달아나는 사람을 그 자리에서 쫓아가 붙잡고 자전거를 되찾았어요. 민법은 빼앗긴 물건을 현장에서나 쫓아가서 법원을 거치지 않고 내 힘으로 되찾는 것을 일정 범위에서 허용해요. 이것은?",
+      "hint": "시간이 지나면 할 수 없어요.",
+      "choices": [
+        "자력구제",
+        "정당방위",
+        "원상회복",
+        "청구권"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "정당방위",
+          "reason": "‘정당방위’의 뜻은 ‘남의 불법행위로부터 자기나 다른 사람의 이익을 지키려고 어쩔 수 없이 손해를 입힌 경우 배상 책임을 지지 않는 것’이에요."
+        },
+        {
+          "choice": "원상회복",
+          "reason": "‘원상회복’의 뜻은 ‘계약이 없어진 뒤 서로 받은 것을 돌려줘 원래 상태로 되돌리는 것’이에요."
+        },
+        {
+          "choice": "청구권",
+          "reason": "‘청구권’의 뜻은 ‘다른 사람에게 일정한 행위를 요구할 수 있는 권리’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-fed811ab025c",
+      "conceptId": "v1-harbor-fed811ab025c",
+      "number": 9613,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "여행계약",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "한쪽이 운송, 숙박, 관광 같은 여행 서비스를 묶어 제공하고 상대방이 대금을 내기로 하는 계약",
+      "explanation": "한쪽이 운송, 숙박, 관광 같은 여행 서비스를 묶어 제공하고 상대방이 대금을 내기로 하는 계약. 여행자는 출발 전 해제하거나, 여행에 문제가 생기면 바로잡아 달라거나 대금을 깎아 달라고 할 수 있어요. 숙소가 광고와 달라 여행사에 바로잡아 달라고 요구했어요. 출발 전 해제는 자유롭지만 상대방에게 생긴 손해는 배상해야 할 수 있어요.",
+      "whyItMatters": "여행자는 출발 전 해제하거나, 여행에 문제가 생기면 바로잡아 달라거나 대금을 깎아 달라고 할 수 있어요.",
+      "learning": {
+        "oneLine": "한쪽이 운송, 숙박, 관광 같은 여행 서비스를 묶어 제공하고 상대방이 대금을 내기로 하는 계약",
+        "why": "여행자는 출발 전 해제하거나, 여행에 문제가 생기면 바로잡아 달라거나 대금을 깎아 달라고 할 수 있어요.",
+        "example": "숙소가 광고와 달라 여행사에 바로잡아 달라고 요구했어요.",
+        "limit": "출발 전 해제는 자유롭지만 상대방에게 생긴 손해는 배상해야 할 수 있어요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C674%EC%A1%B0%EC%9D%982%EC%A1%B0",
+          "locator": "여행계약",
+          "checkedAt": "2026-12-15",
+          "claim": "한쪽이 운송, 숙박, 관광 같은 여행 서비스를 묶어 제공하고 상대방이 대금을 내기로 하는 계약",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-fed811ab025c",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "여행계약 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "대금을 내고 항공권, 호텔, 관광 일정이 하나로 묶인 상품을 예약했어요. 2016년부터 민법에 따로 규정이 생긴 이런 약속의 종류는?",
+      "hint": "출발 전에는 언제든 해제할 수 있어요.",
+      "choices": [
+        "여행계약",
+        "매매",
+        "증여",
+        "대리"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "매매",
+          "reason": "‘매매’의 뜻은 ‘한쪽이 재산을 넘겨주고 상대가 그 값을 치르기로 하는 계약’이에요."
+        },
+        {
+          "choice": "증여",
+          "reason": "‘증여’의 뜻은 ‘대가 없이 재산을 주기로 하고 상대가 받기로 하는 계약’이에요."
+        },
+        {
+          "choice": "대리",
+          "reason": "‘대리’의 뜻은 ‘다른 사람이 본인 이름으로 법률행위를 하고 그 효과가 본인에게 생기는 제도’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-5ab1b5d6b4fa",
+      "conceptId": "v1-harbor-5ab1b5d6b4fa",
+      "number": 9614,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "채무면제",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "채권자가 채무자에게 빚을 없애 주겠다는 뜻을 밝혀 채권을 소멸시키는 것",
+      "explanation": "채권자가 채무자에게 빚을 없애 주겠다는 뜻을 밝혀 채권을 소멸시키는 것. 채무자의 동의 없이 채권자 혼자의 의사표시로 효력이 생겨요. 사장님이 거래처에 남은 외상값을 받지 않겠다고 알렸어요. 그 채권에 질권을 잡은 사람처럼 정당한 이익을 가진 제3자에게는 내세우지 못해요.",
+      "whyItMatters": "채무자의 동의 없이 채권자 혼자의 의사표시로 효력이 생겨요.",
+      "learning": {
+        "oneLine": "채권자가 채무자에게 빚을 없애 주겠다는 뜻을 밝혀 채권을 소멸시키는 것",
+        "why": "채무자의 동의 없이 채권자 혼자의 의사표시로 효력이 생겨요.",
+        "example": "사장님이 거래처에 남은 외상값을 받지 않겠다고 알렸어요.",
+        "limit": "그 채권에 질권을 잡은 사람처럼 정당한 이익을 가진 제3자에게는 내세우지 못해요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C506%EC%A1%B0",
+          "locator": "채무면제",
+          "checkedAt": "2026-12-15",
+          "claim": "채권자가 채무자에게 빚을 없애 주겠다는 뜻을 밝혀 채권을 소멸시키는 것",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-5ab1b5d6b4fa",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "채무면제 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "친구에게 빌려준 50만 원을 두고 \"그 돈은 안 갚아도 돼\"라고 문자를 보냈어요. 친구가 동의하지 않아도 이 뜻이 전해지면 돈을 받을 권리가 사라져요. 이것은?",
+      "hint": "빌려준 사람 혼자 할 수 있어요.",
+      "choices": [
+        "채무면제",
+        "증여",
+        "변제",
+        "해지"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "증여",
+          "reason": "‘증여’의 뜻은 ‘대가 없이 재산을 주기로 하고 상대가 받기로 하는 계약’이에요."
+        },
+        {
+          "choice": "변제",
+          "reason": "‘변제’의 뜻은 ‘채무자가 약속한 대로 이행해 빚을 없애는 것’이에요."
+        },
+        {
+          "choice": "해지",
+          "reason": "‘해지’의 뜻은 ‘계속되는 계약을 앞으로만 끝내는 것’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-fb0366ad08f9",
+      "conceptId": "v1-harbor-fb0366ad08f9",
+      "number": 9615,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "경계표",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "이웃한 땅 사이의 경계를 표시하려고 세우는 말뚝, 표지석 같은 시설",
+      "explanation": "이웃한 땅 사이의 경계를 표시하려고 세우는 말뚝, 표지석 같은 시설. 이웃 땅 주인은 함께 비용을 내고 이것이나 담을 세울 수 있어요. 옆 땅 주인과 반씩 돈을 내 땅 사이에 표지석을 세웠어요. 설치 비용은 반씩 내지만 측량 비용은 땅 넓이에 비례해 나누고, 다른 관습이 있으면 그에 따라요.",
+      "whyItMatters": "이웃 땅 주인은 함께 비용을 내고 이것이나 담을 세울 수 있어요.",
+      "learning": {
+        "oneLine": "이웃한 땅 사이의 경계를 표시하려고 세우는 말뚝, 표지석 같은 시설",
+        "why": "이웃 땅 주인은 함께 비용을 내고 이것이나 담을 세울 수 있어요.",
+        "example": "옆 땅 주인과 반씩 돈을 내 땅 사이에 표지석을 세웠어요.",
+        "limit": "설치 비용은 반씩 내지만 측량 비용은 땅 넓이에 비례해 나누고, 다른 관습이 있으면 그에 따라요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C237%EC%A1%B0",
+          "locator": "경계표",
+          "checkedAt": "2026-12-15",
+          "claim": "이웃한 땅 사이의 경계를 표시하려고 세우는 말뚝, 표지석 같은 시설",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-fb0366ad08f9",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "경계표 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "나란히 붙은 두 땅의 주인이 땅이 나뉘는 곳에 말뚝과 돌을 세우기로 했어요. 민법상 비용은 원칙적으로 반씩 내요. 이렇게 땅 사이에 세우는 시설을 민법에서 부르는 말은?",
+      "hint": "측량 비용은 땅 넓이에 비례해 나눠요.",
+      "choices": [
+        "경계표",
+        "주위토지통행권",
+        "공유",
+        "등기권리증"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "주위토지통행권",
+          "reason": "‘주위토지통행권’의 뜻은 ‘공공 도로로 나갈 통로가 없는 땅의 주인이 주위 땅을 지나가거나 통로를 낼 수 있는 권리’이에요."
+        },
+        {
+          "choice": "공유",
+          "reason": "‘공유’의 뜻은 ‘한 물건을 여러 사람이 지분으로 나눠 가지는 것’이에요."
+        },
+        {
+          "choice": "등기권리증",
+          "reason": "‘등기권리증’의 뜻은 ‘등기를 마친 사람에게 등기소가 내주는 권리 증명 서류로, 지금은 '등기필정보 및 등기완료통지서'로 나와요.’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-dc0b2cba4504",
+      "conceptId": "v1-harbor-dc0b2cba4504",
+      "number": 9616,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "주위토지통행권",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "공공 도로로 나갈 통로가 없는 땅의 주인이 주위 땅을 지나가거나 통로를 낼 수 있는 권리",
+      "explanation": "공공 도로로 나갈 통로가 없는 땅의 주인이 주위 땅을 지나가거나 통로를 낼 수 있는 권리. 길 없는 땅도 쓸 수 있게 하되 이웃의 손해는 최소로 하도록 조정해요. 길이 없는 밭 주인이 옆 땅 가장자리로 다닐 수 있게 됐어요. 손해가 가장 적은 장소와 방법을 골라야 하고, 이웃 땅 주인에게 생긴 손해는 보상해야 해요.",
+      "whyItMatters": "길 없는 땅도 쓸 수 있게 하되 이웃의 손해는 최소로 하도록 조정해요.",
+      "learning": {
+        "oneLine": "공공 도로로 나갈 통로가 없는 땅의 주인이 주위 땅을 지나가거나 통로를 낼 수 있는 권리",
+        "why": "길 없는 땅도 쓸 수 있게 하되 이웃의 손해는 최소로 하도록 조정해요.",
+        "example": "길이 없는 밭 주인이 옆 땅 가장자리로 다닐 수 있게 됐어요.",
+        "limit": "손해가 가장 적은 장소와 방법을 골라야 하고, 이웃 땅 주인에게 생긴 손해는 보상해야 해요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C219%EC%A1%B0",
+          "locator": "주위토지통행권",
+          "checkedAt": "2026-12-15",
+          "claim": "공공 도로로 나갈 통로가 없는 땅의 주인이 주위 땅을 지나가거나 통로를 낼 수 있는 권리",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-dc0b2cba4504",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "주위토지통행권 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "길과 닿지 않은 땅을 산 사람이 큰길로 나가려면 이웃 땅을 지나가야만 했어요. 민법은 이럴 때 이웃 땅을 지나가거나 필요하면 길을 낼 수 있게 하되, 손해가 가장 적은 곳을 고르고 보상하게 해요. 이것을 부르는 말은?",
+      "hint": "흔히 맹지라고 부르는 땅에서 문제 돼요.",
+      "choices": [
+        "주위토지통행권",
+        "경계표",
+        "생활방해",
+        "소유권"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "경계표",
+          "reason": "‘경계표’의 뜻은 ‘이웃한 땅 사이의 경계를 표시하려고 세우는 말뚝, 표지석 같은 시설’이에요."
+        },
+        {
+          "choice": "생활방해",
+          "reason": "‘생활방해’의 뜻은 ‘매연, 열, 소음, 진동 같은 것이 이웃 땅에 넘어가 이웃 사람의 생활에 고통을 주는 것’이에요."
+        },
+        {
+          "choice": "소유권",
+          "reason": "‘소유권’의 뜻은 ‘물건을 사용하고, 이익을 얻고, 처분할 수 있는 권리’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-875ee504619f",
+      "conceptId": "v1-harbor-875ee504619f",
+      "number": 9617,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "쌍무계약",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "계약 당사자 양쪽이 서로 대가 관계에 있는 의무를 지는 계약",
+      "explanation": "계약 당사자 양쪽이 서로 대가 관계에 있는 의무를 지는 계약. 상대가 자기 의무를 이행할 때까지 내 의무 이행을 거절할 수 있는 동시이행항변권이 생겨요. 집주인은 집을 빌려주고 세입자는 차임을 내는 임대차도 여기에 들어가요. 한쪽만 의무를 지는 증여 같은 계약에는 이런 맞교환 원리가 적용되지 않아요.",
+      "whyItMatters": "상대가 자기 의무를 이행할 때까지 내 의무 이행을 거절할 수 있는 동시이행항변권이 생겨요.",
+      "learning": {
+        "oneLine": "계약 당사자 양쪽이 서로 대가 관계에 있는 의무를 지는 계약",
+        "why": "상대가 자기 의무를 이행할 때까지 내 의무 이행을 거절할 수 있는 동시이행항변권이 생겨요.",
+        "example": "집주인은 집을 빌려주고 세입자는 차임을 내는 임대차도 여기에 들어가요.",
+        "limit": "한쪽만 의무를 지는 증여 같은 계약에는 이런 맞교환 원리가 적용되지 않아요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C536%EC%A1%B0",
+          "locator": "쌍무계약",
+          "checkedAt": "2026-12-15",
+          "claim": "계약 당사자 양쪽이 서로 대가 관계에 있는 의무를 지는 계약",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-875ee504619f",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "쌍무계약 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "중고차를 사고팔면서, 판 사람은 차를 넘길 의무가, 산 사람은 돈을 낼 의무가 서로 맞물려 생겼어요. 이처럼 양쪽 모두 서로 대가가 되는 의무를 지는 형태를 부르는 말은?",
+      "hint": "서로 의무를 주고받아요.",
+      "choices": [
+        "쌍무계약",
+        "증여",
+        "합의",
+        "계약 자유의 원칙"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "증여",
+          "reason": "‘증여’의 뜻은 ‘대가 없이 재산을 주기로 하고 상대가 받기로 하는 계약’이에요."
+        },
+        {
+          "choice": "합의",
+          "reason": "‘합의’의 뜻은 ‘당사자들의 의사가 서로 일치하는 것’이에요."
+        },
+        {
+          "choice": "계약 자유의 원칙",
+          "reason": "‘계약 자유의 원칙’의 뜻은 ‘계약 상대, 내용, 방식을 당사자가 자유롭게 정할 수 있다는 원칙’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-5099bec83b64",
+      "conceptId": "v1-harbor-5099bec83b64",
+      "number": 9618,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "악의",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "법률에서 어떤 사실이나 사정을 알고 있는 상태",
+      "explanation": "법률에서 어떤 사실이나 사정을 알고 있는 상태. 같은 거래라도 사정을 알았는지에 따라 보호받는 정도와 돌려줄 범위가 달라져요. 잘못 들어온 돈인 줄 알면서 쓴 사람은 받은 돈에 이자까지 붙여 돌려줘야 했어요. 남을 해치려는 나쁜 마음이라는 뜻은 아니에요.",
+      "whyItMatters": "같은 거래라도 사정을 알았는지에 따라 보호받는 정도와 돌려줄 범위가 달라져요.",
+      "learning": {
+        "oneLine": "법률에서 어떤 사실이나 사정을 알고 있는 상태",
+        "why": "같은 거래라도 사정을 알았는지에 따라 보호받는 정도와 돌려줄 범위가 달라져요.",
+        "example": "잘못 들어온 돈인 줄 알면서 쓴 사람은 받은 돈에 이자까지 붙여 돌려줘야 했어요.",
+        "limit": "남을 해치려는 나쁜 마음이라는 뜻은 아니에요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C748%EC%A1%B0",
+          "locator": "악의",
+          "checkedAt": "2026-12-15",
+          "claim": "법률에서 어떤 사실이나 사정을 알고 있는 상태",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-5099bec83b64",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "악의 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "친구가 빌려 간 내 노트북을 몰래 팔았는데, 산 사람은 그게 남의 물건이라는 사실을 이미 알고 있었어요. 민법에서 이렇게 어떤 사정을 알고 있는 상태를 부르는 말은?",
+      "hint": "나쁜 마음이라는 뜻이 아니에요.",
+      "choices": [
+        "악의",
+        "선의",
+        "중과실",
+        "과실"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "선의",
+          "reason": "‘선의’의 뜻은 ‘어떤 사실을 모르는 것’이에요."
+        },
+        {
+          "choice": "중과실",
+          "reason": "‘중과실’의 뜻은 ‘조금만 주의했어도 쉽게 알 수 있었을 일을 크게 소홀히 해 놓친 것’이에요."
+        },
+        {
+          "choice": "과실",
+          "reason": "‘과실’의 뜻은 ‘마땅히 해야 할 주의를 다하지 않은 것’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-d547e269fce1",
+      "conceptId": "v1-harbor-d547e269fce1",
+      "number": 9619,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "간주",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "사실이 그렇지 않더라도 법이 그렇다고 확정해 다루는 것으로, 조문에서는 흔히 \"~로 본다\"라고 써요",
+      "explanation": "사실이 그렇지 않더라도 법이 그렇다고 확정해 다루는 것으로, 조문에서는 흔히 \"~로 본다\"라고 써요. 반대 증거만으로 뒤집을 수 없어 법률관계를 확실하게 정리해요. 만 19세가 안 된 사람이 혼인하면 민법상 성년자로 봐요. 반대 증거로 뒤집을 수 있는 \"추정\"과는 달라요.",
+      "whyItMatters": "반대 증거만으로 뒤집을 수 없어 법률관계를 확실하게 정리해요.",
+      "learning": {
+        "oneLine": "사실이 그렇지 않더라도 법이 그렇다고 확정해 다루는 것으로, 조문에서는 흔히 \"~로 본다\"라고 써요",
+        "why": "반대 증거만으로 뒤집을 수 없어 법률관계를 확실하게 정리해요.",
+        "example": "만 19세가 안 된 사람이 혼인하면 민법상 성년자로 봐요.",
+        "limit": "반대 증거로 뒤집을 수 있는 \"추정\"과는 달라요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C28%EC%A1%B0",
+          "locator": "간주",
+          "checkedAt": "2026-12-15",
+          "claim": "사실이 그렇지 않더라도 법이 그렇다고 확정해 다루는 것으로, 조문에서는 흔히 \"~로 본다\"라고 써요",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-d547e269fce1",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "간주 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "실종선고를 받은 사람은 실제로 살아 있더라도 법적으로는 사망한 것으로 \"본다\"고 해요. 반대 증거를 내는 것만으로는 바뀌지 않고, 선고를 취소해야만 바뀌어요. 이렇게 법이 사실과 상관없이 그렇다고 정해 버리는 것을 부르는 말은?",
+      "hint": "추정과 달리 반증만으로 뒤집히지 않아요.",
+      "choices": [
+        "간주",
+        "동시사망",
+        "최고",
+        "선의"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "동시사망",
+          "reason": "‘동시사망’의 뜻은 ‘두 사람 이상이 같은 사고로 숨지고 누가 먼저인지 알 수 없을 때 같은 때 숨진 것으로 추정하는 규칙’이에요."
+        },
+        {
+          "choice": "최고",
+          "reason": "‘최고’의 뜻은 ‘상대에게 일정한 행위를 하라고 요구하는 것’이에요."
+        },
+        {
+          "choice": "선의",
+          "reason": "‘선의’의 뜻은 ‘어떤 사실을 모르는 것’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-1a3dcd93b402",
+      "conceptId": "v1-harbor-1a3dcd93b402",
+      "number": 9620,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "중과실",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "조금만 주의했어도 쉽게 알 수 있었을 일을 크게 소홀히 해 놓친 것",
+      "explanation": "조금만 주의했어도 쉽게 알 수 있었을 일을 크게 소홀히 해 놓친 것. 착오 취소처럼 법이 보호해 주는 경우에도 이 정도 부주의가 있으면 보호하지 않기도 해요. 계약서 금액을 전혀 확인하지 않고 도장을 찍은 사람이 나중에 착오라며 취소하려 했지만 받아들여지지 않았어요. 보통의 가벼운 부주의는 경과실이라고 해서 구별해요.",
+      "whyItMatters": "착오 취소처럼 법이 보호해 주는 경우에도 이 정도 부주의가 있으면 보호하지 않기도 해요.",
+      "learning": {
+        "oneLine": "조금만 주의했어도 쉽게 알 수 있었을 일을 크게 소홀히 해 놓친 것",
+        "why": "착오 취소처럼 법이 보호해 주는 경우에도 이 정도 부주의가 있으면 보호하지 않기도 해요.",
+        "example": "계약서 금액을 전혀 확인하지 않고 도장을 찍은 사람이 나중에 착오라며 취소하려 했지만 받아들여지지 않았어요.",
+        "limit": "보통의 가벼운 부주의는 경과실이라고 해서 구별해요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C109%EC%A1%B0",
+          "locator": "중과실",
+          "checkedAt": "2026-12-15",
+          "claim": "조금만 주의했어도 쉽게 알 수 있었을 일을 크게 소홀히 해 놓친 것",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-1a3dcd93b402",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "중과실 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "계약서에 금액을 쓰면서 숫자 0을 하나 더 붙였는데, 다시 읽어 보지도 않고 도장을 찍었어요. 조금만 살폈어도 바로 알 수 있었던 실수라, 민법상 착오를 이유로 취소할 수 없었어요. 이렇게 주의를 크게 소홀히 한 것을 부르는 말은?",
+      "hint": "보통 사람이라면 쉽게 피했을 실수예요.",
+      "choices": [
+        "중과실",
+        "악의",
+        "고의",
+        "선의"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "악의",
+          "reason": "‘악의’의 뜻은 ‘법률에서 어떤 사실이나 사정을 알고 있는 상태’이에요."
+        },
+        {
+          "choice": "고의",
+          "reason": "‘고의’의 뜻은 ‘결과가 생길 것을 알면서도 그 행위를 하는 마음 상태’이에요."
+        },
+        {
+          "choice": "선의",
+          "reason": "‘선의’의 뜻은 ‘어떤 사실을 모르는 것’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-1b3491b1fb90",
+      "conceptId": "v1-harbor-1b3491b1fb90",
+      "number": 9621,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "생활방해",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "매연, 열, 소음, 진동 같은 것이 이웃 땅에 넘어가 이웃 사람의 생활에 고통을 주는 것",
+      "explanation": "매연, 열, 소음, 진동 같은 것이 이웃 땅에 넘어가 이웃 사람의 생활에 고통을 주는 것. 토지 소유자는 이웃에 이런 피해를 주지 않도록 적당한 조치를 할 의무가 있어요. 옆 공장의 밤샘 소음과 진동 때문에 주민들이 방음벽과 방진 시설을 요구했어요. 그 지역에서 통상 참을 만한 정도라면 이웃도 참아야 해요.",
+      "whyItMatters": "토지 소유자는 이웃에 이런 피해를 주지 않도록 적당한 조치를 할 의무가 있어요.",
+      "learning": {
+        "oneLine": "매연, 열, 소음, 진동 같은 것이 이웃 땅에 넘어가 이웃 사람의 생활에 고통을 주는 것",
+        "why": "토지 소유자는 이웃에 이런 피해를 주지 않도록 적당한 조치를 할 의무가 있어요.",
+        "example": "옆 공장의 밤샘 소음과 진동 때문에 주민들이 방음벽과 방진 시설을 요구했어요.",
+        "limit": "그 지역에서 통상 참을 만한 정도라면 이웃도 참아야 해요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C217%EC%A1%B0",
+          "locator": "생활방해",
+          "checkedAt": "2026-12-15",
+          "claim": "매연, 열, 소음, 진동 같은 것이 이웃 땅에 넘어가 이웃 사람의 생활에 고통을 주는 것",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-1b3491b1fb90",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "생활방해 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "옆 공장에서 밤낮으로 나는 큰 진동과 매연 때문에 주민들이 잠을 못 자고 괴로워했어요. 민법은 토지 소유자가 이웃에 이런 고통을 주지 않도록 조치할 의무를 지워요. 이렇게 소음, 매연 등으로 이웃을 괴롭히는 것을 부르는 말은?",
+      "hint": "보통 참을 만한 정도면 이웃도 참아야 해요.",
+      "choices": [
+        "생활방해",
+        "주위토지통행권",
+        "손해배상",
+        "원상회복"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "주위토지통행권",
+          "reason": "‘주위토지통행권’의 뜻은 ‘공공 도로로 나갈 통로가 없는 땅의 주인이 주위 땅을 지나가거나 통로를 낼 수 있는 권리’이에요."
+        },
+        {
+          "choice": "손해배상",
+          "reason": "‘손해배상’의 뜻은 ‘남에게 끼친 손해를 돈 등으로 메워 주는 것’이에요."
+        },
+        {
+          "choice": "원상회복",
+          "reason": "‘원상회복’의 뜻은 ‘계약이 없어진 뒤 서로 받은 것을 돌려줘 원래 상태로 되돌리는 것’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-896c6169fe53",
+      "conceptId": "v1-harbor-896c6169fe53",
+      "number": 9622,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "부정행위",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "부부의 정조 의무를 저버린 행동으로, 성관계까지 가지 않았더라도 넓게 인정되는 재판상 이혼 사유",
+      "explanation": "부부의 정조 의무를 저버린 행동으로, 성관계까지 가지 않았더라도 넓게 인정되는 재판상 이혼 사유. 민법이 정한 재판상 이혼 사유의 첫째로, 위자료 청구의 근거도 돼요. 배우자가 다른 사람과 연인처럼 여행을 다닌 사실이 드러나 법원에 이혼을 청구했어요. 미리 동의했거나 나중에 용서했으면, 또는 안 날부터 6개월, 있은 날부터 2년이 지나면 이 이유로 이혼을 청구할 수 없어요.",
+      "whyItMatters": "민법이 정한 재판상 이혼 사유의 첫째로, 위자료 청구의 근거도 돼요.",
+      "learning": {
+        "oneLine": "부부의 정조 의무를 저버린 행동으로, 성관계까지 가지 않았더라도 넓게 인정되는 재판상 이혼 사유",
+        "why": "민법이 정한 재판상 이혼 사유의 첫째로, 위자료 청구의 근거도 돼요.",
+        "example": "배우자가 다른 사람과 연인처럼 여행을 다닌 사실이 드러나 법원에 이혼을 청구했어요.",
+        "limit": "미리 동의했거나 나중에 용서했으면, 또는 안 날부터 6개월, 있은 날부터 2년이 지나면 이 이유로 이혼을 청구할 수 없어요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C840%EC%A1%B0",
+          "locator": "부정행위",
+          "checkedAt": "2026-12-15",
+          "claim": "부부의 정조 의무를 저버린 행동으로, 성관계까지 가지 않았더라도 넓게 인정되는 재판상 이혼 사유",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-896c6169fe53",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "부정행위 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "남편이 다른 사람과 연인처럼 지내 온 사실을 알게 된 아내가 법원에 이혼을 청구했어요. 민법이 정한 재판상 이혼 사유 중 첫째인, 부부의 정조 의무를 저버린 이런 행동을 부르는 말은?",
+      "hint": "꼭 성관계까지 있어야 하는 것은 아니에요.",
+      "choices": [
+        "부정행위",
+        "근친혼",
+        "사실혼",
+        "악의"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "근친혼",
+          "reason": "‘근친혼’의 뜻은 ‘8촌 이내 혈족처럼 민법이 정한 가까운 친족 사이의 혼인’이에요."
+        },
+        {
+          "choice": "사실혼",
+          "reason": "‘사실혼’의 뜻은 ‘부부로 함께 살지만 혼인신고를 하지 않은 관계’이에요."
+        },
+        {
+          "choice": "악의",
+          "reason": "‘악의’의 뜻은 ‘법률에서 어떤 사실이나 사정을 알고 있는 상태’이에요."
+        }
+      ]
+    }
+  ],
+  "retired": [
+    {
+      "id": "v1-harbor-8dd73998d4ab",
+      "conceptId": "v1-harbor-8dd73998d4ab",
+      "number": 1902,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "이혼",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "부부가 혼인 관계를 법적으로 끝내는 것",
+      "explanation": "부부가 혼인 관계를 법적으로 끝내는 것. 재산 분할, 양육 같은 문제를 함께 정해요. 합의한 부부가 숙려 기간 뒤 법원 확인을 받아 신고했어요. 자녀가 있으면 숙려 기간이 더 길어요.",
+      "whyItMatters": "재산 분할, 양육 같은 문제를 함께 정해요.",
+      "learning": {
+        "oneLine": "부부가 혼인 관계를 법적으로 끝내는 것",
+        "why": "재산 분할, 양육 같은 문제를 함께 정해요.",
+        "example": "합의한 부부가 숙려 기간 뒤 법원 확인을 받아 신고했어요.",
+        "limit": "자녀가 있으면 숙려 기간이 더 길어요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C834%EC%A1%B0",
+          "locator": "이혼",
+          "checkedAt": "2026-12-15",
+          "claim": "부부가 혼인 관계를 법적으로 끝내는 것",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-8dd73998d4ab",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "이혼 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "부부가 더는 함께 살지 않기로 하고, 법원의 확인을 받아 신고해 부부 관계를 끝냈어요. 이것은?",
+      "hint": "혼인을 끝내요.",
+      "choices": [
+        "이혼",
+        "혼인",
+        "증여",
+        "유언"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "혼인",
+          "reason": "‘혼인’의 뜻은 ‘법률이 정한 신고로 성립하는 부부 관계’이에요."
+        },
+        {
+          "choice": "증여",
+          "reason": "‘증여’의 뜻은 ‘대가 없이 재산을 주기로 하고 상대가 받기로 하는 계약’이에요."
+        },
+        {
+          "choice": "유언",
+          "reason": "‘유언’의 뜻은 ‘죽은 뒤 재산 등을 어떻게 할지 법이 정한 방식으로 남기는 뜻’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-14f0c282f128",
+      "conceptId": "v1-harbor-14f0c282f128",
+      "number": 1903,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "양육비",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "자녀를 키우는 데 드는 비용, 또는 따로 사는 부모가 나눠 내는 그 돈",
+      "explanation": "자녀를 키우는 데 드는 비용, 또는 따로 사는 부모가 나눠 내는 그 돈. 부모 모두 자녀를 키울 책임이 있어요. 이혼 뒤 아빠가 매달 아이 몫으로 돈을 보냈어요. 안 주면 법원 명령 등으로 받아 낼 수 있어요.",
+      "whyItMatters": "부모 모두 자녀를 키울 책임이 있어요.",
+      "learning": {
+        "oneLine": "자녀를 키우는 데 드는 비용, 또는 따로 사는 부모가 나눠 내는 그 돈",
+        "why": "부모 모두 자녀를 키울 책임이 있어요.",
+        "example": "이혼 뒤 아빠가 매달 아이 몫으로 돈을 보냈어요.",
+        "limit": "안 주면 법원 명령 등으로 받아 낼 수 있어요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C837%EC%A1%B0",
+          "locator": "양육비",
+          "checkedAt": "2026-12-15",
+          "claim": "자녀를 키우는 데 드는 비용, 또는 따로 사는 부모가 나눠 내는 그 돈",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-14f0c282f128",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "양육비 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "이혼 뒤 아이를 키우지 않는 아빠가 아이가 자라는 데 드는 돈을 매달 엄마에게 보내기로 했어요. 이 돈은?",
+      "hint": "아이를 키우는 데 드는 돈이에요.",
+      "choices": [
+        "양육비",
+        "위약금",
+        "보증금",
+        "계약금"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "위약금",
+          "reason": "‘위약금’의 뜻은 ‘약속을 어긴 경우 내기로 정한 금액’이에요."
+        },
+        {
+          "choice": "보증금",
+          "reason": "‘보증금’의 뜻은 ‘계약 의무 등을 담보하려고 맡겨두는 돈’이에요."
+        },
+        {
+          "choice": "계약금",
+          "reason": "‘계약금’의 뜻은 ‘계약을 맺으며 먼저 지급하는 돈’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-607c7999e521",
+      "conceptId": "v1-harbor-607c7999e521",
+      "number": 1944,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "약혼",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "장래에 혼인하기로 하는 약속",
+      "explanation": "장래에 혼인하기로 하는 약속. 약속을 깬 쪽에 손해배상을 청구할 근거가 돼요. 양가 상견례 뒤 결혼하기로 약속했어요. 억지로 결혼하라고 강제할 수는 없어요.",
+      "whyItMatters": "약속을 깬 쪽에 손해배상을 청구할 근거가 돼요.",
+      "learning": {
+        "oneLine": "장래에 혼인하기로 하는 약속",
+        "why": "약속을 깬 쪽에 손해배상을 청구할 근거가 돼요.",
+        "example": "양가 상견례 뒤 결혼하기로 약속했어요.",
+        "limit": "억지로 결혼하라고 강제할 수는 없어요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C800%EC%A1%B0",
+          "locator": "약혼",
+          "checkedAt": "2026-12-15",
+          "claim": "장래에 혼인하기로 하는 약속",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-607c7999e521",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "약혼 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "두 사람이 장래에 결혼하기로 서로 약속했어요. 아직 신고는 하지 않은 이 약속은?",
+      "hint": "결혼 전에 하는 약속이에요.",
+      "choices": [
+        "약혼",
+        "혼인",
+        "사실혼",
+        "입양"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "혼인",
+          "reason": "‘혼인’의 뜻은 ‘법률이 정한 신고로 성립하는 부부 관계’이에요."
+        },
+        {
+          "choice": "사실혼",
+          "reason": "‘사실혼’의 뜻은 ‘부부로 함께 살지만 혼인신고를 하지 않은 관계’이에요."
+        },
+        {
+          "choice": "입양",
+          "reason": "‘입양’의 뜻은 ‘법적 절차로 친부모가 아닌 사람과 부모·자녀 관계를 맺는 것’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-27cc99faa1f1",
+      "conceptId": "v1-harbor-27cc99faa1f1",
+      "number": 1946,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "입양",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "법적 절차로 친부모가 아닌 사람과 부모·자녀 관계를 맺는 것",
+      "explanation": "법적 절차로 친부모가 아닌 사람과 부모·자녀 관계를 맺는 것. 보호가 필요한 아이에게 가정을 만들어 줘요. 아이를 키우던 부부가 법적인 부모가 됐어요. 미성년자를 입양하려면 가정법원의 허가가 필요해요.",
+      "whyItMatters": "보호가 필요한 아이에게 가정을 만들어 줘요.",
+      "learning": {
+        "oneLine": "법적 절차로 친부모가 아닌 사람과 부모·자녀 관계를 맺는 것",
+        "why": "보호가 필요한 아이에게 가정을 만들어 줘요.",
+        "example": "아이를 키우던 부부가 법적인 부모가 됐어요.",
+        "limit": "미성년자를 입양하려면 가정법원의 허가가 필요해요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C867%EC%A1%B0",
+          "locator": "입양",
+          "checkedAt": "2026-12-15",
+          "claim": "법적 절차로 친부모가 아닌 사람과 부모·자녀 관계를 맺는 것",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-27cc99faa1f1",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "입양 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "아이를 낳지 않았지만 법적인 절차를 거쳐 그 아이의 부모가 되었어요. 이렇게 법으로 부모와 자녀 관계를 만드는 것은?",
+      "hint": "핏줄이 아니어도 가족이 돼요.",
+      "choices": [
+        "입양",
+        "혼인",
+        "친권",
+        "상속"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "혼인",
+          "reason": "‘혼인’의 뜻은 ‘법률이 정한 신고로 성립하는 부부 관계’이에요."
+        },
+        {
+          "choice": "친권",
+          "reason": "‘친권’의 뜻은 ‘부모가 미성년 자녀를 보호·교양하고 재산을 관리하는 권리와 의무’이에요."
+        },
+        {
+          "choice": "상속",
+          "reason": "‘상속’의 뜻은 ‘사람이 사망하면 그 사람의 재산과 빚이 가족 등에게 넘어가는 것’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-3ff7f57215bc",
+      "conceptId": "v1-harbor-3ff7f57215bc",
+      "number": 1949,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "차용증",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "돈을 빌린 사실과 금액, 갚을 날 등을 적은 문서",
+      "explanation": "돈을 빌린 사실과 금액, 갚을 날 등을 적은 문서. 나중에 돈을 빌려준 사실을 증명하는 증거가 돼요. 500만 원을 빌려주며 친구의 서명을 받은 문서를 받았어요. 문서가 없어도 계좌이체 기록 등으로 증명할 수 있어요.",
+      "whyItMatters": "나중에 돈을 빌려준 사실을 증명하는 증거가 돼요.",
+      "learning": {
+        "oneLine": "돈을 빌린 사실과 금액, 갚을 날 등을 적은 문서",
+        "why": "나중에 돈을 빌려준 사실을 증명하는 증거가 돼요.",
+        "example": "500만 원을 빌려주며 친구의 서명을 받은 문서를 받았어요.",
+        "limit": "문서가 없어도 계좌이체 기록 등으로 증명할 수 있어요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C598%EC%A1%B0",
+          "locator": "차용증",
+          "checkedAt": "2026-12-15",
+          "claim": "돈을 빌린 사실과 금액, 갚을 날 등을 적은 문서",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-3ff7f57215bc",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "차용증 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "친구에게 500만 원을 빌려주면서 빌린 금액과 갚을 날짜를 적고 친구의 서명을 받은 문서는?",
+      "hint": "빌린 사실을 적은 문서예요.",
+      "choices": [
+        "차용증",
+        "내용증명",
+        "계약금",
+        "위약금"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "내용증명",
+          "reason": "‘내용증명’의 뜻은 ‘보낸 글의 내용과 날짜를 우체국이 증명해 주는 우편’이에요."
+        },
+        {
+          "choice": "계약금",
+          "reason": "‘계약금’의 뜻은 ‘계약을 맺으며 먼저 지급하는 돈’이에요."
+        },
+        {
+          "choice": "위약금",
+          "reason": "‘위약금’의 뜻은 ‘약속을 어긴 경우 내기로 정한 금액’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-6e93b195dff7",
+      "conceptId": "v1-harbor-6e93b195dff7",
+      "number": 1998,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "배우자",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "혼인으로 맺어진 남편이나 아내",
+      "explanation": "혼인으로 맺어진 남편이나 아내. 상속과 부양에서 가장 가까운 가족으로 보호받아요. 혼인신고 뒤 아내가 법적인 상대방이 됐어요. 이혼하면 이 지위를 잃어요.",
+      "whyItMatters": "상속과 부양에서 가장 가까운 가족으로 보호받아요.",
+      "learning": {
+        "oneLine": "혼인으로 맺어진 남편이나 아내",
+        "why": "상속과 부양에서 가장 가까운 가족으로 보호받아요.",
+        "example": "혼인신고 뒤 아내가 법적인 상대방이 됐어요.",
+        "limit": "이혼하면 이 지위를 잃어요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C812%EC%A1%B0",
+          "locator": "배우자",
+          "checkedAt": "2026-12-15",
+          "claim": "혼인으로 맺어진 남편이나 아내",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-6e93b195dff7",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "배우자 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "혼인신고를 해 법적으로 부부가 된 상대방을 법에서 부르는 말은?",
+      "hint": "부부는 서로 부양할 의무가 있어요.",
+      "choices": [
+        "배우자",
+        "채권자",
+        "상속인",
+        "법정대리인"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "채권자",
+          "reason": "‘채권자’의 뜻은 ‘다른 사람에게 돈이나 행위를 요구할 권리를 가진 사람’이에요."
+        },
+        {
+          "choice": "상속인",
+          "reason": "‘상속인’의 뜻은 ‘돌아가신 분의 재산과 빚을 물려받는 사람’이에요."
+        },
+        {
+          "choice": "법정대리인",
+          "reason": "‘법정대리인’의 뜻은 ‘법률에 따라 미성년자 등을 대신해 법률행위를 하거나 동의하는 사람’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-ecde5608e835",
+      "conceptId": "v1-harbor-ecde5608e835",
+      "number": 2003,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "유실물",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "주인이 잃어버린 물건",
+      "explanation": "주인이 잃어버린 물건. 주운 사람은 주인에게 돌려주거나 경찰에 맡겨야 해요. 길에서 주운 지갑을 경찰서에 맡겼어요. 경찰에 맡기고 공고한 뒤 6개월 안에 주인이 나타나지 않으면 주운 사람이 가질 수 있어요.",
+      "whyItMatters": "주운 사람은 주인에게 돌려주거나 경찰에 맡겨야 해요.",
+      "learning": {
+        "oneLine": "주인이 잃어버린 물건",
+        "why": "주운 사람은 주인에게 돌려주거나 경찰에 맡겨야 해요.",
+        "example": "길에서 주운 지갑을 경찰서에 맡겼어요.",
+        "limit": "경찰에 맡기고 공고한 뒤 6개월 안에 주인이 나타나지 않으면 주운 사람이 가질 수 있어요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C253%EC%A1%B0",
+          "locator": "유실물",
+          "checkedAt": "2026-12-15",
+          "claim": "주인이 잃어버린 물건",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-ecde5608e835",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "유실물 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "길에서 주운 지갑처럼, 주인이 잃어버린 물건을 법에서 부르는 말은?",
+      "hint": "주운 사람은 7일 안에 주인에게 돌려주거나 경찰에 맡겨야 해요.",
+      "choices": [
+        "유실물",
+        "부동산",
+        "증여",
+        "보증금"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "부동산",
+          "reason": "‘부동산’의 뜻은 ‘토지와 그 정착물’이에요."
+        },
+        {
+          "choice": "증여",
+          "reason": "‘증여’의 뜻은 ‘대가 없이 재산을 주기로 하고 상대가 받기로 하는 계약’이에요."
+        },
+        {
+          "choice": "보증금",
+          "reason": "‘보증금’의 뜻은 ‘계약 의무 등을 담보하려고 맡겨두는 돈’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-f2e6921d5ed8",
+      "conceptId": "v1-harbor-f2e6921d5ed8",
+      "number": 2005,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "주소",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "사람이 생활의 근거로 삼는 곳",
+      "explanation": "사람이 생활의 근거로 삼는 곳. 빚을 갚을 장소나 부재자인지를 정하는 기준이 돼요. 부산으로 이사해 그곳을 생활의 중심으로 삼았어요. 주민등록지와 꼭 같지는 않아요.",
+      "whyItMatters": "빚을 갚을 장소나 부재자인지를 정하는 기준이 돼요.",
+      "learning": {
+        "oneLine": "사람이 생활의 근거로 삼는 곳",
+        "why": "빚을 갚을 장소나 부재자인지를 정하는 기준이 돼요.",
+        "example": "부산으로 이사해 그곳을 생활의 중심으로 삼았어요.",
+        "limit": "주민등록지와 꼭 같지는 않아요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C18%EC%A1%B0",
+          "locator": "주소",
+          "checkedAt": "2026-12-15",
+          "claim": "사람이 생활의 근거로 삼는 곳",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-f2e6921d5ed8",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "주소 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "직장 때문에 부산으로 이사해 그곳을 생활의 중심으로 삼고 살고 있어요. 민법에서 이렇게 생활의 근거가 되는 곳을 부르는 말은?",
+      "hint": "동시에 두 곳 이상일 수도 있어요.",
+      "choices": [
+        "주소",
+        "부동산",
+        "원산지",
+        "관리비"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "부동산",
+          "reason": "‘부동산’의 뜻은 ‘토지와 그 정착물’이에요."
+        },
+        {
+          "choice": "원산지",
+          "reason": "‘원산지’의 뜻은 ‘상품이 생산되거나 충분한 가공을 거친 지역’이에요."
+        },
+        {
+          "choice": "관리비",
+          "reason": "‘관리비’의 뜻은 ‘건물과 공용 시설 관리 등에 드는 비용’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-b6bee8c4fe22",
+      "conceptId": "v1-harbor-b6bee8c4fe22",
+      "number": 2006,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "서명",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "본인이 직접 자기 이름을 써서 문서 내용을 인정하는 것",
+      "explanation": "본인이 직접 자기 이름을 써서 문서 내용을 인정하는 것. 누가 동의했는지 증명해 줘요. 계약서 끝에 이름을 직접 썼어요. 보증 계약은 보증인의 서명이나 기명날인이 있는 서면이어야 효력이 생겨요.",
+      "whyItMatters": "누가 동의했는지 증명해 줘요.",
+      "learning": {
+        "oneLine": "본인이 직접 자기 이름을 써서 문서 내용을 인정하는 것",
+        "why": "누가 동의했는지 증명해 줘요.",
+        "example": "계약서 끝에 이름을 직접 썼어요.",
+        "limit": "보증 계약은 보증인의 서명이나 기명날인이 있는 서면이어야 효력이 생겨요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C428%EC%A1%B0%EC%9D%982",
+          "locator": "서명",
+          "checkedAt": "2026-12-15",
+          "claim": "본인이 직접 자기 이름을 써서 문서 내용을 인정하는 것",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-b6bee8c4fe22",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "서명 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "계약서 끝에 도장을 찍는 대신 자기 이름을 손으로 직접 써넣었어요. 이렇게 이름을 자필로 쓰는 것은?",
+      "hint": "도장을 찍는 것과 비슷한 역할을 해요.",
+      "choices": [
+        "서명",
+        "내용증명",
+        "차용증",
+        "청약"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "내용증명",
+          "reason": "‘내용증명’의 뜻은 ‘보낸 글의 내용과 날짜를 우체국이 증명해 주는 우편’이에요."
+        },
+        {
+          "choice": "차용증",
+          "reason": "‘차용증’의 뜻은 ‘돈을 빌린 사실과 금액, 갚을 날 등을 적은 문서’이에요."
+        },
+        {
+          "choice": "청약",
+          "reason": "‘청약’의 뜻은 ‘상대가 받아들이기만 하면 계약이 성립하도록 먼저 내놓는 확정적인 제안’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-3c26f15c2ac2",
+      "conceptId": "v1-harbor-3c26f15c2ac2",
+      "number": 2043,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "가족",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "민법이 정한 배우자, 직계혈족, 형제자매 등의 범위",
+      "explanation": "민법이 정한 배우자, 직계혈족, 형제자매 등의 범위. 법에서 가족이라는 말이 누구를 가리키는지 분명히 해 줘요. 함께 살며 생계를 같이하는 시어머니가 며느리의 가족에 들어갔어요. 배우자 쪽 직계혈족과 형제자매, 직계혈족의 배우자는 생계를 같이할 때만 들어가요.",
+      "whyItMatters": "법에서 가족이라는 말이 누구를 가리키는지 분명히 해 줘요.",
+      "learning": {
+        "oneLine": "민법이 정한 배우자, 직계혈족, 형제자매 등의 범위",
+        "why": "법에서 가족이라는 말이 누구를 가리키는지 분명히 해 줘요.",
+        "example": "함께 살며 생계를 같이하는 시어머니가 며느리의 가족에 들어갔어요.",
+        "limit": "배우자 쪽 직계혈족과 형제자매, 직계혈족의 배우자는 생계를 같이할 때만 들어가요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C779%EC%A1%B0",
+          "locator": "가족",
+          "checkedAt": "2026-12-15",
+          "claim": "민법이 정한 배우자, 직계혈족, 형제자매 등의 범위",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-3c26f15c2ac2",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "가족 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "민법은 배우자, 부모와 자녀 같은 직계혈족, 형제자매를 이 범위에 넣어요. 며느리와 시부모처럼 배우자 쪽 관계는 생계를 같이할 때만 들어가요. 이 범위를 부르는 말은?",
+      "hint": "친족보다 좁은 범위예요.",
+      "choices": [
+        "가족",
+        "약혼",
+        "법정대리인",
+        "전입신고"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "약혼",
+          "reason": "‘약혼’의 뜻은 ‘장래에 혼인하기로 하는 약속’이에요."
+        },
+        {
+          "choice": "법정대리인",
+          "reason": "‘법정대리인’의 뜻은 ‘법률에 따라 미성년자 등을 대신해 법률행위를 하거나 동의하는 사람’이에요."
+        },
+        {
+          "choice": "전입신고",
+          "reason": "‘전입신고’의 뜻은 ‘거주지를 옮긴 사실을 관할 기관에 신고하는 것’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-4ffbf016354d",
+      "conceptId": "v1-harbor-4ffbf016354d",
+      "number": 2104,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "중도금",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "계약금과 잔금 사이에 나눠 내는 대금",
+      "explanation": "계약금과 잔금 사이에 나눠 내는 대금. 큰 거래를 나눠서 치르게 해요. 계약 한 달 뒤 집값 일부를 냈어요. 어느 한쪽이라도 이 돈을 내는 등 이행을 시작하면 계약금을 포기하거나 두 배로 돌려주는 방식으로는 해제할 수 없어요.",
+      "whyItMatters": "큰 거래를 나눠서 치르게 해요.",
+      "learning": {
+        "oneLine": "계약금과 잔금 사이에 나눠 내는 대금",
+        "why": "큰 거래를 나눠서 치르게 해요.",
+        "example": "계약 한 달 뒤 집값 일부를 냈어요.",
+        "limit": "어느 한쪽이라도 이 돈을 내는 등 이행을 시작하면 계약금을 포기하거나 두 배로 돌려주는 방식으로는 해제할 수 없어요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C565%EC%A1%B0",
+          "locator": "중도금",
+          "checkedAt": "2026-12-15",
+          "claim": "계약금과 잔금 사이에 나눠 내는 대금",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-4ffbf016354d",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "중도금 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "집을 사면서 계약금을 낸 뒤, 잔금을 치르기 전에 중간에 나눠 내는 돈은?",
+      "hint": "이 돈을 내고 나면 계약금만으로는 물러설 수 없어요.",
+      "choices": [
+        "중도금",
+        "계약금",
+        "위약금",
+        "보증금"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "계약금",
+          "reason": "‘계약금’의 뜻은 ‘계약을 맺으며 먼저 지급하는 돈’이에요."
+        },
+        {
+          "choice": "위약금",
+          "reason": "‘위약금’의 뜻은 ‘약속을 어긴 경우 내기로 정한 금액’이에요."
+        },
+        {
+          "choice": "보증금",
+          "reason": "‘보증금’의 뜻은 ‘계약 의무 등을 담보하려고 맡겨두는 돈’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-2db404e0fcdc",
+      "conceptId": "v1-harbor-2db404e0fcdc",
+      "number": 2105,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "잔금",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "대금 가운데 마지막에 치르는 나머지 돈",
+      "explanation": "대금 가운데 마지막에 치르는 나머지 돈. 이 돈과 함께 집과 등기 서류를 넘겨받아요. 이삿날 나머지 집값을 치르고 열쇠를 받았어요. 판 사람은 이 돈을 받을 때 등기 서류를 넘겨야 해요.",
+      "whyItMatters": "이 돈과 함께 집과 등기 서류를 넘겨받아요.",
+      "learning": {
+        "oneLine": "대금 가운데 마지막에 치르는 나머지 돈",
+        "why": "이 돈과 함께 집과 등기 서류를 넘겨받아요.",
+        "example": "이삿날 나머지 집값을 치르고 열쇠를 받았어요.",
+        "limit": "판 사람은 이 돈을 받을 때 등기 서류를 넘겨야 해요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C568%EC%A1%B0",
+          "locator": "잔금",
+          "checkedAt": "2026-12-15",
+          "claim": "대금 가운데 마지막에 치르는 나머지 돈",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-2db404e0fcdc",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "잔금 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "집을 사면서 계약금과 중도금을 내고, 열쇠와 등기 서류를 받는 날 마지막으로 치르는 나머지 돈은?",
+      "hint": "마지막에 치러요.",
+      "choices": [
+        "잔금",
+        "중도금",
+        "계약금",
+        "보증금"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "중도금",
+          "reason": "‘중도금’의 뜻은 ‘계약금과 잔금 사이에 나눠 내는 대금’이에요."
+        },
+        {
+          "choice": "계약금",
+          "reason": "‘계약금’의 뜻은 ‘계약을 맺으며 먼저 지급하는 돈’이에요."
+        },
+        {
+          "choice": "보증금",
+          "reason": "‘보증금’의 뜻은 ‘계약 의무 등을 담보하려고 맡겨두는 돈’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-ac56edd5d07f",
+      "conceptId": "v1-harbor-ac56edd5d07f",
+      "number": 2106,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "경계",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "이웃한 땅이 서로 나뉘는 선",
+      "explanation": "이웃한 땅이 서로 나뉘는 선. 땅 주인끼리의 다툼을 줄여요. 이웃과 함께 땅 사이에 경계표를 세웠어요. 경계표를 세우는 비용은 이웃과 반씩 내요.",
+      "whyItMatters": "땅 주인끼리의 다툼을 줄여요.",
+      "learning": {
+        "oneLine": "이웃한 땅이 서로 나뉘는 선",
+        "why": "땅 주인끼리의 다툼을 줄여요.",
+        "example": "이웃과 함께 땅 사이에 경계표를 세웠어요.",
+        "limit": "경계표를 세우는 비용은 이웃과 반씩 내요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C237%EC%A1%B0",
+          "locator": "경계",
+          "checkedAt": "2026-12-15",
+          "claim": "이웃한 땅이 서로 나뉘는 선",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-ac56edd5d07f",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "경계 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "내 땅과 이웃 땅이 어디서 나뉘는지를 정한 선은?",
+      "hint": "땅과 땅 사이의 선이에요.",
+      "choices": [
+        "경계",
+        "주소",
+        "공유",
+        "등기부등본"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "주소",
+          "reason": "‘주소’의 뜻은 ‘사람이 생활의 근거로 삼는 곳’이에요."
+        },
+        {
+          "choice": "공유",
+          "reason": "‘공유’의 뜻은 ‘한 물건을 여러 사람이 지분으로 나눠 가지는 것’이에요."
+        },
+        {
+          "choice": "등기부등본",
+          "reason": "‘등기부등본’의 뜻은 ‘부동산의 주인과 담보 같은 권리 관계를 나라가 기록해 둔 공적 장부’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-7c0373b1c3e8",
+      "conceptId": "v1-harbor-7c0373b1c3e8",
+      "number": 2108,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "계약서",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "계약 당사자가 합의한 내용을 적은 문서",
+      "explanation": "계약 당사자가 합의한 내용을 적은 문서. 나중에 무엇을 약속했는지 다툼이 생길 때 증거가 돼요. 집값과 이삿날을 적은 매매 계약서를 한 부씩 나눠 가졌어요. 대부분의 계약은 문서 없이 말로만 해도 성립해요.",
+      "whyItMatters": "나중에 무엇을 약속했는지 다툼이 생길 때 증거가 돼요.",
+      "learning": {
+        "oneLine": "계약 당사자가 합의한 내용을 적은 문서",
+        "why": "나중에 무엇을 약속했는지 다툼이 생길 때 증거가 돼요.",
+        "example": "집값과 이삿날을 적은 매매 계약서를 한 부씩 나눠 가졌어요.",
+        "limit": "대부분의 계약은 문서 없이 말로만 해도 성립해요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C563%EC%A1%B0",
+          "locator": "계약서",
+          "checkedAt": "2026-12-15",
+          "claim": "계약 당사자가 합의한 내용을 적은 문서",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-7c0373b1c3e8",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "계약서 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "집을 사고팔면서 집값, 넘겨줄 날짜 같은 약속 내용을 적고 두 사람이 서명해 한 부씩 나눠 가진 문서는?",
+      "hint": "약속을 글로 남겨요.",
+      "choices": [
+        "계약서",
+        "차용증",
+        "위임장",
+        "인감증명서"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "차용증",
+          "reason": "‘차용증’의 뜻은 ‘돈을 빌린 사실과 금액, 갚을 날 등을 적은 문서’이에요."
+        },
+        {
+          "choice": "위임장",
+          "reason": "‘위임장’의 뜻은 ‘다른 사람에게 일을 맡겨 대리권을 준다는 내용을 적은 문서’이에요."
+        },
+        {
+          "choice": "인감증명서",
+          "reason": "‘인감증명서’의 뜻은 ‘미리 신고한 도장이 본인 것임을 행정기관이 확인해 주는 서류’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-9f64775d4349",
+      "conceptId": "v1-harbor-9f64775d4349",
+      "number": 2144,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "재산",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "돈으로 값을 매길 수 있는 물건과 권리의 모음",
+      "explanation": "돈으로 값을 매길 수 있는 물건과 권리의 모음. 상속이나 이혼 때 나눌 대상을 정해요. 할아버지가 남긴 집과 예금을 정리했어요. 갚아야 할 빚도 상속에서는 함께 넘어가요.",
+      "whyItMatters": "상속이나 이혼 때 나눌 대상을 정해요.",
+      "learning": {
+        "oneLine": "돈으로 값을 매길 수 있는 물건과 권리의 모음",
+        "why": "상속이나 이혼 때 나눌 대상을 정해요.",
+        "example": "할아버지가 남긴 집과 예금을 정리했어요.",
+        "limit": "갚아야 할 빚도 상속에서는 함께 넘어가요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C1005%EC%A1%B0",
+          "locator": "재산",
+          "checkedAt": "2026-12-15",
+          "claim": "돈으로 값을 매길 수 있는 물건과 권리의 모음",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-9f64775d4349",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "재산 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "집, 예금, 자동차, 남에게 받을 돈처럼 돈으로 값을 매길 수 있는 것들을 한데 묶어 부르는 말은?",
+      "hint": "상속이나 이혼 때 나누는 대상이에요.",
+      "choices": [
+        "재산",
+        "물권",
+        "채권자",
+        "가족"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "물권",
+          "reason": "‘물권’의 뜻은 ‘물건을 직접 지배하고 모든 사람에게 주장할 수 있는 권리’이에요."
+        },
+        {
+          "choice": "채권자",
+          "reason": "‘채권자’의 뜻은 ‘다른 사람에게 돈이나 행위를 요구할 권리를 가진 사람’이에요."
+        },
+        {
+          "choice": "가족",
+          "reason": "‘가족’의 뜻은 ‘민법이 정한 배우자, 직계혈족, 형제자매 등의 범위’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-3c3100e12434",
+      "conceptId": "v1-harbor-3c3100e12434",
+      "number": 2145,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "건물",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "땅 위에 지어 지붕과 기둥, 벽을 갖춘 구조물",
+      "explanation": "땅 위에 지어 지붕과 기둥, 벽을 갖춘 구조물. 땅과 따로 등기하고 거래할 수 있어요. 땅은 그대로 두고 그 위의 상가만 팔았어요. 짓다 만 건물은 지붕과 벽이 갖춰져야 독립된 건물로 봐요.",
+      "whyItMatters": "땅과 따로 등기하고 거래할 수 있어요.",
+      "learning": {
+        "oneLine": "땅 위에 지어 지붕과 기둥, 벽을 갖춘 구조물",
+        "why": "땅과 따로 등기하고 거래할 수 있어요.",
+        "example": "땅은 그대로 두고 그 위의 상가만 팔았어요.",
+        "limit": "짓다 만 건물은 지붕과 벽이 갖춰져야 독립된 건물로 봐요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C99%EC%A1%B0",
+          "locator": "건물",
+          "checkedAt": "2026-12-15",
+          "claim": "땅 위에 지어 지붕과 기둥, 벽을 갖춘 구조물",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-3c3100e12434",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "건물 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "땅 위에 지어 지붕과 벽을 갖춘 것으로, 민법에서는 땅과 별개의 부동산으로 따로 사고팔 수 있는 것은?",
+      "hint": "땅과 따로 등기부가 있어요.",
+      "choices": [
+        "건물",
+        "유실물",
+        "채권자",
+        "대여금"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "유실물",
+          "reason": "‘유실물’의 뜻은 ‘주인이 잃어버린 물건’이에요."
+        },
+        {
+          "choice": "채권자",
+          "reason": "‘채권자’의 뜻은 ‘다른 사람에게 돈이나 행위를 요구할 권리를 가진 사람’이에요."
+        },
+        {
+          "choice": "대여금",
+          "reason": "‘대여금’의 뜻은 ‘빌려준 돈’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-c5088d471e7d",
+      "conceptId": "v1-harbor-c5088d471e7d",
+      "number": 2148,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "증인",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "어떤 사실을 직접 보고 들어 확인해 주는 사람",
+      "explanation": "어떤 사실을 직접 보고 들어 확인해 주는 사람. 유언이 진짜인지 확인하는 데 쓰여요. 녹음 유언에 이웃 한 명이 참여했어요. 미성년자나 유언으로 이익을 받는 사람은 될 수 없어요.",
+      "whyItMatters": "유언이 진짜인지 확인하는 데 쓰여요.",
+      "learning": {
+        "oneLine": "어떤 사실을 직접 보고 들어 확인해 주는 사람",
+        "why": "유언이 진짜인지 확인하는 데 쓰여요.",
+        "example": "녹음 유언에 이웃 한 명이 참여했어요.",
+        "limit": "미성년자나 유언으로 이익을 받는 사람은 될 수 없어요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C1072%EC%A1%B0",
+          "locator": "증인",
+          "checkedAt": "2026-12-15",
+          "claim": "어떤 사실을 직접 보고 들어 확인해 주는 사람",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-c5088d471e7d",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "증인 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "할아버지가 유언을 남길 때 옆에서 보고 들은 것을 확인해 주기로 한 사람은?",
+      "hint": "미성년자는 이 역할을 맡을 수 없어요.",
+      "choices": [
+        "증인",
+        "후견인",
+        "상속인",
+        "보증인"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "후견인",
+          "reason": "‘후견인’의 뜻은 ‘미성년자나 판단 능력이 부족한 사람을 보호하고 대리하는 사람’이에요."
+        },
+        {
+          "choice": "상속인",
+          "reason": "‘상속인’의 뜻은 ‘돌아가신 분의 재산과 빚을 물려받는 사람’이에요."
+        },
+        {
+          "choice": "보증인",
+          "reason": "‘보증인’의 뜻은 ‘다른 사람의 채무에 대해 보증 책임을 지는 사람’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-6b91db7f9567",
+      "conceptId": "v1-harbor-6b91db7f9567",
+      "number": 2150,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "반환",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "받은 물건이나 돈을 원래 주인에게 되돌려주는 것",
+      "explanation": "받은 물건이나 돈을 원래 주인에게 되돌려주는 것. 빌린 사람의 가장 기본적인 의무예요. 빌린 자전거를 기간이 끝나 친구에게 돌려줬어요. 빌린 돈은 받은 그 지폐가 아니라 같은 금액을 돌려주면 돼요.",
+      "whyItMatters": "빌린 사람의 가장 기본적인 의무예요.",
+      "learning": {
+        "oneLine": "받은 물건이나 돈을 원래 주인에게 되돌려주는 것",
+        "why": "빌린 사람의 가장 기본적인 의무예요.",
+        "example": "빌린 자전거를 기간이 끝나 친구에게 돌려줬어요.",
+        "limit": "빌린 돈은 받은 그 지폐가 아니라 같은 금액을 돌려주면 돼요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C613%EC%A1%B0",
+          "locator": "반환",
+          "checkedAt": "2026-12-15",
+          "claim": "받은 물건이나 돈을 원래 주인에게 되돌려주는 것",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-6b91db7f9567",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "반환 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "친구에게 빌린 자전거를 약속한 날이 되어 친구에게 되돌려주었어요. 이렇게 받은 물건을 원래 주인에게 되돌려주는 것은?",
+      "hint": "빌린 물건은 기간이 끝나면 이렇게 해야 해요.",
+      "choices": [
+        "반환",
+        "해지",
+        "최고",
+        "증여"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "해지",
+          "reason": "‘해지’의 뜻은 ‘계속되는 계약을 앞으로만 끝내는 것’이에요."
+        },
+        {
+          "choice": "최고",
+          "reason": "‘최고’의 뜻은 ‘상대에게 일정한 행위를 하라고 요구하는 것’이에요."
+        },
+        {
+          "choice": "증여",
+          "reason": "‘증여’의 뜻은 ‘대가 없이 재산을 주기로 하고 상대가 받기로 하는 계약’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-5c3f037dd426",
+      "conceptId": "v1-harbor-5c3f037dd426",
+      "number": 2151,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "소송",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "다툼을 법원에 맡겨 판단을 받는 절차",
+      "explanation": "다툼을 법원에 맡겨 판단을 받는 절차. 스스로 해결하지 못한 다툼을 끝내요. 빌려준 돈을 돌려 달라고 법원에 냈어요. 시간과 비용이 들어요.",
+      "whyItMatters": "스스로 해결하지 못한 다툼을 끝내요.",
+      "learning": {
+        "oneLine": "다툼을 법원에 맡겨 판단을 받는 절차",
+        "why": "스스로 해결하지 못한 다툼을 끝내요.",
+        "example": "빌려준 돈을 돌려 달라고 법원에 냈어요.",
+        "limit": "시간과 비용이 들어요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EC%82%AC%EC%86%8C%EC%86%A1%EB%B2%95/%EC%A0%9C248%EC%A1%B0",
+          "locator": "소송",
+          "checkedAt": "2026-12-15",
+          "claim": "다툼을 법원에 맡겨 판단을 받는 절차",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-5c3f037dd426",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "소송 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "빌려준 돈을 돌려받지 못한 사람이 법원에 판단을 구하는 절차를 시작했어요. 이 절차는?",
+      "hint": "원고와 피고가 맞서요.",
+      "choices": [
+        "소송",
+        "합의",
+        "최고",
+        "변제"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "합의",
+          "reason": "‘합의’의 뜻은 ‘당사자들의 의사가 서로 일치하는 것’이에요."
+        },
+        {
+          "choice": "최고",
+          "reason": "‘최고’의 뜻은 ‘상대에게 일정한 행위를 하라고 요구하는 것’이에요."
+        },
+        {
+          "choice": "변제",
+          "reason": "‘변제’의 뜻은 ‘채무자가 약속한 대로 이행해 빚을 없애는 것’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-d2ab0d512068",
+      "conceptId": "v1-harbor-d2ab0d512068",
+      "number": 2152,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "판결",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "법원이 소송에 대해 내리는 판단",
+      "explanation": "법원이 소송에 대해 내리는 판단. 다툼에 결론을 내려요. 법원이 빌린 돈을 갚으라고 했어요. 정해진 기간 안에 위 법원에 다시 다툴 수 있어요.",
+      "whyItMatters": "다툼에 결론을 내려요.",
+      "learning": {
+        "oneLine": "법원이 소송에 대해 내리는 판단",
+        "why": "다툼에 결론을 내려요.",
+        "example": "법원이 빌린 돈을 갚으라고 했어요.",
+        "limit": "정해진 기간 안에 위 법원에 다시 다툴 수 있어요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EC%82%AC%EC%86%8C%EC%86%A1%EB%B2%95/%EC%A0%9C198%EC%A1%B0",
+          "locator": "판결",
+          "checkedAt": "2026-12-15",
+          "claim": "법원이 소송에 대해 내리는 판단",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-d2ab0d512068",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "판결 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "빌려준 돈 소송에서 법원이 \"피고는 원고에게 300만 원을 지급하라\"고 판단을 내렸어요. 이 판단은?",
+      "hint": "불복하면 항소할 수 있어요.",
+      "choices": [
+        "판결",
+        "합의",
+        "공증",
+        "최고"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "합의",
+          "reason": "‘합의’의 뜻은 ‘당사자들의 의사가 서로 일치하는 것’이에요."
+        },
+        {
+          "choice": "공증",
+          "reason": "‘공증’의 뜻은 ‘공증인이 문서나 사실이 진짜임을 공적으로 증명하는 일’이에요."
+        },
+        {
+          "choice": "최고",
+          "reason": "‘최고’의 뜻은 ‘상대에게 일정한 행위를 하라고 요구하는 것’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-d685793f77a0",
+      "conceptId": "v1-harbor-d685793f77a0",
+      "number": 2153,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "사망",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "사람의 생명이 끝나는 것",
+      "explanation": "사람의 생명이 끝나는 것. 상속이 시작되는 때를 정해요. 아버지가 돌아가시자 상속이 시작됐어요. 행방을 모르면 법원의 선고로 죽은 것으로 볼 수 있어요.",
+      "whyItMatters": "상속이 시작되는 때를 정해요.",
+      "learning": {
+        "oneLine": "사람의 생명이 끝나는 것",
+        "why": "상속이 시작되는 때를 정해요.",
+        "example": "아버지가 돌아가시자 상속이 시작됐어요.",
+        "limit": "행방을 모르면 법원의 선고로 죽은 것으로 볼 수 있어요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C997%EC%A1%B0",
+          "locator": "사망",
+          "checkedAt": "2026-12-15",
+          "claim": "사람의 생명이 끝나는 것",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-d685793f77a0",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "사망 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "사람이 숨을 거두면 그때부터 상속이 시작되고, 그 사람은 더 이상 권리의 주인이 될 수 없어요. 이 일은?",
+      "hint": "실종선고를 받으면 이것으로 봐요.",
+      "choices": [
+        "사망",
+        "성년",
+        "혼인",
+        "입양"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "성년",
+          "reason": "‘성년’의 뜻은 ‘만 19세가 되어 혼자서 완전한 법률행위를 할 수 있는 상태’이에요."
+        },
+        {
+          "choice": "혼인",
+          "reason": "‘혼인’의 뜻은 ‘법률이 정한 신고로 성립하는 부부 관계’이에요."
+        },
+        {
+          "choice": "입양",
+          "reason": "‘입양’의 뜻은 ‘법적 절차로 친부모가 아닌 사람과 부모·자녀 관계를 맺는 것’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-df985009d0ed",
+      "conceptId": "v1-harbor-df985009d0ed",
+      "number": 2158,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "동거",
+      "topic": "민법",
+      "format": "single_choice",
+      "takeaway": "부부가 한집에서 함께 사는 것",
+      "explanation": "부부가 한집에서 함께 사는 것. 부부 공동생활의 바탕이 돼요. 결혼한 부부가 한집에서 함께 살았어요. 일 때문에 잠시 떨어져 사는 것은 괜찮아요.",
+      "whyItMatters": "부부 공동생활의 바탕이 돼요.",
+      "learning": {
+        "oneLine": "부부가 한집에서 함께 사는 것",
+        "why": "부부 공동생활의 바탕이 돼요.",
+        "example": "결혼한 부부가 한집에서 함께 살았어요.",
+        "limit": "일 때문에 잠시 떨어져 사는 것은 괜찮아요."
+      },
+      "evidence": [
+        {
+          "label": "www.law.go.kr",
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EB%AF%BC%EB%B2%95/%EC%A0%9C826%EC%A1%B0",
+          "locator": "동거",
+          "checkedAt": "2026-12-15",
+          "claim": "부부가 한집에서 함께 사는 것",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-df985009d0ed",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "동거 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "부부는 함께 살며 서로 돕고 생활비를 함께 내야 해요. 이 중 부부가 한집에서 함께 사는 것은?",
+      "hint": "정당한 이유로 잠시 떨어져 사는 것은 서로 참아야 해요.",
+      "choices": [
+        "동거",
+        "부양의무",
+        "사실혼",
+        "약혼"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "부양의무",
+          "reason": "‘부양의무’의 뜻은 ‘가족이 스스로 생활하기 어려운 다른 가족의 생활을 돕는 법적 의무’이에요."
+        },
+        {
+          "choice": "사실혼",
+          "reason": "‘사실혼’의 뜻은 ‘부부로 함께 살지만 혼인신고를 하지 않은 관계’이에요."
+        },
+        {
+          "choice": "약혼",
+          "reason": "‘약혼’의 뜻은 ‘장래에 혼인하기로 하는 약속’이에요."
         }
       ]
     }

@@ -1879,3 +1879,118 @@ A유형 성격|stopwatch|flame|purple
 장소 이론|bell|stairs|blue
 전정 감각|seesaw|renew|magenta
 고유수용감각|hands|person|red
+자각몽|moon|bulb|indigo
+야경증|moon|warn|red
+수면마비|lock|moon|purple
+수면 부채|moon|receipt|steel
+기면증|bolt|moon|violet
+데자뷔|renew|question|lime
+유아기 기억상실|sprout|question|sky
+정서 조절|gauge|heart|teal
+반추|renew|cloud|steel
+인지 왜곡|magnifier|warn|orange
+자기자비|heart|shield|pink
+긍정심리학|sprout|heart|yellow
+코르티솔|thermometer|up|red
+도파민|gift|bolt|magenta
+엔도르핀|shield|drop|orange
+멜라토닌|moon|hourglass|indigo
+그릿|mountain|flag|brown
+성장 마인드셋|sprout|stairs|green
+체중 설정점|gauge|scale|mint
+정서 전염|bubbles|crowd|coral
+정서 표현 규칙|bubbles|stop|amber
+각인|swan|person|sky
+분리불안|split|heart|rose
+마음 이론|brain|question|violet
+난독증|openbook|swap|amber
+인지 부하|boxes|brain|steel
+심상|cloud|house|sky
+잔상|target|back|green
+공감각|bell|pie|magenta
+절대역치|wave|minus|cyan
+바넘 효과|ticket|star|purple
+가면 증후군|mask|trophy|indigo
+스포트라이트 효과|podium|bulb|yellow
+자이가르닉 효과|clipboard|hourglass|orange
+노시보 효과|medical|down|olive
+접근-회피 갈등|signpost|swap|brown
+희생양 만들기|crowd|cross|red
+변혁적 리더십|flag|up|blue
+계절성 정동장애|cloud|calendar|steel
+산후우울증|family|cloud|rose
+저장장애|house|boxes|brown
+신체이형장애|mask|question|pink
+반사회성 성격장애|snake|cross|red
+통제집단|people|minus|blue
+자연 관찰|magnifier|tree|green
+서번트 증후군|brain|diamond|amber
+라포|pair|bubbles|mint
+중복보험|umbrella|pair|blue
+비례보상|pie|umbrella|teal
+보험나이|person|calendar|violet
+지연이체 서비스|hourglass|swap|indigo
+고객확인제도|magnifier|people|steel
+특약|doc|plus|mint
+법정최고금리|percent|stop|red
+불법사금융|mask|coins|black
+계좌이동서비스|swap|calendar|cyan
+가맹점수수료|store|card|orange
+트래블카드|plane|wallet|sky
+결제대행|laptop|card|purple
+이상거래탐지시스템|gauge|bell|amber
+생체인증|phone|key|lime
+보험사고|flame|shield|coral
+보험가액|house|tag|brown
+금융상품 비교공시|seesaw|docs|green
+직불카드|card|minus|olive
+착오송금|envelope|question|yellow
+압류방지통장|piggy|shield|rose
+금융소득종합과세|coins|receipt|amber
+여신거래 안심차단|lock|doc|magenta
+채권추심|bell|bills|red
+할부수수료|card|percent|pink
+내계좌한눈에|magnifier|wallet|sky
+이혼숙려기간|hourglass|heart|rose
+피상속인|scroll|house|amber
+직계비속|tree|down|green
+직계존속|family|up|olive
+방계혈족|tree|split|teal
+근친혼|heart|stop|red
+전대차|store|swap|amber
+유언능력|scroll|stairs|purple
+동시사망|clock|pair|steel
+정당방위|shield|bolt|blue
+긴급피난|flame|back|orange
+자력구제|hands|back|indigo
+여행계약|plane|doc|sky
+채무면제|bill|scissors|mint
+경계표|flag|wall|brown
+주위토지통행권|signpost|key|olive
+쌍무계약|swap|pair|cyan
+악의|bulb|magnifier|black
+간주|stamp|lock|indigo
+중과실|pen|warn|orange
+생활방해|factory|moon|coral
+부정행위|heart|mask|magenta
+박스권|box|updown|teal
+지지선|wall|up|green
+저항선|wall|down|red
+조정장|lineDown|hourglass|amber
+산타 랠리|gift|up|red
+블랙 먼데이|calendar|barsDown|black
+닷컴 버블|bubbles|laptop|sky
+데드캣 바운스|barsDown|up|coral
+시장 타이밍|stopwatch|lineUp|indigo
+MSCI 지수|globe|pie|blue
+튤립 파동|sprout|bubbles|pink
+밈 주식|phone|rocket|magenta
+신흥시장|globe|sprout|green
+연착륙|plane|down|sky
+더블딥|wave|barsDown|steel
+경제고통지수|gauge|percent|red
+기대인플레이션|brain|tag|violet
+애그플레이션|sack|up|olive
+립스틱 효과|gift|coin|rose
+긱 이코노미|truck|phone|cyan
+제로섬 게임|seesaw|dice|purple

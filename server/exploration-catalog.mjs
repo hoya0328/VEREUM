@@ -125,7 +125,8 @@ function appendHistoryCatalog(original) {
 }
 
 // 검수된 묶음 하나를 출제 목록에 붙여요. 은행에 있던 카드는 보관 목록에서 출제 목록으로 옮겨요(id·일련번호 유지).
-function appendReviewedBatch(original, [file, count, text]) {
+// retireAll: 묶음 전체를 출제에서 빼고 보관 목록에만 둬요(이미 모은 카드·진행 중 문제는 그대로).
+function appendReviewedBatch(original, [file, count, text, { retireAll = false } = {}]) {
   const bank = JSON.parse(text);
   assert.equal(bank.mode, 'local-prototype-editorial');
   assert.equal(bank.published, false);
@@ -136,6 +137,8 @@ function appendReviewedBatch(original, [file, count, text]) {
   assert(!original.active.some((q) => ids.has(q.id)), file + ' ID conflict');
   // 출제에서 뺀(retired) 카드는 보관 목록에 남겨 이미 모은 기록과 진행 중 문제를 지켜요.
   const retired = (bank.retired ?? []).map(reviewedQuestion);
+  if (retireAll)
+    return createExplorationCatalog(original.active, [...original.archived.filter((q) => !ids.has(q.id)), ...batch, ...retired], original.edition + '+' + bank.version + '-retired');
   return createExplorationCatalog(
     [...original.active, ...batch],
     [...original.archived.filter((q) => !ids.has(q.id)), ...retired],
@@ -150,6 +153,7 @@ const reviewedBatches = [
     'harbor-batch.json',
     270,
     readFileSync(new URL('../content/reviewed/harbor-batch.json', import.meta.url), 'utf8'),
+    { retireAll: true }, // 2026-12-22 창업자 결정: 생활경제 270문항은 출제에서 뺀다
   ],
   [
     'economics.json',

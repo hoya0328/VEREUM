@@ -6,19 +6,21 @@ import { DAY } from '../server/content.mjs';
 import { defaultExplorationCatalog, reviewedExplorationCatalog } from '../server/exploration-catalog.mjs';
 import { illustrateCard } from '../scripts/card-illustration.mjs';
 
-test('1878개 발견의 보기는 같은 섬과 난도의 실제 이름이며 기존108개와 생활경제270개, 경제학300개, 금융300개, 투자300개, 민법300개, 심리학300개를 함께 제공한다', async () => {
+test('1608개 발견의 보기는 같은 섬과 난도의 실제 이름이며 기존108개와 경제학300개, 금융300개, 투자300개, 민법300개, 심리학300개를 함께 제공한다', async () => {
   const catalog = defaultExplorationCatalog;
   const before = reviewedExplorationCatalog;
-  assert.equal(catalog.active.length, 1878);
-  // 614 + 너무 쉬워 교체한 브론즈 32장(2026-12-15). 뺀 카드도 옛 기록을 위해 보관해요.
-  assert.equal(catalog.archived.length, 646);
+  assert.equal(catalog.active.length, 1608);
+  // 614 + 너무 쉬워 교체한 브론즈 32장(2026-12-15) + 출제에서 뺀 생활경제 270장과 너무 쉬워 교체한 브론즈 115장(심리학 47·금융 25·민법 22·투자 13·경제학 8, 2026-12-22). 뺀 카드도 옛 기록을 위해 보관해요.
+  assert.equal(catalog.archived.length, 1031);
   assert(before.active.every((q) => catalog.byId.has(q.id)));
   for (const region of ['harbor', 'civic', 'science']) {
     for (const grade of ['bronze', 'silver', 'gold']) {
       const group = catalog.active.filter((q) => q.regionId === region && q.difficulty === grade);
-      // 생활경제 100씩 + 경제학 bronze 17, silver 20, gold 13
-      assert.equal(group.length, region === 'harbor' ? 100 + { bronze: 500, silver: 500, gold: 500 }[grade] : 10);
-      const titles = new Set(group.map((q) => q.title));
+      // 처음 108개 중 항구 10장 + 다섯 범주 100씩(생활경제 270은 2026-12-22 출제에서 뺌)
+      assert.equal(group.length, region === 'harbor' ? 510 : 10);
+      // 오답 보기는 같은 섬·등급의 실제 카드 이름이에요. 출제에서 뺀 생활경제 카드 이름(보증금 등)도 검수된 말이라 보기로 남겨요.
+      const retired = catalog.archived.filter((q) => q.regionId === region && q.difficulty === grade);
+      const titles = new Set([...group, ...retired].map((q) => q.title));
       for (const q of group) {
         assert(q.choices.every((choice) => titles.has(choice)));
         assert.equal(q.choices[q.correct], q.title);

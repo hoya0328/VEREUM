@@ -1,8 +1,8 @@
 {
-  "version": "2026-12-16.investment7",
+  "version": "2026-12-22.investment8",
   "mode": "local-prototype-editorial",
   "published": false,
-  "sha256": "6a6d23cbfbe799a659244425597668fe05e5a37444d9e7ca78368b8be2d06488",
+  "sha256": "b0e0522477322c01607f4b0295c0609de4bc5033eb7ff9d588a3afcd384c68d7",
   "questions": [
     {
       "id": "v1-harbor-d34a32c5d95a",
@@ -285,7 +285,7 @@
         "우량주",
         "테마주",
         "상한가",
-        "원금손실"
+        "동전주"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -299,8 +299,8 @@
           "reason": "‘상한가’의 뜻은 ‘하루에 주가가 오를 수 있는 최대 한도, 한국은 전날 종가보다 30%’이에요."
         },
         {
-          "choice": "원금손실",
-          "reason": "‘원금손실’의 뜻은 ‘투자한 처음 금액보다 돌려받는 돈이 적어지는 것’이에요."
+          "choice": "동전주",
+          "reason": "‘동전주’의 뜻은 ‘한 주 가격이 아주 낮은 주식’이에요."
         }
       ]
     },
@@ -509,7 +509,7 @@
       "choices": [
         "하한가",
         "상한가",
-        "원금손실",
+        "신저가",
         "호가"
       ],
       "correct": 0,
@@ -520,162 +520,12 @@
           "reason": "‘상한가’의 뜻은 ‘하루에 주가가 오를 수 있는 최대 한도, 한국은 전날 종가보다 30%’이에요."
         },
         {
-          "choice": "원금손실",
-          "reason": "‘원금손실’의 뜻은 ‘투자한 처음 금액보다 돌려받는 돈이 적어지는 것’이에요."
+          "choice": "신저가",
+          "reason": "‘신저가’의 뜻은 ‘일정 기간 가운데 가장 낮은 주가를 새로 기록한 것’이에요."
         },
         {
           "choice": "호가",
           "reason": "‘호가’의 뜻은 ‘주식을 사거나 팔려는 사람이 부르는 가격’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-0625d24869df",
-      "conceptId": "v1-harbor-0625d24869df",
-      "number": 1603,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "장기투자",
-      "topic": "투자",
-      "format": "single_choice",
-      "takeaway": "짧은 가격 변동에 흔들리지 않고 몇 년 이상 오래 들고 가는 투자",
-      "explanation": "짧은 가격 변동에 흔들리지 않고 몇 년 이상 오래 들고 가는 투자. 시간이 지나며 기업 성장과 복리 효과를 누릴 수 있어요. 20대에 산 주식을 팔지 않고 20년 동안 그대로 두었어요. 오래 들고 있어도 망하는 회사의 주식은 회복되지 않아요.",
-      "whyItMatters": "시간이 지나며 기업 성장과 복리 효과를 누릴 수 있어요.",
-      "learning": {
-        "oneLine": "짧은 가격 변동에 흔들리지 않고 몇 년 이상 오래 들고 가는 투자",
-        "why": "시간이 지나며 기업 성장과 복리 효과를 누릴 수 있어요.",
-        "example": "20대에 산 주식을 팔지 않고 20년 동안 그대로 두었어요.",
-        "limit": "오래 들고 있어도 망하는 회사의 주식은 회복되지 않아요."
-      },
-      "evidence": [
-        {
-          "label": "en.wikipedia.org",
-          "url": "https://en.wikipedia.org/wiki/Buy_and_hold",
-          "locator": "장기투자",
-          "checkedAt": "2026-12-15",
-          "claim": "짧은 가격 변동에 흔들리지 않고 몇 년 이상 오래 들고 가는 투자",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-0625d24869df",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "장기투자 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "20대에 산 지수 펀드를, 중간에 크게 떨어졌을 때도 팔지 않고 25년 동안 그대로 두었어요. 이 투자 방식은?",
-      "hint": "시간이 핵심이에요.",
-      "choices": [
-        "장기투자",
-        "분산투자",
-        "적립식",
-        "손절매"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "분산투자",
-          "reason": "‘분산투자’의 뜻은 ‘투자 대상을 나누어 특정 위험에 치우침을 줄이는 방법’이에요."
-        },
-        {
-          "choice": "적립식",
-          "reason": "‘적립식’의 뜻은 ‘정해진 기간마다 일정 금액을 나눠 넣는 방식’이에요."
-        },
-        {
-          "choice": "손절매",
-          "reason": "‘손절매’의 뜻은 ‘더 큰 손실을 막으려고 산 값보다 낮은 가격에 주식을 파는 것’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-2d65c7b55fd9",
-      "conceptId": "v1-harbor-2d65c7b55fd9",
-      "number": 1604,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "원금손실",
-      "topic": "투자",
-      "format": "single_choice",
-      "takeaway": "투자한 처음 금액보다 돌려받는 돈이 적어지는 것",
-      "explanation": "투자한 처음 금액보다 돌려받는 돈이 적어지는 것. 투자 상품은 이런 일이 생길 수 있다는 점을 알아야 해요. 100만 원을 넣은 주식이 떨어져 팔고 나니 80만 원만 남았어요. 예금과 달리 투자 상품에서는 언제든 생길 수 있는 위험이에요.",
-      "whyItMatters": "투자 상품은 이런 일이 생길 수 있다는 점을 알아야 해요.",
-      "learning": {
-        "oneLine": "투자한 처음 금액보다 돌려받는 돈이 적어지는 것",
-        "why": "투자 상품은 이런 일이 생길 수 있다는 점을 알아야 해요.",
-        "example": "100만 원을 넣은 주식이 떨어져 팔고 나니 80만 원만 남았어요.",
-        "limit": "예금과 달리 투자 상품에서는 언제든 생길 수 있는 위험이에요."
-      },
-      "evidence": [
-        {
-          "label": "en.wikipedia.org",
-          "url": "https://en.wikipedia.org/wiki/Investment",
-          "locator": "원금손실",
-          "checkedAt": "2026-12-15",
-          "claim": "투자한 처음 금액보다 돌려받는 돈이 적어지는 것",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-2d65c7b55fd9",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "원금손실 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "100만 원을 넣은 펀드를 1년 뒤 환매하니 87만 원이 돌아왔어요. 이 상황은?",
-      "hint": "처음 넣은 돈과 돌려받은 돈을 비교해요.",
-      "choices": [
-        "원금손실",
-        "평가손익",
-        "하한가",
-        "만기환급금"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "평가손익",
-          "reason": "‘평가손익’의 뜻은 ‘가지고 있는 주식을 지금 가격으로 따졌을 때의 이익이나 손실’이에요."
-        },
-        {
-          "choice": "하한가",
-          "reason": "‘하한가’의 뜻은 ‘하루에 주가가 떨어질 수 있는 최대 한도, 한국은 전날 종가보다 30%’이에요."
-        },
-        {
-          "choice": "만기환급금",
-          "reason": "‘만기환급금’의 뜻은 ‘보험 계약 기간이 끝났을 때 돌려받는 돈’이에요."
         }
       ]
     },
@@ -3584,8 +3434,8 @@
       "choices": [
         "소수점 투자",
         "분산투자",
-        "장기투자",
-        "해외주식"
+        "가치투자",
+        "배당 재투자"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -3595,87 +3445,12 @@
           "reason": "‘분산투자’의 뜻은 ‘투자 대상을 나누어 특정 위험에 치우침을 줄이는 방법’이에요."
         },
         {
-          "choice": "장기투자",
-          "reason": "‘장기투자’의 뜻은 ‘짧은 가격 변동에 흔들리지 않고 몇 년 이상 오래 들고 가는 투자’이에요."
+          "choice": "가치투자",
+          "reason": "‘가치투자’의 뜻은 ‘본래 가치보다 싸게 거래되는 회사를 사서 제값을 찾을 때까지 기다리는 투자’이에요."
         },
         {
-          "choice": "해외주식",
-          "reason": "‘해외주식’의 뜻은 ‘다른 나라 증권시장에 상장된 회사의 주식’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-3219d7025fbb",
-      "conceptId": "v1-harbor-3219d7025fbb",
-      "number": 1644,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "해외주식",
-      "topic": "투자",
-      "format": "single_choice",
-      "takeaway": "다른 나라 증권시장에 상장된 회사의 주식",
-      "explanation": "다른 나라 증권시장에 상장된 회사의 주식. 세계의 다양한 회사에 투자할 수 있어요. 미국 시장에 상장된 기술 회사 주식을 달러로 바꿔 샀어요. 환율이 변하면 원화로 따진 수익이 달라져요.",
-      "whyItMatters": "세계의 다양한 회사에 투자할 수 있어요.",
-      "learning": {
-        "oneLine": "다른 나라 증권시장에 상장된 회사의 주식",
-        "why": "세계의 다양한 회사에 투자할 수 있어요.",
-        "example": "미국 시장에 상장된 기술 회사 주식을 달러로 바꿔 샀어요.",
-        "limit": "환율이 변하면 원화로 따진 수익이 달라져요."
-      },
-      "evidence": [
-        {
-          "label": "en.wikipedia.org",
-          "url": "https://en.wikipedia.org/wiki/International_investment",
-          "locator": "해외주식",
-          "checkedAt": "2026-12-15",
-          "claim": "다른 나라 증권시장에 상장된 회사의 주식",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-3219d7025fbb",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "해외주식 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "미국 시장에 상장된 기술 회사 주식을 달러로 바꿔 샀어요. 이 주식은?",
-      "hint": "어느 나라 시장인지가 핵심이에요.",
-      "choices": [
-        "해외주식",
-        "코스닥",
-        "외화예금",
-        "증권계좌"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "코스닥",
-          "reason": "‘코스닥’의 뜻은 ‘기술·벤처 기업 중심의 한국 주식시장, 또는 그 시장의 주가지수’이에요."
-        },
-        {
-          "choice": "외화예금",
-          "reason": "‘외화예금’의 뜻은 ‘달러나 엔화 같은 외국 돈으로 은행에 맡기는 예금’이에요."
-        },
-        {
-          "choice": "증권계좌",
-          "reason": "‘증권계좌’의 뜻은 ‘주식이나 채권을 사고팔기 위해 증권회사에 만드는 계좌’이에요."
+          "choice": "배당 재투자",
+          "reason": "‘배당 재투자’의 뜻은 ‘받은 배당금으로 같은 주식이나 펀드를 다시 사는 것’이에요."
         }
       ]
     },
@@ -3734,7 +3509,7 @@
       "choices": [
         "손절매",
         "하한가",
-        "장기투자",
+        "익절",
         "분산투자"
       ],
       "correct": 0,
@@ -3745,8 +3520,8 @@
           "reason": "‘하한가’의 뜻은 ‘하루에 주가가 떨어질 수 있는 최대 한도, 한국은 전날 종가보다 30%’이에요."
         },
         {
-          "choice": "장기투자",
-          "reason": "‘장기투자’의 뜻은 ‘짧은 가격 변동에 흔들리지 않고 몇 년 이상 오래 들고 가는 투자’이에요."
+          "choice": "익절",
+          "reason": "‘익절’의 뜻은 ‘산 값보다 오른 주식을 팔아 이익을 확정하는 것’이에요."
         },
         {
           "choice": "분산투자",
@@ -4034,8 +3809,8 @@
       "choices": [
         "개미 투자자",
         "외국인 투자자",
-        "보험설계사",
-        "예금주"
+        "최대주주",
+        "증권 애널리스트"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -4045,12 +3820,12 @@
           "reason": "‘외국인 투자자’의 뜻은 ‘다른 나라에 사는 개인이나 기관으로서 국내 주식에 투자하는 사람’이에요."
         },
         {
-          "choice": "보험설계사",
-          "reason": "‘보험설계사’의 뜻은 ‘고객에게 맞는 보험을 설명하고 가입을 도와주는 사람’이에요."
+          "choice": "최대주주",
+          "reason": "‘최대주주’의 뜻은 ‘한 회사의 주식을 가장 많이 가진 주주’이에요."
         },
         {
-          "choice": "예금주",
-          "reason": "‘예금주’의 뜻은 ‘은행 계좌의 주인으로 이름이 올라 있는 사람’이에요."
+          "choice": "증권 애널리스트",
+          "reason": "‘증권 애널리스트’의 뜻은 ‘회사와 산업을 분석해 보고서와 투자의견을 내는 전문가’이에요."
         }
       ]
     },
@@ -4259,7 +4034,7 @@
       "choices": [
         "평가손익",
         "수익률",
-        "원금손실",
+        "시세차익",
         "배당"
       ],
       "correct": 0,
@@ -4270,8 +4045,8 @@
           "reason": "‘수익률’의 뜻은 ‘투자한 돈에 비해 얼마를 벌거나 잃었는지를 퍼센트로 나타낸 것’이에요."
         },
         {
-          "choice": "원금손실",
-          "reason": "‘원금손실’의 뜻은 ‘투자한 처음 금액보다 돌려받는 돈이 적어지는 것’이에요."
+          "choice": "시세차익",
+          "reason": "‘시세차익’의 뜻은 ‘산 값보다 비싸게 팔아서 얻는 이익’이에요."
         },
         {
           "choice": "배당",
@@ -4784,7 +4559,7 @@
       "choices": [
         "매매수수료",
         "증권거래세",
-        "연회비",
+        "시세차익",
         "위약금"
       ],
       "correct": 0,
@@ -4795,8 +4570,8 @@
           "reason": "‘증권거래세’의 뜻은 ‘주식을 팔 때 판 금액에 매겨지는 세금으로, 흔히 농어촌특별세와 함께 걷어요’이에요."
         },
         {
-          "choice": "연회비",
-          "reason": "‘연회비’의 뜻은 ‘신용카드 같은 서비스를 1년 동안 쓰는 대가로 해마다 내는 돈’이에요."
+          "choice": "시세차익",
+          "reason": "‘시세차익’의 뜻은 ‘산 값보다 비싸게 팔아서 얻는 이익’이에요."
         },
         {
           "choice": "위약금",
@@ -7709,8 +7484,8 @@
       "choices": [
         "시간외거래",
         "소수점 투자",
-        "해외주식",
-        "장기투자"
+        "예약 주문",
+        "정정 주문"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -7720,12 +7495,12 @@
           "reason": "‘소수점 투자’의 뜻은 ‘주식 1주를 통째로 사지 않고 0.1주처럼 잘게 나눠 사는 투자’이에요."
         },
         {
-          "choice": "해외주식",
-          "reason": "‘해외주식’의 뜻은 ‘다른 나라 증권시장에 상장된 회사의 주식’이에요."
+          "choice": "예약 주문",
+          "reason": "‘예약 주문’의 뜻은 ‘장이 열리기 전에 미리 넣어 두면 장이 열릴 때 나가는 주문’이에요."
         },
         {
-          "choice": "장기투자",
-          "reason": "‘장기투자’의 뜻은 ‘짧은 가격 변동에 흔들리지 않고 몇 년 이상 오래 들고 가는 투자’이에요."
+          "choice": "정정 주문",
+          "reason": "‘정정 주문’의 뜻은 ‘아직 체결되지 않은 주문의 가격이나 수량을 바꾸는 것’이에요."
         }
       ]
     },
@@ -7801,81 +7576,6 @@
         {
           "choice": "액면가",
           "reason": "‘액면가’의 뜻은 ‘회사 정관에 정해 둔 주식 한 주의 명목 금액’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-cef08c7f6232",
-      "conceptId": "v1-harbor-cef08c7f6232",
-      "number": 1697,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "모의투자",
-      "topic": "투자",
-      "format": "single_choice",
-      "takeaway": "실제 돈 대신 가상의 돈으로 해 보는 투자 연습",
-      "explanation": "실제 돈 대신 가상의 돈으로 해 보는 투자 연습. 돈을 잃지 않고 주문 방법과 시장 흐름을 익힐 수 있어요. 가상의 돈 1,000만 원으로 한 달 동안 주식 거래를 연습했어요. 진짜 돈이 아니라서 실제로 잃을 때의 감정까지 연습되지는 않아요.",
-      "whyItMatters": "돈을 잃지 않고 주문 방법과 시장 흐름을 익힐 수 있어요.",
-      "learning": {
-        "oneLine": "실제 돈 대신 가상의 돈으로 해 보는 투자 연습",
-        "why": "돈을 잃지 않고 주문 방법과 시장 흐름을 익힐 수 있어요.",
-        "example": "가상의 돈 1,000만 원으로 한 달 동안 주식 거래를 연습했어요.",
-        "limit": "진짜 돈이 아니라서 실제로 잃을 때의 감정까지 연습되지는 않아요."
-      },
-      "evidence": [
-        {
-          "label": "en.wikipedia.org",
-          "url": "https://en.wikipedia.org/wiki/Stock_market_simulator",
-          "locator": "모의투자",
-          "checkedAt": "2026-12-15",
-          "claim": "실제 돈 대신 가상의 돈으로 해 보는 투자 연습",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-cef08c7f6232",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "모의투자 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "진짜 돈 대신 가상의 돈 1,000만 원으로 한 달 동안 주식 거래를 연습했어요. 이것은?",
-      "hint": "실제 돈이 들지 않아요.",
-      "choices": [
-        "모의투자",
-        "소수점 투자",
-        "장기투자",
-        "테마주"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "소수점 투자",
-          "reason": "‘소수점 투자’의 뜻은 ‘주식 1주를 통째로 사지 않고 0.1주처럼 잘게 나눠 사는 투자’이에요."
-        },
-        {
-          "choice": "장기투자",
-          "reason": "‘장기투자’의 뜻은 ‘짧은 가격 변동에 흔들리지 않고 몇 년 이상 오래 들고 가는 투자’이에요."
-        },
-        {
-          "choice": "테마주",
-          "reason": "‘테마주’의 뜻은 ‘같은 화제나 기대에 묶여 함께 움직이는 여러 회사의 주식’이에요."
         }
       ]
     },
@@ -8160,7 +7860,7 @@
         "약세장",
         "강세장",
         "하한가",
-        "원금손실"
+        "패닉셀"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -8174,8 +7874,8 @@
           "reason": "‘하한가’의 뜻은 ‘하루에 주가가 떨어질 수 있는 최대 한도, 한국은 전날 종가보다 30%’이에요."
         },
         {
-          "choice": "원금손실",
-          "reason": "‘원금손실’의 뜻은 ‘투자한 처음 금액보다 돌려받는 돈이 적어지는 것’이에요."
+          "choice": "패닉셀",
+          "reason": "‘패닉셀’의 뜻은 ‘공포에 질려 가격을 따지지 않고 급하게 주식을 파는 것’이에요."
         }
       ]
     },
@@ -8233,7 +7933,7 @@
       "hint": "회사를 분석하는 전문가예요.",
       "choices": [
         "증권 애널리스트",
-        "보험설계사",
+        "최대주주",
         "개미 투자자",
         "외국인 투자자"
       ],
@@ -8241,8 +7941,8 @@
       "quizTitle": "이 장면의 이름",
       "distractorNotes": [
         {
-          "choice": "보험설계사",
-          "reason": "‘보험설계사’의 뜻은 ‘고객에게 맞는 보험을 설명하고 가입을 도와주는 사람’이에요."
+          "choice": "최대주주",
+          "reason": "‘최대주주’의 뜻은 ‘한 회사의 주식을 가장 많이 가진 주주’이에요."
         },
         {
           "choice": "개미 투자자",
@@ -8535,7 +8235,7 @@
         "시세차익",
         "평가손익",
         "이자소득",
-        "캐시백"
+        "환차익"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -8549,8 +8249,8 @@
           "reason": "‘이자소득’의 뜻은 ‘예금이나 채권에서 받은 이자로 생긴 소득’이에요."
         },
         {
-          "choice": "캐시백",
-          "reason": "‘캐시백’의 뜻은 ‘결제한 금액의 일부를 현금으로 돌려받는 것’이에요."
+          "choice": "환차익",
+          "reason": "‘환차익’의 뜻은 ‘환율이 유리하게 바뀌어서 생긴 이익’이에요."
         }
       ]
     },
@@ -11255,81 +10955,6 @@
       ]
     },
     {
-      "id": "v1-harbor-58f25ebb08b9",
-      "conceptId": "v1-harbor-58f25ebb08b9",
-      "number": 1743,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "단타",
-      "topic": "투자",
-      "format": "single_choice",
-      "takeaway": "주식을 사서 짧게는 하루 안에 팔아 작은 가격 차이를 노리는 매매",
-      "explanation": "주식을 사서 짧게는 하루 안에 팔아 작은 가격 차이를 노리는 매매. 짧은 기간의 가격 움직임으로 이익을 노려요. 아침에 산 주식을 오후에 팔아 하루 만에 거래를 끝냈어요. 수수료와 세금이 쌓이고 판단이 감정에 휘둘리기 쉬워요.",
-      "whyItMatters": "짧은 기간의 가격 움직임으로 이익을 노려요.",
-      "learning": {
-        "oneLine": "주식을 사서 짧게는 하루 안에 팔아 작은 가격 차이를 노리는 매매",
-        "why": "짧은 기간의 가격 움직임으로 이익을 노려요.",
-        "example": "아침에 산 주식을 오후에 팔아 하루 만에 거래를 끝냈어요.",
-        "limit": "수수료와 세금이 쌓이고 판단이 감정에 휘둘리기 쉬워요."
-      },
-      "evidence": [
-        {
-          "label": "en.wikipedia.org",
-          "url": "https://en.wikipedia.org/wiki/Day_trading",
-          "locator": "단타",
-          "checkedAt": "2026-12-15",
-          "claim": "주식을 사서 짧게는 하루 안에 팔아 작은 가격 차이를 노리는 매매",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-58f25ebb08b9",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "단타 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "아침에 산 주식을 오후에 바로 팔아 하루 안에 차익을 노렸어요. 이런 매매는?",
-      "hint": "하루 안에 끝내요.",
-      "choices": [
-        "단타",
-        "장기투자",
-        "소수점 투자",
-        "해외주식"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "장기투자",
-          "reason": "‘장기투자’의 뜻은 ‘짧은 가격 변동에 흔들리지 않고 몇 년 이상 오래 들고 가는 투자’이에요."
-        },
-        {
-          "choice": "소수점 투자",
-          "reason": "‘소수점 투자’의 뜻은 ‘주식 1주를 통째로 사지 않고 0.1주처럼 잘게 나눠 사는 투자’이에요."
-        },
-        {
-          "choice": "해외주식",
-          "reason": "‘해외주식’의 뜻은 ‘다른 나라 증권시장에 상장된 회사의 주식’이에요."
-        }
-      ]
-    },
-    {
       "id": "v1-harbor-85890400a2dc",
       "conceptId": "v1-harbor-85890400a2dc",
       "number": 1744,
@@ -11385,7 +11010,7 @@
         "물타기",
         "손절매",
         "익절",
-        "단타"
+        "추격매수"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -11399,83 +11024,8 @@
           "reason": "‘익절’의 뜻은 ‘산 값보다 오른 주식을 팔아 이익을 확정하는 것’이에요."
         },
         {
-          "choice": "단타",
-          "reason": "‘단타’의 뜻은 ‘주식을 사서 짧게는 하루 안에 팔아 작은 가격 차이를 노리는 매매’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-47490c4b7c7c",
-      "conceptId": "v1-harbor-47490c4b7c7c",
-      "number": 1745,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "집중투자",
-      "topic": "투자",
-      "format": "single_choice",
-      "takeaway": "가진 돈의 대부분을 한두 종목에 몰아 넣는 투자",
-      "explanation": "가진 돈의 대부분을 한두 종목에 몰아 넣는 투자. 확신하는 회사가 잘되면 수익이 크게 나요. 가진 돈 전부를 한 회사 주식에만 넣었어요. 그 회사가 잘못되면 손실도 그대로 커져요.",
-      "whyItMatters": "확신하는 회사가 잘되면 수익이 크게 나요.",
-      "learning": {
-        "oneLine": "가진 돈의 대부분을 한두 종목에 몰아 넣는 투자",
-        "why": "확신하는 회사가 잘되면 수익이 크게 나요.",
-        "example": "가진 돈 전부를 한 회사 주식에만 넣었어요.",
-        "limit": "그 회사가 잘못되면 손실도 그대로 커져요."
-      },
-      "evidence": [
-        {
-          "label": "en.wikipedia.org",
-          "url": "https://en.wikipedia.org/wiki/Diversification_(finance)",
-          "locator": "집중투자",
-          "checkedAt": "2026-12-15",
-          "claim": "가진 돈의 대부분을 한두 종목에 몰아 넣는 투자",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-47490c4b7c7c",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "집중투자 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "가진 돈 전부를 한 회사 주식에만 넣었어요. 이런 투자 방식은?",
-      "hint": "한 바구니에 몰아 담아요.",
-      "choices": [
-        "집중투자",
-        "분산투자",
-        "장기투자",
-        "소수점 투자"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "분산투자",
-          "reason": "‘분산투자’의 뜻은 ‘투자 대상을 나누어 특정 위험에 치우침을 줄이는 방법’이에요."
-        },
-        {
-          "choice": "장기투자",
-          "reason": "‘장기투자’의 뜻은 ‘짧은 가격 변동에 흔들리지 않고 몇 년 이상 오래 들고 가는 투자’이에요."
-        },
-        {
-          "choice": "소수점 투자",
-          "reason": "‘소수점 투자’의 뜻은 ‘주식 1주를 통째로 사지 않고 0.1주처럼 잘게 나눠 사는 투자’이에요."
+          "choice": "추격매수",
+          "reason": "‘추격매수’의 뜻은 ‘이미 많이 오른 주식을 더 오를 것 같아 뒤늦게 따라 사는 것’이에요."
         }
       ]
     },
@@ -11535,7 +11085,7 @@
         "익절",
         "손절매",
         "물타기",
-        "단타"
+        "추격매수"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -11549,8 +11099,8 @@
           "reason": "‘물타기’의 뜻은 ‘가진 주식 값이 떨어졌을 때 더 사서 평균 매입 단가를 낮추는 것’이에요."
         },
         {
-          "choice": "단타",
-          "reason": "‘단타’의 뜻은 ‘주식을 사서 짧게는 하루 안에 팔아 작은 가격 차이를 노리는 매매’이에요."
+          "choice": "추격매수",
+          "reason": "‘추격매수’의 뜻은 ‘이미 많이 오른 주식을 더 오를 것 같아 뒤늦게 따라 사는 것’이에요."
         }
       ]
     },
@@ -11760,7 +11310,7 @@
         "정규장",
         "시간외거래",
         "예약 주문",
-        "휴장일"
+        "종가"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -11774,158 +11324,8 @@
           "reason": "‘예약 주문’의 뜻은 ‘장이 열리기 전에 미리 넣어 두면 장이 열릴 때 나가는 주문’이에요."
         },
         {
-          "choice": "휴장일",
-          "reason": "‘휴장일’의 뜻은 ‘증권시장이 열리지 않아 거래할 수 없는 날’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-3f755e9566e4",
-      "conceptId": "v1-harbor-3f755e9566e4",
-      "number": 1750,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "휴장일",
-      "topic": "투자",
-      "format": "single_choice",
-      "takeaway": "증권시장이 열리지 않아 거래할 수 없는 날",
-      "explanation": "증권시장이 열리지 않아 거래할 수 없는 날. 주문과 결제 일정을 계획할 때 알아야 해요. 설 연휴 동안 주식시장이 열리지 않았어요. 해외 시장은 휴장일이 달라 해외주식 거래 일정도 따로 봐야 해요.",
-      "whyItMatters": "주문과 결제 일정을 계획할 때 알아야 해요.",
-      "learning": {
-        "oneLine": "증권시장이 열리지 않아 거래할 수 없는 날",
-        "why": "주문과 결제 일정을 계획할 때 알아야 해요.",
-        "example": "설 연휴 동안 주식시장이 열리지 않았어요.",
-        "limit": "해외 시장은 휴장일이 달라 해외주식 거래 일정도 따로 봐야 해요."
-      },
-      "evidence": [
-        {
-          "label": "en.wikipedia.org",
-          "url": "https://en.wikipedia.org/wiki/Trading_day",
-          "locator": "휴장일",
-          "checkedAt": "2026-12-15",
-          "claim": "증권시장이 열리지 않아 거래할 수 없는 날",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-3f755e9566e4",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "휴장일 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "설 연휴처럼 증권시장이 문을 열지 않아 주식을 사고팔 수 없는 날은?",
-      "hint": "시장이 쉬어요.",
-      "choices": [
-        "휴장일",
-        "거래정지",
-        "정규장",
-        "하한가"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "거래정지",
-          "reason": "‘거래정지’의 뜻은 ‘거래소가 특정 종목의 매매를 잠시 멈추는 조치’이에요."
-        },
-        {
-          "choice": "정규장",
-          "reason": "‘정규장’의 뜻은 ‘증권시장에서 정해진 기본 거래 시간’이에요."
-        },
-        {
-          "choice": "하한가",
-          "reason": "‘하한가’의 뜻은 ‘하루에 주가가 떨어질 수 있는 최대 한도, 한국은 전날 종가보다 30%’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-059d8fb27526",
-      "conceptId": "v1-harbor-059d8fb27526",
-      "number": 1751,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "금 투자",
-      "topic": "투자",
-      "format": "single_choice",
-      "takeaway": "금이나 금 가격을 따르는 상품에 돈을 넣는 투자",
-      "explanation": "금이나 금 가격을 따르는 상품에 돈을 넣는 투자. 불안할 때 가치를 지키는 자산으로 여겨져요. 물가와 불안이 커지자 귀금속 통장에 돈을 넣었어요. 이자나 배당이 없고 가격이 크게 출렁일 수 있어요.",
-      "whyItMatters": "불안할 때 가치를 지키는 자산으로 여겨져요.",
-      "learning": {
-        "oneLine": "금이나 금 가격을 따르는 상품에 돈을 넣는 투자",
-        "why": "불안할 때 가치를 지키는 자산으로 여겨져요.",
-        "example": "물가와 불안이 커지자 귀금속 통장에 돈을 넣었어요.",
-        "limit": "이자나 배당이 없고 가격이 크게 출렁일 수 있어요."
-      },
-      "evidence": [
-        {
-          "label": "en.wikipedia.org",
-          "url": "https://en.wikipedia.org/wiki/Gold_as_an_investment",
-          "locator": "금 투자",
-          "checkedAt": "2026-12-15",
-          "claim": "금이나 금 가격을 따르는 상품에 돈을 넣는 투자",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-059d8fb27526",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "금 투자 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "물가와 불안이 커질 때 가치를 지키려고 1g 단위로 쌓이는 은행 통장에 돈을 넣었어요. 어떤 투자인가요?",
-      "hint": "귀금속에 투자해요.",
-      "choices": [
-        "금 투자",
-        "외화예금",
-        "해외주식",
-        "국채"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "외화예금",
-          "reason": "‘외화예금’의 뜻은 ‘달러나 엔화 같은 외국 돈으로 은행에 맡기는 예금’이에요."
-        },
-        {
-          "choice": "해외주식",
-          "reason": "‘해외주식’의 뜻은 ‘다른 나라 증권시장에 상장된 회사의 주식’이에요."
-        },
-        {
-          "choice": "국채",
-          "reason": "‘국채’의 뜻은 ‘정부가 나라 살림에 필요한 돈을 빌리려고 발행하는 채권’이에요."
+          "choice": "종가",
+          "reason": "‘종가’의 뜻은 ‘그날 주식시장이 끝날 때 마지막으로 정해진 가격’이에요."
         }
       ]
     },
@@ -11985,7 +11385,7 @@
         "로보어드바이저",
         "증권 애널리스트",
         "간편결제",
-        "모의투자"
+        "레버리지 ETF"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -11999,8 +11399,8 @@
           "reason": "‘간편결제’의 뜻은 ‘카드 정보를 한 번 등록해 두고 비밀번호나 생체 인증만으로 빠르게 결제하는 방식’이에요."
         },
         {
-          "choice": "모의투자",
-          "reason": "‘모의투자’의 뜻은 ‘실제 돈 대신 가상의 돈으로 해 보는 투자 연습’이에요."
+          "choice": "레버리지 ETF",
+          "reason": "‘레버리지 ETF’의 뜻은 ‘기초 지수 하루 수익률의 두 배 같은 배수를 따라가도록 만든 ETF’이에요."
         }
       ]
     },
@@ -12133,7 +11533,7 @@
       "hint": "거래소 밖의 주식이에요.",
       "choices": [
         "비상장주식",
-        "해외주식",
+        "소형주",
         "배당주",
         "공모주"
       ],
@@ -12141,8 +11541,8 @@
       "quizTitle": "이 장면의 이름",
       "distractorNotes": [
         {
-          "choice": "해외주식",
-          "reason": "‘해외주식’의 뜻은 ‘다른 나라 증권시장에 상장된 회사의 주식’이에요."
+          "choice": "소형주",
+          "reason": "‘소형주’의 뜻은 ‘시가총액이 작은 회사의 주식’이에요."
         },
         {
           "choice": "배당주",
@@ -12451,81 +11851,6 @@
         {
           "choice": "시세차익",
           "reason": "‘시세차익’의 뜻은 ‘산 값보다 비싸게 팔아서 얻는 이익’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-6206745a5043",
-      "conceptId": "v1-harbor-6206745a5043",
-      "number": 1759,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "주식 선물하기",
-      "topic": "투자",
-      "format": "single_choice",
-      "takeaway": "증권사 앱으로 다른 사람에게 주식을 보내 주는 서비스",
-      "explanation": "증권사 앱으로 다른 사람에게 주식을 보내 주는 서비스. 현금 대신 투자를 경험하게 해 주는 선물이 돼요. 조카 생일에 증권사 앱으로 1만 원어치 주식을 보내 줬어요. 받는 사람도 계좌가 있어야 하고 주가가 떨어지면 선물 가치도 줄어요.",
-      "whyItMatters": "현금 대신 투자를 경험하게 해 주는 선물이 돼요.",
-      "learning": {
-        "oneLine": "증권사 앱으로 다른 사람에게 주식을 보내 주는 서비스",
-        "why": "현금 대신 투자를 경험하게 해 주는 선물이 돼요.",
-        "example": "조카 생일에 증권사 앱으로 1만 원어치 주식을 보내 줬어요.",
-        "limit": "받는 사람도 계좌가 있어야 하고 주가가 떨어지면 선물 가치도 줄어요."
-      },
-      "evidence": [
-        {
-          "label": "en.wikipedia.org",
-          "url": "https://en.wikipedia.org/wiki/Stock",
-          "locator": "주식 선물하기",
-          "checkedAt": "2026-12-15",
-          "claim": "증권사 앱으로 다른 사람에게 주식을 보내 주는 서비스",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-6206745a5043",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "주식 선물하기 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "조카 생일에 증권사 앱으로 1만 원어치 주식을 보내 줬어요. 이 서비스는?",
-      "hint": "주식을 선물로 보내요.",
-      "choices": [
-        "주식 선물하기",
-        "계좌이체",
-        "캐시백",
-        "모의투자"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "계좌이체",
-          "reason": "‘계좌이체’의 뜻은 ‘내 은행 계좌의 돈을 다른 사람의 계좌로 옮겨 보내는 것’이에요."
-        },
-        {
-          "choice": "캐시백",
-          "reason": "‘캐시백’의 뜻은 ‘결제한 금액의 일부를 현금으로 돌려받는 것’이에요."
-        },
-        {
-          "choice": "모의투자",
-          "reason": "‘모의투자’의 뜻은 ‘실제 돈 대신 가상의 돈으로 해 보는 투자 연습’이에요."
         }
       ]
     },
@@ -15080,231 +14405,6 @@
       ]
     },
     {
-      "id": "v1-harbor-34ae0d955754",
-      "conceptId": "v1-harbor-34ae0d955754",
-      "number": 1794,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "모바일 트레이딩 시스템",
-      "topic": "투자",
-      "format": "single_choice",
-      "takeaway": "스마트폰 앱으로 주식을 사고파는 시스템",
-      "explanation": "스마트폰 앱으로 주식을 사고파는 시스템. 언제 어디서나 시세를 보고 주문할 수 있어요. 지하철에서 증권 앱으로 주식을 샀어요. 손쉬운 만큼 충동적인 매매가 늘 수 있어요.",
-      "whyItMatters": "언제 어디서나 시세를 보고 주문할 수 있어요.",
-      "learning": {
-        "oneLine": "스마트폰 앱으로 주식을 사고파는 시스템",
-        "why": "언제 어디서나 시세를 보고 주문할 수 있어요.",
-        "example": "지하철에서 증권 앱으로 주식을 샀어요.",
-        "limit": "손쉬운 만큼 충동적인 매매가 늘 수 있어요."
-      },
-      "evidence": [
-        {
-          "label": "en.wikipedia.org",
-          "url": "https://en.wikipedia.org/wiki/Electronic_trading_platform",
-          "locator": "모바일 트레이딩 시스템",
-          "checkedAt": "2026-12-15",
-          "claim": "스마트폰 앱으로 주식을 사고파는 시스템",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-34ae0d955754",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "모바일 트레이딩 시스템 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "지하철에서 스마트폰 증권 앱으로 주식을 사고팔았어요. 이렇게 휴대폰으로 거래하는 시스템은?",
-      "hint": "들고 다니는 기기로 해요.",
-      "choices": [
-        "모바일 트레이딩 시스템",
-        "홈 트레이딩 시스템",
-        "간편결제",
-        "모바일뱅킹"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "홈 트레이딩 시스템",
-          "reason": "‘홈 트레이딩 시스템’의 뜻은 ‘컴퓨터에 증권사 프로그램을 설치해 주식을 거래하는 시스템’이에요."
-        },
-        {
-          "choice": "간편결제",
-          "reason": "‘간편결제’의 뜻은 ‘카드 정보를 한 번 등록해 두고 비밀번호나 생체 인증만으로 빠르게 결제하는 방식’이에요."
-        },
-        {
-          "choice": "모바일뱅킹",
-          "reason": "‘모바일뱅킹’의 뜻은 ‘스마트폰 앱으로 계좌 조회, 송금, 예금 가입 같은 은행 일을 보는 것’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-acf74c783ef9",
-      "conceptId": "v1-harbor-acf74c783ef9",
-      "number": 1795,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "홈 트레이딩 시스템",
-      "topic": "투자",
-      "format": "single_choice",
-      "takeaway": "컴퓨터에 증권사 프로그램을 설치해 주식을 거래하는 시스템",
-      "explanation": "컴퓨터에 증권사 프로그램을 설치해 주식을 거래하는 시스템. 큰 화면에서 여러 차트와 정보를 함께 볼 수 있어요. 집 컴퓨터에 프로그램을 깔고 여러 차트를 띄워 놓고 주문했어요. 설치한 컴퓨터에서만 쓸 수 있어요.",
-      "whyItMatters": "큰 화면에서 여러 차트와 정보를 함께 볼 수 있어요.",
-      "learning": {
-        "oneLine": "컴퓨터에 증권사 프로그램을 설치해 주식을 거래하는 시스템",
-        "why": "큰 화면에서 여러 차트와 정보를 함께 볼 수 있어요.",
-        "example": "집 컴퓨터에 프로그램을 깔고 여러 차트를 띄워 놓고 주문했어요.",
-        "limit": "설치한 컴퓨터에서만 쓸 수 있어요."
-      },
-      "evidence": [
-        {
-          "label": "en.wikipedia.org",
-          "url": "https://en.wikipedia.org/wiki/Electronic_trading_platform",
-          "locator": "홈 트레이딩 시스템",
-          "checkedAt": "2026-12-15",
-          "claim": "컴퓨터에 증권사 프로그램을 설치해 주식을 거래하는 시스템",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-acf74c783ef9",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "홈 트레이딩 시스템 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "집 컴퓨터에 증권사 프로그램을 설치해 여러 차트를 띄워 놓고 주문했어요. 이 시스템은?",
-      "hint": "컴퓨터에 프로그램을 깔아 써요.",
-      "choices": [
-        "홈 트레이딩 시스템",
-        "모바일 트레이딩 시스템",
-        "인터넷은행",
-        "모바일뱅킹"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "모바일 트레이딩 시스템",
-          "reason": "‘모바일 트레이딩 시스템’의 뜻은 ‘스마트폰 앱으로 주식을 사고파는 시스템’이에요."
-        },
-        {
-          "choice": "인터넷은행",
-          "reason": "‘인터넷은행’의 뜻은 ‘점포 없이 인터넷과 모바일 앱으로만 영업하는 은행’이에요."
-        },
-        {
-          "choice": "모바일뱅킹",
-          "reason": "‘모바일뱅킹’의 뜻은 ‘스마트폰 앱으로 계좌 조회, 송금, 예금 가입 같은 은행 일을 보는 것’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-ea256d4fb513",
-      "conceptId": "v1-harbor-ea256d4fb513",
-      "number": 1796,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "관심종목",
-      "topic": "투자",
-      "format": "single_choice",
-      "takeaway": "당장 사지 않더라도 지켜보려고 따로 모아 둔 종목 목록",
-      "explanation": "당장 사지 않더라도 지켜보려고 따로 모아 둔 종목 목록. 살 때를 기다리며 흐름을 꾸준히 볼 수 있어요. 증권 앱에서 별표를 눌러 지켜볼 종목을 모아 뒀어요. 목록에 넣었다고 좋은 종목이라는 뜻은 아니에요.",
-      "whyItMatters": "살 때를 기다리며 흐름을 꾸준히 볼 수 있어요.",
-      "learning": {
-        "oneLine": "당장 사지 않더라도 지켜보려고 따로 모아 둔 종목 목록",
-        "why": "살 때를 기다리며 흐름을 꾸준히 볼 수 있어요.",
-        "example": "증권 앱에서 별표를 눌러 지켜볼 종목을 모아 뒀어요.",
-        "limit": "목록에 넣었다고 좋은 종목이라는 뜻은 아니에요."
-      },
-      "evidence": [
-        {
-          "label": "en.wikipedia.org",
-          "url": "https://en.wikipedia.org/wiki/Watchlist",
-          "locator": "관심종목",
-          "checkedAt": "2026-12-15",
-          "claim": "당장 사지 않더라도 지켜보려고 따로 모아 둔 종목 목록",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-ea256d4fb513",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "관심종목 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "당장 사지는 않았지만 지켜보려고 증권 앱에서 별표를 눌러 모아 둔 종목들은?",
-      "hint": "눈여겨보는 목록이에요.",
-      "choices": [
-        "관심종목",
-        "테마주",
-        "우량주",
-        "대형주"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "테마주",
-          "reason": "‘테마주’의 뜻은 ‘같은 화제나 기대에 묶여 함께 움직이는 여러 회사의 주식’이에요."
-        },
-        {
-          "choice": "우량주",
-          "reason": "‘우량주’의 뜻은 ‘실적과 재무 상태가 좋고 오랫동안 안정적으로 성장해 온 대형 회사의 주식’이에요."
-        },
-        {
-          "choice": "대형주",
-          "reason": "‘대형주’의 뜻은 ‘시가총액이 커서 시장에서 큰 비중을 차지하는 회사의 주식’이에요."
-        }
-      ]
-    },
-    {
       "id": "v1-harbor-245bf25aaa5a",
       "conceptId": "v1-harbor-245bf25aaa5a",
       "number": 1797,
@@ -15510,7 +14610,7 @@
         "투자의견",
         "목표주가",
         "투자 성향",
-        "관심종목"
+        "투자위험등급"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -15524,8 +14624,8 @@
           "reason": "‘투자 성향’의 뜻은 ‘손실을 얼마나 견딜 수 있는지와 투자 목적에 따라 나눈 투자자의 유형’이에요."
         },
         {
-          "choice": "관심종목",
-          "reason": "‘관심종목’의 뜻은 ‘당장 사지 않더라도 지켜보려고 따로 모아 둔 종목 목록’이에요."
+          "choice": "투자위험등급",
+          "reason": "‘투자위험등급’의 뜻은 ‘금융상품이 얼마나 위험한지 단계로 매긴 등급’이에요."
         }
       ]
     },
@@ -15735,7 +14835,7 @@
         "환차익",
         "시세차익",
         "평가손익",
-        "캐시백"
+        "환율우대"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -15749,83 +14849,8 @@
           "reason": "‘평가손익’의 뜻은 ‘가지고 있는 주식을 지금 가격으로 따졌을 때의 이익이나 손실’이에요."
         },
         {
-          "choice": "캐시백",
-          "reason": "‘캐시백’의 뜻은 ‘결제한 금액의 일부를 현금으로 돌려받는 것’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-9668961ff763",
-      "conceptId": "v1-harbor-9668961ff763",
-      "number": 1803,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "전업 투자자",
-      "topic": "투자",
-      "format": "single_choice",
-      "takeaway": "다른 직업 없이 투자 수익으로 생활하는 사람",
-      "explanation": "다른 직업 없이 투자 수익으로 생활하는 사람. 투자를 본업으로 삼는 생활 방식을 가리켜요. 회사를 그만두고 주식 투자만으로 생활비를 벌기로 했어요. 꾸준한 월급이 없어 손실이 나면 생활이 바로 흔들려요.",
-      "whyItMatters": "투자를 본업으로 삼는 생활 방식을 가리켜요.",
-      "learning": {
-        "oneLine": "다른 직업 없이 투자 수익으로 생활하는 사람",
-        "why": "투자를 본업으로 삼는 생활 방식을 가리켜요.",
-        "example": "회사를 그만두고 주식 투자만으로 생활비를 벌기로 했어요.",
-        "limit": "꾸준한 월급이 없어 손실이 나면 생활이 바로 흔들려요."
-      },
-      "evidence": [
-        {
-          "label": "en.wikipedia.org",
-          "url": "https://en.wikipedia.org/wiki/Trader_(finance)",
-          "locator": "전업 투자자",
-          "checkedAt": "2026-12-15",
-          "claim": "다른 직업 없이 투자 수익으로 생활하는 사람",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-9668961ff763",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "전업 투자자 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "회사를 그만두고 주식 투자만으로 생활비를 버는 사람은?",
-      "hint": "투자가 본업이에요.",
-      "choices": [
-        "전업 투자자",
-        "증권 애널리스트",
-        "보험설계사",
-        "외국인 투자자"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "증권 애널리스트",
-          "reason": "‘증권 애널리스트’의 뜻은 ‘회사와 산업을 분석해 보고서와 투자의견을 내는 전문가’이에요."
-        },
-        {
-          "choice": "보험설계사",
-          "reason": "‘보험설계사’의 뜻은 ‘고객에게 맞는 보험을 설명하고 가입을 도와주는 사람’이에요."
-        },
-        {
-          "choice": "외국인 투자자",
-          "reason": "‘외국인 투자자’의 뜻은 ‘다른 나라에 사는 개인이나 기관으로서 국내 주식에 투자하는 사람’이에요."
+          "choice": "환율우대",
+          "reason": "‘환율우대’의 뜻은 ‘외화를 바꿀 때 은행이 붙이는 수수료 몫을 깎아 주는 것’이에요."
         }
       ]
     },
@@ -16033,24 +15058,24 @@
       "hint": "시장이 알아볼 때를 기다려요.",
       "choices": [
         "가치투자",
-        "단타",
-        "집중투자",
-        "모의투자"
+        "시장 타이밍",
+        "추격매수",
+        "소수점 투자"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
       "distractorNotes": [
         {
-          "choice": "단타",
-          "reason": "‘단타’의 뜻은 ‘주식을 사서 짧게는 하루 안에 팔아 작은 가격 차이를 노리는 매매’이에요."
+          "choice": "시장 타이밍",
+          "reason": "‘시장 타이밍’의 뜻은 ‘앞으로 시장이 오를지 내릴지 예측해 사고팔 때를 고르려는 투자 전략’이에요."
         },
         {
-          "choice": "집중투자",
-          "reason": "‘집중투자’의 뜻은 ‘가진 돈의 대부분을 한두 종목에 몰아 넣는 투자’이에요."
+          "choice": "추격매수",
+          "reason": "‘추격매수’의 뜻은 ‘이미 많이 오른 주식을 더 오를 것 같아 뒤늦게 따라 사는 것’이에요."
         },
         {
-          "choice": "모의투자",
-          "reason": "‘모의투자’의 뜻은 ‘실제 돈 대신 가상의 돈으로 해 보는 투자 연습’이에요."
+          "choice": "소수점 투자",
+          "reason": "‘소수점 투자’의 뜻은 ‘주식 1주를 통째로 사지 않고 0.1주처럼 잘게 나눠 사는 투자’이에요."
         }
       ]
     },
@@ -16109,7 +15134,7 @@
       "choices": [
         "종목 코드",
         "증권계좌",
-        "예금주",
+        "등락률",
         "호가"
       ],
       "correct": 0,
@@ -16120,8 +15145,8 @@
           "reason": "‘증권계좌’의 뜻은 ‘주식이나 채권을 사고팔기 위해 증권회사에 만드는 계좌’이에요."
         },
         {
-          "choice": "예금주",
-          "reason": "‘예금주’의 뜻은 ‘은행 계좌의 주인으로 이름이 올라 있는 사람’이에요."
+          "choice": "등락률",
+          "reason": "‘등락률’의 뜻은 ‘전날 종가와 비교해 오늘 주가가 오르내린 비율’이에요."
         },
         {
           "choice": "호가",
@@ -19485,7 +18510,7 @@
         "패닉셀",
         "익절",
         "물타기",
-        "단타"
+        "추격매수"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -19499,8 +18524,8 @@
           "reason": "‘물타기’의 뜻은 ‘가진 주식 값이 떨어졌을 때 더 사서 평균 매입 단가를 낮추는 것’이에요."
         },
         {
-          "choice": "단타",
-          "reason": "‘단타’의 뜻은 ‘주식을 사서 짧게는 하루 안에 팔아 작은 가격 차이를 노리는 매매’이에요."
+          "choice": "추격매수",
+          "reason": "‘추격매수’의 뜻은 ‘이미 많이 오른 주식을 더 오를 것 같아 뒤늦게 따라 사는 것’이에요."
         }
       ]
     },
@@ -22503,6 +21528,981 @@
           "reason": "‘델타 헤지’의 뜻은 ‘옵션 가격이 기초자산 가격에 얼마나 민감한지에 맞춰 기초자산을 사고팔아 위험을 없애는 방법’이에요."
         }
       ]
+    },
+    {
+      "id": "v1-harbor-b451ef62c379",
+      "conceptId": "v1-harbor-b451ef62c379",
+      "number": 9701,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "박스권",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "주가가 뚜렷한 방향 없이 일정한 가격 범위 안에서 오르내리기를 되풀이하는 구간",
+      "explanation": "주가가 뚜렷한 방향 없이 일정한 가격 범위 안에서 오르내리기를 되풀이하는 구간. 위아래 경계가 어디인지 알면 언제 사고팔지 판단하는 데 참고가 돼요. 한 주식이 석 달 내내 5만 원 가까이 가면 밀리고 4만 6천 원 가까이 가면 다시 올랐어요. 언젠가는 범위를 벗어나는데, 위로 뚫을지 아래로 깨질지는 미리 알 수 없어요.",
+      "whyItMatters": "위아래 경계가 어디인지 알면 언제 사고팔지 판단하는 데 참고가 돼요.",
+      "learning": {
+        "oneLine": "주가가 뚜렷한 방향 없이 일정한 가격 범위 안에서 오르내리기를 되풀이하는 구간",
+        "why": "위아래 경계가 어디인지 알면 언제 사고팔지 판단하는 데 참고가 돼요.",
+        "example": "한 주식이 석 달 내내 5만 원 가까이 가면 밀리고 4만 6천 원 가까이 가면 다시 올랐어요.",
+        "limit": "언젠가는 범위를 벗어나는데, 위로 뚫을지 아래로 깨질지는 미리 알 수 없어요."
+      },
+      "evidence": [
+        {
+          "label": "ko.wikipedia.org",
+          "url": "https://ko.wikipedia.org/wiki/박스권",
+          "locator": "박스권",
+          "checkedAt": "2026-12-15",
+          "claim": "주가가 뚜렷한 방향 없이 일정한 가격 범위 안에서 오르내리기를 되풀이하는 구간",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-b451ef62c379",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "박스권 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "한 주식이 석 달 동안 5만 원 근처까지 오르면 밀려 내려오고, 4만 6천 원 근처까지 내리면 다시 올랐어요. 주가가 이렇게 일정한 가격 범위에 갇혀 오르내리는 구간은?",
+      "hint": "위로도 아래로도 벗어나지 못해요.",
+      "choices": [
+        "박스권",
+        "지지선",
+        "저항선",
+        "약세장"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "지지선",
+          "reason": "‘지지선’의 뜻은 ‘주가가 떨어지다가 사려는 주문이 몰려 더 내려가지 않고 다시 튀어 오르곤 하는 가격대’이에요."
+        },
+        {
+          "choice": "저항선",
+          "reason": "‘저항선’의 뜻은 ‘주가가 오르다가 팔려는 주문이 몰려 더 올라가지 못하고 밀리곤 하는 가격대’이에요."
+        },
+        {
+          "choice": "약세장",
+          "reason": "‘약세장’의 뜻은 ‘주가가 고점보다 크게 떨어지고 비관이 퍼진 시장’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-a92d6a68b000",
+      "conceptId": "v1-harbor-a92d6a68b000",
+      "number": 9702,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "지지선",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "주가가 떨어지다가 사려는 주문이 몰려 더 내려가지 않고 다시 튀어 오르곤 하는 가격대",
+      "explanation": "주가가 떨어지다가 사려는 주문이 몰려 더 내려가지 않고 다시 튀어 오르곤 하는 가격대. 어디서 하락이 멈출지 가늠하고 손절 기준을 정하는 데 쓰여요. 4만 원까지 내려올 때마다 사려는 주문이 몰려 주가가 다시 올랐어요. 한번 뚫리면 다음 가격대를 만날 때까지 더 떨어지기 쉬워요.",
+      "whyItMatters": "어디서 하락이 멈출지 가늠하고 손절 기준을 정하는 데 쓰여요.",
+      "learning": {
+        "oneLine": "주가가 떨어지다가 사려는 주문이 몰려 더 내려가지 않고 다시 튀어 오르곤 하는 가격대",
+        "why": "어디서 하락이 멈출지 가늠하고 손절 기준을 정하는 데 쓰여요.",
+        "example": "4만 원까지 내려올 때마다 사려는 주문이 몰려 주가가 다시 올랐어요.",
+        "limit": "한번 뚫리면 다음 가격대를 만날 때까지 더 떨어지기 쉬워요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Support_and_resistance",
+          "locator": "지지선",
+          "checkedAt": "2026-12-15",
+          "claim": "주가가 떨어지다가 사려는 주문이 몰려 더 내려가지 않고 다시 튀어 오르곤 하는 가격대",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-a92d6a68b000",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "지지선 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "한 주식이 4만 원 근처까지 떨어질 때마다 사려는 주문이 몰려 다시 튀어 올랐어요. 차트에서 이 4만 원 근처 가격대를 부르는 말은?",
+      "hint": "아래쪽 경계예요.",
+      "choices": [
+        "지지선",
+        "저항선",
+        "신저가",
+        "하한가"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "저항선",
+          "reason": "‘저항선’의 뜻은 ‘주가가 오르다가 팔려는 주문이 몰려 더 올라가지 못하고 밀리곤 하는 가격대’이에요."
+        },
+        {
+          "choice": "신저가",
+          "reason": "‘신저가’의 뜻은 ‘일정 기간 가운데 가장 낮은 주가를 새로 기록한 것’이에요."
+        },
+        {
+          "choice": "하한가",
+          "reason": "‘하한가’의 뜻은 ‘하루에 주가가 떨어질 수 있는 최대 한도, 한국은 전날 종가보다 30%’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-fb8f65797851",
+      "conceptId": "v1-harbor-fb8f65797851",
+      "number": 9703,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "저항선",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "주가가 오르다가 팔려는 주문이 몰려 더 올라가지 못하고 밀리곤 하는 가격대",
+      "explanation": "주가가 오르다가 팔려는 주문이 몰려 더 올라가지 못하고 밀리곤 하는 가격대. 어디서 상승이 막힐지 가늠해 이익을 실현할 때를 정하는 데 참고해요. 5만 원 근처만 가면 팔려는 주문이 쏟아져 주가가 번번이 꺾였어요. 한번 뚫고 올라가면 그 가격대가 오히려 지지선 노릇을 하기도 해요.",
+      "whyItMatters": "어디서 상승이 막힐지 가늠해 이익을 실현할 때를 정하는 데 참고해요.",
+      "learning": {
+        "oneLine": "주가가 오르다가 팔려는 주문이 몰려 더 올라가지 못하고 밀리곤 하는 가격대",
+        "why": "어디서 상승이 막힐지 가늠해 이익을 실현할 때를 정하는 데 참고해요.",
+        "example": "5만 원 근처만 가면 팔려는 주문이 쏟아져 주가가 번번이 꺾였어요.",
+        "limit": "한번 뚫고 올라가면 그 가격대가 오히려 지지선 노릇을 하기도 해요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Support_and_resistance",
+          "locator": "저항선",
+          "checkedAt": "2026-12-15",
+          "claim": "주가가 오르다가 팔려는 주문이 몰려 더 올라가지 못하고 밀리곤 하는 가격대",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-fb8f65797851",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "저항선 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "한 주식이 5만 원 근처까지만 오르면 그때를 기다린 팔자 주문이 쏟아져 번번이 밀려 내려왔어요. 차트에서 이 5만 원 근처 가격대를 부르는 말은?",
+      "hint": "위쪽 경계예요.",
+      "choices": [
+        "저항선",
+        "지지선",
+        "목표주가",
+        "상한가"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "지지선",
+          "reason": "‘지지선’의 뜻은 ‘주가가 떨어지다가 사려는 주문이 몰려 더 내려가지 않고 다시 튀어 오르곤 하는 가격대’이에요."
+        },
+        {
+          "choice": "목표주가",
+          "reason": "‘목표주가’의 뜻은 ‘증권사 분석가가 일정 기간 안에 도달할 것으로 보는 주가’이에요."
+        },
+        {
+          "choice": "상한가",
+          "reason": "‘상한가’의 뜻은 ‘하루에 주가가 오를 수 있는 최대 한도, 한국은 전날 종가보다 30%’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-a170a20d583c",
+      "conceptId": "v1-harbor-a170a20d583c",
+      "number": 9704,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "조정장",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "오르던 주가나 지수가 최근 고점보다 10% 넘게 떨어졌지만 약세장만큼 깊고 길지는 않은 하락 국면",
+      "explanation": "오르던 주가나 지수가 최근 고점보다 10% 넘게 떨어졌지만 약세장만큼 깊고 길지는 않은 하락 국면. 상승 흐름 속에서도 흔히 찾아오는 하락이라, 놀라서 팔지 말지 판단하는 기준이 돼요. 줄곧 오르던 지수가 한 달 사이 최근 고점보다 12% 내려갔어요. 20% 넘게 빠지면 보통 약세장이라고 부르지만, 이 숫자는 관행일 뿐 공식 규칙은 아니에요.",
+      "whyItMatters": "상승 흐름 속에서도 흔히 찾아오는 하락이라, 놀라서 팔지 말지 판단하는 기준이 돼요.",
+      "learning": {
+        "oneLine": "오르던 주가나 지수가 최근 고점보다 10% 넘게 떨어졌지만 약세장만큼 깊고 길지는 않은 하락 국면",
+        "why": "상승 흐름 속에서도 흔히 찾아오는 하락이라, 놀라서 팔지 말지 판단하는 기준이 돼요.",
+        "example": "줄곧 오르던 지수가 한 달 사이 최근 고점보다 12% 내려갔어요.",
+        "limit": "20% 넘게 빠지면 보통 약세장이라고 부르지만, 이 숫자는 관행일 뿐 공식 규칙은 아니에요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Market_correction",
+          "locator": "조정장",
+          "checkedAt": "2026-12-15",
+          "claim": "오르던 주가나 지수가 최근 고점보다 10% 넘게 떨어졌지만 약세장만큼 깊고 길지는 않은 하락 국면",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-a170a20d583c",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "조정장 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "줄곧 오르던 지수가 한 달 사이 최근 고점보다 12% 내려갔어요. 큰 상승 흐름은 그대로인데 잠시 숨 고르듯 10% 넘게 빠진 이런 하락 국면은?",
+      "hint": "오른 만큼 한 번 쉬어 가요.",
+      "choices": [
+        "조정장",
+        "약세장",
+        "패닉셀",
+        "데드캣 바운스"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "약세장",
+          "reason": "‘약세장’의 뜻은 ‘주가가 고점보다 크게 떨어지고 비관이 퍼진 시장’이에요."
+        },
+        {
+          "choice": "패닉셀",
+          "reason": "‘패닉셀’의 뜻은 ‘공포에 질려 가격을 따지지 않고 급하게 주식을 파는 것’이에요."
+        },
+        {
+          "choice": "데드캣 바운스",
+          "reason": "‘데드캣 바운스’의 뜻은 ‘크게 떨어지던 주가가 잠깐 반짝 반등했다가 다시 떨어지는 현상’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-56325a857e6e",
+      "conceptId": "v1-harbor-56325a857e6e",
+      "number": 9705,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "산타 랠리",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "12월 마지막 5거래일과 새해 첫 2거래일 사이에 주가가 오르곤 하는 경향",
+      "explanation": "12월 마지막 5거래일과 새해 첫 2거래일 사이에 주가가 오르곤 하는 경향. 미국 증시에서 오랫동안 관찰된 계절 현상이라 연말마다 뉴스에 등장해요. 12월 마지막 며칠부터 1월 초까지 지수가 며칠 연속 올랐어요. 해마다 나타나는 것은 아니고 왜 생기는지도 확실히 밝혀지지 않아, 이것만 믿고 투자하면 위험해요.",
+      "whyItMatters": "미국 증시에서 오랫동안 관찰된 계절 현상이라 연말마다 뉴스에 등장해요.",
+      "learning": {
+        "oneLine": "12월 마지막 5거래일과 새해 첫 2거래일 사이에 주가가 오르곤 하는 경향",
+        "why": "미국 증시에서 오랫동안 관찰된 계절 현상이라 연말마다 뉴스에 등장해요.",
+        "example": "12월 마지막 며칠부터 1월 초까지 지수가 며칠 연속 올랐어요.",
+        "limit": "해마다 나타나는 것은 아니고 왜 생기는지도 확실히 밝혀지지 않아, 이것만 믿고 투자하면 위험해요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Santa_Claus_rally",
+          "locator": "산타 랠리",
+          "checkedAt": "2026-12-15",
+          "claim": "12월 마지막 5거래일과 새해 첫 2거래일 사이에 주가가 오르곤 하는 경향",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-56325a857e6e",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "산타 랠리 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "미국 증시에서는 12월 마지막 며칠과 새해 첫 이틀 거래일 사이에 주가가 오르는 일이 오랫동안 자주 나타났어요. 그래서 연말마다 \"올해도 올까?\" 하는 기사가 쏟아지는 이 현상은?",
+      "hint": "연말 선물처럼 찾아와요.",
+      "choices": [
+        "산타 랠리",
+        "강세장",
+        "데드캣 바운스",
+        "갭 상승"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "강세장",
+          "reason": "‘강세장’의 뜻은 ‘대부분의 주가가 오래 오르고 투자 심리도 좋은 시장’이에요."
+        },
+        {
+          "choice": "데드캣 바운스",
+          "reason": "‘데드캣 바운스’의 뜻은 ‘크게 떨어지던 주가가 잠깐 반짝 반등했다가 다시 떨어지는 현상’이에요."
+        },
+        {
+          "choice": "갭 상승",
+          "reason": "‘갭 상승’의 뜻은 ‘주가가 전날 종가보다 크게 높은 가격에서 시작해 차트에 빈 구간이 생기는 것’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-01af22ed670b",
+      "conceptId": "v1-harbor-01af22ed670b",
+      "number": 9706,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "블랙 먼데이",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "1987년 10월 19일, 미국 다우지수가 하루에 22% 넘게 떨어지는 등 세계 증시가 함께 폭락한 날",
+      "explanation": "1987년 10월 19일, 미국 다우지수가 하루에 22% 넘게 떨어지는 등 세계 증시가 함께 폭락한 날. 하루 하락률로 손꼽히는 폭락이라, 뒤이어 서킷브레이커 같은 거래 중단 장치가 도입되는 계기가 됐어요. 아시아와 유럽, 미국 증시가 같은 날 줄줄이 무너졌어요. 비슷한 큰 폭락에도 이 이름이 붙곤 하지만, 보통은 1987년의 그날을 가리켜요.",
+      "whyItMatters": "하루 하락률로 손꼽히는 폭락이라, 뒤이어 서킷브레이커 같은 거래 중단 장치가 도입되는 계기가 됐어요.",
+      "learning": {
+        "oneLine": "1987년 10월 19일, 미국 다우지수가 하루에 22% 넘게 떨어지는 등 세계 증시가 함께 폭락한 날",
+        "why": "하루 하락률로 손꼽히는 폭락이라, 뒤이어 서킷브레이커 같은 거래 중단 장치가 도입되는 계기가 됐어요.",
+        "example": "아시아와 유럽, 미국 증시가 같은 날 줄줄이 무너졌어요.",
+        "limit": "비슷한 큰 폭락에도 이 이름이 붙곤 하지만, 보통은 1987년의 그날을 가리켜요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Black_Monday_(1987)",
+          "locator": "블랙 먼데이",
+          "checkedAt": "2026-12-15",
+          "claim": "1987년 10월 19일, 미국 다우지수가 하루에 22% 넘게 떨어지는 등 세계 증시가 함께 폭락한 날",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-01af22ed670b",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "블랙 먼데이 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "1987년 10월 19일, 미국 다우지수가 하루 만에 22% 넘게 떨어지고 아시아와 유럽 증시도 함께 무너졌어요. 이날을 부르는 이름은?",
+      "hint": "하루 동안 벌어진 일이에요.",
+      "choices": [
+        "블랙 먼데이",
+        "닷컴 버블",
+        "튤립 파동",
+        "패닉셀"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "닷컴 버블",
+          "reason": "‘닷컴 버블’의 뜻은 ‘1990년대 후반 인터넷 기업 주가가 실적과 동떨어지게 치솟았다가 2000년부터 무너진 거품’이에요."
+        },
+        {
+          "choice": "튤립 파동",
+          "reason": "‘튤립 파동’의 뜻은 ‘1630년대 네덜란드에서 튤립 알뿌리 값이 터무니없이 치솟았다가 1637년 2월 갑자기 무너진 일’이에요."
+        },
+        {
+          "choice": "패닉셀",
+          "reason": "‘패닉셀’의 뜻은 ‘공포에 질려 가격을 따지지 않고 급하게 주식을 파는 것’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-ef57988901f6",
+      "conceptId": "v1-harbor-ef57988901f6",
+      "number": 9707,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "닷컴 버블",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "1990년대 후반 인터넷 기업 주가가 실적과 동떨어지게 치솟았다가 2000년부터 무너진 거품",
+      "explanation": "1990년대 후반 인터넷 기업 주가가 실적과 동떨어지게 치솟았다가 2000년부터 무너진 거품. 새 기술에 대한 기대만으로 주가가 오를 때의 위험을 보여 주는 대표 사례예요. 나스닥 지수는 2000년 3월 정점에서 2002년 10월까지 78% 떨어졌어요. 거품이 꺼진 뒤에도 살아남은 몇몇 인터넷 기업은 오히려 크게 성장했어요.",
+      "whyItMatters": "새 기술에 대한 기대만으로 주가가 오를 때의 위험을 보여 주는 대표 사례예요.",
+      "learning": {
+        "oneLine": "1990년대 후반 인터넷 기업 주가가 실적과 동떨어지게 치솟았다가 2000년부터 무너진 거품",
+        "why": "새 기술에 대한 기대만으로 주가가 오를 때의 위험을 보여 주는 대표 사례예요.",
+        "example": "나스닥 지수는 2000년 3월 정점에서 2002년 10월까지 78% 떨어졌어요.",
+        "limit": "거품이 꺼진 뒤에도 살아남은 몇몇 인터넷 기업은 오히려 크게 성장했어요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Dot-com_bubble",
+          "locator": "닷컴 버블",
+          "checkedAt": "2026-12-15",
+          "claim": "1990년대 후반 인터넷 기업 주가가 실적과 동떨어지게 치솟았다가 2000년부터 무너진 거품",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-ef57988901f6",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "닷컴 버블 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "1990년대 후반, 이익도 거의 없는 인터넷 회사 주가가 기대만으로 치솟다가 2000년 3월 정점을 찍은 뒤 2년 반 만에 나스닥 지수가 78% 떨어졌어요. 이 일을 부르는 이름은?",
+      "hint": "새 기술에 대한 기대가 부풀었다 꺼졌어요.",
+      "choices": [
+        "닷컴 버블",
+        "튤립 파동",
+        "블랙 먼데이",
+        "밈 주식"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "튤립 파동",
+          "reason": "‘튤립 파동’의 뜻은 ‘1630년대 네덜란드에서 튤립 알뿌리 값이 터무니없이 치솟았다가 1637년 2월 갑자기 무너진 일’이에요."
+        },
+        {
+          "choice": "블랙 먼데이",
+          "reason": "‘블랙 먼데이’의 뜻은 ‘1987년 10월 19일, 미국 다우지수가 하루에 22% 넘게 떨어지는 등 세계 증시가 함께 폭락한 날’이에요."
+        },
+        {
+          "choice": "밈 주식",
+          "reason": "‘밈 주식’의 뜻은 ‘실적보다 온라인 커뮤니티와 SNS의 유행을 타고 개인 투자자가 몰려 주가가 크게 오르내리는 주식’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-a0ae6166597a",
+      "conceptId": "v1-harbor-a0ae6166597a",
+      "number": 9708,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "데드캣 바운스",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "크게 떨어지던 주가가 잠깐 반짝 반등했다가 다시 떨어지는 현상",
+      "explanation": "크게 떨어지던 주가가 잠깐 반짝 반등했다가 다시 떨어지는 현상. 짧은 반등을 바닥 신호로 착각해 서둘러 사지 않도록 경계하는 말이에요. 반토막 난 주식이 이틀 동안 15% 올라 \"바닥 찍었다\"는 말이 돌았지만 곧 더 낮게 떨어졌어요. 반등이 진짜 회복인지 잠깐의 반등인지는 대개 지나고 나서야 알 수 있어요.",
+      "whyItMatters": "짧은 반등을 바닥 신호로 착각해 서둘러 사지 않도록 경계하는 말이에요.",
+      "learning": {
+        "oneLine": "크게 떨어지던 주가가 잠깐 반짝 반등했다가 다시 떨어지는 현상",
+        "why": "짧은 반등을 바닥 신호로 착각해 서둘러 사지 않도록 경계하는 말이에요.",
+        "example": "반토막 난 주식이 이틀 동안 15% 올라 \"바닥 찍었다\"는 말이 돌았지만 곧 더 낮게 떨어졌어요.",
+        "limit": "반등이 진짜 회복인지 잠깐의 반등인지는 대개 지나고 나서야 알 수 있어요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Dead_cat_bounce",
+          "locator": "데드캣 바운스",
+          "checkedAt": "2026-12-15",
+          "claim": "크게 떨어지던 주가가 잠깐 반짝 반등했다가 다시 떨어지는 현상",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-a0ae6166597a",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "데드캣 바운스 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "절반 가까이 폭락한 주식이 이틀 동안 15% 반짝 오르자 \"바닥 찍었다\"는 말이 돌았지만, 곧 다시 더 낮게 떨어졌어요. 하락 중에 잠깐 튀어 오른 이런 반등은?",
+      "hint": "높은 데서 떨어진 것도 한 번은 튀어 올라요.",
+      "choices": [
+        "데드캣 바운스",
+        "갭 상승",
+        "산타 랠리",
+        "신고가"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "갭 상승",
+          "reason": "‘갭 상승’의 뜻은 ‘주가가 전날 종가보다 크게 높은 가격에서 시작해 차트에 빈 구간이 생기는 것’이에요."
+        },
+        {
+          "choice": "산타 랠리",
+          "reason": "‘산타 랠리’의 뜻은 ‘12월 마지막 5거래일과 새해 첫 2거래일 사이에 주가가 오르곤 하는 경향’이에요."
+        },
+        {
+          "choice": "신고가",
+          "reason": "‘신고가’의 뜻은 ‘일정 기간 가운데 가장 높은 주가를 새로 기록한 것’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-80d1daf81384",
+      "conceptId": "v1-harbor-80d1daf81384",
+      "number": 9709,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "시장 타이밍",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "앞으로 시장이 오를지 내릴지 예측해 사고팔 때를 고르려는 투자 전략",
+      "explanation": "앞으로 시장이 오를지 내릴지 예측해 사고팔 때를 고르려는 투자 전략. 하락은 피하고 상승만 타고 싶은 마음에서 많이 시도하며, 마켓 타이밍이라고도 해요. 금리 발표 전에 주식을 모두 팔아 현금으로 기다렸다가, 떨어지면 다시 사려고 했어요. 시장 가격에 정보가 빠르게 반영된다고 보면 꾸준히 맞히기는 어렵고, 빠져 있는 사이 큰 상승을 놓칠 수도 있어요.",
+      "whyItMatters": "하락은 피하고 상승만 타고 싶은 마음에서 많이 시도하며, 마켓 타이밍이라고도 해요.",
+      "learning": {
+        "oneLine": "앞으로 시장이 오를지 내릴지 예측해 사고팔 때를 고르려는 투자 전략",
+        "why": "하락은 피하고 상승만 타고 싶은 마음에서 많이 시도하며, 마켓 타이밍이라고도 해요.",
+        "example": "금리 발표 전에 주식을 모두 팔아 현금으로 기다렸다가, 떨어지면 다시 사려고 했어요.",
+        "limit": "시장 가격에 정보가 빠르게 반영된다고 보면 꾸준히 맞히기는 어렵고, 빠져 있는 사이 큰 상승을 놓칠 수도 있어요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Market_timing",
+          "locator": "시장 타이밍",
+          "checkedAt": "2026-12-15",
+          "claim": "앞으로 시장이 오를지 내릴지 예측해 사고팔 때를 고르려는 투자 전략",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-80d1daf81384",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "시장 타이밍 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "다음 달 금리 발표 뒤 증시가 떨어질 거라 보고 주식을 모두 팔아 현금으로 기다렸다가, 바닥이다 싶을 때 다시 사려고 해요. 증시 전체의 오르내림을 미리 읽고 드나드는 이런 투자 방식은?",
+      "hint": "언제 들어가고 나올지가 핵심이에요.",
+      "choices": [
+        "시장 타이밍",
+        "가치투자",
+        "손절매",
+        "로보어드바이저"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "가치투자",
+          "reason": "‘가치투자’의 뜻은 ‘본래 가치보다 싸게 거래되는 회사를 사서 제값을 찾을 때까지 기다리는 투자’이에요."
+        },
+        {
+          "choice": "손절매",
+          "reason": "‘손절매’의 뜻은 ‘더 큰 손실을 막으려고 산 값보다 낮은 가격에 주식을 파는 것’이에요."
+        },
+        {
+          "choice": "로보어드바이저",
+          "reason": "‘로보어드바이저’의 뜻은 ‘알고리즘이 투자 성향에 맞춰 자산을 나눠 담고 조정해 주는 서비스’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-dfa12ff9a3e9",
+      "conceptId": "v1-harbor-dfa12ff9a3e9",
+      "number": 9710,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "MSCI 지수",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "미국 회사 MSCI가 나라와 시장별로 만들어 전 세계 펀드가 투자 기준으로 삼는 주가지수",
+      "explanation": "미국 회사 MSCI가 나라와 시장별로 만들어 전 세계 펀드가 투자 기준으로 삼는 주가지수. 많은 글로벌 펀드가 이 지수를 따라가서, 어떤 나라가 편입되거나 비중이 바뀌면 큰돈이 움직여요. 어느 나라를 신흥국 묶음에서 선진국 묶음으로 옮길지 발표하는 날이면 외국인 자금 흐름에 관심이 쏠려요. 지수를 만드는 회사의 분류일 뿐, 그 나라 경제 수준을 공식으로 판정하는 것은 아니에요.",
+      "whyItMatters": "많은 글로벌 펀드가 이 지수를 따라가서, 어떤 나라가 편입되거나 비중이 바뀌면 큰돈이 움직여요.",
+      "learning": {
+        "oneLine": "미국 회사 MSCI가 나라와 시장별로 만들어 전 세계 펀드가 투자 기준으로 삼는 주가지수",
+        "why": "많은 글로벌 펀드가 이 지수를 따라가서, 어떤 나라가 편입되거나 비중이 바뀌면 큰돈이 움직여요.",
+        "example": "어느 나라를 신흥국 묶음에서 선진국 묶음으로 옮길지 발표하는 날이면 외국인 자금 흐름에 관심이 쏠려요.",
+        "limit": "지수를 만드는 회사의 분류일 뿐, 그 나라 경제 수준을 공식으로 판정하는 것은 아니에요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/MSCI",
+          "locator": "MSCI 지수",
+          "checkedAt": "2026-12-15",
+          "claim": "미국 회사 MSCI가 나라와 시장별로 만들어 전 세계 펀드가 투자 기준으로 삼는 주가지수",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-dfa12ff9a3e9",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "MSCI 지수 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "미국의 한 지수 회사가 어느 나라를 \"신흥국\" 묶음에서 \"선진국\" 묶음으로 옮길지 발표하는 날이면, 그 지수를 따라가는 세계 펀드의 돈이 움직일까 봐 증시가 들썩여요. 이 회사가 나라와 시장별로 만드는 지수는?",
+      "hint": "나라별 묶음을 나눠 지수를 만들어요.",
+      "choices": [
+        "MSCI 지수",
+        "S&P 500",
+        "다우존스 산업평균지수",
+        "니케이 225"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "S&P 500",
+          "reason": "‘S&P 500’의 뜻은 ‘미국 대형 회사 500곳의 시가총액으로 만든 주가지수’이에요."
+        },
+        {
+          "choice": "다우존스 산업평균지수",
+          "reason": "‘다우존스 산업평균지수’의 뜻은 ‘미국 대표 우량 기업 30곳의 주가로 계산하는 지수’이에요."
+        },
+        {
+          "choice": "니케이 225",
+          "reason": "‘니케이 225’의 뜻은 ‘일본 대표 기업 225곳의 주가로 계산하는 일본 주가지수’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-701b8c4045a4",
+      "conceptId": "v1-harbor-701b8c4045a4",
+      "number": 9711,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "튤립 파동",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "1630년대 네덜란드에서 튤립 알뿌리 값이 터무니없이 치솟았다가 1637년 2월 갑자기 무너진 일",
+      "explanation": "1630년대 네덜란드에서 튤립 알뿌리 값이 터무니없이 치솟았다가 1637년 2월 갑자기 무너진 일. 기록에 남은 최초의 투기 거품으로 흔히 꼽혀요. 절정기에는 알뿌리 하나가 숙련공 1년 벌이의 열 배가 넘는 값에 팔리기도 했어요. 나라 경제 전체에 준 피해는 흔히 알려진 것보다 작았다는 평가도 있어요.",
+      "whyItMatters": "기록에 남은 최초의 투기 거품으로 흔히 꼽혀요.",
+      "learning": {
+        "oneLine": "1630년대 네덜란드에서 튤립 알뿌리 값이 터무니없이 치솟았다가 1637년 2월 갑자기 무너진 일",
+        "why": "기록에 남은 최초의 투기 거품으로 흔히 꼽혀요.",
+        "example": "절정기에는 알뿌리 하나가 숙련공 1년 벌이의 열 배가 넘는 값에 팔리기도 했어요.",
+        "limit": "나라 경제 전체에 준 피해는 흔히 알려진 것보다 작았다는 평가도 있어요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Tulip_mania",
+          "locator": "튤립 파동",
+          "checkedAt": "2026-12-15",
+          "claim": "1630년대 네덜란드에서 튤립 알뿌리 값이 터무니없이 치솟았다가 1637년 2월 갑자기 무너진 일",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-701b8c4045a4",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "튤립 파동 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "17세기 네덜란드에서 한 꽃의 알뿌리 값이 숙련공 1년 벌이의 열 배를 넘을 만큼 치솟다가 1637년 2월 갑자기 무너졌어요. 기록에 남은 최초의 투기 거품으로 꼽히는 이 일은?",
+      "hint": "주식이 아니라 꽃이 주인공이에요.",
+      "choices": [
+        "튤립 파동",
+        "닷컴 버블",
+        "블랙 먼데이",
+        "작전주"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "닷컴 버블",
+          "reason": "‘닷컴 버블’의 뜻은 ‘1990년대 후반 인터넷 기업 주가가 실적과 동떨어지게 치솟았다가 2000년부터 무너진 거품’이에요."
+        },
+        {
+          "choice": "블랙 먼데이",
+          "reason": "‘블랙 먼데이’의 뜻은 ‘1987년 10월 19일, 미국 다우지수가 하루에 22% 넘게 떨어지는 등 세계 증시가 함께 폭락한 날’이에요."
+        },
+        {
+          "choice": "작전주",
+          "reason": "‘작전주’의 뜻은 ‘세력이 짜고 주가를 인위적으로 끌어올린 종목’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-3f84f5682f05",
+      "conceptId": "v1-harbor-3f84f5682f05",
+      "number": 9712,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "밈 주식",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "실적보다 온라인 커뮤니티와 SNS의 유행을 타고 개인 투자자가 몰려 주가가 크게 오르내리는 주식",
+      "explanation": "실적보다 온라인 커뮤니티와 SNS의 유행을 타고 개인 투자자가 몰려 주가가 크게 오르내리는 주식. 2021년 미국 게임스톱 주가 급등처럼 개인 투자자들이 한꺼번에 몰려 시장을 흔들기도 해요. 온라인 게시판에 \"다 같이 사자\"는 글이 퍼지자 적자 회사 주가가 몇 주 만에 몇 배로 뛰었어요. 유행이 식으면 주가가 순식간에 꺼져 늦게 들어간 사람이 큰 손실을 보기 쉬워요.",
+      "whyItMatters": "2021년 미국 게임스톱 주가 급등처럼 개인 투자자들이 한꺼번에 몰려 시장을 흔들기도 해요.",
+      "learning": {
+        "oneLine": "실적보다 온라인 커뮤니티와 SNS의 유행을 타고 개인 투자자가 몰려 주가가 크게 오르내리는 주식",
+        "why": "2021년 미국 게임스톱 주가 급등처럼 개인 투자자들이 한꺼번에 몰려 시장을 흔들기도 해요.",
+        "example": "온라인 게시판에 \"다 같이 사자\"는 글이 퍼지자 적자 회사 주가가 몇 주 만에 몇 배로 뛰었어요.",
+        "limit": "유행이 식으면 주가가 순식간에 꺼져 늦게 들어간 사람이 큰 손실을 보기 쉬워요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Meme_stock",
+          "locator": "밈 주식",
+          "checkedAt": "2026-12-15",
+          "claim": "실적보다 온라인 커뮤니티와 SNS의 유행을 타고 개인 투자자가 몰려 주가가 크게 오르내리는 주식",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-3f84f5682f05",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "밈 주식 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "적자가 이어지던 미국 게임 소매 회사 주가가, 온라인 커뮤니티에 \"다 같이 사자\"는 글과 우스개 사진이 퍼지자 몇 주 만에 몇 배로 뛰었어요. 이처럼 SNS 유행을 타고 개인 투자자가 몰리는 종목을 뭐라고 할까요?",
+      "hint": "인터넷에서 퍼지는 유행 짤에서 이름이 왔어요.",
+      "choices": [
+        "밈 주식",
+        "동전주",
+        "수혜주",
+        "우량주"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "동전주",
+          "reason": "‘동전주’의 뜻은 ‘한 주 가격이 아주 낮은 주식’이에요."
+        },
+        {
+          "choice": "수혜주",
+          "reason": "‘수혜주’의 뜻은 ‘어떤 사건이나 정책 덕분에 이익을 볼 것으로 기대되는 종목’이에요."
+        },
+        {
+          "choice": "우량주",
+          "reason": "‘우량주’의 뜻은 ‘실적과 재무 상태가 좋고 오랫동안 안정적으로 성장해 온 대형 회사의 주식’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-e5b1c5157df8",
+      "conceptId": "v1-harbor-e5b1c5157df8",
+      "number": 9713,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "신흥시장",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "경제가 빠르게 성장하며 선진시장의 특징을 일부 갖췄지만 아직 그 기준을 다 채우지 못한 나라의 시장",
+      "explanation": "경제가 빠르게 성장하며 선진시장의 특징을 일부 갖췄지만 아직 그 기준을 다 채우지 못한 나라의 시장. 성장 기대가 커서 수익 기회가 있지만 환율과 정치 변화 같은 위험도 커요. 인도, 브라질, 인도네시아 같은 나라 주식에 나눠 담는 펀드에 가입했어요. 어느 나라를 넣을지는 지수 회사와 기관마다 기준이 달라요.",
+      "whyItMatters": "성장 기대가 커서 수익 기회가 있지만 환율과 정치 변화 같은 위험도 커요.",
+      "learning": {
+        "oneLine": "경제가 빠르게 성장하며 선진시장의 특징을 일부 갖췄지만 아직 그 기준을 다 채우지 못한 나라의 시장",
+        "why": "성장 기대가 커서 수익 기회가 있지만 환율과 정치 변화 같은 위험도 커요.",
+        "example": "인도, 브라질, 인도네시아 같은 나라 주식에 나눠 담는 펀드에 가입했어요.",
+        "limit": "어느 나라를 넣을지는 지수 회사와 기관마다 기준이 달라요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Emerging_market",
+          "locator": "신흥시장",
+          "checkedAt": "2026-12-15",
+          "claim": "경제가 빠르게 성장하며 선진시장의 특징을 일부 갖췄지만 아직 그 기준을 다 채우지 못한 나라의 시장",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-e5b1c5157df8",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "신흥시장 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "인도, 브라질, 인도네시아처럼 경제가 빠르게 크지만 시장 제도와 규모가 선진국 기준에는 아직 못 미치는 나라들의 주식시장을 묶어 부르는 말은?",
+      "hint": "앞으로 더 클 것으로 기대받는 나라들이에요.",
+      "choices": [
+        "신흥시장",
+        "장외시장",
+        "코스닥",
+        "약세장"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "장외시장",
+          "reason": "‘장외시장’의 뜻은 ‘거래소를 거치지 않고 당사자끼리 직접 사고파는 시장’이에요."
+        },
+        {
+          "choice": "코스닥",
+          "reason": "‘코스닥’의 뜻은 ‘기술·벤처 기업 중심의 한국 주식시장, 또는 그 시장의 주가지수’이에요."
+        },
+        {
+          "choice": "약세장",
+          "reason": "‘약세장’의 뜻은 ‘주가가 고점보다 크게 떨어지고 비관이 퍼진 시장’이에요."
+        }
+      ]
     }
   ],
   "retired": [
@@ -22728,6 +22728,981 @@
         {
           "choice": "장기투자",
           "reason": "‘장기투자’의 뜻은 ‘짧은 가격 변동에 흔들리지 않고 몇 년 이상 오래 들고 가는 투자’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-0625d24869df",
+      "conceptId": "v1-harbor-0625d24869df",
+      "number": 1603,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "장기투자",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "짧은 가격 변동에 흔들리지 않고 몇 년 이상 오래 들고 가는 투자",
+      "explanation": "짧은 가격 변동에 흔들리지 않고 몇 년 이상 오래 들고 가는 투자. 시간이 지나며 기업 성장과 복리 효과를 누릴 수 있어요. 20대에 산 주식을 팔지 않고 20년 동안 그대로 두었어요. 오래 들고 있어도 망하는 회사의 주식은 회복되지 않아요.",
+      "whyItMatters": "시간이 지나며 기업 성장과 복리 효과를 누릴 수 있어요.",
+      "learning": {
+        "oneLine": "짧은 가격 변동에 흔들리지 않고 몇 년 이상 오래 들고 가는 투자",
+        "why": "시간이 지나며 기업 성장과 복리 효과를 누릴 수 있어요.",
+        "example": "20대에 산 주식을 팔지 않고 20년 동안 그대로 두었어요.",
+        "limit": "오래 들고 있어도 망하는 회사의 주식은 회복되지 않아요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Buy_and_hold",
+          "locator": "장기투자",
+          "checkedAt": "2026-12-15",
+          "claim": "짧은 가격 변동에 흔들리지 않고 몇 년 이상 오래 들고 가는 투자",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-0625d24869df",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "장기투자 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "20대에 산 지수 펀드를, 중간에 크게 떨어졌을 때도 팔지 않고 25년 동안 그대로 두었어요. 이 투자 방식은?",
+      "hint": "시간이 핵심이에요.",
+      "choices": [
+        "장기투자",
+        "분산투자",
+        "적립식",
+        "손절매"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "분산투자",
+          "reason": "‘분산투자’의 뜻은 ‘투자 대상을 나누어 특정 위험에 치우침을 줄이는 방법’이에요."
+        },
+        {
+          "choice": "적립식",
+          "reason": "‘적립식’의 뜻은 ‘정해진 기간마다 일정 금액을 나눠 넣는 방식’이에요."
+        },
+        {
+          "choice": "손절매",
+          "reason": "‘손절매’의 뜻은 ‘더 큰 손실을 막으려고 산 값보다 낮은 가격에 주식을 파는 것’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-2d65c7b55fd9",
+      "conceptId": "v1-harbor-2d65c7b55fd9",
+      "number": 1604,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "원금손실",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "투자한 처음 금액보다 돌려받는 돈이 적어지는 것",
+      "explanation": "투자한 처음 금액보다 돌려받는 돈이 적어지는 것. 투자 상품은 이런 일이 생길 수 있다는 점을 알아야 해요. 100만 원을 넣은 주식이 떨어져 팔고 나니 80만 원만 남았어요. 예금과 달리 투자 상품에서는 언제든 생길 수 있는 위험이에요.",
+      "whyItMatters": "투자 상품은 이런 일이 생길 수 있다는 점을 알아야 해요.",
+      "learning": {
+        "oneLine": "투자한 처음 금액보다 돌려받는 돈이 적어지는 것",
+        "why": "투자 상품은 이런 일이 생길 수 있다는 점을 알아야 해요.",
+        "example": "100만 원을 넣은 주식이 떨어져 팔고 나니 80만 원만 남았어요.",
+        "limit": "예금과 달리 투자 상품에서는 언제든 생길 수 있는 위험이에요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Investment",
+          "locator": "원금손실",
+          "checkedAt": "2026-12-15",
+          "claim": "투자한 처음 금액보다 돌려받는 돈이 적어지는 것",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-2d65c7b55fd9",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "원금손실 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "100만 원을 넣은 펀드를 1년 뒤 환매하니 87만 원이 돌아왔어요. 이 상황은?",
+      "hint": "처음 넣은 돈과 돌려받은 돈을 비교해요.",
+      "choices": [
+        "원금손실",
+        "평가손익",
+        "하한가",
+        "만기환급금"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "평가손익",
+          "reason": "‘평가손익’의 뜻은 ‘가지고 있는 주식을 지금 가격으로 따졌을 때의 이익이나 손실’이에요."
+        },
+        {
+          "choice": "하한가",
+          "reason": "‘하한가’의 뜻은 ‘하루에 주가가 떨어질 수 있는 최대 한도, 한국은 전날 종가보다 30%’이에요."
+        },
+        {
+          "choice": "만기환급금",
+          "reason": "‘만기환급금’의 뜻은 ‘보험 계약 기간이 끝났을 때 돌려받는 돈’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-3219d7025fbb",
+      "conceptId": "v1-harbor-3219d7025fbb",
+      "number": 1644,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "해외주식",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "다른 나라 증권시장에 상장된 회사의 주식",
+      "explanation": "다른 나라 증권시장에 상장된 회사의 주식. 세계의 다양한 회사에 투자할 수 있어요. 미국 시장에 상장된 기술 회사 주식을 달러로 바꿔 샀어요. 환율이 변하면 원화로 따진 수익이 달라져요.",
+      "whyItMatters": "세계의 다양한 회사에 투자할 수 있어요.",
+      "learning": {
+        "oneLine": "다른 나라 증권시장에 상장된 회사의 주식",
+        "why": "세계의 다양한 회사에 투자할 수 있어요.",
+        "example": "미국 시장에 상장된 기술 회사 주식을 달러로 바꿔 샀어요.",
+        "limit": "환율이 변하면 원화로 따진 수익이 달라져요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/International_investment",
+          "locator": "해외주식",
+          "checkedAt": "2026-12-15",
+          "claim": "다른 나라 증권시장에 상장된 회사의 주식",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-3219d7025fbb",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "해외주식 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "미국 시장에 상장된 기술 회사 주식을 달러로 바꿔 샀어요. 이 주식은?",
+      "hint": "어느 나라 시장인지가 핵심이에요.",
+      "choices": [
+        "해외주식",
+        "코스닥",
+        "외화예금",
+        "증권계좌"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "코스닥",
+          "reason": "‘코스닥’의 뜻은 ‘기술·벤처 기업 중심의 한국 주식시장, 또는 그 시장의 주가지수’이에요."
+        },
+        {
+          "choice": "외화예금",
+          "reason": "‘외화예금’의 뜻은 ‘달러나 엔화 같은 외국 돈으로 은행에 맡기는 예금’이에요."
+        },
+        {
+          "choice": "증권계좌",
+          "reason": "‘증권계좌’의 뜻은 ‘주식이나 채권을 사고팔기 위해 증권회사에 만드는 계좌’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-cef08c7f6232",
+      "conceptId": "v1-harbor-cef08c7f6232",
+      "number": 1697,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "모의투자",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "실제 돈 대신 가상의 돈으로 해 보는 투자 연습",
+      "explanation": "실제 돈 대신 가상의 돈으로 해 보는 투자 연습. 돈을 잃지 않고 주문 방법과 시장 흐름을 익힐 수 있어요. 가상의 돈 1,000만 원으로 한 달 동안 주식 거래를 연습했어요. 진짜 돈이 아니라서 실제로 잃을 때의 감정까지 연습되지는 않아요.",
+      "whyItMatters": "돈을 잃지 않고 주문 방법과 시장 흐름을 익힐 수 있어요.",
+      "learning": {
+        "oneLine": "실제 돈 대신 가상의 돈으로 해 보는 투자 연습",
+        "why": "돈을 잃지 않고 주문 방법과 시장 흐름을 익힐 수 있어요.",
+        "example": "가상의 돈 1,000만 원으로 한 달 동안 주식 거래를 연습했어요.",
+        "limit": "진짜 돈이 아니라서 실제로 잃을 때의 감정까지 연습되지는 않아요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Stock_market_simulator",
+          "locator": "모의투자",
+          "checkedAt": "2026-12-15",
+          "claim": "실제 돈 대신 가상의 돈으로 해 보는 투자 연습",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-cef08c7f6232",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "모의투자 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "진짜 돈 대신 가상의 돈 1,000만 원으로 한 달 동안 주식 거래를 연습했어요. 이것은?",
+      "hint": "실제 돈이 들지 않아요.",
+      "choices": [
+        "모의투자",
+        "소수점 투자",
+        "장기투자",
+        "테마주"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "소수점 투자",
+          "reason": "‘소수점 투자’의 뜻은 ‘주식 1주를 통째로 사지 않고 0.1주처럼 잘게 나눠 사는 투자’이에요."
+        },
+        {
+          "choice": "장기투자",
+          "reason": "‘장기투자’의 뜻은 ‘짧은 가격 변동에 흔들리지 않고 몇 년 이상 오래 들고 가는 투자’이에요."
+        },
+        {
+          "choice": "테마주",
+          "reason": "‘테마주’의 뜻은 ‘같은 화제나 기대에 묶여 함께 움직이는 여러 회사의 주식’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-58f25ebb08b9",
+      "conceptId": "v1-harbor-58f25ebb08b9",
+      "number": 1743,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "단타",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "주식을 사서 짧게는 하루 안에 팔아 작은 가격 차이를 노리는 매매",
+      "explanation": "주식을 사서 짧게는 하루 안에 팔아 작은 가격 차이를 노리는 매매. 짧은 기간의 가격 움직임으로 이익을 노려요. 아침에 산 주식을 오후에 팔아 하루 만에 거래를 끝냈어요. 수수료와 세금이 쌓이고 판단이 감정에 휘둘리기 쉬워요.",
+      "whyItMatters": "짧은 기간의 가격 움직임으로 이익을 노려요.",
+      "learning": {
+        "oneLine": "주식을 사서 짧게는 하루 안에 팔아 작은 가격 차이를 노리는 매매",
+        "why": "짧은 기간의 가격 움직임으로 이익을 노려요.",
+        "example": "아침에 산 주식을 오후에 팔아 하루 만에 거래를 끝냈어요.",
+        "limit": "수수료와 세금이 쌓이고 판단이 감정에 휘둘리기 쉬워요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Day_trading",
+          "locator": "단타",
+          "checkedAt": "2026-12-15",
+          "claim": "주식을 사서 짧게는 하루 안에 팔아 작은 가격 차이를 노리는 매매",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-58f25ebb08b9",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "단타 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "아침에 산 주식을 오후에 바로 팔아 하루 안에 차익을 노렸어요. 이런 매매는?",
+      "hint": "하루 안에 끝내요.",
+      "choices": [
+        "단타",
+        "장기투자",
+        "소수점 투자",
+        "해외주식"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "장기투자",
+          "reason": "‘장기투자’의 뜻은 ‘짧은 가격 변동에 흔들리지 않고 몇 년 이상 오래 들고 가는 투자’이에요."
+        },
+        {
+          "choice": "소수점 투자",
+          "reason": "‘소수점 투자’의 뜻은 ‘주식 1주를 통째로 사지 않고 0.1주처럼 잘게 나눠 사는 투자’이에요."
+        },
+        {
+          "choice": "해외주식",
+          "reason": "‘해외주식’의 뜻은 ‘다른 나라 증권시장에 상장된 회사의 주식’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-47490c4b7c7c",
+      "conceptId": "v1-harbor-47490c4b7c7c",
+      "number": 1745,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "집중투자",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "가진 돈의 대부분을 한두 종목에 몰아 넣는 투자",
+      "explanation": "가진 돈의 대부분을 한두 종목에 몰아 넣는 투자. 확신하는 회사가 잘되면 수익이 크게 나요. 가진 돈 전부를 한 회사 주식에만 넣었어요. 그 회사가 잘못되면 손실도 그대로 커져요.",
+      "whyItMatters": "확신하는 회사가 잘되면 수익이 크게 나요.",
+      "learning": {
+        "oneLine": "가진 돈의 대부분을 한두 종목에 몰아 넣는 투자",
+        "why": "확신하는 회사가 잘되면 수익이 크게 나요.",
+        "example": "가진 돈 전부를 한 회사 주식에만 넣었어요.",
+        "limit": "그 회사가 잘못되면 손실도 그대로 커져요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Diversification_(finance)",
+          "locator": "집중투자",
+          "checkedAt": "2026-12-15",
+          "claim": "가진 돈의 대부분을 한두 종목에 몰아 넣는 투자",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-47490c4b7c7c",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "집중투자 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "가진 돈 전부를 한 회사 주식에만 넣었어요. 이런 투자 방식은?",
+      "hint": "한 바구니에 몰아 담아요.",
+      "choices": [
+        "집중투자",
+        "분산투자",
+        "장기투자",
+        "소수점 투자"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "분산투자",
+          "reason": "‘분산투자’의 뜻은 ‘투자 대상을 나누어 특정 위험에 치우침을 줄이는 방법’이에요."
+        },
+        {
+          "choice": "장기투자",
+          "reason": "‘장기투자’의 뜻은 ‘짧은 가격 변동에 흔들리지 않고 몇 년 이상 오래 들고 가는 투자’이에요."
+        },
+        {
+          "choice": "소수점 투자",
+          "reason": "‘소수점 투자’의 뜻은 ‘주식 1주를 통째로 사지 않고 0.1주처럼 잘게 나눠 사는 투자’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-3f755e9566e4",
+      "conceptId": "v1-harbor-3f755e9566e4",
+      "number": 1750,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "휴장일",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "증권시장이 열리지 않아 거래할 수 없는 날",
+      "explanation": "증권시장이 열리지 않아 거래할 수 없는 날. 주문과 결제 일정을 계획할 때 알아야 해요. 설 연휴 동안 주식시장이 열리지 않았어요. 해외 시장은 휴장일이 달라 해외주식 거래 일정도 따로 봐야 해요.",
+      "whyItMatters": "주문과 결제 일정을 계획할 때 알아야 해요.",
+      "learning": {
+        "oneLine": "증권시장이 열리지 않아 거래할 수 없는 날",
+        "why": "주문과 결제 일정을 계획할 때 알아야 해요.",
+        "example": "설 연휴 동안 주식시장이 열리지 않았어요.",
+        "limit": "해외 시장은 휴장일이 달라 해외주식 거래 일정도 따로 봐야 해요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Trading_day",
+          "locator": "휴장일",
+          "checkedAt": "2026-12-15",
+          "claim": "증권시장이 열리지 않아 거래할 수 없는 날",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-3f755e9566e4",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "휴장일 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "설 연휴처럼 증권시장이 문을 열지 않아 주식을 사고팔 수 없는 날은?",
+      "hint": "시장이 쉬어요.",
+      "choices": [
+        "휴장일",
+        "거래정지",
+        "정규장",
+        "하한가"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "거래정지",
+          "reason": "‘거래정지’의 뜻은 ‘거래소가 특정 종목의 매매를 잠시 멈추는 조치’이에요."
+        },
+        {
+          "choice": "정규장",
+          "reason": "‘정규장’의 뜻은 ‘증권시장에서 정해진 기본 거래 시간’이에요."
+        },
+        {
+          "choice": "하한가",
+          "reason": "‘하한가’의 뜻은 ‘하루에 주가가 떨어질 수 있는 최대 한도, 한국은 전날 종가보다 30%’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-059d8fb27526",
+      "conceptId": "v1-harbor-059d8fb27526",
+      "number": 1751,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "금 투자",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "금이나 금 가격을 따르는 상품에 돈을 넣는 투자",
+      "explanation": "금이나 금 가격을 따르는 상품에 돈을 넣는 투자. 불안할 때 가치를 지키는 자산으로 여겨져요. 물가와 불안이 커지자 귀금속 통장에 돈을 넣었어요. 이자나 배당이 없고 가격이 크게 출렁일 수 있어요.",
+      "whyItMatters": "불안할 때 가치를 지키는 자산으로 여겨져요.",
+      "learning": {
+        "oneLine": "금이나 금 가격을 따르는 상품에 돈을 넣는 투자",
+        "why": "불안할 때 가치를 지키는 자산으로 여겨져요.",
+        "example": "물가와 불안이 커지자 귀금속 통장에 돈을 넣었어요.",
+        "limit": "이자나 배당이 없고 가격이 크게 출렁일 수 있어요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Gold_as_an_investment",
+          "locator": "금 투자",
+          "checkedAt": "2026-12-15",
+          "claim": "금이나 금 가격을 따르는 상품에 돈을 넣는 투자",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-059d8fb27526",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "금 투자 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "물가와 불안이 커질 때 가치를 지키려고 1g 단위로 쌓이는 은행 통장에 돈을 넣었어요. 어떤 투자인가요?",
+      "hint": "귀금속에 투자해요.",
+      "choices": [
+        "금 투자",
+        "외화예금",
+        "해외주식",
+        "국채"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "외화예금",
+          "reason": "‘외화예금’의 뜻은 ‘달러나 엔화 같은 외국 돈으로 은행에 맡기는 예금’이에요."
+        },
+        {
+          "choice": "해외주식",
+          "reason": "‘해외주식’의 뜻은 ‘다른 나라 증권시장에 상장된 회사의 주식’이에요."
+        },
+        {
+          "choice": "국채",
+          "reason": "‘국채’의 뜻은 ‘정부가 나라 살림에 필요한 돈을 빌리려고 발행하는 채권’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-6206745a5043",
+      "conceptId": "v1-harbor-6206745a5043",
+      "number": 1759,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "주식 선물하기",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "증권사 앱으로 다른 사람에게 주식을 보내 주는 서비스",
+      "explanation": "증권사 앱으로 다른 사람에게 주식을 보내 주는 서비스. 현금 대신 투자를 경험하게 해 주는 선물이 돼요. 조카 생일에 증권사 앱으로 1만 원어치 주식을 보내 줬어요. 받는 사람도 계좌가 있어야 하고 주가가 떨어지면 선물 가치도 줄어요.",
+      "whyItMatters": "현금 대신 투자를 경험하게 해 주는 선물이 돼요.",
+      "learning": {
+        "oneLine": "증권사 앱으로 다른 사람에게 주식을 보내 주는 서비스",
+        "why": "현금 대신 투자를 경험하게 해 주는 선물이 돼요.",
+        "example": "조카 생일에 증권사 앱으로 1만 원어치 주식을 보내 줬어요.",
+        "limit": "받는 사람도 계좌가 있어야 하고 주가가 떨어지면 선물 가치도 줄어요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Stock",
+          "locator": "주식 선물하기",
+          "checkedAt": "2026-12-15",
+          "claim": "증권사 앱으로 다른 사람에게 주식을 보내 주는 서비스",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-6206745a5043",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "주식 선물하기 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "조카 생일에 증권사 앱으로 1만 원어치 주식을 보내 줬어요. 이 서비스는?",
+      "hint": "주식을 선물로 보내요.",
+      "choices": [
+        "주식 선물하기",
+        "간편결제",
+        "우리사주",
+        "모의투자"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "간편결제",
+          "reason": "‘간편결제’의 뜻은 ‘카드 정보를 한 번 등록해 두고 비밀번호나 생체 인증만으로 빠르게 결제하는 방식’이에요."
+        },
+        {
+          "choice": "우리사주",
+          "reason": "‘우리사주’의 뜻은 ‘직원이 자기 회사 주식을 갖도록 회사가 마련한 제도, 또는 그렇게 직원이 가진 주식’이에요."
+        },
+        {
+          "choice": "모의투자",
+          "reason": "‘모의투자’의 뜻은 ‘실제 돈 대신 가상의 돈으로 해 보는 투자 연습’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-34ae0d955754",
+      "conceptId": "v1-harbor-34ae0d955754",
+      "number": 1794,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "모바일 트레이딩 시스템",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "스마트폰 앱으로 주식을 사고파는 시스템",
+      "explanation": "스마트폰 앱으로 주식을 사고파는 시스템. 언제 어디서나 시세를 보고 주문할 수 있어요. 지하철에서 증권 앱으로 주식을 샀어요. 손쉬운 만큼 충동적인 매매가 늘 수 있어요.",
+      "whyItMatters": "언제 어디서나 시세를 보고 주문할 수 있어요.",
+      "learning": {
+        "oneLine": "스마트폰 앱으로 주식을 사고파는 시스템",
+        "why": "언제 어디서나 시세를 보고 주문할 수 있어요.",
+        "example": "지하철에서 증권 앱으로 주식을 샀어요.",
+        "limit": "손쉬운 만큼 충동적인 매매가 늘 수 있어요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Electronic_trading_platform",
+          "locator": "모바일 트레이딩 시스템",
+          "checkedAt": "2026-12-15",
+          "claim": "스마트폰 앱으로 주식을 사고파는 시스템",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-34ae0d955754",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "모바일 트레이딩 시스템 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "지하철에서 스마트폰 증권 앱으로 주식을 사고팔았어요. 이렇게 휴대폰으로 거래하는 시스템은?",
+      "hint": "들고 다니는 기기로 해요.",
+      "choices": [
+        "모바일 트레이딩 시스템",
+        "홈 트레이딩 시스템",
+        "간편결제",
+        "비대면 계좌개설"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "홈 트레이딩 시스템",
+          "reason": "‘홈 트레이딩 시스템’의 뜻은 ‘컴퓨터에 증권사 프로그램을 설치해 주식을 거래하는 시스템’이에요."
+        },
+        {
+          "choice": "간편결제",
+          "reason": "‘간편결제’의 뜻은 ‘카드 정보를 한 번 등록해 두고 비밀번호나 생체 인증만으로 빠르게 결제하는 방식’이에요."
+        },
+        {
+          "choice": "비대면 계좌개설",
+          "reason": "‘비대면 계좌개설’의 뜻은 ‘은행에 가지 않고 휴대전화로 신분증과 본인 확인을 거쳐 계좌를 여는 것’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-acf74c783ef9",
+      "conceptId": "v1-harbor-acf74c783ef9",
+      "number": 1795,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "홈 트레이딩 시스템",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "컴퓨터에 증권사 프로그램을 설치해 주식을 거래하는 시스템",
+      "explanation": "컴퓨터에 증권사 프로그램을 설치해 주식을 거래하는 시스템. 큰 화면에서 여러 차트와 정보를 함께 볼 수 있어요. 집 컴퓨터에 프로그램을 깔고 여러 차트를 띄워 놓고 주문했어요. 설치한 컴퓨터에서만 쓸 수 있어요.",
+      "whyItMatters": "큰 화면에서 여러 차트와 정보를 함께 볼 수 있어요.",
+      "learning": {
+        "oneLine": "컴퓨터에 증권사 프로그램을 설치해 주식을 거래하는 시스템",
+        "why": "큰 화면에서 여러 차트와 정보를 함께 볼 수 있어요.",
+        "example": "집 컴퓨터에 프로그램을 깔고 여러 차트를 띄워 놓고 주문했어요.",
+        "limit": "설치한 컴퓨터에서만 쓸 수 있어요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Electronic_trading_platform",
+          "locator": "홈 트레이딩 시스템",
+          "checkedAt": "2026-12-15",
+          "claim": "컴퓨터에 증권사 프로그램을 설치해 주식을 거래하는 시스템",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-acf74c783ef9",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "홈 트레이딩 시스템 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "집 컴퓨터에 증권사 프로그램을 설치해 여러 차트를 띄워 놓고 주문했어요. 이 시스템은?",
+      "hint": "컴퓨터에 프로그램을 깔아 써요.",
+      "choices": [
+        "홈 트레이딩 시스템",
+        "모바일 트레이딩 시스템",
+        "인터넷은행",
+        "로보어드바이저"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "모바일 트레이딩 시스템",
+          "reason": "‘모바일 트레이딩 시스템’의 뜻은 ‘스마트폰 앱으로 주식을 사고파는 시스템’이에요."
+        },
+        {
+          "choice": "인터넷은행",
+          "reason": "‘인터넷은행’의 뜻은 ‘점포 없이 인터넷과 모바일 앱으로만 영업하는 은행’이에요."
+        },
+        {
+          "choice": "로보어드바이저",
+          "reason": "‘로보어드바이저’의 뜻은 ‘알고리즘이 투자 성향에 맞춰 자산을 나눠 담고 조정해 주는 서비스’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-ea256d4fb513",
+      "conceptId": "v1-harbor-ea256d4fb513",
+      "number": 1796,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "관심종목",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "당장 사지 않더라도 지켜보려고 따로 모아 둔 종목 목록",
+      "explanation": "당장 사지 않더라도 지켜보려고 따로 모아 둔 종목 목록. 살 때를 기다리며 흐름을 꾸준히 볼 수 있어요. 증권 앱에서 별표를 눌러 지켜볼 종목을 모아 뒀어요. 목록에 넣었다고 좋은 종목이라는 뜻은 아니에요.",
+      "whyItMatters": "살 때를 기다리며 흐름을 꾸준히 볼 수 있어요.",
+      "learning": {
+        "oneLine": "당장 사지 않더라도 지켜보려고 따로 모아 둔 종목 목록",
+        "why": "살 때를 기다리며 흐름을 꾸준히 볼 수 있어요.",
+        "example": "증권 앱에서 별표를 눌러 지켜볼 종목을 모아 뒀어요.",
+        "limit": "목록에 넣었다고 좋은 종목이라는 뜻은 아니에요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Watchlist",
+          "locator": "관심종목",
+          "checkedAt": "2026-12-15",
+          "claim": "당장 사지 않더라도 지켜보려고 따로 모아 둔 종목 목록",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-ea256d4fb513",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "관심종목 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "당장 사지는 않았지만 지켜보려고 증권 앱에서 별표를 눌러 모아 둔 종목들은?",
+      "hint": "눈여겨보는 목록이에요.",
+      "choices": [
+        "관심종목",
+        "테마주",
+        "우량주",
+        "대형주"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "테마주",
+          "reason": "‘테마주’의 뜻은 ‘같은 화제나 기대에 묶여 함께 움직이는 여러 회사의 주식’이에요."
+        },
+        {
+          "choice": "우량주",
+          "reason": "‘우량주’의 뜻은 ‘실적과 재무 상태가 좋고 오랫동안 안정적으로 성장해 온 대형 회사의 주식’이에요."
+        },
+        {
+          "choice": "대형주",
+          "reason": "‘대형주’의 뜻은 ‘시가총액이 커서 시장에서 큰 비중을 차지하는 회사의 주식’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-9668961ff763",
+      "conceptId": "v1-harbor-9668961ff763",
+      "number": 1803,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "전업 투자자",
+      "topic": "투자",
+      "format": "single_choice",
+      "takeaway": "다른 직업 없이 투자 수익으로 생활하는 사람",
+      "explanation": "다른 직업 없이 투자 수익으로 생활하는 사람. 투자를 본업으로 삼는 생활 방식을 가리켜요. 회사를 그만두고 주식 투자만으로 생활비를 벌기로 했어요. 꾸준한 월급이 없어 손실이 나면 생활이 바로 흔들려요.",
+      "whyItMatters": "투자를 본업으로 삼는 생활 방식을 가리켜요.",
+      "learning": {
+        "oneLine": "다른 직업 없이 투자 수익으로 생활하는 사람",
+        "why": "투자를 본업으로 삼는 생활 방식을 가리켜요.",
+        "example": "회사를 그만두고 주식 투자만으로 생활비를 벌기로 했어요.",
+        "limit": "꾸준한 월급이 없어 손실이 나면 생활이 바로 흔들려요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Trader_(finance)",
+          "locator": "전업 투자자",
+          "checkedAt": "2026-12-15",
+          "claim": "다른 직업 없이 투자 수익으로 생활하는 사람",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-9668961ff763",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "전업 투자자 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "회사를 그만두고 주식 투자만으로 생활비를 버는 사람은?",
+      "hint": "투자가 본업이에요.",
+      "choices": [
+        "전업 투자자",
+        "증권 애널리스트",
+        "최대주주",
+        "외국인 투자자"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "증권 애널리스트",
+          "reason": "‘증권 애널리스트’의 뜻은 ‘회사와 산업을 분석해 보고서와 투자의견을 내는 전문가’이에요."
+        },
+        {
+          "choice": "최대주주",
+          "reason": "‘최대주주’의 뜻은 ‘한 회사의 주식을 가장 많이 가진 주주’이에요."
+        },
+        {
+          "choice": "외국인 투자자",
+          "reason": "‘외국인 투자자’의 뜻은 ‘다른 나라에 사는 개인이나 기관으로서 국내 주식에 투자하는 사람’이에요."
         }
       ]
     }
