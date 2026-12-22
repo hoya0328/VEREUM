@@ -57,3 +57,4 @@
 - 2026-12-22 같은 자율 진행으로 main 20425fb(기록 되살리기) 기준 배포했다. 소유 확인 → 빌드·`test:hosted` PASS → 배포 직전 소유 재확인 → `wrangler deploy`(버전 de8f315a). 공개 주소는 계속 404.
 - 2026-12-22 같은 자율 진행으로 main 5982ae7(튜토리얼 관심 분야·결과 화면 내일 예고·내려받기 포함) 기준 배포했다. 소유 확인 → 빌드(sourceCommit 5982ae7)·`test:hosted` PASS → 배포 직전 소유 재확인 → `wrangler deploy`(버전 5928f380). 공개 주소는 계속 404.
 - 2026-12-22 같은 자율 진행으로 main 385e036(공유 문구에 맞힌 사람 비율) 기준 배포했다. 소유 확인 → 빌드(sourceCommit 385e036)·`test:hosted` PASS → 배포 직전 소유 재확인 → `wrangler deploy`(버전 19721a1f). 공개 주소는 계속 404.
+- 2026-12-22 창업자 지시("배포해줘")로 main a98ffc6(검수 수정: 관심 분야 다음 날 적용, 되살리기 실패 처리, 정리) 기준 배포했다. 소유 확인 → 빌드(sourceCommit a98ffc6, 자산 4755)·`test:hosted` PASS → 배포 직전 소유 재확인 → `wrangler deploy`(버전 893d2ced). 공개 주소는 계속 404.
