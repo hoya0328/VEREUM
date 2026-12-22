@@ -17,7 +17,7 @@ const DAY = 86_400_000;
 const TERMINAL = ['won', 'lost', 'revealed']; // 문제가 끝난 상태들
 
 // 지금 화면이 알고 있는 것들. 서버가 진짜 주인이라 새로 받으면 덮어써요.
-const S = { home: null, screen: 'today', encounter: null, round: null, shelf: null, filter: 'all', detail: null, week: null, weekId: null, recallOpen: false, busy: false };
+const S = { home: null, screen: 'today', encounter: null, round: null, shelf: null, filter: 'all', detail: null, week: null, weekId: null, recallOpen: false, busy: false, introFav: [] };
 const request = createApiClient({ getRecordScope: () => S.home?.recordScope });
 // 카드에 범주(category)가 있으면 화면은 지역 대신 범주로 묶어요.
 const regroup = (x) => {
@@ -348,9 +348,16 @@ const ACTIONS = Object.assign(Object.create(null), {
     return GO[to]();
   },
   // 시작 화면(0)과 튜토리얼(1~3). 서버 기록은 건드리지 않아요.
-  intro: (el) => paint(Number(el.dataset.step) ? view.intro(Number(el.dataset.step)) : view.start()),
-  begin() {
+  intro: (el) => paint(Number(el.dataset.step) ? view.intro(Number(el.dataset.step), S.introFav) : view.start()),
+  // 튜토리얼 마지막 장의 관심 분야는 시작할 때 한 번에 저장해요.
+  'intro-fav'(el) {
+    const c = el.dataset.category;
+    S.introFav = S.introFav.includes(c) ? S.introFav.filter((x) => x !== c) : [...S.introFav, c];
+    paint(view.intro(Number(root.querySelector('.dots')?.querySelectorAll('i').length), S.introFav), { keep: true });
+  },
+  async begin() {
     store.set('vereum-edition-seen', '1');
+    if (S.introFav.length) await api('/edition/favorites', { categories: S.introFav });
     return startDaily();
   },
   'dismiss-welcome': () => (store.set('vereum-edition-seen', '1'), showToday({ keep: true, reuse: true })),

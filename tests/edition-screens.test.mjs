@@ -179,3 +179,10 @@ test('edition screens: a mendable streak offers the review, and the review end c
   assert.match(view.reviewEnd({ total: 3, again: 0, mended: 4 }), /연속 기록을 되살렸어요\. 4일째예요/);
   assert.doesNotMatch(view.reviewEnd({ total: 3, again: 0 }), /되살렸어요/);
 });
+
+test('edition screens: the last intro page offers favorite categories', () => {
+  const html = view.intro(3, ['finance']);
+  assert.equal((html.match(/data-action="intro-fav"/g) ?? []).length, 5);
+  assert.match(html, /data-category="finance" aria-pressed="true"/);
+  assert.doesNotMatch(view.intro(1), /intro-fav/);
+});
