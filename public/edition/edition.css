@@ -116,7 +116,7 @@ progress::-moz-progress-bar { background: var(--accent, var(--ink)); }
 /* 튜토리얼 세 장: 위에는 실제 화면을 줄인 그림, 아래에 설명 */
 .intro { display: flex; flex-direction: column; }
 .intro .head { margin-bottom: 18px; }
-.intro .skip { margin: -7px 0; }
+:is(.intro, .account) .skip { margin: -7px 0; }
 .icon-gap { width: var(--tap); }
 .demo { position: relative; padding: 20px; border-radius: 28px; background: var(--surface-1); min-height: 300px; display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
 .demo .story { margin-top: 12px; background: var(--surface-2); }
@@ -383,3 +383,6 @@ button, summary, a { touch-action: manipulation; -webkit-tap-highlight-color: tr
 .privacy h2 { margin-top: 24px; }
 .privacy h2 + p { margin-top: 6px; color: var(--ink-2); line-height: 1.7; }
 .list button { width: 100%; text-align: left; }
+.first-card { width: 104px; margin: 2px auto 0; }
+.first-card + .headline { text-align: center; margin-top: 12px; }
+.first-card ~ .lede { text-align: center; }

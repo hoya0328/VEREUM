@@ -1,5 +1,5 @@
 // 회원가입·로그인·계정 관리 화면. screens.js처럼 HTML 문자열만 돌려줘요.
-import { escapeHtml as esc } from './edition-card.js';
+import { cardFront, escapeHtml as esc } from './edition-card.js';
 
 const head = '<div class="head"><button type="button" class="icon" data-action="account-back" aria-label="이전">‹</button></div>';
 const field = (label, name, attrs, help = '') =>
@@ -14,23 +14,25 @@ const showPassword = '<button type="button" class="textbtn" data-action="show-pa
 // 손님 카드가 있는 기기에서 다른 계정으로 로그인할 때만 나타나요.
 const leaveGuest = `<div class="leave-guest" hidden>${check('leaveGuest', '이 기기의 카드는 두고 로그인할게요', '')}<button type="button" class="textbtn" data-action="go" data-to="signup">대신 이 카드로 회원가입하기</button></div>`;
 
-const form = (id, title, lede, fields, submit, after = '') =>
-  `<div class="scroll account">${head}<h1 class="headline">${title}</h1><p class="lede">${lede}</p>
+const form = (id, title, lede, fields, submit, after = '', top = head) =>
+  `<div class="scroll account">${top}<h1 class="headline">${title}</h1><p class="lede">${lede}</p>
     <form data-form="${id}" novalidate>${fields}<p class="form-error" role="alert" hidden></p><button class="${id === 'delete' ? 'ghost danger' : 'primary'}">${submit}</button></form>${after}</div>`;
 const link = (to, label) => `<button type="button" class="textbtn" data-action="go" data-to="${to}">${label}</button>`;
 
+const signupFields =
+  email() +
+  password('비밀번호', 'password', 'new-password', NEW_HELP) +
+  showPassword +
+  check('agree', '만 14세 이상이고, <a href="/privacy.html" target="_blank" rel="noopener">개인정보 안내</a>에 동의해요');
+const signupForm = (title, lede, top) => form('signup', title, lede, signupFields, '가입하기', link('login', '이미 계정이 있어요'), top);
 export const signup = (owned = 0) =>
-  form(
-    'signup',
-    '회원가입',
-    owned ? `지금까지 모은 카드 ${owned}장이 계정으로 그대로 이어져요.` : '가입하면 폰을 바꿔도 모은 카드가 이어져요.',
-    email() +
-      password('비밀번호', 'password', 'new-password', NEW_HELP) +
-      showPassword +
-      check('agree', '만 14세 이상이고, <a href="/privacy.html" target="_blank" rel="noopener">개인정보 안내</a>에 동의해요'),
-    '가입하기',
-    link('login', '이미 계정이 있어요'),
-  );
+  signupForm('회원가입', owned ? `지금까지 모은 카드 ${owned}장이 계정으로 그대로 이어져요.` : '가입하면 폰을 바꿔도 모은 카드가 이어져요.');
+// 처음 온 사람이 첫 문제를 마치면 메인 화면보다 먼저 보여줘요. 가입은 권하기만 하고, 언제든 미룰 수 있어요.
+const skipHead = '<div class="head"><span class="icon-gap"></span><button type="button" class="textbtn skip" data-action="skip-signup">나중에 할게요</button></div>';
+export const firstSignup = (card) =>
+  card
+    ? signupForm('첫 카드를 안전하게 보관할까요?', '가입하면 폰을 바꿔도 이 카드가 그대로 남아요.', `${skipHead}<div class="first-card" aria-hidden="true">${cardFront(card)}</div>`)
+    : signupForm('앞으로 모을 카드를 보관할까요?', '가입하면 폰을 바꿔도 모은 카드가 이어져요.', skipHead);
 export const login = () =>
   form('login', '로그인', '가입한 이메일로 카드를 이어서 모아요.', email() + password('비밀번호', 'password', 'current-password') + showPassword + leaveGuest, '로그인', link('reset', '비밀번호를 잊었어요') + link('signup', '처음이에요, 회원가입') + '<a class="textbtn" href="/?ui=legacy">예전 기록 키가 있어요</a>');
 export const reset = () =>
