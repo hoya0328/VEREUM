@@ -7,7 +7,8 @@ import { serviceDay } from '../server/content.mjs';
 import { dayNumber } from '../server/edition.mjs';
 
 // rows: [{ player, day }] 끝까지 푼 문제가 있는 날. today: 'YYYY-MM-DD'.
-export function retentionReport(rows, today) {
+// cards: [{ player, day }] 새 카드를 얻은 날. 핵심 지표 '주간 카드 수집자'(최근 7일에 새 카드를 1장 이상 얻은 사람 수)에 써요.
+export function retentionReport(rows, today, cards = []) {
   const byPlayer = new Map();
   for (const { player, day } of rows) {
     if (!byPlayer.has(player)) byPlayer.set(player, new Set());
@@ -29,7 +30,8 @@ export function retentionReport(rows, today) {
     const n = days.size;
     buckets[n === 1 ? '1일' : n < 7 ? '2-6일' : n < 30 ? '7-29일' : '30일+']++;
   }
-  return { today, players: byPlayer.size, d1: back(1), d7: back(7), d30: back(30), daysPlayed: buckets };
+  const weeklyCollectors = new Set(cards.filter((c) => now - dayNumber(c.day) < 7 && dayNumber(c.day) <= now).map((c) => c.player)).size;
+  return { today, players: byPlayer.size, weeklyCollectors, d1: back(1), d7: back(7), d30: back(30), daysPlayed: buckets };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -37,6 +39,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const rows = db
     .prepare("SELECT DISTINCT player_id AS player, day FROM explore_encounters WHERE phase IN ('won','lost','revealed')")
     .all();
+  const cards = db.prepare('SELECT player_id AS player, acquired_at FROM explore_cards').all().map((c) => ({ player: c.player, day: serviceDay(c.acquired_at) }));
   db.close();
-  console.log(JSON.stringify(retentionReport(rows, serviceDay(Date.now())), null, 2));
+  console.log(JSON.stringify(retentionReport(rows, serviceDay(Date.now()), cards), null, 2));
 }

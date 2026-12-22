@@ -62,6 +62,9 @@ h2 { font-size: 18px; font-weight: 750; letter-spacing: -.02em; }
 .sec { margin-top: 34px; }
 .sec header, .sec2 header, .set header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 12px; }
 .sec2 { margin-top: 34px; }
+.locked-note { margin-top: 26px; font-size: 14px; color: var(--ink-3); }
+.mem-row { margin-bottom: 12px; }
+.mem-row > small { display: block; margin-bottom: 4px; font-size: 13px; }
 .sec2 header { align-items: center; margin-bottom: 10px; }
 .sec2 header button { min-height: var(--tap); margin: -10px -8px; padding: 0 8px; font-size: 13px; color: var(--ink-3); }
 .sec2 header button::after { content: ' ›'; }
@@ -77,6 +80,8 @@ h2 { font-size: 18px; font-weight: 750; letter-spacing: -.02em; }
 .sector progress { margin-top: auto; }
 .sector:disabled { opacity: .6; }
 .ghost.any { margin-top: 12px; }
+.ghost.missed { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.ghost.missed small { font-size: 12px; color: var(--ink-3); font-weight: 400; }
 progress { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 3px; border: 0; border-radius: 3px; background: var(--line); overflow: hidden; margin: 10px 0 12px; }
 progress::-webkit-progress-bar { background: var(--line); }
 progress::-webkit-progress-value { background: var(--accent, var(--ink)); }
@@ -212,6 +217,9 @@ textarea { width: 100%; background: var(--surface-2); border: 1px solid var(--co
 .bars div { display: grid; grid-template-columns: 86px 1fr auto; gap: 10px; align-items: center; font-size: 14px; }
 .bars progress { margin: 0; }
 .bars span { font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.bars .goals { grid-column: 2 / -1; display: flex; gap: 6px; margin-top: -4px; }
+.goals i { font-style: normal; font-size: 11px; padding: 2px 7px; border-radius: 99px; color: var(--ink-3); border: 1px solid var(--control); }
+.goals i.on { color: var(--canvas); background: var(--accent, var(--ink)); border-color: transparent; font-weight: 700; }
 .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 10px; padding: 4px; background: var(--surface-1); border-radius: 99px; }
 .seg button { min-height: var(--tap); border-radius: 99px; color: var(--ink-3); font-weight: 650; }
 .seg button[aria-pressed='true'] { background: var(--ink); color: var(--canvas); }
@@ -257,9 +265,9 @@ nav.tabbar svg { width: 21px; height: 21px; fill: none; stroke: currentColor; st
 .mend span { font-size: 13px; color: var(--ink-3); }
 .streak i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent, #e8b04a); box-shadow: 0 0 10px var(--accent, #e8b04a); }
 .tomorrow { margin-top: 12px; font-size: 14px; color: #d6d4cf; line-height: 1.5; }
-.complete { margin-top: 10px; border-radius: 18px; padding: 16px; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 40%, #000), var(--surface-1)); display: grid; gap: 4px; }
+.complete { margin-top: 10px; border-radius: 18px; padding: 16px; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 28%, var(--surface-1)), var(--surface-1)); display: grid; gap: 4px; }
 .complete b { font-size: 16px; }
-.complete span { font-size: 14px; color: var(--ink-2, #d6d4cf); }
+.complete span { font-size: 14px; color: var(--ink-2); }
 .share-card { margin-top: 12px; }
 .stage2 { position: relative; }
 .burst { position: absolute; left: 50%; top: 44%; width: 0; height: 0; pointer-events: none; }
@@ -271,7 +279,13 @@ nav.tabbar svg { width: 21px; height: 21px; fill: none; stroke: currentColor; st
 .burst i:nth-child(4) { --x: 40px; --y: -160px; } .burst i:nth-child(5) { --x: 100px; --y: -130px; } .burst i:nth-child(6) { --x: 140px; --y: -70px; }
 .burst i:nth-child(7) { --x: 130px; --y: 40px; } .burst i:nth-child(8) { --x: 90px; --y: 110px; } .burst i:nth-child(9) { --x: 30px; --y: 150px; }
 .burst i:nth-child(10) { --x: -40px; --y: 140px; } .burst i:nth-child(11) { --x: -100px; --y: 90px; } .burst i:nth-child(12) { --x: -140px; --y: 10px; }
-@media (prefers-reduced-motion: reduce) { .burst { display: none; } }
+/* 등급별 획득 연출: 브론즈는 작게, 실버는 은빛, 골드는 금빛 불꽃과 카드 위를 지나는 빛. 같은 카드 한 장이라는 보상은 같아요. */
+.stage2[data-tier='bronze'] .burst i:nth-child(n+7) { display: none; }
+.stage2[data-tier='silver'] .burst i:nth-child(3n+1) { background: #dfe4ee; }
+.stage2[data-tier='gold'] .burst i:nth-child(3n+1), .stage2[data-tier='gold'] .burst i:nth-child(3n+2) { background: #ffd86a; }
+.stage2.new[data-tier='gold'] .ecard.hero::before { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgba(255, 236, 170, .5) 50%, transparent 62%) no-repeat; background-size: 260% 100%; animation: sheen 1.3s .6s ease-out both; }
+@keyframes sheen { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+@media (prefers-reduced-motion: reduce) { .burst { display: none; } .stage2.new .ecard.hero::before { animation: none; display: none; } }
 
 /* 처음 온 사람용 소개 화면 */
 .fine { text-align: center; font-size: 12px; color: var(--ink-3); }

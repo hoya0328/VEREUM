@@ -42,6 +42,9 @@ import {
   mendStreak,
   solvedRate,
   tomorrowOf,
+  categoryMilestone,
+  setLevel,
+  levelOf,
   favoritesOf,
   editionShelf,
   editionWeek,
@@ -549,6 +552,7 @@ export class ExplorationGame extends Game {
         reward.assisted ? 1 : 0,
       );
       reward.card = Boolean(added.changes);
+      if (reward.card) reward.milestone = categoryMilestone(this, id, q);
       if (this.award(id, 'explore-card:' + q.id, 'explore-card', RULES.cardBonus, 0))
         reward.bonus = RULES.cardBonus;
       if (reward.card) this.event(id, 'explore_card_won', q.regionId, q.conceptId);
@@ -676,8 +680,8 @@ export class ExplorationGame extends Game {
   editionDaily(id) {
     return openEditionDaily(this, id);
   }
-  editionRound(id, regionId) {
-    return openRound(this, id, regionId ?? null);
+  editionRound(id, regionId, options) {
+    return openRound(this, id, regionId ?? null, options);
   }
   editionRoundStatus(id, roundId) {
     return roundStatus(this, id, roundId);
@@ -693,6 +697,9 @@ export class ExplorationGame extends Game {
   }
   editionFavorites(id, categories) {
     return this.transaction(() => setFavorites(this, id, categories));
+  }
+  editionLevel(id, tier) {
+    return this.transaction(() => setLevel(this, id, tier));
   }
   editionShelf(id) {
     return editionShelf(this, id);
@@ -773,6 +780,7 @@ export class ExplorationGame extends Game {
         id,
       ),
       editionFavorites: favoritesOf(this, id),
+      editionLevel: levelOf(this, id),
       editionStreakMends: this.all('SELECT day,made_on FROM edition_mends WHERE player_id=? ORDER BY day', id),
       explorationHistory: history.map(({ id: encounterId, ...row }) =>
         hidden.has(row.card_id) && !terminalPhase(row.phase)

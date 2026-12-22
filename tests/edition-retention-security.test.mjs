@@ -12,7 +12,7 @@ test('edition retention endpoints: no session, other origin, other player and ba
     fetch(base + path, { method: 'POST', headers: { 'content-type': 'application/json', origin: base, ...headers }, body: JSON.stringify(body) });
 
   // 세션 없이: 새 손님을 만들지 않고 거절해요.
-  for (const path of ['/api/edition/favorites', '/api/edition/mend']) {
+  for (const path of ['/api/edition/favorites', '/api/edition/mend', '/api/edition/level']) {
     const r = await post(path, { categories: ['finance'] });
     assert.ok([401, 403, 404].includes(r.status), `${path} without a session: ${r.status}`);
     assert.equal(r.headers.get('set-cookie'), null, `${path} creates no guest`);
@@ -44,6 +44,16 @@ test('edition retention endpoints: no session, other origin, other player and ba
   for (const bad of [{ categories: 'finance' }, { categories: Array(6).fill('finance') }, { categories: ['__proto__'] }, { categories: [{}] }, {}])
     assert.equal((await post('/api/edition/favorites', bad, { cookie: a })).status, 400, JSON.stringify(bad));
   assert.deepEqual(game.editionHome(idOf(a)).favorites, ['finance']);
+
+  // 시작 수준: 자기 것만 바뀌고 이상한 값은 거절해요.
+  assert.equal((await post('/api/edition/level', { tier: 'gold' }, { cookie: a })).status, 200);
+  await post('/api/edition/level', { tier: 'silver', playerId: idOf(a) }, { cookie: b });
+  assert.equal(game.editionHome(idOf(a)).level, 'gold', 'B cannot overwrite A');
+  for (const bad of [{ tier: 'platinum' }, { tier: ['gold'] }, { tier: '__proto__' }, {}])
+    assert.equal((await post('/api/edition/level', bad, { cookie: a })).status, 400, JSON.stringify(bad));
+
+  // 놓친 카드만 다시: 오늘의 한 장 전에는 거절해요.
+  assert.equal((await post('/api/edition/rounds', { missed: true }, { cookie: b })).status, 409);
 
   // 되살릴 기록이 없으면 거절하고 아무것도 남기지 않아요.
   assert.equal((await post('/api/edition/mend', {}, { cookie: b })).status, 409);

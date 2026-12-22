@@ -10,10 +10,11 @@ export function dispatchApi({ game, id, method, path, body = {} }) {
   else if (req.method === 'GET' && path === '/api/edition/shelf') value = game.editionShelf(id);
   else if (req.method === 'POST' && path === '/api/edition/daily') value = game.editionDaily(id);
   else if (req.method === 'POST' && path === '/api/edition/rounds')
-    value = game.editionRound(id, body.regionId ?? null);
+    value = game.editionRound(id, body.regionId ?? null, { missed: body.missed === true });
   else if (req.method === 'POST' && path === '/api/edition/mend') value = game.editionMend(id);
   else if (req.method === 'POST' && path === '/api/edition/favorites')
     value = game.editionFavorites(id, body.categories);
+  else if (req.method === 'POST' && path === '/api/edition/level') value = game.editionLevel(id, body.tier);
   else if (req.method === 'POST' && path === '/api/edition/recall')
     value = game.editionRecall(id, body.cardId);
   else if (req.method === 'GET' && /^\/api\/edition\/weeks\/\d{4}-\d{2}-\d{2}$/.test(path))

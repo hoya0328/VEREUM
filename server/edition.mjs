@@ -11,10 +11,11 @@ export const EDITION_RULES = Object.freeze({
   roundSize: 3,
   maxRounds: 2, // 베타: 오늘의 한 장 + 3문제 두 판 = 하루 최대 7문제
   setSize: 6,
-  recallAfterDays: 7,
+  recallGaps: [3, 4, 23], // 잊기 전에 다시: 얻고 3일, 그 뒤 4일(7일째), 그 뒤 23일(30일째 무렵). 세 번 떠올리면 끝
   recentCards: 6,
   mendReviewCards: 3, // 끊긴 연속 기록을 되살릴 때 복습할 카드 수(한 달에 한 번)
-  solvedRateMinPlayers: 10, // 이보다 적게 풀린 문제는 비율을 숨겨요(몇 명만으로 단정하지 않게)
+  solvedRateMinPlayers: 10,
+  milestones: [10, 50, 100, 300], // 범주 도감 목표(겉모습만, 포인트 없음) // 이보다 적게 풀린 문제는 비율을 숨겨요(몇 명만으로 단정하지 않게)
 });
 export const isEditionMode = (mode) => typeof mode === 'string' && mode.startsWith('edition-');
 
@@ -52,6 +53,10 @@ export function installEdition(game) {
   );
   CREATE TABLE IF NOT EXISTS edition_prefs(
     player_id TEXT PRIMARY KEY REFERENCES players(id), categories TEXT NOT NULL, updated_at INTEGER NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS edition_level_log(
+    player_id TEXT NOT NULL REFERENCES players(id), day TEXT NOT NULL, tier TEXT NOT NULL,
+    PRIMARY KEY(player_id,day)
   );
   CREATE TABLE IF NOT EXISTS edition_recall(
     player_id TEXT NOT NULL REFERENCES players(id), card_id TEXT NOT NULL, day TEXT NOT NULL,
@@ -110,6 +115,16 @@ export function solvedRate(game, cardId) {
   return row.n >= EDITION_RULES.solvedRateMinPlayers ? Math.round((100 * row.ok) / row.n) : null;
 }
 
+// 방금 얻은 카드로 그 범주의 모은 수가 목표(10·50·100·300)에 닿았으면 { category, count }.
+export function categoryMilestone(game, id, question) {
+  const category = categoryOf(question);
+  if (!category) return null;
+  const count = game
+    .all('SELECT card_id FROM explore_cards WHERE player_id=?', id)
+    .filter((r) => categoryOf(game.explorationCatalog.byId.get(r.card_id)) === category).length;
+  return EDITION_RULES.milestones.includes(count) ? { category, count } : null;
+}
+
 // 내일 오늘의 한 장이 나올 분야. 카드 이름·등급은 알려 주지 않아요.
 export function tomorrowOf(game, id, day, p = pools(game, id)) {
   const r = dailyCategory(game, id, dayString(dayNumber(day) + 1), p);
@@ -153,6 +168,30 @@ function favoritesOn(game, id, day) {
   return game.one('SELECT 1 FROM explore_encounters WHERE player_id=? LIMIT 1', id) ? [] : parseFavorites(current);
 }
 
+// 시작 수준: 스스로 고른 등급부터 오늘의 한 장을 내요. 관심 분야처럼 바꾸면 다음 날부터 적용돼요
+// (아직 아무 문제도 안 푼 새 사용자는 바로).
+export function setLevel(game, id, tier) {
+  game.player(id);
+  if (!TIER_ORDER.includes(tier)) fail('INVALID_LEVEL', '수준을 다시 골라 주세요.', 400);
+  game.run(
+    'INSERT INTO edition_level_log(player_id,day,tier) VALUES(?,?,?) ON CONFLICT(player_id,day) DO UPDATE SET tier=excluded.tier',
+    id,
+    serviceDay(game.now()),
+    tier,
+  );
+  return { level: tier };
+}
+
+export const levelOf = (game, id) =>
+  game.one('SELECT tier FROM edition_level_log WHERE player_id=? ORDER BY day DESC LIMIT 1', id)?.tier ?? TIER_ORDER[0];
+
+function levelOn(game, id, day) {
+  const before = game.one('SELECT tier FROM edition_level_log WHERE player_id=? AND day<? ORDER BY day DESC LIMIT 1', id, day);
+  if (before) return before.tier;
+  const now = game.one('SELECT tier FROM edition_level_log WHERE player_id=? AND day=?', id, day);
+  return now && !game.one('SELECT 1 FROM explore_encounters WHERE player_id=? LIMIT 1', id) ? now.tier : TIER_ORDER[0];
+}
+
 const preferred = (favorites, sectors) => {
   const fav = favorites.filter((c) => sectors.includes(c));
   return fav.length ? fav : sectors;
@@ -172,7 +211,10 @@ function pickDaily(game, id, day) {
   const p = pools(game, id);
   const sector = dailyCategory(game, id, day, p);
   const inSector = (c) => groupOf(c) === sector;
+  const from = TIER_ORDER.indexOf(levelOn(game, id, day));
+  const atLevel = (c) => TIER_ORDER.indexOf(c.difficulty) >= from;
   return (
+    (from > 0 ? pick(lowestTier(p.fresh.filter((c) => inSector(c) && atLevel(c))), id, day, 'daily') : null) ??
     pick(lowestTier(p.fresh.filter(inSector)), id, day, 'daily') ??
     pick(lowestTier(p.missed.filter(inSector)), id, day, 'daily-missed') ??
     pick(lowestTier(p.fresh), id, day, 'daily') ??
@@ -182,8 +224,19 @@ function pickDaily(game, id, day) {
 
 // 한 판(3문제): 1번 브론즈, 2번 실버, 3번 골드를 한 분야(또는 돌아가며 여러 분야)의 새 카드에서 뽑아요.
 // 예전에 놓친 카드는 마지막 칸에 최대 1장만 넣어서, 놓친 카드도 다시 얻을 수 있게 해요.
-function planRound(game, id, regionId, day, salt = '') {
+function planRound(game, id, regionId, day, salt = '', missedOnly = false) {
   const { fresh, missed } = pools(game, id);
+  // 놓친 카드만 다시: 쉬운 등급부터 최대 3장. 맞히면 그때 카드를 얻어요.
+  if (missedOnly) {
+    const left = [...missed];
+    const items = [];
+    while (items.length < EDITION_RULES.roundSize && left.length) {
+      const card = pick(lowestTier(left), id, day, 'missed-only', items.length, salt);
+      items.push(card);
+      left.splice(left.indexOf(card), 1);
+    }
+    return items;
+  }
   const sectors = regionId ? [regionId] : preferred(favoritesOf(game, id), CATEGORY_IDS.filter((r) => fresh.some((c) => groupOf(c) === r) || missed.some((c) => groupOf(c) === r)));
   if (!sectors.length) return [];
   const start = regionId ? 0 : hashOf(id, day, 'round', salt) % sectors.length;
@@ -269,7 +322,7 @@ const roundView = (game, round) => {
   };
 };
 
-export function openRound(game, id, regionId = null) {
+export function openRound(game, id, regionId = null, { missed = false } = {}) {
   return game.transaction(() => {
     game.player(id);
     if (regionId !== null && !CATEGORY_IDS.includes(regionId))
@@ -281,8 +334,8 @@ export function openRound(game, id, regionId = null) {
     if (game.currentEncounter(id)) fail('ACTIVE_ENCOUNTER', '진행 중인 문제를 먼저 마쳐 주세요.');
     if (roundsToday(game, id, day) >= EDITION_RULES.maxRounds)
       fail('ROUND_LIMIT', '오늘은 여기까지예요. 내일 새 이야기가 와요.');
-    const plan = planRound(game, id, regionId, day, String(roundsToday(game, id, day)));
-    if (!plan.length) fail('NO_DISCOVERY', '이 분야의 이야기를 모두 만났어요.');
+    const plan = planRound(game, id, missed ? null : regionId, day, String(roundsToday(game, id, day)), missed);
+    if (!plan.length) fail(missed ? 'NO_MISSED' : 'NO_DISCOVERY', missed ? '다시 풀 놓친 카드가 없어요.' : '이 분야의 이야기를 모두 만났어요.');
     const roundId = randomUUID();
     game.run('INSERT INTO edition_rounds(id,player_id,day,region_id,created_at) VALUES(?,?,?,?,?)', roundId, id, day, regionId, game.now());
     plan.forEach((card, idx) => game.run('INSERT INTO edition_round_items(round_id,idx,card_id) VALUES(?,?,?)', roundId, idx, card.id));
@@ -411,6 +464,7 @@ export function editionHome(game, id) {
     recordScope: recordScopeFor(id),
     current: game.currentEncounter(id) ? { encounterId: game.currentEncounter(id).id } : null,
     daily,
+    missed: allPools.missed.length, // 놓친 카드 수만(이름·번호는 숨겨요)
     rounds: {
       used,
       max: EDITION_RULES.maxRounds,
@@ -427,6 +481,7 @@ export function editionHome(game, id) {
     nearSet: near ? { regionId: near.regionId, setNo: near.setNo, have: near.have, total: near.cards.length, cards: near.cards.map((c) => (owned.has(c.id) ? { id: c.id, title: c.title } : null)) } : null,
     recall: recallCandidate(game, id, day),
     favorites: favoritesOf(game, id),
+    level: levelOf(game, id),
     // 오늘 몫을 끝낸 뒤에만 내일 올 분야를 알려 줘요. 카드 이름·등급은 숨겨요.
     tomorrow: doneDaily ? tomorrowOf(game, id, day, allPools) : null,
   };
@@ -491,7 +546,7 @@ export function editionShelf(game, id) {
         const own = owned.get(c.id);
         // 못 얻은 카드는 분야·등급·순서만 내려보내요. id, 번호, 이름은 숨겨요.
         const base = { regionId: groupOf(c), difficulty: c.difficulty, owned: Boolean(own), n: c.number };
-        return own ? { ...base, id: c.id, number: c.number, title: c.title, acquiredAt: own.acquired_at, assisted: Boolean(own.assisted) } : base;
+        return own ? { ...base, id: c.id, number: c.number, title: c.title, meaning: meaningOf(c), acquiredAt: own.acquired_at, assisted: Boolean(own.assisted) } : base;
       })
       .sort((a, b) => a.regionId.localeCompare(b.regionId) || a.n - b.n)
       .map(({ n, ...card }, i, all) => ({ ...card, order: all.slice(0, i).filter((x) => x.regionId === card.regionId).length })),
@@ -548,18 +603,25 @@ export function editionWeek(game, id, weekId) {
 
 // ---- 기억나요? ----------------------------------------------------------------------------
 
+// 카드마다 떠올린 횟수(k)와 마지막 날을 보고, 앞 날짜에서 recallGaps[k]일이 지나면 다시 보여 줘요.
 function recallCandidate(game, id, day) {
-  const cutoff = dayString(dayNumber(day) - EDITION_RULES.recallAfterDays);
-  const recalled = new Set(
-    game.all('SELECT card_id FROM edition_recall WHERE player_id=? AND day>?', id, cutoff).map((r) => r.card_id),
+  const today = dayNumber(day);
+  const history = new Map(
+    game.all('SELECT card_id, COUNT(*) AS n, MAX(day) AS last FROM edition_recall WHERE player_id=? GROUP BY card_id', id)
+      .map((r) => [r.card_id, r]),
   );
-  const cards = [...game.discoverySets(id).owned.values()]
-    .filter((row) => serviceDay(row.acquired_at) <= cutoff && !recalled.has(row.card_id))
-    .map((row) => game.explorationCatalog.byId.get(row.card_id))
-    .filter((card) => card && categoryOf(card));
+  const gaps = EDITION_RULES.recallGaps;
+  const due = [...game.discoverySets(id).owned.values()].filter((row) => {
+    const h = history.get(row.card_id);
+    const k = h?.n ?? 0;
+    return k < gaps.length && dayNumber(h ? h.last : serviceDay(row.acquired_at)) + gaps[k] <= today;
+  });
+  const byId = new Map(due.map((row) => [row.card_id, row]));
+  const cards = due.map((row) => game.explorationCatalog.byId.get(row.card_id)).filter((card) => card && categoryOf(card));
   const card = pick(cards, id, day, 'recall');
   if (!card) return null;
-  return { ...cardMetadata(card), regionId: groupOf(card), meaning: meaningOf(card) };
+  const ago = today - dayNumber(serviceDay(byId.get(card.id).acquired_at));
+  return { ...cardMetadata(card), regionId: groupOf(card), meaning: meaningOf(card), due: `${ago}일 전에 모은 말` };
 }
 
 export function markRecall(game, id, cardId) {

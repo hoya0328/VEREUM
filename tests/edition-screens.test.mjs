@@ -195,3 +195,14 @@ test('edition screens: share text adds the solved rate only for a first-try win'
   assert.doesNotMatch(view.shareCardText(card, { firstCorrect: false, solvedRate: 37 }), /37%/);
   assert.doesNotMatch(view.shareCardText(card, { firstCorrect: true, solvedRate: null }), /%/);
 });
+
+test('edition screens: a category milestone shows on the result and goals on the profile', (t) => {
+  const { game, id, close } = world();
+  t.after(close);
+  const e = answerRight(game, id, game.editionDaily(id).encounter);
+  const html = view.result({ ...e, reward: { ...e.reward, card: true, milestone: { category: 'economics', count: 50 } } }, {});
+  assert.match(html, /경제학 50장을 모았어요/);
+  assert.match(html, /다음 목표는 100장/);
+  assert.match(view.result({ ...e, reward: { ...e.reward, card: true, milestone: { category: 'economics', count: 300 } } }, {}), /도감을 모두 채웠어요/);
+  assert.match(view.me(game.editionHome(id), 'large'), /class="goals"/);
+});

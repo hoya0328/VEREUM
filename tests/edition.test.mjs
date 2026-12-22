@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ExplorationGame } from '../server/exploration.mjs';
 import { defaultExplorationCatalog } from '../server/exploration-catalog.mjs';
-import { EDITION_RULES, weekMonday, firstSentence, solvedRate } from '../server/edition.mjs';
+import { EDITION_RULES, weekMonday, firstSentence, solvedRate, categoryMilestone } from '../server/edition.mjs';
 import { EDITION_CATEGORIES, categoryOf } from '../server/edition-categories.mjs';
 
 const epoch = Date.parse('2026-12-09T03:00:00Z'); // Wednesday, Korea time
@@ -143,7 +143,7 @@ test('edition: weekly edition shows only a count before Sunday and the words on 
   assert.throws(() => game.editionWeek(id, '2099-01-05'), (e) => e.code === 'INVALID_WEEK');
 });
 
-test('edition: recall offers a card at least 7 days old once, and only owned cards', (t) => {
+test('edition: recall offers an old owned card once a day, and only owned cards', (t) => {
   const { game, id, advance } = setup(t);
   finishDaily(game, id);
   assert.equal(game.editionHome(id).recall, null);
@@ -154,6 +154,30 @@ test('edition: recall offers a card at least 7 days old once, and only owned car
   game.editionRecall(id, recall.id);
   game.editionRecall(id, recall.id);
   assert.equal(game.editionHome(id).recall, null, 'not offered again within the window');
+});
+
+test('edition: forget-me-not recall comes back 3, then 4, then 23 days later, and stops after three', (t) => {
+  const { game, id, advance } = setup(t);
+  const day = 24 * 3600_000;
+  finishDaily(game, id);
+  advance(2 * day);
+  assert.equal(game.editionHome(id).recall, null, 'not before 3 days');
+  advance(day);
+  const first = game.editionHome(id).recall;
+  assert.equal(first.due, '3일 전에 모은 말');
+  game.editionRecall(id, first.id);
+  advance(3 * day);
+  assert.equal(game.editionHome(id).recall, null, 'second time waits 4 days');
+  advance(day);
+  assert.equal(game.editionHome(id).recall.id, first.id);
+  game.editionRecall(id, first.id);
+  advance(22 * day);
+  assert.equal(game.editionHome(id).recall, null);
+  advance(day);
+  assert.equal(game.editionHome(id).recall.id, first.id, 'third time about 30 days after');
+  game.editionRecall(id, first.id);
+  advance(100 * day);
+  assert.equal(game.editionHome(id).recall, null, 'three recalls are enough');
 });
 
 test('edition: another guest cannot read or advance my round', (t) => {
@@ -335,6 +359,62 @@ test('edition: solved rate counts each player first meeting, and stays hidden un
   }
   meet(game.identify('a'.repeat(64)), 'won', '[0,1]', 1); // won with the hint: not first-try
   assert.equal(solvedRate(game, card), 36, '4 of 11 first meetings were first-try wins');
+});
+
+test('edition: reaching 10 cards in a category marks a milestone once, on the card that reached it', (t) => {
+  const { game, id } = setup(t);
+  const cards = game.explorationCatalog.active.filter((q) => categoryOf(q) === 'economics');
+  const own = (q) => game.run('INSERT INTO explore_cards(player_id,card_id,acquired_at,assisted) VALUES(?,?,?,0)', id, q.id, 1);
+  cards.slice(0, 9).forEach(own);
+  assert.equal(categoryMilestone(game, id, cards[8]), null, '9 cards is not a goal');
+  own(cards[9]);
+  assert.deepEqual(categoryMilestone(game, id, cards[9]), { category: 'economics', count: 10 });
+  own(cards[10]);
+  assert.equal(categoryMilestone(game, id, cards[10]), null, 'the 11th card does not repeat it');
+  const other = game.explorationCatalog.active.find((q) => !categoryOf(q));
+  if (other) assert.equal(categoryMilestone(game, id, other), null, 'hidden categories have no goals');
+});
+
+test('edition: a missed-only round brings back missed cards, counts toward the cap, and hides their names on home', (t) => {
+  const { game, id } = setup(t);
+  const daily = finishDaily(game, id, 'miss');
+  const missedCard = game.encounter(id, daily.id).card_id;
+  const home = game.editionHome(id);
+  assert.equal(home.missed, 1);
+  assert(!JSON.stringify(home).includes(missedCard), 'home does not name the missed card');
+  const round = game.editionRound(id, null, { missed: true }).round;
+  assert.equal(round.total ?? round.items?.length ?? 1, 1);
+  const next = game.editionNext(id, round.id).encounter;
+  assert.equal(game.encounter(id, next.id).card_id, missedCard);
+  assert.equal(win(game, id, next).reward.card, true, 'a missed card is earned when answered later');
+  assert.equal(game.editionHome(id).missed, 0);
+  assert.equal(game.editionHome(id).rounds.used, 1, 'the missed round uses one of the daily rounds');
+  assert.throws(() => game.editionRound(id, null, { missed: true }), { code: 'NO_MISSED' });
+});
+
+test('edition: owned shelf cards carry their meaning for search; unowned ones do not', (t) => {
+  const { game, id } = setup(t);
+  finishDaily(game, id);
+  const cards = game.editionShelf(id).cards;
+  assert(cards.filter((c) => c.owned).every((c) => typeof c.meaning === 'string' && c.meaning.length > 0));
+  assert(cards.filter((c) => !c.owned).every((c) => !('meaning' in c)));
+});
+
+test('edition: a newcomer who says they know the field starts at gold; later changes apply from the next day', (t) => {
+  const { game, id, advance } = setup(t);
+  assert.equal(game.editionHome(id).level, 'bronze');
+  assert.throws(() => game.editionLevel(id, 'platinum'), { code: 'INVALID_LEVEL' });
+  game.editionLevel(id, 'gold');
+  const first = game.editionDaily(id).encounter;
+  assert.equal(first.card.difficulty, 'gold', 'a newcomer gets the chosen level at once');
+  win(game, id, first);
+  advance(24 * 3600_000);
+  const headline = game.editionHome(id).daily.headline;
+  game.editionLevel(id, 'bronze');
+  assert.equal(game.editionHome(id).daily.headline, headline, 'changing level does not reroll today');
+  assert.equal(game.editionDaily(id).encounter.card.difficulty, 'gold');
+  assert.equal(game.editionHome(id).level, 'bronze');
+  assert.equal(game.export(id).editionLevel, 'bronze');
 });
 
 test('edition: a broken streak can be mended once a month after reviewing cards, without counting the mended day', (t) => {

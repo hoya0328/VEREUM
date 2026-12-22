@@ -17,3 +17,13 @@ test('retention report: counts returns on exactly day 1/7/30 and skips players t
   assert.deepEqual(r.daysPlayed, { '1일': 2, '2-6일': 2, '7-29일': 0, '30일+': 0 });
   assert.ok(!JSON.stringify(r).includes('"a"'), 'no player ids in the report');
 });
+
+test('retention report: weekly card collectors count each player with a new card in the last 7 days once', () => {
+  const cards = [
+    { player: 'a', day: '2026-12-22' }, { player: 'a', day: '2026-12-21' },
+    { player: 'b', day: '2026-12-15' }, // 7 days ago: outside the week (12-16..12-22 is the week)
+    { player: 'c', day: '2026-12-18' },
+  ];
+  assert.equal(retentionReport([], '2026-12-22', cards).weeklyCollectors, 2);
+  assert.equal(retentionReport([], '2026-12-22').weeklyCollectors, 0);
+});
