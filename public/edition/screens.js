@@ -221,12 +221,12 @@ export function quiz(e, round) {
 
 // ---- 결과 ---------------------------------------------------------------------------------
 
-export function result(e, { round, setCards, peek, last } = {}) {
+export function result(e, { round, setCards, peek, last, first = false } = {}) {
   const won = e.phase === 'won';
   const c = e.card;
   const newCard = won && e.reward?.card; // 이번에 처음 얻은 카드
   const title = won ? (e.answers.length > 1 ? '힌트로 알아냈어요' : '한 번에 알아봤어요') : '이번엔 알아만 두세요';
-  const next = round ? (last ? '3문제 마치기' : '다음 문제') : peek?.canMore ? '다른 이야기 3문제 더' : '오늘 화면으로';
+  const next = first ? (newCard ? '이 카드 보관하기' : '다음') : round ? (last ? '3문제 마치기' : '다음 문제') : peek?.canMore ? '다른 이야기 3문제 더' : '오늘 화면으로';
   return `<div class="scroll result" data-region="${c.regionId}">${leaveHead(round, e, c)}
     <h1>${title}</h1>
     ${e.solvedRate != null ? `<p class="solved">처음 고른 답으로 맞힌 사람 <b>${e.solvedRate}%</b></p>` : ''}

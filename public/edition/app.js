@@ -117,8 +117,12 @@ const weekShift = (weekId, days) => new Date(Date.parse(`${weekId}T00:00:00Z`) +
 // 옛 화면에서 온 사람에게만 한 번 보여주는 안내를 포함해서 오늘 화면을 만들어요.
 const todayView = () => view.today(S.home, { hour: new Date().getHours(), recallOpen: S.recallOpen, welcome: S.home.shelf.owned > 0 && !store.get('vereum-edition-seen') });
 
+// 처음 온 사람의 순서: 설명 → 첫 문제 → 회원가입 권유 → 메인 화면. 앱을 껐다 켜도 권유 차례를 기억해요.
+const JOIN = 'vereum-edition-join';
+
 async function showToday({ keep = false, reuse = false } = {}) {
   if (!reuse) await loadHome();
+  if (store.get(JOIN) && S.home.daily.state === 'done') return showForm('signup', accountView.firstSignup(S.home.shelf.recent[0]));
   S.screen = 'today';
   // 처음 온 사람은 설명 화면부터 보여줘요.
   if (!S.home.shelf.owned && S.home.daily.state === 'new' && !store.get('vereum-edition-seen')) return paint(view.start());
@@ -171,13 +175,13 @@ async function showResult(e) {
       ({ finished: last, peek } = S.round);
     } else {
       await loadHome();
-      S.canMore = Boolean(S.home.rounds.open && S.home.rounds.randomPeek);
+      S.canMore = Boolean(S.home.rounds.open && S.home.rounds.randomPeek && !store.get(JOIN));
       peek = S.canMore ? { ...S.home.rounds.randomPeek, canMore: true } : { canMore: false };
     }
   } catch {
     toast('연결이 불안정해요. 결과만 먼저 보여드려요.');
   }
-  paint(view.result(e, { round: S.round, setCards, peek, last }));
+  paint(view.result(e, { round: S.round, setCards, peek, last, first: Boolean(!S.round && store.get(JOIN)) }));
 }
 
 async function showRoundEnd() {
@@ -360,6 +364,7 @@ async function showAccount() {
 const restart = () => location.replace('/edition.html');
 const keepCode = ({ recoveryCode }) => {
   store.set('vereum-edition-seen', '1');
+  store.remove(JOIN);
   S.recoveryCode = recoveryCode;
   return showForm('recovery-code', accountView.recoveryCode(recoveryCode));
 };
@@ -372,6 +377,7 @@ const FORMS = {
   async login({ email, password, leaveGuest }) {
     await api('/account/login', { email, key: await passwordKey(email, password), leaveGuest });
     store.set('vereum-edition-seen', '1');
+    store.remove(JOIN);
     return restart();
   },
   async reset({ email, code, next, leaveGuest }) {
@@ -439,11 +445,13 @@ const ACTIONS = Object.assign(Object.create(null), {
   },
   async begin() {
     store.set('vereum-edition-seen', '1');
+    store.set(JOIN, '1');
     if (S.introFav.length) await api('/edition/favorites', { categories: S.introFav });
     if (S.introLevel !== 'bronze') await api('/edition/level', { tier: S.introLevel });
     return startDaily();
   },
-  'account-back': () => (store.get('vereum-edition-seen') || S.home?.shelf.owned ? showMe() : showToday()),
+  'skip-signup': () => (store.remove(JOIN), showToday()),
+  'account-back': () => (!store.get(JOIN) && (store.get('vereum-edition-seen') || S.home?.shelf.owned) ? showMe() : showToday()),
   'account-done': restart,
   'show-password'(el) {
     const on = el.getAttribute('aria-pressed') !== 'true';

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ExplorationGame } from '../server/exploration.mjs';
 import { defaultExplorationCatalog } from '../server/exploration-catalog.mjs';
-import { account, accountPanel, changePassword, login, recoveryCode, removeAccount, reset, signup } from '../public/edition/account-screens.js';
+import { account, accountPanel, changePassword, firstSignup, login, recoveryCode, removeAccount, reset, signup } from '../public/edition/account-screens.js';
 import * as view from '../public/edition/screens.js';
 
 function world() {
@@ -34,6 +34,8 @@ test('edition screens: every screen renders from real server data without inline
   const rail = view.setProgress(shelfData.cards, shelfData.setSize, done.card.id);
   const resultHtml = view.result(done, { setCards: rail, peek: { regionId: 'civic', line: '다음 문장이에요.', canMore: true } });
   NO_INLINE(resultHtml, 'result');
+  const firstHtml = view.result(done, { setCards: rail, peek: { canMore: false }, first: true });
+  assert(firstHtml.includes('이 카드 보관하기') && !firstHtml.includes('오늘은 여기까지'), '첫 결과에서는 메인으로 빠지지 않고 가입 권유로 가요');
   assert(resultHtml.includes('힌트로 알아냈어요') && resultHtml.includes('새 카드'));
   home = game.editionHome(id);
   for (const html of [view.today(home, { hour: 9, recallOpen: true }), view.shelf(shelfData, 'all'), view.shelf(shelfData, 'harbor'), view.me(home, 'large')])
@@ -86,6 +88,12 @@ test('edition screens: onboarding steps, shelf search and set count, stats, shar
   const start = view.start();
   assert(start.includes('data-action="intro" data-step="1"') && start.includes('가입 없이') && start.includes('data-to="login"') && !start.includes(' style='));
   assert(login().includes('/?ui=legacy'), '예전 기록 키를 가진 사람의 길');
+  for (const card of [{ id: 'x', number: 1, regionId: 'economics', difficulty: 'bronze', title: '희소성' }, undefined]) {
+    const html = firstSignup(card);
+    NO_INLINE(html, 'first signup');
+    assert(html.includes('data-action="skip-signup"') && html.includes('data-form="signup"') && !html.includes('account-back'), '가입은 미룰 수 있어요');
+    assert(html.includes('보관할까요?') && html.includes('이 카드가 그대로 남아요') === Boolean(card));
+  }
   const hostile = '<img src=x>@example.com';
   for (const html of [signup(3), login(), reset(), changePassword(), removeAccount(3), recoveryCode('A-B'), account({ email: hostile, createdAt: 0 }), accountPanel({ email: hostile })]) {
     NO_INLINE(html, 'account');
