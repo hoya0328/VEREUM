@@ -57,7 +57,7 @@ gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STAT
 gl.enable(gl.SCISSOR_TEST);
 gl.viewport(0, 0, W, H);
 
-const { cards } = await (await fetch('/design/manifest.json')).json();
+const { cards } = await (await fetch('/design/manifest.json' + (new URLSearchParams(location.search).has('backs') ? '?backs' : ''))).json();
 const only = new URLSearchParams(location.search).get('only')?.split(',');
 let todo = only ? cards.filter((c) => only.includes(c.file) || only.includes(c.title)) : cards;
 // ?missing: 끊겼을 때 아직 저장 안 된 것만 이어서 그려요.

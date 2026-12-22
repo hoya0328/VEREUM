@@ -94,7 +94,7 @@ test('edition screens: onboarding steps, shelf search and set count, stats, shar
   const many = view.shelf({ cards: mk(8, 7), setSize: 6 }, 'harbor');
   assert(many.includes('type="search"') && many.includes('묶음 1개 완성') && many.includes('data-title="말0"'));
   assert(!many.includes(' style='));
-  const home = { week: Array(7).fill({ day: 'x', done: false }), weekly: { count: 2 }, shelf: { owned: 3 }, streak: { current: 4, best: 9 }, sectors: ['harbor', 'civic', 'science', 'history'].map((r) => ({ regionId: r, owned: 0, total: 1 })) };
+  const home = { week: Array(7).fill({ day: 'x', done: false }), weekly: { count: 2 }, shelf: { owned: 3 }, streak: { current: 4, best: 9 }, sectors: ['economics', 'finance', 'investment', 'civil-law', 'psychology'].map((r) => ({ regionId: r, owned: 0, total: 1 })) };
   const me = view.me(home, 'standard');
   assert(me.includes('<b>4일</b>이어 온 날') && me.includes('<b>9일</b>가장 길게'));
   const { fitFont } = await import('../public/edition/share-image.js');
@@ -112,14 +112,14 @@ test('edition screens: card detail shows an owned partner card only when one is 
 });
 
 test('edition screens: screen-mode control marks the current choice and nothing is inline-styled', () => {
-  const home = { week: Array(7).fill({ day: 'x', done: false }), weekly: { count: 0 }, shelf: { owned: 0 }, streak: { current: 0, best: 0 }, sectors: ['harbor', 'civic', 'science', 'history'].map((r) => ({ regionId: r, owned: 0, total: 1 })) };
+  const home = { week: Array(7).fill({ day: 'x', done: false }), weekly: { count: 0 }, shelf: { owned: 0 }, streak: { current: 0, best: 0 }, sectors: ['economics', 'finance', 'investment', 'civil-law', 'psychology'].map((r) => ({ regionId: r, owned: 0, total: 1 })) };
   const html = view.me(home, 'standard', 'light');
   assert(html.includes('data-theme-id="light" aria-pressed="true"') && html.includes('data-theme-id="dark" aria-pressed="false"'));
   assert(!html.includes(' style='));
 });
 
 test('edition screens: sound and install controls', () => {
-  const home = { week: Array(7).fill({ day: 'x', done: false }), weekly: { count: 0 }, shelf: { owned: 0 }, streak: { current: 0, best: 0 }, sectors: ['harbor', 'civic', 'science', 'history'].map((r) => ({ regionId: r, owned: 0, total: 1 })) };
+  const home = { week: Array(7).fill({ day: 'x', done: false }), weekly: { count: 0 }, shelf: { owned: 0 }, streak: { current: 0, best: 0 }, sectors: ['economics', 'finance', 'investment', 'civil-law', 'psychology'].map((r) => ({ regionId: r, owned: 0, total: 1 })) };
   const on = view.me(home, 'standard', 'dark', { sfx: true, canInstall: true });
   assert(on.includes('data-on="1" aria-pressed="true"') && on.includes('data-action="install"'));
   const installed = view.me(home, 'standard', 'dark', { standalone: true });

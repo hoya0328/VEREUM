@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { GameError } from './game.mjs';
-import { regions, serviceDay } from './content.mjs';
+import { serviceDay } from './content.mjs';
+import { EDITION_CATEGORIES, categoryOf } from './edition-categories.mjs';
 import { cardMetadata } from './exploration-bank.mjs';
 import { encounterCard } from './encounter-visibility.mjs';
 import { recordScopeFor } from './record-scope.mjs';
@@ -51,11 +52,21 @@ const isDone = (game, encounterId) => Boolean(encounterId) && TERMINAL.includes(
 
 const questionOf = (game, card) => game.explorationCatalog.byId.get(card.id) ?? card;
 
+// 새 화면은 범주에 든 카드만 써요. 화면에 보내는 regionId도 범주 id예요(옛 카드는 원래 지역 그대로).
+const shownCards = new WeakMap();
+const editionCards = (game) => {
+  const catalog = game.explorationCatalog;
+  if (!shownCards.has(catalog)) shownCards.set(catalog, catalog.active.filter(categoryOf));
+  return shownCards.get(catalog);
+};
+const groupOf = (card) => categoryOf(card) ?? card.regionId;
+const CATEGORY_IDS = EDITION_CATEGORIES.map((c) => c.id);
+
 // ---- 카드 풀(새 카드 / 놓친 카드) ---------------------------------------------------------
 
 function pools(game, id) {
   const { owned, seen } = game.discoverySets(id);
-  const active = game.explorationCatalog.active;
+  const active = editionCards(game);
   const fresh = active.filter((c) => !owned.has(c.id) && !seen.has(c.id));
   // 놓친 카드: 만난 적 있고, 얻지 못했고, 지금 열려 있지 않은 것. 기다림이 없으니 다시 나와요.
   const open = game.currentEncounter(id)?.card_id;
@@ -84,15 +95,14 @@ function pickDaily(game, id, day) {
 // 예전에 놓친 카드는 마지막 칸에 최대 1장만 넣어서, 놓친 카드도 다시 얻을 수 있게 해요.
 function planRound(game, id, regionId, day, salt = '') {
   const { fresh, missed } = pools(game, id);
-  const order = regions.map((r) => r.id);
-  const sectors = regionId ? [regionId] : order.filter((r) => fresh.some((c) => c.regionId === r) || missed.some((c) => c.regionId === r));
+  const sectors = regionId ? [regionId] : CATEGORY_IDS.filter((r) => fresh.some((c) => groupOf(c) === r) || missed.some((c) => groupOf(c) === r));
   if (!sectors.length) return [];
   const start = regionId ? 0 : hashOf(id, day, 'round', salt) % sectors.length;
   const taken = new Set();
   const items = [];
   for (let slot = 0; slot < EDITION_RULES.roundSize; slot += 1) {
     const sector = sectors[(start + slot) % sectors.length];
-    const inSector = (c) => c.regionId === sector && !taken.has(c.id);
+    const inSector = (c) => groupOf(c) === sector && !taken.has(c.id);
     let card = null;
     if (slot === EDITION_RULES.roundSize - 1) card = pick(missed.filter(inSector), id, day, 'missed', salt);
     card ??= pick(fresh.filter((c) => inSector(c) && c.difficulty === TIER_ORDER[slot]), id, day, 'slot', slot, salt);
@@ -165,7 +175,7 @@ const roundView = (game, round) => {
     position,
     finished: position === items.length,
     // 다음 문제는 첫 문장만 보여줘요. 제목·정답·번호는 숨겨요.
-    peek: nextCard ? { regionId: nextCard.regionId, difficulty: nextCard.difficulty, line: firstSentence(nextCard.prompt) } : null,
+    peek: nextCard ? { regionId: groupOf(nextCard), difficulty: nextCard.difficulty, line: firstSentence(nextCard.prompt) } : null,
     results: items.map((it) => (isDone(game, it.encounter_id) ? { cardId: it.card_id, phase: game.one('SELECT phase FROM explore_encounters WHERE id=?', it.encounter_id).phase } : null)),
   };
 };
@@ -173,7 +183,7 @@ const roundView = (game, round) => {
 export function openRound(game, id, regionId = null) {
   return game.transaction(() => {
     game.player(id);
-    if (regionId !== null && !regions.some((r) => r.id === regionId))
+    if (regionId !== null && !CATEGORY_IDS.includes(regionId))
       fail('INVALID_REGION', '분야를 골라 주세요.', 400);
     const day = serviceDay(game.now());
     const existing = activeRound(game, id);
@@ -227,8 +237,8 @@ export function nextInRound(game, id, roundId) {
 // ---- 오늘 화면 ----------------------------------------------------------------------------
 
 const sets = (game, regionId) =>
-  game.explorationCatalog.active
-    .filter((c) => c.regionId === regionId)
+  editionCards(game)
+    .filter((c) => groupOf(c) === regionId)
     .sort((a, b) => a.number - b.number)
     .reduce((acc, c, i) => {
       (acc[Math.floor(i / EDITION_RULES.setSize)] ??= []).push(c);
@@ -245,7 +255,7 @@ export function editionHome(game, id) {
   if (!dayEncounter || dayEncounter.phase === 'abandoned') {
     const card = dayEncounter ? questionOf(game, JSON.parse(dayEncounter.question_json)) : pickDaily(game, id, day);
     daily = card
-      ? { state: 'new', regionId: card.regionId, difficulty: card.difficulty, headline: firstSentence(card.prompt) }
+      ? { state: 'new', regionId: groupOf(card), difficulty: card.difficulty, headline: firstSentence(card.prompt) }
       : { state: 'none' };
   } else if (doneDaily) {
     const q = JSON.parse(dayEncounter.question_json);
@@ -254,7 +264,7 @@ export function editionHome(game, id) {
       state: 'done',
       encounterId: dayEncounter.id,
       phase: dayEncounter.phase,
-      regionId: q.regionId,
+      regionId: groupOf(q),
       difficulty: q.difficulty,
       ...(dayEncounter.phase === 'won' ? { card: encounterCard(q, dayEncounter) } : {}),
       // 문제가 끝나고 해설도 봤으니, 말과 뜻을 다시 보여줘도 돼요.
@@ -265,7 +275,7 @@ export function editionHome(game, id) {
     daily = {
       state: 'open',
       encounterId: dayEncounter.id,
-      regionId: q.regionId,
+      regionId: groupOf(q),
       difficulty: q.difficulty,
       headline: firstSentence(q.prompt),
     };
@@ -274,13 +284,13 @@ export function editionHome(game, id) {
   const used = roundsToday(game, id, day);
   const canRound = Boolean(doneDaily) && !active && !game.currentEncounter(id) && used < EDITION_RULES.maxRounds;
   const randomFirst = canRound ? planRound(game, id, null, day, String(used))[0] : null;
-  const sectorsView = regions.map((r) => {
-    const all = game.explorationCatalog.active.filter((c) => c.regionId === r.id);
+  const sectorsView = EDITION_CATEGORIES.map((r) => {
+    const all = editionCards(game).filter((c) => groupOf(c) === r.id);
     const plan = canRound ? planRound(game, id, r.id, day, String(used)) : [];
     const first = plan[0];
     return {
       regionId: r.id,
-      name: r.domain,
+      name: r.topic,
       total: all.length,
       owned: all.filter((c) => owned.has(c.id)).length,
       available: canRound && Boolean(first),
@@ -288,7 +298,9 @@ export function editionHome(game, id) {
       exhausted: !all.some((c) => fresh.some((f) => f.id === c.id)),
     };
   });
+  const shown = new Set(editionCards(game).map((c) => c.id));
   const recent = [...owned.values()]
+    .filter((row) => shown.has(row.card_id))
     .sort((a, b) => b.acquired_at - a.acquired_at)
     .slice(0, EDITION_RULES.recentCards)
     .map((row) => ({ ...cardMetadata(game.explorationCatalog.byId.get(row.card_id) ?? { id: row.card_id }), acquiredAt: row.acquired_at }));
@@ -297,7 +309,7 @@ export function editionHome(game, id) {
   const doneDays = new Set(
     game.all(`SELECT DISTINCT day FROM explore_encounters WHERE player_id=? AND phase IN (${TERMINAL_SQL}) AND day>=? AND day<=?`, id, monday, weekDays[6]).map((r) => r.day),
   );
-  const near = regions
+  const near = EDITION_CATEGORIES
     .flatMap((r) => sets(game, r.id).map((cards, i) => ({ regionId: r.id, setNo: i + 1, cards })))
     .map((s) => ({ ...s, have: s.cards.filter((c) => owned.has(c.id)).length, hasFresh: s.cards.some((c) => fresh.some((f) => f.id === c.id)) }))
     .filter((s) => s.hasFresh && s.have > 0)
@@ -315,10 +327,10 @@ export function editionHome(game, id) {
       size: EDITION_RULES.roundSize,
       open: canRound && Boolean(randomFirst), // 만날 이야기가 남지 않았으면 '아무 분야나'도 열지 않아요
       active: active ? roundView(game, active) : null,
-      randomPeek: randomFirst ? { regionId: randomFirst.regionId, line: firstSentence(randomFirst.prompt) } : null,
+      randomPeek: randomFirst ? { regionId: groupOf(randomFirst), line: firstSentence(randomFirst.prompt) } : null,
     },
     sectors: sectorsView,
-    shelf: { owned: owned.size, total: game.explorationCatalog.active.length, recent },
+    shelf: { owned: [...shown].filter((cardId) => owned.has(cardId)).length, total: shown.size, recent },
     week: weekDays.map((d) => ({ day: d, done: doneDays.has(d), today: d === day, sunday: d === weekDays[6] })),
     streak: streakOf(game, id, day),
     weekly: weeklySummary(game, id, day),
@@ -350,11 +362,11 @@ export function editionShelf(game, id) {
   game.player(id);
   const { owned } = pools(game, id);
   return {
-    cards: game.explorationCatalog.active
+    cards: editionCards(game)
       .map((c) => {
         const own = owned.get(c.id);
         // 못 얻은 카드는 분야·등급·순서만 내려보내요. id, 번호, 이름은 숨겨요.
-        const base = { regionId: c.regionId, difficulty: c.difficulty, owned: Boolean(own), n: c.number };
+        const base = { regionId: groupOf(c), difficulty: c.difficulty, owned: Boolean(own), n: c.number };
         return own ? { ...base, id: c.id, number: c.number, title: c.title, acquiredAt: own.acquired_at, assisted: Boolean(own.assisted) } : base;
       })
       .sort((a, b) => a.regionId.localeCompare(b.regionId) || a.n - b.n)
@@ -420,10 +432,10 @@ function recallCandidate(game, id, day) {
   const cards = [...game.discoverySets(id).owned.values()]
     .filter((row) => serviceDay(row.acquired_at) <= cutoff && !recalled.has(row.card_id))
     .map((row) => game.explorationCatalog.byId.get(row.card_id))
-    .filter(Boolean);
+    .filter((card) => card && categoryOf(card));
   const card = pick(cards, id, day, 'recall');
   if (!card) return null;
-  return { ...cardMetadata(card), meaning: meaningOf(card) };
+  return { ...cardMetadata(card), regionId: groupOf(card), meaning: meaningOf(card) };
 }
 
 export function markRecall(game, id, cardId) {

@@ -1,4 +1,5 @@
 import { conceptById } from './content.mjs';
+import { categoryOf } from './edition-categories.mjs';
 
 export const EXPLORE_VERSION = '2026-10-30.4';
 export const EXPLORE_RULES = Object.freeze({
@@ -308,6 +309,7 @@ export const cardMetadata = (q) => ({
   id: q.id,
   conceptId: q.conceptId,
   regionId: q.regionId,
+  category: categoryOf(q),
   difficulty: q.difficulty,
   title: q.title,
   quizTitle: q.quizTitle,

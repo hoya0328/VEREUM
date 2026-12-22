@@ -2,7 +2,7 @@
 // 인라인 style·script는 절대 쓰지 않아요(서버 보안 정책 style-src 'self'). 사용자 글은 항상 esc()로 감싸요.
 import { CATEGORIES, TIERS, escapeHtml as esc, cardBack, cardFront, emptySlot, cardNumber, ownArt } from './edition-card.js';
 
-export const REGION_ORDER = ['harbor', 'civic', 'science', 'history'];
+export const REGION_ORDER = ['economics', 'finance', 'investment', 'civil-law', 'psychology'];
 const DAYS = ['월', '화', '수', '목', '금', '토', '일']; // 한 주 막대는 월요일부터
 const WEEKDAY = ['일', '월', '화', '수', '목', '금', '토']; // Date.getUTCDay() 순서
 const DAY = 86_400_000;
@@ -134,17 +134,16 @@ export function today(home, { hour = 12, recallOpen = false, welcome = false } =
 
 // 튜토리얼 그림에 쓰는 진짜 카드(그림이 있는 카드만)
 const SAMPLE = {
-  harbor: { id: 'v1-harbor-bada97d0c3f1', number: 58, regionId: 'harbor', difficulty: 'bronze', title: '단위가격' },
-  civic: { id: 'v1-civic-e055cea75a16', number: 578, regionId: 'civic', difficulty: 'gold', title: '딥페이크' },
-  science: { id: 'v1-science-0438c314e76e', number: 719, regionId: 'science', difficulty: 'bronze', title: '항성' },
-  history: { id: 'v1-history-a72014cb391b', number: 948, regionId: 'history', difficulty: 'silver', title: '암행어사' },
+  economics: { id: 'v1-harbor-10afd2506bb9', number: 993, regionId: 'economics', difficulty: 'bronze', title: '희소성' },
+  finance: { id: 'v1-harbor-04128a2678b4', number: 1328, regionId: 'finance', difficulty: 'gold', title: '바젤협약' },
+  psychology: { id: 'v1-harbor-54c743b785fe', number: 2212, regionId: 'psychology', difficulty: 'silver', title: '강화' },
 };
 
 export function start() {
-  return `<div class="scroll splash"><div class="fan" aria-hidden="true">${['civic', 'harbor', 'science'].map((r) => cardFront(SAMPLE[r])).join('')}</div>
+  return `<div class="scroll splash"><div class="fan" aria-hidden="true">${['finance', 'economics', 'psychology'].map((r) => cardFront(SAMPLE[r])).join('')}</div>
     <span class="logo big">VEREUM</span>
     <h1 class="headline">하루에 한 장,<br>새로 알게 된 말을 카드로 모아요.</h1>
-    <p class="lede">생활경제, 사회·미디어, 우주·항공, 한국사. 1분짜리 이야기 하나면 오늘의 카드가 생겨요.</p></div>
+    <p class="lede">경제학, 금융, 투자, 민법, 심리학. 1분짜리 이야기 하나면 오늘의 카드가 생겨요.</p></div>
     <div class="dock"><button type="button" class="primary" data-action="intro" data-step="1">시작하기</button>
     <a class="ghost" href="/?ui=legacy">이미 쓰던 기록이 있어요</a>
     <p class="fine">가입 없이 바로 시작해요. 기록은 이 브라우저에 저장돼요.</p></div>`;
@@ -154,20 +153,20 @@ const INTRO = [
   {
     title: '짧은 이야기를 읽어요',
     text: '매일 일상 속 한 장면이 도착해요. 읽는 데 1분이면 충분해요.',
-    demo: `<div class="demo" data-region="harbor"><span class="tag" data-region="harbor"><i></i>생활경제 브론즈</span>
-      <section class="story"><small>이런 일이 있었어요</small><p class="situation">봉지 크기가 다른 커피 두 개를 보고 있어요. 매대에는 봉지 가격 아래에 100g당 가격도 적혀 있어요.</p></section>
-      <p class="ask">크기가 달라도 바로 비교하게 해 주는 이 숫자의 이름은?</p></div>`,
+    demo: `<div class="demo" data-region="economics"><span class="tag" data-region="economics"><i></i>경제학 브론즈</span>
+      <section class="story"><small>이런 일이 있었어요</small><p class="situation">용돈은 한정돼 있는데 사고 싶은 건 끝이 없어서, 무엇을 살지 늘 골라야 해요.</p></section>
+      <p class="ask">경제학이 출발하는 이 기본 조건은?</p></div>`,
   },
   {
     title: '문제를 풀고 정답을 맞혀요',
     text: '틀려도 괜찮아요. 힌트를 보고 한 번 더 고를 수 있고, 벌점은 없어요.',
-    demo: `<div class="demo" data-region="harbor"><div class="choices">${['단위가격', '수수료', '관세', '인플레이션'].map((c, i) => `<div class="${i === 0 ? 'right' : i === 2 ? 'wrong' : ''}"><i>${'ABCD'[i]}</i><span>${c}</span></div>`).join('')}</div>
-      <div class="hint"><b>아깝네요. 한 번 더 골라 보세요.</b>봉지 하나가 아니라, 같은 양을 샀다고 놓고 비교해요.</div></div>`,
+    demo: `<div class="demo" data-region="economics"><div class="choices">${['희소성', '인플레이션', '분업', '예산'].map((c, i) => `<div class="${i === 0 ? 'right' : i === 2 ? 'wrong' : ''}"><i>${'ABCD'[i]}</i><span>${c}</span></div>`).join('')}</div>
+      <div class="hint"><b>아깝네요. 한 번 더 골라 보세요.</b>원하는 만큼 다 가질 수 없다는 사실이에요.</div></div>`,
   },
   {
     title: '정답을 알게 된 지식은 카드로 변해요',
     text: '맞힌 문제는 내 지식 카드가 되어 컬렉션에 쌓여요. 하루 한 장, 더 하고 싶으면 3문제씩 두 번까지 풀 수 있어요.',
-    demo: `<div class="demo stage2" data-region="harbor">${cardBack({ regionId: 'history', difficulty: 'silver' }, 'behind l')}${cardBack({ regionId: 'science', difficulty: 'gold' }, 'behind r')}${cardFront(SAMPLE.harbor, { extra: 'hero' })}<span class="badge">새 카드</span></div>`,
+    demo: `<div class="demo stage2" data-region="economics">${cardBack({ regionId: 'psychology', difficulty: 'silver' }, 'behind l')}${cardBack({ regionId: 'finance', difficulty: 'gold' }, 'behind r')}${cardFront(SAMPLE.economics, { extra: 'hero' })}<span class="badge">새 카드</span></div>`,
   },
 ];
 
