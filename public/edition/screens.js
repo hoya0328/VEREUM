@@ -68,7 +68,8 @@ const MILESTONES = [[30, '한 달을 채웠어요'], [14, '2주를 채웠어요'
 export function streakLine(streak) {
   if (!streak || streak.current < 1) return streak?.best > 1 ? `지난 최고 기록은 ${streak.best}일이에요. 오늘 다시 시작해요.` : '';
   const m = MILESTONES.find(([n]) => streak.current >= n);
-  return `${streak.current}일째. ${m ? m[1] : streak.todayDone ? '오늘도 한 장 더했어요' : '오늘 한 장이면 이어져요'}`;
+  const rest = streak.restUsed ? '. 이번 주 쉬는 날을 썼어요' : '';
+  return `${streak.current}일째. ${m ? m[1] : streak.todayDone ? '오늘도 한 장 더했어요' : '오늘 한 장이면 이어져요'}${rest}`;
 }
 
 // 맨 위 큰 영역: 오늘의 한 장 상태(없음/완료/진행)에 따라 달라져요.
@@ -83,6 +84,7 @@ function todayTop(home, resume) {
     return `<div class="top" data-region="${daily.regionId}"><span class="tag" data-region="${daily.regionId}"><i></i>오늘의 한 장</span>
       <div class="folded">${c ? openCard(c) : ''}<div><b>${esc(c?.title ?? daily.title ?? '오늘의 이야기')}</b><span class="muted">${esc(daily.meaning ?? (c ? '카드를 모았어요.' : '해설을 읽었어요.'))}</span></div></div>
       ${!resume ? `<p class="tomorrow">${rounds.open ? '더 풀 수 있어요. 아래에서 분야를 골라 보세요.' : '오늘 몫을 다 만났어요. 내일 새 이야기가 열려요.'}</p>` : ''}
+      ${home.tomorrow ? `<p class="next-day" data-region="${home.tomorrow.regionId}"><i></i>내일은 <b>${CATEGORIES[home.tomorrow.regionId]}</b> 카드가 와요</p>` : ''}
       ${resume ? `<button type="button" class="primary" data-action="resume-round">이어 풀기 ${rounds.active.position + 1}/${rounds.active.total}</button>` : ''}</div>`;
   }
   return `<div class="top" data-region="${daily.regionId}">${tag(daily.regionId, daily.difficulty)}
@@ -211,6 +213,7 @@ export function result(e, { round, setCards, peek, last } = {}) {
   const next = round ? (last ? '3문제 마치기' : '다음 문제') : peek?.canMore ? '다른 이야기 3문제 더' : '오늘 화면으로';
   return `<div class="scroll result" data-region="${c.regionId}">${leaveHead(round, e, c)}
     <h1>${title}</h1>
+    ${e.solvedRate != null ? `<p class="solved">처음 고른 답으로 맞힌 사람 <b>${e.solvedRate}%</b></p>` : ''}
     ${won ? `<div class="stage2">${cardFront(c, { extra: 'hero flip' })}${newCard ? `<span class="badge">새 카드</span><span class="burst" aria-hidden="true">${'<i></i>'.repeat(12)}</span><span class="stow" aria-hidden="true"></span><span class="stowed" role="status">내 모음에 담았어요 <b>+1</b></span>` : ''}</div>` : `<p class="lede center">정답은 ‘${esc(c.title)}’. 이 말은 나중에 다시 만날 수 있어요.</p>`}
     ${learnPanels(c, { ...(e.learning ?? {}), oneLine: e.learning?.oneLine ?? e.summary })}
     ${won ? `<details class="memo-box"><summary>이 말을 어디서 쓸지 한 줄 남기기</summary><textarea data-memo data-card="${esc(c.id)}" data-revision="0" maxlength="600" aria-label="내 메모" placeholder="예: 마트에서 단위가격부터 본다"></textarea><p class="muted memo-status" role="status"></p></details>` : ''}
@@ -356,6 +359,7 @@ const FAQ = [
   ['하루에 몇 문제까지 풀 수 있어요?', '오늘의 한 장 하나와, 3문제씩 두 번까지예요. 다음 날 새로 열려요.'],
   ['틀리면 어떻게 되나요?', '힌트를 보고 한 번 더 고를 수 있어요. 그래도 어려우면 해설만 읽어도 돼요. 벌이나 기다리는 시간은 없고, 놓친 카드는 나중에 다시 만날 수 있어요.'],
   ['기록은 어디에 저장돼요?', '가입 없이 이 브라우저에 연결돼 저장돼요. 브라우저 데이터를 지우면 이어 가기 어려우니, 아래 ‘내 기록 내려받기’로 따로 보관해 두세요.'],
+  ['하루 빠지면 연속 기록이 끊기나요?', '한 주(월요일~일요일)에 하루는 빠져도 이어져요. 쉬는 날은 날수에 더하지 않아요. 이틀 연달아 빠지면 다시 1일부터 시작하고, 벌칙은 없어요.'],
   ['다른 기기에서 이어 하려면요?', '기존 화면의 기록 키로 옮길 수 있어요. 아래 ‘기록 키와 복구는 기존 화면에서’를 눌러 주세요.'],
 ];
 
@@ -374,6 +378,9 @@ export function me(home, readingSize, theme = 'system', { sfx = false, standalon
     <div class="stats">${stat(`${home.weekly.count}개`, '이번 주 만난 말')}${stat(`${home.shelf.owned}장`, '모은 카드')}${stat(`${home.streak?.current ?? 0}일`, '이어 온 날')}${stat(`${home.streak?.best ?? 0}일`, '가장 길게 이은 날')}</div>
     <h2 class="me-h">분야별</h2>
     <div class="bars">${bars}</div>
+    <h2 class="me-h">관심 분야</h2>
+    <p class="muted">고른 분야에서 오늘의 한 장과 ‘아무 분야나 3문제’가 나와요. 아무것도 고르지 않으면 모든 분야에서 나와요.</p>
+    <div class="chips wrap" role="group" aria-label="관심 분야">${REGION_ORDER.map((r) => `<button type="button" data-action="favorite" data-category="${r}" aria-pressed="${(home.favorites ?? []).includes(r)}">${CATEGORIES[r]}</button>`).join('')}</div>
     <h2 class="me-h">읽기 크기</h2>
     ${seg('읽기 크기', 'reading-size', 'size', [['standard', '기본'], ['large', '크게'], ['larger', '더 크게']], readingSize)}
     <p class="sample-text">크기가 다른 세제 두 병을 100mL당 가격으로 비교해요.</p>

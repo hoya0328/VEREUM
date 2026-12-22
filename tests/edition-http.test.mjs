@@ -44,6 +44,8 @@ test('edition over real HTTP: page and assets, guest bootstrap, origin checks an
   const round = await (await call('/api/edition/rounds', { regionId: 'psychology' })).json();
   assert.equal(round.round.total, 3);
   assert.equal((await call('/api/edition/rounds', { regionId: 'unknown' })).status, 400);
+  assert.deepEqual((await (await call('/api/edition/favorites', { categories: ['finance'] })).json()).favorites, ['finance']);
+  assert.equal((await call('/api/edition/favorites', { categories: ['harbor'] })).status, 400);
   const other = await fetch(base + '/api/edition/rounds/' + round.round.id, { headers: { cookie: 'aneun_guest=' + 'a'.repeat(64) } });
   assert.equal(other.status, 404, 'another cookie cannot read my round');
   assert.equal((await call('/api/edition/weeks/2026-12-10')).status, 400);

@@ -38,6 +38,8 @@ import {
   roundStatus,
   nextInRound,
   editionHome,
+  setFavorites,
+  solvedRate,
   editionShelf,
   editionWeek,
   markRecall,
@@ -326,6 +328,7 @@ export class ExplorationGame extends Game {
             source: q.source,
             learning: q.learning,
             evidence: q.evidence,
+            ...(isEditionMode(e.mode) ? { solvedRate: solvedRate(this, e.card_id) } : {}),
             feedbackToday: Boolean(
               this.one(
                 'SELECT 1 FROM content_feedback WHERE player_id=? AND card_id=? AND day=? LIMIT 1',
@@ -680,6 +683,9 @@ export class ExplorationGame extends Game {
   }
   editionHome(id) {
     return editionHome(this, id);
+  }
+  editionFavorites(id, categories) {
+    return this.transaction(() => setFavorites(this, id, categories));
   }
   editionShelf(id) {
     return editionShelf(this, id);

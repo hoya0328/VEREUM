@@ -20,6 +20,7 @@
     "test:mobile": "node scripts/run.mjs scripts/qa-mobile.mjs",
     "security:scan": "node scripts/run.mjs scripts/security-scan.mjs",
     "security:probe": "node scripts/run.mjs scripts/security-boundary-probe.mjs",
+    "ops:retention": "node scripts/run.mjs scripts/retention-report.mjs",
     "feedback:review": "node scripts/run.mjs scripts/review-content-feedback.mjs",
     "test:migration": "node scripts/run.mjs scripts/verify-user-migration.mjs",
     "benchmark:library": "node scripts/run.mjs --expose-gc scripts/benchmark-library.mjs",
