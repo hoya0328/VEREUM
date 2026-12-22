@@ -1,4 +1,5 @@
 import { GameError } from './game.mjs';
+import { categoryOf } from './edition-categories.mjs';
 
 // These pairs are editorial reading suggestions, not new factual explanations.
 // Keep membership private: missing neighbors must not identify an open question.
@@ -28,6 +29,32 @@ const PAIRS = Object.freeze([
   ['v1-history-5e8660ec41f6', 'v1-history-5e21e94d663e'], // 의궤 / 경국대전
 ]);
 
+const MAX_RELATED = 4;
+const autoLinks = new WeakMap();
+// 범주 카드(1500장)는 손으로 짝을 짓지 않고 문항에서 이어요: 같은 범주에서 오답 보기로 나온 다른 카드(헷갈리기 쉬운 말)와
+// 같은 출처 단원을 쓴 카드. 새 내용을 만들지 않고, 가진 카드만 보여 주는 규칙은 그대로예요.
+function linksOf(catalog) {
+  if (autoLinks.has(catalog)) return autoLinks.get(catalog);
+  const cards = catalog.active.filter(categoryOf);
+  const byTitle = new Map(cards.map((q) => [`${categoryOf(q)}|${q.title}`, q.id]));
+  const bySource = new Map();
+  for (const q of cards) {
+    const key = `${categoryOf(q)}|${q.evidence?.[0]?.url ?? q.id}`;
+    bySource.set(key, [...(bySource.get(key) ?? []), q.id]);
+  }
+  const links = new Map(cards.map((q) => [q.id, new Set()]));
+  const link = (a, b) => a !== b && (links.get(a).add(b), links.get(b).add(a));
+  for (const q of cards) {
+    for (const choice of q.choices ?? []) {
+      const other = byTitle.get(`${categoryOf(q)}|${choice}`);
+      if (other) link(q.id, other);
+    }
+    for (const other of bySource.get(`${categoryOf(q)}|${q.evidence?.[0]?.url ?? q.id}`)) link(q.id, other);
+  }
+  autoLinks.set(catalog, links);
+  return links;
+}
+
 export function knowledgeConnections(game, playerId, cardId) {
   game.player(playerId);
   const source = game.explorationCatalog.byId.get(cardId);
@@ -42,7 +69,10 @@ export function knowledgeConnections(game, playerId, cardId) {
       .map((row) => row.card_id),
   );
   const neighbors = active.has(cardId)
-    ? PAIRS.flatMap(([left, right]) => (left === cardId ? [right] : right === cardId ? [left] : []))
+    ? [
+        ...PAIRS.flatMap(([left, right]) => (left === cardId ? [right] : right === cardId ? [left] : [])),
+        ...(linksOf(game.explorationCatalog).get(cardId) ?? []),
+      ]
     : [];
   return {
     sourceId: source.id,
@@ -61,6 +91,6 @@ export function knowledgeConnections(game, playerId, cardId) {
           difficulty: card.difficulty,
         },
       ];
-    }),
+    }).slice(0, MAX_RELATED),
   };
 }

@@ -17,7 +17,7 @@ const DAY = 86_400_000;
 const TERMINAL = ['won', 'lost', 'revealed']; // 문제가 끝난 상태들
 
 // 지금 화면이 알고 있는 것들. 서버가 진짜 주인이라 새로 받으면 덮어써요.
-const S = { home: null, screen: 'today', encounter: null, round: null, shelf: null, filter: 'all', detail: null, week: null, weekId: null, recallOpen: false, busy: false, introStep: 0, introFav: [] };
+const S = { home: null, screen: 'today', encounter: null, round: null, shelf: null, filter: 'all', detail: null, week: null, weekId: null, recallOpen: false, busy: false, introStep: 0, introFav: [], introLevel: 'bronze' };
 const request = createApiClient({ getRecordScope: () => S.home?.recordScope });
 // 카드에 범주(category)가 있으면 화면은 지역 대신 범주로 묶어요.
 const regroup = (x) => {
@@ -210,8 +210,8 @@ async function nextInRound() {
   return out.finished || !out.encounter ? showRoundEnd() : present(out.encounter);
 }
 
-async function startRound(regionId) {
-  S.round = (await api('/edition/rounds', { regionId: regionId || null })).round;
+async function startRound(regionId, { missed = false } = {}) {
+  S.round = (await api('/edition/rounds', { regionId: regionId || null, ...(missed ? { missed: true } : {}) })).round;
   return nextInRound();
 }
 
@@ -354,20 +354,26 @@ const ACTIONS = Object.assign(Object.create(null), {
     return GO[to]();
   },
   // 시작 화면(0)과 튜토리얼(1~3). 서버 기록은 건드리지 않아요.
-  intro: (el) => ((S.introStep = Number(el.dataset.step)), paint(S.introStep ? view.intro(S.introStep, S.introFav) : view.start())),
+  intro: (el) => ((S.introStep = Number(el.dataset.step)), paint(S.introStep ? view.intro(S.introStep, S.introFav, S.introLevel) : view.start())),
   // 튜토리얼 마지막 장의 관심 분야는 시작할 때 한 번에 저장해요.
   'intro-fav'(el) {
     S.introFav = toggled(S.introFav, el.dataset.category);
-    paint(view.intro(S.introStep, S.introFav), { keep: true });
+    paint(view.intro(S.introStep, S.introFav, S.introLevel), { keep: true });
+  },
+  'intro-level'(el) {
+    S.introLevel = el.dataset.tier;
+    paint(view.intro(S.introStep, S.introFav, S.introLevel), { keep: true });
   },
   async begin() {
     store.set('vereum-edition-seen', '1');
     if (S.introFav.length) await api('/edition/favorites', { categories: S.introFav });
+    if (S.introLevel !== 'bronze') await api('/edition/level', { tier: S.introLevel });
     return startDaily();
   },
   'dismiss-welcome': () => (store.set('vereum-edition-seen', '1'), showToday({ keep: true, reuse: true })),
   'start-daily': startDaily,
   'start-round': (el) => startRound(el.dataset.regionId),
+  'missed-round': () => startRound(null, { missed: true }),
   'resume-round': resume,
   pick: (el) => pick(Number(el.dataset.choice)),
   reveal: async () => present(await api(`/explore/encounters/${S.encounter.id}/reveal`, {})),
@@ -392,6 +398,11 @@ const ACTIONS = Object.assign(Object.create(null), {
   'reading-size': (el) => (applyReadingSize(el.dataset.size), showMe()),
   theme: (el) => (setTheme(el.dataset.themeId), showMe()),
   // 관심 분야: 누를 때마다 켜고 끄고, 서버가 저장한 값으로 다시 그려요.
+  async level(el) {
+    await api('/edition/level', { tier: el.dataset.tier });
+    await loadHome();
+    return showMe({ keep: true });
+  },
   async favorite(el) {
     await api('/edition/favorites', { categories: toggled(S.home.favorites ?? [], el.dataset.category) });
     await loadHome();
@@ -446,7 +457,7 @@ root.addEventListener('input', (event) => {
   const q = t.value.trim().toLowerCase();
   let shown = 0;
   for (const card of root.querySelectorAll('.grid [data-title]')) {
-    card.hidden = Boolean(q) && !card.dataset.title.toLowerCase().includes(q);
+    card.hidden = Boolean(q) && !`${card.dataset.title} ${card.dataset.meaning ?? ''}`.toLowerCase().includes(q);
     shown += !card.hidden;
   }
   for (const slot of root.querySelectorAll('.grid .eslot')) slot.hidden = Boolean(q); // 검색 중엔 빈 칸을 숨겨요

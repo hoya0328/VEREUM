@@ -65,7 +65,13 @@ export const weekStrip = (week) =>
 
 // 연속 기록 문구. 큰 기준부터 찾아서 가장 알맞은 칭찬을 골라요.
 const MILESTONES = [[30, '한 달을 채웠어요'], [14, '2주를 채웠어요'], [7, '일주일을 채웠어요'], [3, '꾸준히 이어 가고 있어요']];
+// 범주 도감 목표. 서버 EDITION_RULES.milestones와 같은 값이에요.
+const GOALS = [10, 50, 100, 300];
+const nextGoal = (n) => GOALS.find((g) => g > n) ?? 300;
 const nextDay = (t) => (t ? `<p class="next-day" data-region="${t.regionId}"><i></i>내일은 <b>${CATEGORIES[t.regionId]}</b> 카드가 와요</p>` : '');
+// 시작 수준(서버 TIER_ORDER와 같은 순서)
+const LEVELS = [['bronze', '처음이에요'], ['silver', '들어 봤어요'], ['gold', '잘 알아요']];
+const levelChoice = (action, current) => seg('이 분야들을 얼마나 알아요?', action, 'tier', LEVELS, current);
 const favoriteChips = (action, selected) =>
   `<div class="chips wrap" role="group" aria-label="관심 분야">${REGION_ORDER.map((r) => `<button type="button" data-action="${action}" data-category="${r}" aria-pressed="${selected.includes(r)}">${CATEGORIES[r]}</button>`).join('')}</div>`;
 
@@ -112,20 +118,24 @@ export function today(home, { hour = 12, recallOpen = false, welcome = false } =
     .filter(Boolean)
     .map((s) => `<button type="button" class="sector" data-region="${s.regionId}" data-action="start-round" data-region-id="${s.regionId}" ${s.available ? '' : 'disabled'}><img src="/assets/edition/${s.regionId}.webp" alt=""><b>${esc(s.name)}</b><small>${s.owned}/${s.total}장</small><span>${s.peek ? `“${esc(s.peek)}”` : s.exhausted ? '모두 만났어요' : tileNote}</span>${bar(s.owned, s.total)}</button>`)
     .join('');
-  const stories = `<section class="sec2"><header><h2>다른 이야기</h2><span class="muted">${headerNote}</span></header><div class="rail">${tiles}</div>
-    ${rounds.open ? '<button type="button" class="ghost any" data-action="start-round" data-region-id="">아무 분야나 3문제</button>' : ''}</section>`;
+  // 오늘의 한 장을 풀기 전에는 분야 타일 대신 한 줄만: 첫 화면에서 할 일은 하나예요.
+  const stories = daily.state === 'done' || daily.state === 'none'
+    ? `<section class="sec2"><header><h2>다른 이야기</h2><span class="muted">${headerNote}</span></header><div class="rail">${tiles}</div>
+    ${rounds.open ? '<button type="button" class="ghost any" data-action="start-round" data-region-id="">아무 분야나 3문제</button>' : ''}
+    ${home.missed && rounds.used < rounds.max && !rounds.active ? `<button type="button" class="ghost any missed" data-action="missed-round">놓친 카드 ${home.missed}장 다시 풀기<small>한 번에 3장까지, 맞히면 이번엔 카드를 얻어요</small></button>` : ''}</section>`
+    : '<p class="locked-note">오늘의 한 장을 풀면 분야별 3문제가 열려요.</p>';
 
-  const recallBlock = recall
-    ? `<section class="sec"><header><h2>기억나요?</h2><span class="muted">7일 넘게 지난 말</span></header>
-      <button type="button" class="recall" data-action="recall" aria-expanded="${recallOpen}"><b>${esc(recall.title)}</b><span>${recallOpen ? '접기' : '뜻 보기'}</span></button>
-      ${recallOpen ? `<p class="lede">${esc(recall.meaning ?? '')}</p><button type="button" class="textbtn" data-action="recall-next">다른 말도 떠올려 보기</button>` : ''}</section>`
+  const recallRow = recall
+    ? `<div class="mem-row"><small class="muted">${recall.due ?? '기억나요?'}</small><button type="button" class="recall" data-action="recall" aria-expanded="${recallOpen}"><b>${esc(recall.title)}</b><span>${recallOpen ? '접기' : '뜻 보기'}</span></button>
+      ${recallOpen ? `<p class="lede">${esc(recall.meaning ?? '')}</p><button type="button" class="textbtn" data-action="recall-next">다른 말도 떠올려 보기</button>` : ''}</div>`
     : '';
   const collect = nearSet
     ? `<section class="sec" data-region="${nearSet.regionId}"><header><h2>${nearSet.have >= 3 ? '거의 다 모았어요' : '모으는 중'}</h2><span class="muted">${CATEGORIES[nearSet.regionId]} ${nearSet.setNo}번 묶음</span></header>
       <div class="setbtn">${boxes(nearSet.cards)}<p>${nearSet.total - nearSet.have}장 남았어요</p></div></section>`
     : '';
-  // 복습은 카드가 3장 이상 모였을 때부터 보여줘요.
-  const reviewBlock = shelf.owned >= 3 ? `<section class="sec"><button type="button" class="reviewbtn" data-action="review-start"><b>복습하기</b><span>모은 카드의 상황을 보고 말을 떠올려 봐요. 점수는 없어요.</span></button></section>` : '';
+  // 복습은 카드가 3장 이상 모였을 때부터 보여줘요. '기억나요?'와 복습은 한 묶음(떠올려 보기)으로 모아요.
+  const reviewRow = shelf.owned >= 3 ? `<button type="button" class="reviewbtn" data-action="review-start"><b>복습하기</b><span>모은 카드의 상황을 보고 말을 떠올려 봐요. 점수는 없어요.</span></button>` : '';
+  const memoryBlock = recallRow || reviewRow ? `<section class="sec"><header><h2>떠올려 보기</h2></header>${recallRow}${reviewRow}</section>` : '';
   const weeklyBanner = `<section class="sec"><button type="button" class="weekly" data-action="go" data-to="week"><b>일요일 주간판</b><span>${weekly.status === 'published' ? `이번 주 ${weekly.count}개를 만났어요. 읽어 보기` : `${dayOfMonth(weekly.publishDay)}일에 발행돼요. 지금까지 ${weekly.count}개 담겼어요`}</span></button></section>`;
   // 옛 화면에서 온 사람에게 한 번만 보여주는 안내
   const welcomeBox = welcome ? '<aside class="welcome" role="note"><b>새 화면이에요</b><span>목숨과 기다리는 시간 없이 하루 한 장으로 이어져요. 이전에 모은 카드와 기록은 그대로예요.</span><button type="button" class="textbtn" data-action="dismiss-welcome">알겠어요</button></aside>' : '';
@@ -133,7 +143,7 @@ export function today(home, { hour = 12, recallOpen = false, welcome = false } =
   const srTitle = daily.state === 'new' || daily.state === 'open' ? '' : '<h1 class="sr">오늘의 한 장</h1>';
 
   return `<div class="scroll home"><div class="head"><span class="logo">VEREUM</span><small>${dateLabel(home.day)}</small></div>${srTitle}
-    ${welcomeBox}<div class="cols"><div class="col-a"><p class="greet">${greeting(hour)}. 오늘의 이야기예요.</p>${streakText ? `<p class="streak" role="status"><i></i>${esc(streakText)}</p>` : ''}${streak?.mend ? `<button type="button" class="mend" data-action="mend-start"><b>어제 기록이 끊겼어요</b><span>카드 ${streak.mend.cards}장을 복습하면 ${streak.mend.restores}일 기록을 되살려요. 한 달에 한 번이에요.</span></button>` : ''}${weekStrip(week)}${todayTop(home, resume)}</div><div class="col-b">${shelfRail}${stories}${recallBlock}${reviewBlock}${collect}${weeklyBanner}</div></div></div>${nav('today')}`;
+    ${welcomeBox}<div class="cols"><div class="col-a"><p class="greet">${greeting(hour)}. 오늘의 이야기예요.</p>${streakText ? `<p class="streak" role="status"><i></i>${esc(streakText)}</p>` : ''}${streak?.mend ? `<button type="button" class="mend" data-action="mend-start"><b>어제 기록이 끊겼어요</b><span>카드 ${streak.mend.cards}장을 복습하면 ${streak.mend.restores}일 기록을 되살려요. 한 달에 한 번이에요.</span></button>` : ''}${weekStrip(week)}${todayTop(home, resume)}</div><div class="col-b">${stories}${collect}${memoryBlock}${shelfRail}${weeklyBanner}</div></div></div>${nav('today')}`;
 }
 
 // ---- 처음 온 사람: 시작 화면 → 튜토리얼 3장 → 첫 문제 ---------------------------------------
@@ -176,7 +186,7 @@ const INTRO = [
   },
 ];
 
-export function intro(step, favorites = []) {
+export function intro(step, favorites = [], level = 'bronze') {
   const page = INTRO[step - 1];
   const last = step === INTRO.length;
   return `<div class="scroll intro"><div class="head"><button type="button" class="icon" data-action="intro" data-step="${step - 1}" aria-label="이전">‹</button>
@@ -184,7 +194,7 @@ export function intro(step, favorites = []) {
     ${last ? '<span class="icon-gap"></span>' : '<button type="button" class="textbtn skip" data-action="begin">건너뛰기</button>'}</div>
     <div aria-hidden="true">${page.demo}</div>
     <p class="step-no">${step} / ${INTRO.length}</p><h1>${page.title}</h1><p class="lede">${page.text}</p>
-    ${last ? `<h2 class="me-h">관심 있는 분야를 골라 주세요</h2><p class="muted">고른 분야에서 오늘의 한 장이 나와요. 안 골라도 되고, 나중에 ‘나’에서 바꿀 수 있어요.</p>${favoriteChips('intro-fav', favorites)}` : ''}</div>
+    ${last ? `<h2 class="me-h">관심 있는 분야를 골라 주세요</h2><p class="muted">고른 분야에서 오늘의 한 장이 나와요. 안 골라도 되고, 나중에 ‘나’에서 바꿀 수 있어요.</p>${favoriteChips('intro-fav', favorites)}<h2 class="me-h">얼마나 알고 있나요?</h2><p class="muted">고른 수준의 문제부터 나와요. 브론즈·실버·골드 순서로 어려워져요.</p>${levelChoice('intro-level', level)}` : ''}</div>
     <div class="dock">${last ? '<button type="button" class="primary" data-action="begin">첫 카드 풀어 보기</button>' : `<button type="button" class="primary" data-action="intro" data-step="${step + 1}">다음</button>`}</div>`;
 }
 
@@ -219,9 +229,10 @@ export function result(e, { round, setCards, peek, last } = {}) {
   return `<div class="scroll result" data-region="${c.regionId}">${leaveHead(round, e, c)}
     <h1>${title}</h1>
     ${e.solvedRate != null ? `<p class="solved">처음 고른 답으로 맞힌 사람 <b>${e.solvedRate}%</b></p>` : ''}
-    ${won ? `<div class="stage2">${cardFront(c, { extra: 'hero flip' })}${newCard ? `<span class="badge">새 카드</span><span class="burst" aria-hidden="true">${'<i></i>'.repeat(12)}</span><span class="stow" aria-hidden="true"></span><span class="stowed" role="status">내 모음에 담았어요 <b>+1</b></span>` : ''}</div>` : `<p class="lede center">정답은 ‘${esc(c.title)}’. 이 말은 나중에 다시 만날 수 있어요.</p>`}
+    ${won ? `<div class="stage2${newCard ? ' new' : ''}" data-tier="${c.difficulty}">${cardFront(c, { extra: 'hero flip' })}${newCard ? `<span class="badge">새 카드</span><span class="burst" aria-hidden="true">${'<i></i>'.repeat(12)}</span><span class="stow" aria-hidden="true"></span><span class="stowed" role="status">내 모음에 담았어요 <b>+1</b></span>` : ''}</div>` : `<p class="lede center">정답은 ‘${esc(c.title)}’. 이 말은 나중에 다시 만날 수 있어요.</p>`}
     ${learnPanels(c, { ...(e.learning ?? {}), oneLine: e.learning?.oneLine ?? e.summary })}
     ${won ? `<details class="memo-box"><summary>이 말을 어디서 쓸지 한 줄 남기기</summary><textarea data-memo data-card="${esc(c.id)}" data-revision="0" maxlength="600" aria-label="내 메모" placeholder="예: 마트에서 단위가격부터 본다"></textarea><p class="muted memo-status" role="status"></p></details>` : ''}
+    ${newCard && e.reward?.milestone ? `<div class="complete milestone" role="status"><b>${CATEGORIES[e.reward.milestone.category]} ${e.reward.milestone.count}장을 모았어요</b><span>${e.reward.milestone.count >= 300 ? '이 분야 도감을 모두 채웠어요.' : `다음 목표는 ${nextGoal(e.reward.milestone.count)}장이에요.`}</span></div>` : ''}
     ${newCard && setCards && setCards.have === setCards.cards.length ? `<div class="complete" role="status"><b>${CATEGORIES[c.regionId]} ${setCards.setNo}번 묶음을 모두 모았어요</b><span>${setCards.cards.length}장이 한 묶음으로 이어졌어요.</span></div>` : ''}
     ${won && setCards ? `<div class="progress"><header><b>${CATEGORIES[c.regionId]} ${setCards.setNo}번 묶음</b><span>${setCards.have}/${setCards.cards.length}장</span></header>${boxes(setCards.members ? setCards.members.map((m) => m.owned && m) : setCards.cards)}</div>` : ''}
     ${round ? '' : nextDay(e.tomorrow)}
@@ -276,7 +287,7 @@ export function shelf(shelfData, filter = 'all') {
       // 빈 칸은 "다음 줄을 채울 만큼"만 보여줘요(전체 보기는 한 줄 3칸 기준).
       const empty = all.filter((c) => !c.owned).slice(0, filter === 'all' ? 3 - (mine.length % 3) || 3 : 9);
       return `<section class="set" data-region="${r}"><header><h2>${CATEGORIES[r]}</h2><span class="muted">${full ? `묶음 ${full}개 완성 · ` : ''}${mine.length}/${all.length}</span></header>${bar(mine.length, all.length)}
-        <div class="grid">${mine.map((c) => openCard(c, { data: `data-title="${esc(c.title)}"` })).join('')}${empty.map(emptySlot).join('')}</div></section>`;
+        <div class="grid">${mine.map((c) => openCard(c, { data: `data-title="${esc(c.title)}" data-meaning="${esc(c.meaning ?? '')}"` })).join('')}${empty.map(emptySlot).join('')}</div></section>`;
     })
     .join('');
   const chips = [['all', '전체'], ...REGION_ORDER.map((r) => [r, CATEGORIES[r]])];
@@ -284,7 +295,7 @@ export function shelf(shelfData, filter = 'all') {
     <div class="summary"><strong>${owned.length}<small>/${cards.length}장</small></strong><span class="muted">알게 된 말</span>${bar(owned.length, cards.length)}</div>
     <div class="tiers">${tiers}</div>
     <div class="chips" role="group" aria-label="분야 걸러 보기">${chips.map(([k, n]) => `<button type="button" data-action="filter" data-filter="${k}" aria-pressed="${k === filter}">${n}</button>`).join('')}</div>
-    ${owned.length > 6 ? '<input type="search" class="find" data-find placeholder="모은 카드에서 찾기" aria-label="모은 카드에서 찾기" autocomplete="off">' : ''}<p class="muted find-empty" data-find-empty hidden role="status">찾는 카드가 없어요.</p>
+    ${owned.length > 6 ? '<input type="search" class="find" data-find placeholder="이름이나 뜻으로 찾기" aria-label="모은 카드에서 이름이나 뜻으로 찾기" autocomplete="off">' : ''}<p class="muted find-empty" data-find-empty hidden role="status">찾는 카드가 없어요.</p>
     ${owned.length ? '' : '<p class="lede">아직 모은 카드가 없어요. 오늘의 한 장에서 첫 카드를 만나 보세요.</p>'}${sections}</div>${nav('shelf')}`;
 }
 
@@ -293,7 +304,7 @@ export function detail(d, rail, partners = []) {
   return `<div class="scroll result" data-region="${d.regionId}"><div class="head"><button type="button" class="icon" data-action="go" data-to="shelf" aria-label="뒤로">←</button>${tag(d.regionId, d.difficulty)}</div>
     <div class="stage2">${cardFront(d, { extra: 'hero' })}</div>
     ${learnPanels(d, d.learning ?? {})}
-    ${partners.map((c) => `<section class="pair" data-region="${c.regionId}"><header><h2>함께 알아두면 좋은 말</h2></header><button type="button" class="pair-card" data-action="open-card" data-id="${esc(c.id)}" aria-label="${esc(c.title)} 카드 읽기">${cardFront(c, { extra: 'mini' })}<span><b>${esc(c.title)}</b>${esc(c.summary)}</span></button></section>`).join('')}
+    ${partners.length ? `<section class="pair"><header><h2>함께 알아두면 좋은 말</h2><span class="muted">내가 모은 카드 중에서</span></header>${partners.map((c) => `<button type="button" class="pair-card" data-region="${c.regionId}" data-action="open-card" data-id="${esc(c.id)}" aria-label="${esc(c.title)} 카드 읽기">${cardFront(c, { extra: 'mini' })}<span><b>${esc(c.title)}</b>${esc(c.summary)}</span></button>`).join('')}</section>` : ''}
     ${rail ? `<section class="sec2"><header><h2>같은 묶음 ${rail.setNo}번</h2><span class="muted">${rail.have}/${rail.cards.length}장</span></header><div class="rail">${rail.members.map((c) => (c.owned ? openCard(c) : emptySlot(c))).join('')}</div></section>` : ''}
     <button type="button" class="ghost share-card" data-action="share-card" data-title="${esc(d.title)}">이 카드 공유하기</button>
     <div class="panel"><h2><i></i>내 메모</h2><textarea data-memo data-card="${esc(d.id)}" data-revision="${j.revision}" maxlength="600" aria-label="내 메모" placeholder="어디서 써먹을지 한 줄">${esc(j.note)}</textarea><p class="muted memo-status" role="status"></p></div>
@@ -381,7 +392,8 @@ export function me(home, readingSize, theme = 'system', { sfx = false, standalon
   const stat = (value, label) => `<div><b>${value}</b>${label}</div>`;
   const bars = REGION_ORDER.map((r) => {
     const s = home.sectors.find((x) => x.regionId === r);
-    return `<div data-region="${r}"><b>${CATEGORIES[r]}</b>${bar(s.owned, s.total)}<span>${s.owned}/${s.total}</span></div>`;
+    const reached = GOALS.filter((g) => s.owned >= g);
+    return `<div data-region="${r}"><b>${CATEGORIES[r]}</b>${bar(s.owned, s.total)}<span>${s.owned}/${s.total}</span><small class="goals" aria-label="${reached.length ? `${reached.at(-1)}장 목표 달성` : '아직 달성한 목표 없음'}">${GOALS.map((g) => `<i class="${s.owned >= g ? 'on' : ''}">${g}</i>`).join('')}</small></div>`;
   }).join('');
   const install = standalone
     ? ''
@@ -395,6 +407,9 @@ export function me(home, readingSize, theme = 'system', { sfx = false, standalon
     <h2 class="me-h">관심 분야</h2>
     <p class="muted">‘아무 분야나 3문제’는 바로, 오늘의 한 장은 다음 날부터 고른 분야에서 나와요. 아무것도 고르지 않으면 모든 분야에서 나와요.</p>
     ${favoriteChips('favorite', home.favorites ?? [])}
+    <h2 class="me-h">시작 수준</h2>
+    <p class="muted">오늘의 한 장이 이 수준부터 나와요. 바꾸면 다음 날부터 적용돼요.</p>
+    ${levelChoice('level', home.level ?? 'bronze')}
     <h2 class="me-h">읽기 크기</h2>
     ${seg('읽기 크기', 'reading-size', 'size', [['standard', '기본'], ['large', '크게'], ['larger', '더 크게']], readingSize)}
     <p class="sample-text">크기가 다른 세제 두 병을 100mL당 가격으로 비교해요.</p>

@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ExplorationGame } from '../server/exploration.mjs';
 import { knowledgeConnections } from '../server/knowledge-connections.mjs';
+import { categoryOf } from '../server/edition-categories.mjs';
 import { renderConnections } from '../public/knowledge-connections.js';
 
 const unitPrice = 'v1-harbor-bada97d0c3f1';
@@ -70,12 +71,18 @@ test('편집한23쌍은 현재108개에서 양방향·같은 분야로 연결하
         'summary',
         'title',
       ]);
+      if (categoryOf(source)) {
+        // 범주 카드는 오답 보기·같은 출처로 자동 연결돼요: 같은 범주, 최대 4장.
+        assert.equal(categoryOf(target), categoryOf(source));
+        continue;
+      }
       assert(
         knowledgeConnections(game, owner, related.id).related.some((card) => card.id === source.id),
       );
       pairs.add([source.id, related.id].sort().join('/'));
       endpoints.add(source.id);
     }
+    assert(result.related.length <= 4);
   }
   assert.equal(pairs.size, 23);
   assert.equal(endpoints.size, 46);
