@@ -107,6 +107,12 @@ export function solvedRate(game, cardId) {
   return row.n >= EDITION_RULES.solvedRateMinPlayers ? Math.round((100 * row.ok) / row.n) : null;
 }
 
+// 내일 오늘의 한 장이 나올 분야. 카드 이름·등급은 알려 주지 않아요.
+export function tomorrowOf(game, id, day) {
+  const r = dailyCategory(game, id, dayString(dayNumber(day) + 1), pools(game, id));
+  return r ? { regionId: r } : null;
+}
+
 export function favoritesOf(game, id) {
   const row = game.one('SELECT categories FROM edition_prefs WHERE player_id=?', id);
   return row ? JSON.parse(row.categories).filter((c) => CATEGORY_IDS.includes(c)) : [];
@@ -399,7 +405,7 @@ export function editionHome(game, id) {
     recall: recallCandidate(game, id, day),
     favorites: favoritesOf(game, id),
     // 오늘 몫을 끝낸 뒤에만 내일 올 분야를 알려 줘요. 카드 이름·등급은 숨겨요.
-    tomorrow: doneDaily ? (() => { const r = dailyCategory(game, id, dayString(dayNumber(day) + 1), pools(game, id)); return r ? { regionId: r } : null; })() : null,
+    tomorrow: doneDaily ? tomorrowOf(game, id, day) : null,
   };
 }
 

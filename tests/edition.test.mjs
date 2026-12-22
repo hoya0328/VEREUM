@@ -303,7 +303,8 @@ test('edition: favorite categories steer the daily and random rounds, and tomorr
   const home = game.editionHome(id);
   assert.equal(home.tomorrow, null, 'no preview before today is done');
   assert.equal(home.daily.regionId, 'psychology');
-  finishDaily(game, id);
+  const done = finishDaily(game, id);
+  assert.deepEqual(done.tomorrow, { regionId: 'psychology' }, 'the daily result names tomorrow too');
   const after = game.editionHome(id);
   assert.deepEqual(after.tomorrow, { regionId: 'psychology' }, 'tomorrow names a category only');
   const round = game.editionRound(id, null).round;
@@ -315,6 +316,7 @@ test('edition: favorite categories steer the daily and random rounds, and tomorr
   }
   advance(24 * 3600_000);
   assert.equal(game.editionHome(id).daily.regionId, after.tomorrow.regionId, 'the preview matches the next daily');
+  assert.deepEqual(game.export(id).editionFavorites, ['psychology'], 'favorites travel with the record export');
   assert.deepEqual(game.editionFavorites(id, []).favorites, [], 'clearing means every category');
 });
 
@@ -352,4 +354,5 @@ test('edition: a broken streak can be mended once a month after reviewing cards,
   assert.throws(() => game.editionMend(id), (e) => e.code === 'CANNOT_MEND');
   finishDaily(game, id);
   assert.equal(game.editionHome(id).streak.current, 3, 'the mended day itself is not counted');
+  assert.equal(game.export(id).editionStreakMends.length, 1);
 });

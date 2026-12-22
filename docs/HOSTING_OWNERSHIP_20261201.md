@@ -54,3 +54,4 @@
 - 2026-12-21 창업자 지시("다 해줘")로 main e500a95(활성 1878문항: 심리학 300 완성) 기준 배포했다. `hosting:verify`·`hosting:check` → `build:hosted`(자산 4750, 공개 주소 꺼짐) → `test:hosted` PASS → 배포 직전 소유 재확인 → `wrangler deploy`(버전 2552d0d6, 100%). 공개 주소는 계속 404.
 - 2026-12-22 창업자 지시("커밋·배포까지")로 main 0a08346(새 화면을 완성된 범주 5개·1500장으로) 기준 배포했다. `hosting:verify`·`hosting:check` → `build:hosted`(자산 4755) → `test:hosted` PASS → 배포 직전 소유 재확인 → `wrangler deploy`(버전 6eb0f1a5, 100%). 공개 주소는 계속 404.
 - 2026-12-22 창업자의 자율 진행 지시로 main 5948018(돌아오게 하는 장치 1차: 내일 예고·관심 분야·쉬는 날·맞힌 사람 비율) 기준 배포했다. 소유 확인 → `build:hosted`(자산 4755) → `test:hosted` PASS → 배포 직전 소유 재확인 → `wrangler deploy`(버전 c6ae7cc0). 공개 주소는 계속 404.
+- 2026-12-22 같은 자율 진행으로 main 20425fb(기록 되살리기) 기준 배포했다. 소유 확인 → 빌드·`test:hosted` PASS → 배포 직전 소유 재확인 → `wrangler deploy`(버전 de8f315a). 공개 주소는 계속 404.

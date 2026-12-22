@@ -172,14 +172,15 @@ const INTRO = [
   },
 ];
 
-export function intro(step) {
+export function intro(step, favorites = []) {
   const page = INTRO[step - 1];
   const last = step === INTRO.length;
   return `<div class="scroll intro"><div class="head"><button type="button" class="icon" data-action="intro" data-step="${step - 1}" aria-label="이전">‹</button>
     <span class="dots" aria-label="${INTRO.length}장 중 ${step}번째">${INTRO.map((_, i) => `<i class="${i < step ? 'on' : ''}"></i>`).join('')}</span>
     ${last ? '<span class="icon-gap"></span>' : '<button type="button" class="textbtn skip" data-action="begin">건너뛰기</button>'}</div>
     <div aria-hidden="true">${page.demo}</div>
-    <p class="step-no">${step} / ${INTRO.length}</p><h1>${page.title}</h1><p class="lede">${page.text}</p></div>
+    <p class="step-no">${step} / ${INTRO.length}</p><h1>${page.title}</h1><p class="lede">${page.text}</p>
+    ${last ? `<h2 class="me-h">관심 있는 분야를 골라 주세요</h2><p class="muted">고른 분야에서 오늘의 한 장이 나와요. 안 골라도 되고, 나중에 ‘나’에서 바꿀 수 있어요.</p><div class="chips wrap" role="group" aria-label="관심 분야">${REGION_ORDER.map((r) => `<button type="button" data-action="intro-fav" data-category="${r}" aria-pressed="${favorites.includes(r)}">${CATEGORIES[r]}</button>`).join('')}</div>` : ''}</div>
     <div class="dock">${last ? '<button type="button" class="primary" data-action="begin">첫 카드 풀어 보기</button>' : `<button type="button" class="primary" data-action="intro" data-step="${step + 1}">다음</button>`}</div>`;
 }
 
@@ -219,6 +220,7 @@ export function result(e, { round, setCards, peek, last } = {}) {
     ${won ? `<details class="memo-box"><summary>이 말을 어디서 쓸지 한 줄 남기기</summary><textarea data-memo data-card="${esc(c.id)}" data-revision="0" maxlength="600" aria-label="내 메모" placeholder="예: 마트에서 단위가격부터 본다"></textarea><p class="muted memo-status" role="status"></p></details>` : ''}
     ${newCard && setCards && setCards.have === setCards.cards.length ? `<div class="complete" role="status"><b>${CATEGORIES[c.regionId]} ${setCards.setNo}번 묶음을 모두 모았어요</b><span>${setCards.cards.length}장이 한 묶음으로 이어졌어요.</span></div>` : ''}
     ${won && setCards ? `<div class="progress"><header><b>${CATEGORIES[c.regionId]} ${setCards.setNo}번 묶음</b><span>${setCards.have}/${setCards.cards.length}장</span></header>${boxes(setCards.members ? setCards.members.map((m) => m.owned && m) : setCards.cards)}</div>` : ''}
+    ${!round && e.tomorrow ? `<p class="next-day" data-region="${e.tomorrow.regionId}"><i></i>내일은 <b>${CATEGORIES[e.tomorrow.regionId]}</b> 카드가 와요</p>` : ''}
     ${peek?.line ? peekBox(peek, '다음 이야기') : ''}
     ${sourceLine(e)}</div>
     <div class="dock"><button type="button" class="primary" data-action="after-result">${next}</button>${!round && peek?.canMore ? '<button type="button" class="ghost" data-action="go" data-to="today">오늘은 여기까지</button>' : ''}${newCard ? `<button type="button" class="textbtn center" data-action="share-card" data-title="${esc(c.title)}">이 카드 공유하기</button>` : ''}</div>`;

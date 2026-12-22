@@ -41,6 +41,8 @@ import {
   setFavorites,
   mendStreak,
   solvedRate,
+  tomorrowOf,
+  favoritesOf,
   editionShelf,
   editionWeek,
   markRecall,
@@ -330,6 +332,7 @@ export class ExplorationGame extends Game {
             learning: q.learning,
             evidence: q.evidence,
             ...(isEditionMode(e.mode) ? { solvedRate: solvedRate(this, e.card_id) } : {}),
+            ...(e.mode === 'edition-daily' ? { tomorrow: tomorrowOf(this, e.player_id, e.day) } : {}),
             feedbackToday: Boolean(
               this.one(
                 'SELECT 1 FROM content_feedback WHERE player_id=? AND card_id=? AND day=? LIMIT 1',
@@ -769,6 +772,8 @@ export class ExplorationGame extends Game {
         'SELECT id,card_id,reason,message,created_at FROM content_feedback WHERE player_id=? ORDER BY created_at DESC',
         id,
       ),
+      editionFavorites: favoritesOf(this, id),
+      editionStreakMends: this.all('SELECT day,made_on FROM edition_mends WHERE player_id=? ORDER BY day', id),
       explorationHistory: history.map(({ id: encounterId, ...row }) =>
         hidden.has(row.card_id) && !terminalPhase(row.phase)
           ? { ...row, card_id: null, pendingEncounterId: encounterId }
