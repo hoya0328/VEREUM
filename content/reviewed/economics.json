@@ -1,8 +1,8 @@
 {
-  "version": "2026-12-15.economics7",
+  "version": "2026-12-22.economics8",
   "mode": "local-prototype-editorial",
   "published": false,
-  "sha256": "ee2abe7d693d7d756f8a9f5ec4314cb00fd6c1ff9573cea9e2f0266eb4c04064",
+  "sha256": "f850dd199f5cb3478a3ee480996a3935561f02e2ec4e81842dbd7b4fc467443d",
   "questions": [
     {
       "id": "v1-harbor-10afd2506bb9",
@@ -7505,81 +7505,6 @@
       ]
     },
     {
-      "id": "v1-harbor-639115aaf0d4",
-      "conceptId": "v1-harbor-639115aaf0d4",
-      "number": 1093,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "물물교환",
-      "topic": "경제학",
-      "format": "single_choice",
-      "takeaway": "돈을 쓰지 않고 물건과 물건을 직접 맞바꾸는 거래",
-      "explanation": "돈을 쓰지 않고 물건과 물건을 직접 맞바꾸는 거래. 화폐가 생기기 전 사람들이 필요한 것을 얻던 방법이에요. 쌀 한 가마를 옷감 한 필과 바꿔요. 서로 원하는 물건이 딱 맞아야 해서 거래가 어려워요.",
-      "whyItMatters": "화폐가 생기기 전 사람들이 필요한 것을 얻던 방법이에요.",
-      "learning": {
-        "oneLine": "돈을 쓰지 않고 물건과 물건을 직접 맞바꾸는 거래",
-        "why": "화폐가 생기기 전 사람들이 필요한 것을 얻던 방법이에요.",
-        "example": "쌀 한 가마를 옷감 한 필과 바꿔요.",
-        "limit": "서로 원하는 물건이 딱 맞아야 해서 거래가 어려워요."
-      },
-      "evidence": [
-        {
-          "label": "ko.wikipedia.org",
-          "url": "https://ko.wikipedia.org/wiki/물물교환",
-          "locator": "물물교환",
-          "checkedAt": "2026-12-15",
-          "claim": "돈을 쓰지 않고 물건과 물건을 직접 맞바꾸는 거래",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-639115aaf0d4",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "물물교환 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "옛 장터에서 쌀 한 가마를 옷감 한 필과 바로 바꿨어요. 이런 거래 방식은?",
-      "hint": "화폐가 널리 쓰이기 전 방식이에요.",
-      "choices": [
-        "물물교환",
-        "중고거래",
-        "분업",
-        "무역"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "중고거래",
-          "reason": "‘중고거래’의 뜻은 ‘이미 사용했거나 소유했던 물건을 다시 사고파는 거래’이에요."
-        },
-        {
-          "choice": "분업",
-          "reason": "‘분업’의 뜻은 ‘일을 여러 단계로 나눠 사람마다 한 가지를 맡는 방식’이에요."
-        },
-        {
-          "choice": "무역",
-          "reason": "‘무역’의 뜻은 ‘나라 사이에서 재화와 서비스를 사고파는 활동’이에요."
-        }
-      ]
-    },
-    {
       "id": "v1-harbor-1ec5cdc349cc",
       "conceptId": "v1-harbor-1ec5cdc349cc",
       "number": 1094,
@@ -14930,81 +14855,6 @@
       ]
     },
     {
-      "id": "v1-harbor-dd3678653f54",
-      "conceptId": "v1-harbor-dd3678653f54",
-      "number": 1194,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "실업",
-      "topic": "경제학",
-      "format": "single_choice",
-      "takeaway": "일할 뜻과 능력이 있는데도 일자리를 구하지 못한 상태",
-      "explanation": "일할 뜻과 능력이 있는데도 일자리를 구하지 못한 상태. 일하고 싶은 사람이 놀게 되니 개인과 경제 모두 손해예요. 졸업 후 몇 달째 일자리를 찾고 있지만 아직 구하지 못했어요. 일할 뜻이 없어 구직을 하지 않는 사람은 실업자로 세지 않아요.",
-      "whyItMatters": "일하고 싶은 사람이 놀게 되니 개인과 경제 모두 손해예요.",
-      "learning": {
-        "oneLine": "일할 뜻과 능력이 있는데도 일자리를 구하지 못한 상태",
-        "why": "일하고 싶은 사람이 놀게 되니 개인과 경제 모두 손해예요.",
-        "example": "졸업 후 몇 달째 일자리를 찾고 있지만 아직 구하지 못했어요.",
-        "limit": "일할 뜻이 없어 구직을 하지 않는 사람은 실업자로 세지 않아요."
-      },
-      "evidence": [
-        {
-          "label": "ko.wikipedia.org",
-          "url": "https://ko.wikipedia.org/wiki/실업",
-          "locator": "실업",
-          "checkedAt": "2026-12-15",
-          "claim": "일할 뜻과 능력이 있는데도 일자리를 구하지 못한 상태",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-dd3678653f54",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "실업 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "일할 뜻과 능력이 있어 석 달째 원서를 내고 있지만 아직 일자리를 얻지 못했어요. 통계에서 이 상태는?",
-      "hint": "일자리를 찾고 있다는 점이 중요해요.",
-      "choices": [
-        "실업",
-        "파업",
-        "중도해지",
-        "경기순환"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "파업",
-          "reason": "‘파업’의 뜻은 ‘노동자들이 근로 조건을 개선하려고 함께 일을 멈추는 것’이에요."
-        },
-        {
-          "choice": "중도해지",
-          "reason": "‘중도해지’의 뜻은 ‘정한 계약 기간이 끝나기 전에 계약을 마치는 일’이에요."
-        },
-        {
-          "choice": "경기순환",
-          "reason": "‘경기순환’의 뜻은 ‘경제 활동이 확장과 수축을 되풀이하며 오르내리는 흐름’이에요."
-        }
-      ]
-    },
-    {
       "id": "v1-harbor-9a92bd1ed2d2",
       "conceptId": "v1-harbor-9a92bd1ed2d2",
       "number": 1195,
@@ -15226,81 +15076,6 @@
         {
           "choice": "기업가정신",
           "reason": "‘기업가정신’의 뜻은 ‘위험을 감수하고 새 사업 기회를 찾아 혁신을 이끄는 태도와 능력’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-40d4bea35e26",
-      "conceptId": "v1-harbor-40d4bea35e26",
-      "number": 1198,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "경쟁",
-      "topic": "경제학",
-      "format": "single_choice",
-      "takeaway": "여러 판매자가 고객을 얻으려고 값과 품질로 다투는 것",
-      "explanation": "여러 판매자가 고객을 얻으려고 값과 품질로 다투는 것. 값이 내려가고 품질이 좋아지게 하는 힘이에요. 새 카페가 생기자 동네 카페들이 커피값을 내리고 메뉴를 늘렸어요. 경쟁에서 밀린 기업은 문을 닫아 일자리가 줄 수 있어요.",
-      "whyItMatters": "값이 내려가고 품질이 좋아지게 하는 힘이에요.",
-      "learning": {
-        "oneLine": "여러 판매자가 고객을 얻으려고 값과 품질로 다투는 것",
-        "why": "값이 내려가고 품질이 좋아지게 하는 힘이에요.",
-        "example": "새 카페가 생기자 동네 카페들이 커피값을 내리고 메뉴를 늘렸어요.",
-        "limit": "경쟁에서 밀린 기업은 문을 닫아 일자리가 줄 수 있어요."
-      },
-      "evidence": [
-        {
-          "label": "en.wikipedia.org",
-          "url": "https://en.wikipedia.org/wiki/Competition_(economics)",
-          "locator": "경쟁",
-          "checkedAt": "2026-12-15",
-          "claim": "여러 판매자가 고객을 얻으려고 값과 품질로 다투는 것",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-40d4bea35e26",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "경쟁 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "새 카페가 들어오자 기존 카페들이 값을 내리고 메뉴를 늘렸어요. 판매자 사이에 벌어진 이것은?",
-      "hint": "손님을 두고 벌어졌어요.",
-      "choices": [
-        "경쟁",
-        "진입장벽",
-        "인센티브",
-        "분업"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "진입장벽",
-          "reason": "‘진입장벽’의 뜻은 ‘새 기업이 시장에 들어오기 어렵게 만드는 요인’이에요."
-        },
-        {
-          "choice": "인센티브",
-          "reason": "‘인센티브’의 뜻은 ‘사람의 행동을 어떤 방향으로 이끄는 보상이나 불이익’이에요."
-        },
-        {
-          "choice": "분업",
-          "reason": "‘분업’의 뜻은 ‘일을 여러 단계로 나눠 사람마다 한 가지를 맡는 방식’이에요."
         }
       ]
     },
@@ -15885,7 +15660,7 @@
         "공유경제",
         "구독",
         "중고거래",
-        "물물교환"
+        "긱 이코노미"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -15899,83 +15674,8 @@
           "reason": "‘중고거래’의 뜻은 ‘이미 사용했거나 소유했던 물건을 다시 사고파는 거래’이에요."
         },
         {
-          "choice": "물물교환",
-          "reason": "‘물물교환’의 뜻은 ‘돈을 쓰지 않고 물건과 물건을 직접 맞바꾸는 거래’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-9c090269017b",
-      "conceptId": "v1-harbor-9c090269017b",
-      "number": 1207,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "스타트업",
-      "topic": "경제학",
-      "format": "single_choice",
-      "takeaway": "새로운 기술이나 아이디어로 빠른 성장을 노리는 신생 기업",
-      "explanation": "새로운 기술이나 아이디어로 빠른 성장을 노리는 신생 기업. 혁신과 새 일자리를 만들어 내요. 대학생 세 명이 배달 앱을 만들어 회사를 세웠어요. 대부분은 몇 년 안에 문을 닫을 만큼 실패 위험이 커요.",
-      "whyItMatters": "혁신과 새 일자리를 만들어 내요.",
-      "learning": {
-        "oneLine": "새로운 기술이나 아이디어로 빠른 성장을 노리는 신생 기업",
-        "why": "혁신과 새 일자리를 만들어 내요.",
-        "example": "대학생 세 명이 배달 앱을 만들어 회사를 세웠어요.",
-        "limit": "대부분은 몇 년 안에 문을 닫을 만큼 실패 위험이 커요."
-      },
-      "evidence": [
-        {
-          "label": "en.wikipedia.org",
-          "url": "https://en.wikipedia.org/wiki/Startup_company",
-          "locator": "스타트업",
-          "checkedAt": "2026-12-15",
-          "claim": "새로운 기술이나 아이디어로 빠른 성장을 노리는 신생 기업",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-9c090269017b",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "스타트업 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "대학생 세 명이 새 기술로 배달 앱을 만들고, 투자를 받아 빠른 성장을 노리는 회사를 세웠어요. 이런 회사는?",
-      "hint": "갓 생겼어요.",
-      "choices": [
-        "스타트업",
-        "다국적기업",
-        "공기업",
-        "협동조합"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "다국적기업",
-          "reason": "‘다국적기업’의 뜻은 ‘여러 나라에 공장, 지점, 자회사를 두고 국경을 넘어 생산하고 판매하는 기업’이에요."
-        },
-        {
-          "choice": "공기업",
-          "reason": "‘공기업’의 뜻은 ‘정부가 소유하거나 지배하면서 공공 서비스를 제공하는 기업’이에요."
-        },
-        {
-          "choice": "협동조합",
-          "reason": "‘협동조합’의 뜻은 ‘조합원들이 함께 돈을 내 소유하고 민주적으로 운영하는 사업체’이에요."
+          "choice": "긱 이코노미",
+          "reason": "‘긱 이코노미’의 뜻은 ‘회사에 정규직으로 소속되기보다 필요할 때마다 단기로 일을 맡아 건당 보수를 받는 방식이 늘어난 경제’이에요."
         }
       ]
     },
@@ -16051,81 +15751,6 @@
         {
           "choice": "보증금",
           "reason": "‘보증금’의 뜻은 ‘계약 의무 등을 담보하려고 맡겨두는 돈’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-be4db14bd64b",
-      "conceptId": "v1-harbor-be4db14bd64b",
-      "number": 1209,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "공공요금",
-      "topic": "경제학",
-      "format": "single_choice",
-      "takeaway": "전기, 수도, 가스, 대중교통처럼 정부가 정하거나 승인하는 요금",
-      "explanation": "전기, 수도, 가스, 대중교통처럼 정부가 정하거나 승인하는 요금. 생활에 꼭 필요해서 값을 시장에만 맡기지 않아요. 정부 승인을 거쳐 전기 요금이 올랐어요. 원가보다 낮게 묶어 두면 공기업 적자가 쌓일 수 있어요.",
-      "whyItMatters": "생활에 꼭 필요해서 값을 시장에만 맡기지 않아요.",
-      "learning": {
-        "oneLine": "전기, 수도, 가스, 대중교통처럼 정부가 정하거나 승인하는 요금",
-        "why": "생활에 꼭 필요해서 값을 시장에만 맡기지 않아요.",
-        "example": "정부 승인을 거쳐 전기 요금이 올랐어요.",
-        "limit": "원가보다 낮게 묶어 두면 공기업 적자가 쌓일 수 있어요."
-      },
-      "evidence": [
-        {
-          "label": "en.wikipedia.org",
-          "url": "https://en.wikipedia.org/wiki/Public_utility",
-          "locator": "공공요금",
-          "checkedAt": "2026-12-15",
-          "claim": "전기, 수도, 가스, 대중교통처럼 정부가 정하거나 승인하는 요금",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-be4db14bd64b",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "공공요금 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "전기, 수도, 가스, 대중교통처럼 정부가 정하거나 승인하는 요금을 뭐라고 할까요?",
-      "hint": "생활에 꼭 필요해 정부가 관리해요.",
-      "choices": [
-        "공공요금",
-        "관리비",
-        "부가가치세",
-        "임대료"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "관리비",
-          "reason": "‘관리비’의 뜻은 ‘건물과 공용 시설 관리 등에 드는 비용’이에요."
-        },
-        {
-          "choice": "부가가치세",
-          "reason": "‘부가가치세’의 뜻은 ‘생산과 유통의 각 단계에서 새로 더해진 가치에 매기는 세금’이에요."
-        },
-        {
-          "choice": "임대료",
-          "reason": "‘임대료’의 뜻은 ‘공간이나 물건을 빌려 쓰는 대가’이에요."
         }
       ]
     },
@@ -18605,81 +18230,6 @@
       ]
     },
     {
-      "id": "v1-harbor-7dd07b6f04b8",
-      "conceptId": "v1-harbor-7dd07b6f04b8",
-      "number": 1246,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "브랜드",
-      "topic": "경제학",
-      "format": "single_choice",
-      "takeaway": "한 회사의 상품을 다른 회사 상품과 구별하게 해 주는 이름, 로고, 이미지",
-      "explanation": "한 회사의 상품을 다른 회사 상품과 구별하게 해 주는 이름, 로고, 이미지. 믿을 만한 브랜드는 소비자가 고르는 시간을 줄여 줘요. 같은 운동화라도 로고를 보고 어느 회사 제품인지 알아요. 이름값 때문에 품질보다 값이 비싸게 매겨지기도 해요.",
-      "whyItMatters": "믿을 만한 브랜드는 소비자가 고르는 시간을 줄여 줘요.",
-      "learning": {
-        "oneLine": "한 회사의 상품을 다른 회사 상품과 구별하게 해 주는 이름, 로고, 이미지",
-        "why": "믿을 만한 브랜드는 소비자가 고르는 시간을 줄여 줘요.",
-        "example": "같은 운동화라도 로고를 보고 어느 회사 제품인지 알아요.",
-        "limit": "이름값 때문에 품질보다 값이 비싸게 매겨지기도 해요."
-      },
-      "evidence": [
-        {
-          "label": "ko.wikipedia.org",
-          "url": "https://ko.wikipedia.org/wiki/브랜드",
-          "locator": "브랜드",
-          "checkedAt": "2026-12-15",
-          "claim": "한 회사의 상품을 다른 회사 상품과 구별하게 해 주는 이름, 로고, 이미지",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-7dd07b6f04b8",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "브랜드 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "로고만 봐도 어느 회사 운동화인지 알고, 같은 품질이어도 그 이름이 붙으면 더 비싸게 팔려요. 이것은?",
-      "hint": "회사와 상품을 알아보게 하는 표시예요.",
-      "choices": [
-        "브랜드",
-        "원산지",
-        "약관",
-        "진입장벽"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "원산지",
-          "reason": "‘원산지’의 뜻은 ‘상품이 생산되거나 충분한 가공을 거친 지역’이에요."
-        },
-        {
-          "choice": "약관",
-          "reason": "‘약관’의 뜻은 ‘사업자가 여러 계약에 쓰려고 미리 정한 계약 내용’이에요."
-        },
-        {
-          "choice": "진입장벽",
-          "reason": "‘진입장벽’의 뜻은 ‘새 기업이 시장에 들어오기 어렵게 만드는 요인’이에요."
-        }
-      ]
-    },
-    {
       "id": "v1-harbor-1fce53876686",
       "conceptId": "v1-harbor-1fce53876686",
       "number": 1247,
@@ -18735,7 +18285,7 @@
         "협동조합",
         "공기업",
         "다국적기업",
-        "스타트업"
+        "크라우드펀딩"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
@@ -18749,83 +18299,8 @@
           "reason": "‘다국적기업’의 뜻은 ‘여러 나라에 공장, 지점, 자회사를 두고 국경을 넘어 생산하고 판매하는 기업’이에요."
         },
         {
-          "choice": "스타트업",
-          "reason": "‘스타트업’의 뜻은 ‘새로운 기술이나 아이디어로 빠른 성장을 노리는 신생 기업’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-71283bb88ddc",
-      "conceptId": "v1-harbor-71283bb88ddc",
-      "number": 1248,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "도시화",
-      "topic": "경제학",
-      "format": "single_choice",
-      "takeaway": "일자리와 생활을 찾아 사람들이 도시로 몰리며 도시 인구 비중이 커지는 현상",
-      "explanation": "일자리와 생활을 찾아 사람들이 도시로 몰리며 도시 인구 비중이 커지는 현상. 산업화와 함께 생산과 소비가 도시에 모여요. 1960~70년대 많은 사람이 농촌을 떠나 서울로 옮겨 왔어요. 집값 상승, 교통 혼잡, 농촌 인구 감소 같은 문제가 생겨요.",
-      "whyItMatters": "산업화와 함께 생산과 소비가 도시에 모여요.",
-      "learning": {
-        "oneLine": "일자리와 생활을 찾아 사람들이 도시로 몰리며 도시 인구 비중이 커지는 현상",
-        "why": "산업화와 함께 생산과 소비가 도시에 모여요.",
-        "example": "1960~70년대 많은 사람이 농촌을 떠나 서울로 옮겨 왔어요.",
-        "limit": "집값 상승, 교통 혼잡, 농촌 인구 감소 같은 문제가 생겨요."
-      },
-      "evidence": [
-        {
-          "label": "ko.wikipedia.org",
-          "url": "https://ko.wikipedia.org/wiki/도시화",
-          "locator": "도시화",
-          "checkedAt": "2026-12-15",
-          "claim": "일자리와 생활을 찾아 사람들이 도시로 몰리며 도시 인구 비중이 커지는 현상",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-71283bb88ddc",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "도시화 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "1960~70년대 많은 사람이 일자리를 찾아 농촌을 떠나 서울로 옮겨 왔어요. 도시 인구 비중이 커지는 이 현상은?",
-      "hint": "사람과 공장이 도시로 모여요.",
-      "choices": [
-        "도시화",
-        "세계화",
-        "리쇼어링",
-        "경제성장"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "세계화",
-          "reason": "‘세계화’의 뜻은 ‘상품, 자본, 사람, 정보가 국경을 넘어 활발히 오가며 세계 경제가 하나로 묶여 가는 현상’이에요."
-        },
-        {
-          "choice": "리쇼어링",
-          "reason": "‘리쇼어링’의 뜻은 ‘해외로 옮겼던 생산 시설을 다시 자기 나라로 들여오는 것’이에요."
-        },
-        {
-          "choice": "경제성장",
-          "reason": "‘경제성장’의 뜻은 ‘한 나라가 생산하는 재화와 서비스의 양이 시간이 지나며 늘어나는 것’이에요."
+          "choice": "크라우드펀딩",
+          "reason": "‘크라우드펀딩’의 뜻은 ‘인터넷으로 많은 사람에게서 조금씩 돈을 모아 사업이나 프로젝트를 하는 것’이에요."
         }
       ]
     },
@@ -18883,20 +18358,20 @@
       "hint": "나이 구성이 바뀌고 있어요.",
       "choices": [
         "인구고령화",
-        "도시화",
-        "실업",
+        "세계화",
+        "복지국가",
         "경기순환"
       ],
       "correct": 0,
       "quizTitle": "이 장면의 이름",
       "distractorNotes": [
         {
-          "choice": "도시화",
-          "reason": "‘도시화’의 뜻은 ‘일자리와 생활을 찾아 사람들이 도시로 몰리며 도시 인구 비중이 커지는 현상’이에요."
+          "choice": "세계화",
+          "reason": "‘세계화’의 뜻은 ‘상품, 자본, 사람, 정보가 국경을 넘어 활발히 오가며 세계 경제가 하나로 묶여 가는 현상’이에요."
         },
         {
-          "choice": "실업",
-          "reason": "‘실업’의 뜻은 ‘일할 뜻과 능력이 있는데도 일자리를 구하지 못한 상태’이에요."
+          "choice": "복지국가",
+          "reason": "‘복지국가’의 뜻은 ‘국가가 교육, 의료, 연금, 실업 대책으로 국민의 기본 생활을 책임지는 나라’이에요."
         },
         {
           "choice": "경기순환",
@@ -19426,81 +18901,6 @@
         {
           "choice": "체크카드",
           "reason": "‘체크카드’의 뜻은 ‘연결 계좌의 잔액을 바탕으로 결제하는 카드’이에요."
-        }
-      ]
-    },
-    {
-      "id": "v1-harbor-b63515dca2bd",
-      "conceptId": "v1-harbor-b63515dca2bd",
-      "number": 1257,
-      "regionId": "harbor",
-      "difficulty": "bronze",
-      "title": "파업",
-      "topic": "경제학",
-      "format": "single_choice",
-      "takeaway": "노동자들이 근로 조건을 개선하려고 함께 일을 멈추는 것",
-      "explanation": "노동자들이 근로 조건을 개선하려고 함께 일을 멈추는 것. 노동자가 사용자와 협상할 때 쓰는 힘이에요. 임금 인상 협상이 결렬되자 노동조합이 일손을 놓았어요. 법이 정한 절차를 따라야 하고 생산 차질로 손실이 생겨요.",
-      "whyItMatters": "노동자가 사용자와 협상할 때 쓰는 힘이에요.",
-      "learning": {
-        "oneLine": "노동자들이 근로 조건을 개선하려고 함께 일을 멈추는 것",
-        "why": "노동자가 사용자와 협상할 때 쓰는 힘이에요.",
-        "example": "임금 인상 협상이 결렬되자 노동조합이 일손을 놓았어요.",
-        "limit": "법이 정한 절차를 따라야 하고 생산 차질로 손실이 생겨요."
-      },
-      "evidence": [
-        {
-          "label": "ko.wikipedia.org",
-          "url": "https://ko.wikipedia.org/wiki/파업",
-          "locator": "파업",
-          "checkedAt": "2026-12-15",
-          "claim": "노동자들이 근로 조건을 개선하려고 함께 일을 멈추는 것",
-          "access": "body-read"
-        }
-      ],
-      "prototypeEnabled": true,
-      "published": false,
-      "review": {
-        "status": "editorial-reviewed",
-        "factChecked": true,
-        "distractorsChecked": true,
-        "gradeReviewed": true,
-        "gradeCalibrated": false,
-        "gradeReviewMode": "editorial-provisional",
-        "learningUsefulnessChecked": true,
-        "reviewedBy": "Codex AI content editor / harbor",
-        "reviewedAt": "2026-12-15"
-      },
-      "art": {
-        "id": "v1-harbor-b63515dca2bd",
-        "motif": "house",
-        "companion": "ledger",
-        "palette": "harbor",
-        "composition": 1,
-        "brief": "파업 카드",
-        "status": "modular-vector-draft"
-      },
-      "prompt": "임금 협상이 깨지자 노동조합원들이 함께 일손을 놓고 공장을 멈췄어요. 이것은?",
-      "hint": "일자리를 잃은 게 아니에요.",
-      "choices": [
-        "파업",
-        "실업",
-        "아웃소싱",
-        "민영화"
-      ],
-      "correct": 0,
-      "quizTitle": "이 장면의 이름",
-      "distractorNotes": [
-        {
-          "choice": "실업",
-          "reason": "‘실업’의 뜻은 ‘일할 뜻과 능력이 있는데도 일자리를 구하지 못한 상태’이에요."
-        },
-        {
-          "choice": "아웃소싱",
-          "reason": "‘아웃소싱’의 뜻은 ‘회사가 직접 하던 일부 업무를 외부 전문 업체에 맡기는 것’이에요."
-        },
-        {
-          "choice": "민영화",
-          "reason": "‘민영화’의 뜻은 ‘정부나 공기업이 하던 사업을 민간 기업에 넘기는 것’이에요."
         }
       ]
     },
@@ -22503,9 +21903,684 @@
           "reason": "‘희소성’의 뜻은 ‘원하는 것에 비해 쓸 수 있는 자원이 한정된 상태’이에요."
         }
       ]
+    },
+    {
+      "id": "v1-harbor-01a3e18036e3",
+      "conceptId": "v1-harbor-01a3e18036e3",
+      "number": 9801,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "연착륙",
+      "topic": "경제학",
+      "format": "single_choice",
+      "takeaway": "빠르게 성장하던 경기가 경기침체 없이 완만하게 식는 것",
+      "explanation": "빠르게 성장하던 경기가 경기침체 없이 완만하게 식는 것. 중앙은행이 물가를 잡으려고 금리를 올릴 때 바라는 이상적인 결과예요. 금리를 여러 번 올린 뒤 물가는 내려왔지만 실업자가 크게 늘지 않고 성장도 이어졌어요. 경기가 침체에 빠지면 경착륙이라 부르는데, 둘을 가르는 기준은 딱 정해져 있지 않아요.",
+      "whyItMatters": "중앙은행이 물가를 잡으려고 금리를 올릴 때 바라는 이상적인 결과예요.",
+      "learning": {
+        "oneLine": "빠르게 성장하던 경기가 경기침체 없이 완만하게 식는 것",
+        "why": "중앙은행이 물가를 잡으려고 금리를 올릴 때 바라는 이상적인 결과예요.",
+        "example": "금리를 여러 번 올린 뒤 물가는 내려왔지만 실업자가 크게 늘지 않고 성장도 이어졌어요.",
+        "limit": "경기가 침체에 빠지면 경착륙이라 부르는데, 둘을 가르는 기준은 딱 정해져 있지 않아요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Soft_landing_(economics)",
+          "locator": "연착륙",
+          "checkedAt": "2026-12-15",
+          "claim": "빠르게 성장하던 경기가 경기침체 없이 완만하게 식는 것",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-01a3e18036e3",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "연착륙 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "물가가 치솟자 중앙은행이 금리를 여러 번 올렸어요. 그 뒤 물가는 내려왔지만 실업자가 크게 늘지 않고 성장도 멈추지 않았어요. 과열된 경기가 침체 없이 부드럽게 식은 이 상황을 뭐라고 할까요?",
+      "hint": "쿵 하고 떨어지지 않았어요.",
+      "choices": [
+        "연착륙",
+        "더블딥",
+        "호황",
+        "경기순환"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "더블딥",
+          "reason": "‘더블딥’의 뜻은 ‘경기침체에서 벗어나 잠시 회복하던 경제가 얼마 못 가 다시 침체에 빠지는 것’이에요."
+        },
+        {
+          "choice": "호황",
+          "reason": "‘호황’의 뜻은 ‘생산과 소비, 고용이 활발해 경제가 크게 확장된 국면’이에요."
+        },
+        {
+          "choice": "경기순환",
+          "reason": "‘경기순환’의 뜻은 ‘경제 활동이 확장과 수축을 되풀이하며 오르내리는 흐름’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-3dae72cabfd6",
+      "conceptId": "v1-harbor-3dae72cabfd6",
+      "number": 9802,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "더블딥",
+      "topic": "경제학",
+      "format": "single_choice",
+      "takeaway": "경기침체에서 벗어나 잠시 회복하던 경제가 얼마 못 가 다시 침체에 빠지는 것",
+      "explanation": "경기침체에서 벗어나 잠시 회복하던 경제가 얼마 못 가 다시 침체에 빠지는 것. 경기 그래프가 W자 모양을 그려 W자형 불황이라고도 불러요. 미국 경제는 1980년 상반기 침체에서 벗어나 빠르게 성장하다가 1981년 다시 침체에 빠졌어요. 잠깐의 반등이 진짜 회복인지는 지나고 나서야 판단할 수 있어요.",
+      "whyItMatters": "경기 그래프가 W자 모양을 그려 W자형 불황이라고도 불러요.",
+      "learning": {
+        "oneLine": "경기침체에서 벗어나 잠시 회복하던 경제가 얼마 못 가 다시 침체에 빠지는 것",
+        "why": "경기 그래프가 W자 모양을 그려 W자형 불황이라고도 불러요.",
+        "example": "미국 경제는 1980년 상반기 침체에서 벗어나 빠르게 성장하다가 1981년 다시 침체에 빠졌어요.",
+        "limit": "잠깐의 반등이 진짜 회복인지는 지나고 나서야 판단할 수 있어요."
+      },
+      "evidence": [
+        {
+          "label": "ko.wikipedia.org",
+          "url": "https://ko.wikipedia.org/wiki/더블딥",
+          "locator": "더블딥",
+          "checkedAt": "2026-12-15",
+          "claim": "경기침체에서 벗어나 잠시 회복하던 경제가 얼마 못 가 다시 침체에 빠지는 것",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-3dae72cabfd6",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "더블딥 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "경기침체에서 벗어나 몇 분기 성장하던 경제가 얼마 못 가 다시 침체에 빠져, 성장률 그래프가 W자 모양을 그렸어요. 이런 현상은?",
+      "hint": "골짜기가 두 개예요.",
+      "choices": [
+        "더블딥",
+        "대공황",
+        "석유파동",
+        "연착륙"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "대공황",
+          "reason": "‘대공황’의 뜻은 ‘1929년 미국 주가 폭락으로 시작해 1930년대 세계를 덮친 큰 불황’이에요."
+        },
+        {
+          "choice": "석유파동",
+          "reason": "‘석유파동’의 뜻은 ‘산유국의 공급 축소와 가격 인상으로 석유값이 급등해 세계 경제가 흔들린 사건’이에요."
+        },
+        {
+          "choice": "연착륙",
+          "reason": "‘연착륙’의 뜻은 ‘빠르게 성장하던 경기가 경기침체 없이 완만하게 식는 것’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-11c25b4d72a6",
+      "conceptId": "v1-harbor-11c25b4d72a6",
+      "number": 9803,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "경제고통지수",
+      "topic": "경제학",
+      "format": "single_choice",
+      "takeaway": "물가상승률과 실업률을 더해 국민이 느끼는 경제적 어려움을 나타낸 지표",
+      "explanation": "물가상승률과 실업률을 더해 국민이 느끼는 경제적 어려움을 나타낸 지표. 숫자 하나로 생활 형편이 얼마나 팍팍한지 가늠해 볼 수 있어요. 물가가 4% 오르고 실업률이 3%면 이 지수는 7이에요. 두 숫자를 단순히 더한 것이라 소득 감소나 빈부 격차 같은 다른 어려움은 담지 못해요.",
+      "whyItMatters": "숫자 하나로 생활 형편이 얼마나 팍팍한지 가늠해 볼 수 있어요.",
+      "learning": {
+        "oneLine": "물가상승률과 실업률을 더해 국민이 느끼는 경제적 어려움을 나타낸 지표",
+        "why": "숫자 하나로 생활 형편이 얼마나 팍팍한지 가늠해 볼 수 있어요.",
+        "example": "물가가 4% 오르고 실업률이 3%면 이 지수는 7이에요.",
+        "limit": "두 숫자를 단순히 더한 것이라 소득 감소나 빈부 격차 같은 다른 어려움은 담지 못해요."
+      },
+      "evidence": [
+        {
+          "label": "ko.wikipedia.org",
+          "url": "https://ko.wikipedia.org/wiki/경제고통지수",
+          "locator": "경제고통지수",
+          "checkedAt": "2026-12-15",
+          "claim": "물가상승률과 실업률을 더해 국민이 느끼는 경제적 어려움을 나타낸 지표",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-11c25b4d72a6",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "경제고통지수 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "올해 물가가 4% 오르고 실업률이 3%라서, 두 숫자를 더한 7이라는 값이 \"살기 팍팍하다\"는 기사에 실렸어요. 미국 경제학자 오쿤이 고안한 이 지표는?",
+      "hint": "물가 걱정과 일자리 걱정을 한 숫자로 합쳐요.",
+      "choices": [
+        "경제고통지수",
+        "1인당 GDP",
+        "실질GDP",
+        "기대인플레이션"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "1인당 GDP",
+          "reason": "‘1인당 GDP’의 뜻은 ‘국내총생산을 인구로 나눈 값’이에요."
+        },
+        {
+          "choice": "실질GDP",
+          "reason": "‘실질GDP’의 뜻은 ‘생산량을 기준 연도 가격으로 계산해 물가 변화를 뺀 국내총생산’이에요."
+        },
+        {
+          "choice": "기대인플레이션",
+          "reason": "‘기대인플레이션’의 뜻은 ‘사람들이 앞으로 물가가 얼마나 오를 것이라고 예상하는 정도’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-325a5764c8c8",
+      "conceptId": "v1-harbor-325a5764c8c8",
+      "number": 9804,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "기대인플레이션",
+      "topic": "경제학",
+      "format": "single_choice",
+      "takeaway": "사람들이 앞으로 물가가 얼마나 오를 것이라고 예상하는 정도",
+      "explanation": "사람들이 앞으로 물가가 얼마나 오를 것이라고 예상하는 정도. 물가가 오를 거라 믿으면 임금 인상 요구와 가격 인상이 앞당겨져 실제 물가를 끌어올릴 수 있어 중앙은행이 주의 깊게 살펴요. 설문에서 \"내년 물가가 3%는 오를 것\"이라는 답이 늘자 회사들도 미리 값을 올리기 시작했어요. 설문으로 재는 예상이라 사람마다 다르고 실제 물가와 어긋날 수 있어요.",
+      "whyItMatters": "물가가 오를 거라 믿으면 임금 인상 요구와 가격 인상이 앞당겨져 실제 물가를 끌어올릴 수 있어 중앙은행이 주의 깊게 살펴요.",
+      "learning": {
+        "oneLine": "사람들이 앞으로 물가가 얼마나 오를 것이라고 예상하는 정도",
+        "why": "물가가 오를 거라 믿으면 임금 인상 요구와 가격 인상이 앞당겨져 실제 물가를 끌어올릴 수 있어 중앙은행이 주의 깊게 살펴요.",
+        "example": "설문에서 \"내년 물가가 3%는 오를 것\"이라는 답이 늘자 회사들도 미리 값을 올리기 시작했어요.",
+        "limit": "설문으로 재는 예상이라 사람마다 다르고 실제 물가와 어긋날 수 있어요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Inflation",
+          "locator": "기대인플레이션",
+          "checkedAt": "2026-12-15",
+          "claim": "사람들이 앞으로 물가가 얼마나 오를 것이라고 예상하는 정도",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-325a5764c8c8",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "기대인플레이션 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "\"내년에도 물가가 3%는 오를 것\"이라고 믿는 사람이 늘자, 노동자는 임금을 더 올려 달라고 하고 가게는 미리 값을 올렸어요. 중앙은행이 설문으로 재며 주의 깊게 보는, 사람들이 예상하는 앞으로의 물가 상승률은?",
+      "hint": "실제로 오른 물가가 아니라 오를 거라는 예상이에요.",
+      "choices": [
+        "기대인플레이션",
+        "하이퍼인플레이션",
+        "애그플레이션",
+        "경제고통지수"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "하이퍼인플레이션",
+          "reason": "‘하이퍼인플레이션’의 뜻은 ‘물가가 걷잡을 수 없이 매우 빠르게 오르는 현상’이에요."
+        },
+        {
+          "choice": "애그플레이션",
+          "reason": "‘애그플레이션’의 뜻은 ‘곡물 같은 농산물 값이 크게 올라 전체 물가가 함께 오르는 현상’이에요."
+        },
+        {
+          "choice": "경제고통지수",
+          "reason": "‘경제고통지수’의 뜻은 ‘물가상승률과 실업률을 더해 국민이 느끼는 경제적 어려움을 나타낸 지표’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-88d22368a9dd",
+      "conceptId": "v1-harbor-88d22368a9dd",
+      "number": 9805,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "애그플레이션",
+      "topic": "경제학",
+      "format": "single_choice",
+      "takeaway": "곡물 같은 농산물 값이 크게 올라 전체 물가가 함께 오르는 현상",
+      "explanation": "곡물 같은 농산물 값이 크게 올라 전체 물가가 함께 오르는 현상. 사료와 가공식품 값까지 줄줄이 올라 식비 비중이 큰 가계에 부담이 커요. 가뭄으로 밀과 옥수수 값이 치솟자 빵, 라면, 고기 값이 잇따라 올랐어요. 날씨, 유가, 수요 변화처럼 원인이 여러 가지라 정책 하나로 막기 어려워요.",
+      "whyItMatters": "사료와 가공식품 값까지 줄줄이 올라 식비 비중이 큰 가계에 부담이 커요.",
+      "learning": {
+        "oneLine": "곡물 같은 농산물 값이 크게 올라 전체 물가가 함께 오르는 현상",
+        "why": "사료와 가공식품 값까지 줄줄이 올라 식비 비중이 큰 가계에 부담이 커요.",
+        "example": "가뭄으로 밀과 옥수수 값이 치솟자 빵, 라면, 고기 값이 잇따라 올랐어요.",
+        "limit": "날씨, 유가, 수요 변화처럼 원인이 여러 가지라 정책 하나로 막기 어려워요."
+      },
+      "evidence": [
+        {
+          "label": "ko.wikipedia.org",
+          "url": "https://ko.wikipedia.org/wiki/애그플레이션",
+          "locator": "애그플레이션",
+          "checkedAt": "2026-12-15",
+          "claim": "곡물 같은 농산물 값이 크게 올라 전체 물가가 함께 오르는 현상",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-88d22368a9dd",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "애그플레이션 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "큰 가뭄으로 밀과 옥수수 값이 치솟자 사료값이 올라 고기값이, 밀가루값이 올라 빵과 라면값이 줄줄이 올랐어요. 이처럼 농산물 값이 끌어올린 물가 상승은?",
+      "hint": "밭에서 시작된 물가 상승이에요.",
+      "choices": [
+        "애그플레이션",
+        "하이퍼인플레이션",
+        "석유파동",
+        "기대인플레이션"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "하이퍼인플레이션",
+          "reason": "‘하이퍼인플레이션’의 뜻은 ‘물가가 걷잡을 수 없이 매우 빠르게 오르는 현상’이에요."
+        },
+        {
+          "choice": "석유파동",
+          "reason": "‘석유파동’의 뜻은 ‘산유국의 공급 축소와 가격 인상으로 석유값이 급등해 세계 경제가 흔들린 사건’이에요."
+        },
+        {
+          "choice": "기대인플레이션",
+          "reason": "‘기대인플레이션’의 뜻은 ‘사람들이 앞으로 물가가 얼마나 오를 것이라고 예상하는 정도’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-55d8fd39d882",
+      "conceptId": "v1-harbor-55d8fd39d882",
+      "number": 9806,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "립스틱 효과",
+      "topic": "경제학",
+      "format": "single_choice",
+      "takeaway": "경기가 나쁠 때 큰돈이 드는 사치 대신 립스틱처럼 값싼 작은 사치 소비가 오히려 늘어난다는 가설",
+      "explanation": "경기가 나쁠 때 큰돈이 드는 사치 대신 립스틱처럼 값싼 작은 사치 소비가 오히려 늘어난다는 가설. 불황에도 작은 만족을 찾는 소비 심리를 설명하려는 말이에요. 미국 화장품 회사 에스티 로더의 레너드 로더가 2001년 테러 뒤 립스틱 판매가 늘었다고 말하면서 널리 알려졌어요. 이후 불황 때의 자료로는 잘 뒷받침되지 않았다는 분석도 있어 가설로 봐요.",
+      "whyItMatters": "불황에도 작은 만족을 찾는 소비 심리를 설명하려는 말이에요.",
+      "learning": {
+        "oneLine": "경기가 나쁠 때 큰돈이 드는 사치 대신 립스틱처럼 값싼 작은 사치 소비가 오히려 늘어난다는 가설",
+        "why": "불황에도 작은 만족을 찾는 소비 심리를 설명하려는 말이에요.",
+        "example": "미국 화장품 회사 에스티 로더의 레너드 로더가 2001년 테러 뒤 립스틱 판매가 늘었다고 말하면서 널리 알려졌어요.",
+        "limit": "이후 불황 때의 자료로는 잘 뒷받침되지 않았다는 분석도 있어 가설로 봐요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Lipstick_effect",
+          "locator": "립스틱 효과",
+          "checkedAt": "2026-12-15",
+          "claim": "경기가 나쁠 때 큰돈이 드는 사치 대신 립스틱처럼 값싼 작은 사치 소비가 오히려 늘어난다는 가설",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-55d8fd39d882",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "립스틱 효과 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "불경기에 월급이 줄자 명품 가방과 해외여행은 포기했지만, 대신 몇만 원짜리 고급 디저트나 화장품으로 기분을 내는 사람이 늘었어요. 큰 사치 대신 값싼 작은 사치가 잘 팔린다는 이 현상은?",
+      "hint": "작은 사치로 위로받아요.",
+      "choices": [
+        "립스틱 효과",
+        "사치재",
+        "대체재",
+        "필수재"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "사치재",
+          "reason": "‘사치재’의 뜻은 ‘소득이 늘어나는 비율보다 수요가 더 크게 늘어나는 상품’이에요."
+        },
+        {
+          "choice": "대체재",
+          "reason": "‘대체재’의 뜻은 ‘서로 대신 쓸 수 있어 한쪽 값이 오르면 다른 쪽을 더 찾게 되는 재화’이에요."
+        },
+        {
+          "choice": "필수재",
+          "reason": "‘필수재’의 뜻은 ‘소득이 늘어도 수요가 그보다 적은 비율로만 늘어나는, 생활에 꼭 필요한 상품’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-93a929deee4c",
+      "conceptId": "v1-harbor-93a929deee4c",
+      "number": 9807,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "긱 이코노미",
+      "topic": "경제학",
+      "format": "single_choice",
+      "takeaway": "회사에 정규직으로 소속되기보다 필요할 때마다 단기로 일을 맡아 건당 보수를 받는 방식이 늘어난 경제",
+      "explanation": "회사에 정규직으로 소속되기보다 필요할 때마다 단기로 일을 맡아 건당 보수를 받는 방식이 늘어난 경제. 일하는 시간과 장소를 고를 수 있지만 고용 안정과 사회보험 같은 보호에서 빠지기 쉬워요. 낮에는 회사원, 저녁에는 앱으로 배달 일을 받아 건당 돈을 벌어요. 이렇게 일하는 사람을 노동자로 볼지 자영업자로 볼지 나라마다 기준이 달라 논란이 이어져요.",
+      "whyItMatters": "일하는 시간과 장소를 고를 수 있지만 고용 안정과 사회보험 같은 보호에서 빠지기 쉬워요.",
+      "learning": {
+        "oneLine": "회사에 정규직으로 소속되기보다 필요할 때마다 단기로 일을 맡아 건당 보수를 받는 방식이 늘어난 경제",
+        "why": "일하는 시간과 장소를 고를 수 있지만 고용 안정과 사회보험 같은 보호에서 빠지기 쉬워요.",
+        "example": "낮에는 회사원, 저녁에는 앱으로 배달 일을 받아 건당 돈을 벌어요.",
+        "limit": "이렇게 일하는 사람을 노동자로 볼지 자영업자로 볼지 나라마다 기준이 달라 논란이 이어져요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Gig_economy",
+          "locator": "긱 이코노미",
+          "checkedAt": "2026-12-15",
+          "claim": "회사에 정규직으로 소속되기보다 필요할 때마다 단기로 일을 맡아 건당 보수를 받는 방식이 늘어난 경제",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-93a929deee4c",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "긱 이코노미 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "저녁마다 앱을 켜고 배달, 대리운전, 디자인 같은 일을 한 건씩 맡아 건당 보수를 받는 사람이 늘었어요. 정해진 회사 없이 단기 일감으로 버는 이런 경제를 뭐라고 할까요?",
+      "hint": "원래 공연 한 번 뛰는 걸 뜻하던 말이에요.",
+      "choices": [
+        "긱 이코노미",
+        "아웃소싱",
+        "크라우드펀딩",
+        "기본소득"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "아웃소싱",
+          "reason": "‘아웃소싱’의 뜻은 ‘회사가 직접 하던 일부 업무를 외부 전문 업체에 맡기는 것’이에요."
+        },
+        {
+          "choice": "크라우드펀딩",
+          "reason": "‘크라우드펀딩’의 뜻은 ‘인터넷으로 많은 사람에게서 조금씩 돈을 모아 사업이나 프로젝트를 하는 것’이에요."
+        },
+        {
+          "choice": "기본소득",
+          "reason": "‘기본소득’의 뜻은 ‘재산이나 일하는지와 관계없이 모든 사람에게 조건 없이 정기적으로 주는 현금’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-8179b49c6b9d",
+      "conceptId": "v1-harbor-8179b49c6b9d",
+      "number": 9808,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "제로섬 게임",
+      "topic": "경제학",
+      "format": "single_choice",
+      "takeaway": "한쪽이 얻는 만큼 다른 쪽이 잃어서 모두의 이득과 손실을 더하면 0이 되는 상황",
+      "explanation": "한쪽이 얻는 만큼 다른 쪽이 잃어서 모두의 이득과 손실을 더하면 0이 되는 상황. 자발적인 거래는 대개 양쪽 모두 이득을 보는 경우가 많다는 점과 대비돼요. 친구끼리 한 내기 윷놀이에서 누군가 딴 돈은 정확히 다른 사람이 잃은 돈이에요. 무역이나 거래를 이렇게만 보는 것은 흔한 오해로, 분업과 교환은 함께 이득을 만들 수 있어요.",
+      "whyItMatters": "자발적인 거래는 대개 양쪽 모두 이득을 보는 경우가 많다는 점과 대비돼요.",
+      "learning": {
+        "oneLine": "한쪽이 얻는 만큼 다른 쪽이 잃어서 모두의 이득과 손실을 더하면 0이 되는 상황",
+        "why": "자발적인 거래는 대개 양쪽 모두 이득을 보는 경우가 많다는 점과 대비돼요.",
+        "example": "친구끼리 한 내기 윷놀이에서 누군가 딴 돈은 정확히 다른 사람이 잃은 돈이에요.",
+        "limit": "무역이나 거래를 이렇게만 보는 것은 흔한 오해로, 분업과 교환은 함께 이득을 만들 수 있어요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Zero-sum_game",
+          "locator": "제로섬 게임",
+          "checkedAt": "2026-12-15",
+          "claim": "한쪽이 얻는 만큼 다른 쪽이 잃어서 모두의 이득과 손실을 더하면 0이 되는 상황",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-8179b49c6b9d",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "제로섬 게임 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "친구 넷이 돈내기 윷놀이를 했어요. 끝나고 따져 보니 누군가 딴 돈은 정확히 다른 사람이 잃은 돈이었어요. 전체 몫은 그대로인 채 한쪽의 이득이 곧 다른 쪽의 손실인 이런 상황은?",
+      "hint": "판 위의 돈은 늘지도 줄지도 않아요.",
+      "choices": [
+        "제로섬 게임",
+        "보이지 않는 손",
+        "인센티브",
+        "균형가격"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "보이지 않는 손",
+          "reason": "‘보이지 않는 손’의 뜻은 ‘각자 이익을 좇는 사람들의 거래가 의도하지 않게 사회 전체의 이익으로 이어진다는 애덤 스미스의 비유’이에요."
+        },
+        {
+          "choice": "인센티브",
+          "reason": "‘인센티브’의 뜻은 ‘사람의 행동을 어떤 방향으로 이끄는 보상이나 불이익’이에요."
+        },
+        {
+          "choice": "균형가격",
+          "reason": "‘균형가격’의 뜻은 ‘사려는 양과 팔려는 양이 같아지는 가격’이에요."
+        }
+      ]
     }
   ],
   "retired": [
+    {
+      "id": "v1-harbor-639115aaf0d4",
+      "conceptId": "v1-harbor-639115aaf0d4",
+      "number": 1093,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "물물교환",
+      "topic": "경제학",
+      "format": "single_choice",
+      "takeaway": "돈을 쓰지 않고 물건과 물건을 직접 맞바꾸는 거래",
+      "explanation": "돈을 쓰지 않고 물건과 물건을 직접 맞바꾸는 거래. 화폐가 생기기 전 사람들이 필요한 것을 얻던 방법이에요. 쌀 한 가마를 옷감 한 필과 바꿔요. 서로 원하는 물건이 딱 맞아야 해서 거래가 어려워요.",
+      "whyItMatters": "화폐가 생기기 전 사람들이 필요한 것을 얻던 방법이에요.",
+      "learning": {
+        "oneLine": "돈을 쓰지 않고 물건과 물건을 직접 맞바꾸는 거래",
+        "why": "화폐가 생기기 전 사람들이 필요한 것을 얻던 방법이에요.",
+        "example": "쌀 한 가마를 옷감 한 필과 바꿔요.",
+        "limit": "서로 원하는 물건이 딱 맞아야 해서 거래가 어려워요."
+      },
+      "evidence": [
+        {
+          "label": "ko.wikipedia.org",
+          "url": "https://ko.wikipedia.org/wiki/물물교환",
+          "locator": "물물교환",
+          "checkedAt": "2026-12-15",
+          "claim": "돈을 쓰지 않고 물건과 물건을 직접 맞바꾸는 거래",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-639115aaf0d4",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "물물교환 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "옛 장터에서 쌀 한 가마를 옷감 한 필과 바로 바꿨어요. 이런 거래 방식은?",
+      "hint": "화폐가 널리 쓰이기 전 방식이에요.",
+      "choices": [
+        "물물교환",
+        "중고거래",
+        "분업",
+        "무역"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "중고거래",
+          "reason": "‘중고거래’의 뜻은 ‘이미 사용했거나 소유했던 물건을 다시 사고파는 거래’이에요."
+        },
+        {
+          "choice": "분업",
+          "reason": "‘분업’의 뜻은 ‘일을 여러 단계로 나눠 사람마다 한 가지를 맡는 방식’이에요."
+        },
+        {
+          "choice": "무역",
+          "reason": "‘무역’의 뜻은 ‘나라 사이에서 재화와 서비스를 사고파는 활동’이에요."
+        }
+      ]
+    },
     {
       "id": "v1-harbor-87821c8c056a",
       "conceptId": "v1-harbor-87821c8c056a",
@@ -22653,6 +22728,306 @@
         {
           "choice": "보험금",
           "reason": "‘보험금’의 뜻은 ‘보험 사고 등 약정 조건에 따라 지급받는 돈’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-dd3678653f54",
+      "conceptId": "v1-harbor-dd3678653f54",
+      "number": 1194,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "실업",
+      "topic": "경제학",
+      "format": "single_choice",
+      "takeaway": "일할 뜻과 능력이 있는데도 일자리를 구하지 못한 상태",
+      "explanation": "일할 뜻과 능력이 있는데도 일자리를 구하지 못한 상태. 일하고 싶은 사람이 놀게 되니 개인과 경제 모두 손해예요. 졸업 후 몇 달째 일자리를 찾고 있지만 아직 구하지 못했어요. 일할 뜻이 없어 구직을 하지 않는 사람은 실업자로 세지 않아요.",
+      "whyItMatters": "일하고 싶은 사람이 놀게 되니 개인과 경제 모두 손해예요.",
+      "learning": {
+        "oneLine": "일할 뜻과 능력이 있는데도 일자리를 구하지 못한 상태",
+        "why": "일하고 싶은 사람이 놀게 되니 개인과 경제 모두 손해예요.",
+        "example": "졸업 후 몇 달째 일자리를 찾고 있지만 아직 구하지 못했어요.",
+        "limit": "일할 뜻이 없어 구직을 하지 않는 사람은 실업자로 세지 않아요."
+      },
+      "evidence": [
+        {
+          "label": "ko.wikipedia.org",
+          "url": "https://ko.wikipedia.org/wiki/실업",
+          "locator": "실업",
+          "checkedAt": "2026-12-15",
+          "claim": "일할 뜻과 능력이 있는데도 일자리를 구하지 못한 상태",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-dd3678653f54",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "실업 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "일할 뜻과 능력이 있어 석 달째 원서를 내고 있지만 아직 일자리를 얻지 못했어요. 통계에서 이 상태는?",
+      "hint": "일자리를 찾고 있다는 점이 중요해요.",
+      "choices": [
+        "실업",
+        "파업",
+        "중도해지",
+        "경기순환"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "파업",
+          "reason": "‘파업’의 뜻은 ‘노동자들이 근로 조건을 개선하려고 함께 일을 멈추는 것’이에요."
+        },
+        {
+          "choice": "중도해지",
+          "reason": "‘중도해지’의 뜻은 ‘정한 계약 기간이 끝나기 전에 계약을 마치는 일’이에요."
+        },
+        {
+          "choice": "경기순환",
+          "reason": "‘경기순환’의 뜻은 ‘경제 활동이 확장과 수축을 되풀이하며 오르내리는 흐름’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-40d4bea35e26",
+      "conceptId": "v1-harbor-40d4bea35e26",
+      "number": 1198,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "경쟁",
+      "topic": "경제학",
+      "format": "single_choice",
+      "takeaway": "여러 판매자가 고객을 얻으려고 값과 품질로 다투는 것",
+      "explanation": "여러 판매자가 고객을 얻으려고 값과 품질로 다투는 것. 값이 내려가고 품질이 좋아지게 하는 힘이에요. 새 카페가 생기자 동네 카페들이 커피값을 내리고 메뉴를 늘렸어요. 경쟁에서 밀린 기업은 문을 닫아 일자리가 줄 수 있어요.",
+      "whyItMatters": "값이 내려가고 품질이 좋아지게 하는 힘이에요.",
+      "learning": {
+        "oneLine": "여러 판매자가 고객을 얻으려고 값과 품질로 다투는 것",
+        "why": "값이 내려가고 품질이 좋아지게 하는 힘이에요.",
+        "example": "새 카페가 생기자 동네 카페들이 커피값을 내리고 메뉴를 늘렸어요.",
+        "limit": "경쟁에서 밀린 기업은 문을 닫아 일자리가 줄 수 있어요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Competition_(economics)",
+          "locator": "경쟁",
+          "checkedAt": "2026-12-15",
+          "claim": "여러 판매자가 고객을 얻으려고 값과 품질로 다투는 것",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-40d4bea35e26",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "경쟁 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "새 카페가 들어오자 기존 카페들이 값을 내리고 메뉴를 늘렸어요. 판매자 사이에 벌어진 이것은?",
+      "hint": "손님을 두고 벌어졌어요.",
+      "choices": [
+        "경쟁",
+        "진입장벽",
+        "인센티브",
+        "분업"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "진입장벽",
+          "reason": "‘진입장벽’의 뜻은 ‘새 기업이 시장에 들어오기 어렵게 만드는 요인’이에요."
+        },
+        {
+          "choice": "인센티브",
+          "reason": "‘인센티브’의 뜻은 ‘사람의 행동을 어떤 방향으로 이끄는 보상이나 불이익’이에요."
+        },
+        {
+          "choice": "분업",
+          "reason": "‘분업’의 뜻은 ‘일을 여러 단계로 나눠 사람마다 한 가지를 맡는 방식’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-9c090269017b",
+      "conceptId": "v1-harbor-9c090269017b",
+      "number": 1207,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "스타트업",
+      "topic": "경제학",
+      "format": "single_choice",
+      "takeaway": "새로운 기술이나 아이디어로 빠른 성장을 노리는 신생 기업",
+      "explanation": "새로운 기술이나 아이디어로 빠른 성장을 노리는 신생 기업. 혁신과 새 일자리를 만들어 내요. 대학생 세 명이 배달 앱을 만들어 회사를 세웠어요. 대부분은 몇 년 안에 문을 닫을 만큼 실패 위험이 커요.",
+      "whyItMatters": "혁신과 새 일자리를 만들어 내요.",
+      "learning": {
+        "oneLine": "새로운 기술이나 아이디어로 빠른 성장을 노리는 신생 기업",
+        "why": "혁신과 새 일자리를 만들어 내요.",
+        "example": "대학생 세 명이 배달 앱을 만들어 회사를 세웠어요.",
+        "limit": "대부분은 몇 년 안에 문을 닫을 만큼 실패 위험이 커요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Startup_company",
+          "locator": "스타트업",
+          "checkedAt": "2026-12-15",
+          "claim": "새로운 기술이나 아이디어로 빠른 성장을 노리는 신생 기업",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-9c090269017b",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "스타트업 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "대학생 세 명이 새 기술로 배달 앱을 만들고, 투자를 받아 빠른 성장을 노리는 회사를 세웠어요. 이런 회사는?",
+      "hint": "갓 생겼어요.",
+      "choices": [
+        "스타트업",
+        "다국적기업",
+        "공기업",
+        "협동조합"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "다국적기업",
+          "reason": "‘다국적기업’의 뜻은 ‘여러 나라에 공장, 지점, 자회사를 두고 국경을 넘어 생산하고 판매하는 기업’이에요."
+        },
+        {
+          "choice": "공기업",
+          "reason": "‘공기업’의 뜻은 ‘정부가 소유하거나 지배하면서 공공 서비스를 제공하는 기업’이에요."
+        },
+        {
+          "choice": "협동조합",
+          "reason": "‘협동조합’의 뜻은 ‘조합원들이 함께 돈을 내 소유하고 민주적으로 운영하는 사업체’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-be4db14bd64b",
+      "conceptId": "v1-harbor-be4db14bd64b",
+      "number": 1209,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "공공요금",
+      "topic": "경제학",
+      "format": "single_choice",
+      "takeaway": "전기, 수도, 가스, 대중교통처럼 정부가 정하거나 승인하는 요금",
+      "explanation": "전기, 수도, 가스, 대중교통처럼 정부가 정하거나 승인하는 요금. 생활에 꼭 필요해서 값을 시장에만 맡기지 않아요. 정부 승인을 거쳐 전기 요금이 올랐어요. 원가보다 낮게 묶어 두면 공기업 적자가 쌓일 수 있어요.",
+      "whyItMatters": "생활에 꼭 필요해서 값을 시장에만 맡기지 않아요.",
+      "learning": {
+        "oneLine": "전기, 수도, 가스, 대중교통처럼 정부가 정하거나 승인하는 요금",
+        "why": "생활에 꼭 필요해서 값을 시장에만 맡기지 않아요.",
+        "example": "정부 승인을 거쳐 전기 요금이 올랐어요.",
+        "limit": "원가보다 낮게 묶어 두면 공기업 적자가 쌓일 수 있어요."
+      },
+      "evidence": [
+        {
+          "label": "en.wikipedia.org",
+          "url": "https://en.wikipedia.org/wiki/Public_utility",
+          "locator": "공공요금",
+          "checkedAt": "2026-12-15",
+          "claim": "전기, 수도, 가스, 대중교통처럼 정부가 정하거나 승인하는 요금",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-be4db14bd64b",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "공공요금 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "전기, 수도, 가스, 대중교통처럼 정부가 정하거나 승인하는 요금을 뭐라고 할까요?",
+      "hint": "생활에 꼭 필요해 정부가 관리해요.",
+      "choices": [
+        "공공요금",
+        "관리비",
+        "부가가치세",
+        "임대료"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "관리비",
+          "reason": "‘관리비’의 뜻은 ‘건물과 공용 시설 관리 등에 드는 비용’이에요."
+        },
+        {
+          "choice": "부가가치세",
+          "reason": "‘부가가치세’의 뜻은 ‘생산과 유통의 각 단계에서 새로 더해진 가치에 매기는 세금’이에요."
+        },
+        {
+          "choice": "임대료",
+          "reason": "‘임대료’의 뜻은 ‘공간이나 물건을 빌려 쓰는 대가’이에요."
         }
       ]
     },
@@ -22878,6 +23253,231 @@
         {
           "choice": "구독",
           "reason": "‘구독’의 뜻은 ‘일정 기간이나 주기마다 이용 대가를 내는 서비스 방식’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-7dd07b6f04b8",
+      "conceptId": "v1-harbor-7dd07b6f04b8",
+      "number": 1246,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "브랜드",
+      "topic": "경제학",
+      "format": "single_choice",
+      "takeaway": "한 회사의 상품을 다른 회사 상품과 구별하게 해 주는 이름, 로고, 이미지",
+      "explanation": "한 회사의 상품을 다른 회사 상품과 구별하게 해 주는 이름, 로고, 이미지. 믿을 만한 브랜드는 소비자가 고르는 시간을 줄여 줘요. 같은 운동화라도 로고를 보고 어느 회사 제품인지 알아요. 이름값 때문에 품질보다 값이 비싸게 매겨지기도 해요.",
+      "whyItMatters": "믿을 만한 브랜드는 소비자가 고르는 시간을 줄여 줘요.",
+      "learning": {
+        "oneLine": "한 회사의 상품을 다른 회사 상품과 구별하게 해 주는 이름, 로고, 이미지",
+        "why": "믿을 만한 브랜드는 소비자가 고르는 시간을 줄여 줘요.",
+        "example": "같은 운동화라도 로고를 보고 어느 회사 제품인지 알아요.",
+        "limit": "이름값 때문에 품질보다 값이 비싸게 매겨지기도 해요."
+      },
+      "evidence": [
+        {
+          "label": "ko.wikipedia.org",
+          "url": "https://ko.wikipedia.org/wiki/브랜드",
+          "locator": "브랜드",
+          "checkedAt": "2026-12-15",
+          "claim": "한 회사의 상품을 다른 회사 상품과 구별하게 해 주는 이름, 로고, 이미지",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-7dd07b6f04b8",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "브랜드 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "로고만 봐도 어느 회사 운동화인지 알고, 같은 품질이어도 그 이름이 붙으면 더 비싸게 팔려요. 이것은?",
+      "hint": "회사와 상품을 알아보게 하는 표시예요.",
+      "choices": [
+        "브랜드",
+        "원산지",
+        "약관",
+        "진입장벽"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "원산지",
+          "reason": "‘원산지’의 뜻은 ‘상품이 생산되거나 충분한 가공을 거친 지역’이에요."
+        },
+        {
+          "choice": "약관",
+          "reason": "‘약관’의 뜻은 ‘사업자가 여러 계약에 쓰려고 미리 정한 계약 내용’이에요."
+        },
+        {
+          "choice": "진입장벽",
+          "reason": "‘진입장벽’의 뜻은 ‘새 기업이 시장에 들어오기 어렵게 만드는 요인’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-71283bb88ddc",
+      "conceptId": "v1-harbor-71283bb88ddc",
+      "number": 1248,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "도시화",
+      "topic": "경제학",
+      "format": "single_choice",
+      "takeaway": "일자리와 생활을 찾아 사람들이 도시로 몰리며 도시 인구 비중이 커지는 현상",
+      "explanation": "일자리와 생활을 찾아 사람들이 도시로 몰리며 도시 인구 비중이 커지는 현상. 산업화와 함께 생산과 소비가 도시에 모여요. 1960~70년대 많은 사람이 농촌을 떠나 서울로 옮겨 왔어요. 집값 상승, 교통 혼잡, 농촌 인구 감소 같은 문제가 생겨요.",
+      "whyItMatters": "산업화와 함께 생산과 소비가 도시에 모여요.",
+      "learning": {
+        "oneLine": "일자리와 생활을 찾아 사람들이 도시로 몰리며 도시 인구 비중이 커지는 현상",
+        "why": "산업화와 함께 생산과 소비가 도시에 모여요.",
+        "example": "1960~70년대 많은 사람이 농촌을 떠나 서울로 옮겨 왔어요.",
+        "limit": "집값 상승, 교통 혼잡, 농촌 인구 감소 같은 문제가 생겨요."
+      },
+      "evidence": [
+        {
+          "label": "ko.wikipedia.org",
+          "url": "https://ko.wikipedia.org/wiki/도시화",
+          "locator": "도시화",
+          "checkedAt": "2026-12-15",
+          "claim": "일자리와 생활을 찾아 사람들이 도시로 몰리며 도시 인구 비중이 커지는 현상",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-71283bb88ddc",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "도시화 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "1960~70년대 많은 사람이 일자리를 찾아 농촌을 떠나 서울로 옮겨 왔어요. 도시 인구 비중이 커지는 이 현상은?",
+      "hint": "사람과 공장이 도시로 모여요.",
+      "choices": [
+        "도시화",
+        "세계화",
+        "리쇼어링",
+        "경제성장"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "세계화",
+          "reason": "‘세계화’의 뜻은 ‘상품, 자본, 사람, 정보가 국경을 넘어 활발히 오가며 세계 경제가 하나로 묶여 가는 현상’이에요."
+        },
+        {
+          "choice": "리쇼어링",
+          "reason": "‘리쇼어링’의 뜻은 ‘해외로 옮겼던 생산 시설을 다시 자기 나라로 들여오는 것’이에요."
+        },
+        {
+          "choice": "경제성장",
+          "reason": "‘경제성장’의 뜻은 ‘한 나라가 생산하는 재화와 서비스의 양이 시간이 지나며 늘어나는 것’이에요."
+        }
+      ]
+    },
+    {
+      "id": "v1-harbor-b63515dca2bd",
+      "conceptId": "v1-harbor-b63515dca2bd",
+      "number": 1257,
+      "regionId": "harbor",
+      "difficulty": "bronze",
+      "title": "파업",
+      "topic": "경제학",
+      "format": "single_choice",
+      "takeaway": "노동자들이 근로 조건을 개선하려고 함께 일을 멈추는 것",
+      "explanation": "노동자들이 근로 조건을 개선하려고 함께 일을 멈추는 것. 노동자가 사용자와 협상할 때 쓰는 힘이에요. 임금 인상 협상이 결렬되자 노동조합이 일손을 놓았어요. 법이 정한 절차를 따라야 하고 생산 차질로 손실이 생겨요.",
+      "whyItMatters": "노동자가 사용자와 협상할 때 쓰는 힘이에요.",
+      "learning": {
+        "oneLine": "노동자들이 근로 조건을 개선하려고 함께 일을 멈추는 것",
+        "why": "노동자가 사용자와 협상할 때 쓰는 힘이에요.",
+        "example": "임금 인상 협상이 결렬되자 노동조합이 일손을 놓았어요.",
+        "limit": "법이 정한 절차를 따라야 하고 생산 차질로 손실이 생겨요."
+      },
+      "evidence": [
+        {
+          "label": "ko.wikipedia.org",
+          "url": "https://ko.wikipedia.org/wiki/파업",
+          "locator": "파업",
+          "checkedAt": "2026-12-15",
+          "claim": "노동자들이 근로 조건을 개선하려고 함께 일을 멈추는 것",
+          "access": "body-read"
+        }
+      ],
+      "prototypeEnabled": true,
+      "published": false,
+      "review": {
+        "status": "editorial-reviewed",
+        "factChecked": true,
+        "distractorsChecked": true,
+        "gradeReviewed": true,
+        "gradeCalibrated": false,
+        "gradeReviewMode": "editorial-provisional",
+        "learningUsefulnessChecked": true,
+        "reviewedBy": "Codex AI content editor / harbor",
+        "reviewedAt": "2026-12-15"
+      },
+      "art": {
+        "id": "v1-harbor-b63515dca2bd",
+        "motif": "house",
+        "companion": "ledger",
+        "palette": "harbor",
+        "composition": 1,
+        "brief": "파업 카드",
+        "status": "modular-vector-draft"
+      },
+      "prompt": "임금 협상이 깨지자 노동조합원들이 함께 일손을 놓고 공장을 멈췄어요. 이것은?",
+      "hint": "일자리를 잃은 게 아니에요.",
+      "choices": [
+        "파업",
+        "실업",
+        "아웃소싱",
+        "민영화"
+      ],
+      "correct": 0,
+      "quizTitle": "이 장면의 이름",
+      "distractorNotes": [
+        {
+          "choice": "실업",
+          "reason": "‘실업’의 뜻은 ‘일할 뜻과 능력이 있는데도 일자리를 구하지 못한 상태’이에요."
+        },
+        {
+          "choice": "아웃소싱",
+          "reason": "‘아웃소싱’의 뜻은 ‘회사가 직접 하던 일부 업무를 외부 전문 업체에 맡기는 것’이에요."
+        },
+        {
+          "choice": "민영화",
+          "reason": "‘민영화’의 뜻은 ‘정부나 공기업이 하던 사업을 민간 기업에 넘기는 것’이에요."
         }
       ]
     }

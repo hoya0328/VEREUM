@@ -32,7 +32,7 @@ if (draftFixture) {
     explorationCards,
   );
 }
-const total = discovery ? 1878 : 900;
+const total = discovery ? 1608 : 900;
 const activeRegions = [...new Set(catalog.active.map((question) => question.regionId))];
 const gradeCount = (regionId, difficulty) =>
   catalog.active.filter((question) => question.regionId === regionId && question.difficulty === difficulty).length;
