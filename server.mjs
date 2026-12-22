@@ -48,7 +48,7 @@ export async function createApp({
   const setGuestCookie = (res, token) =>
     res.setHeader(
       'Set-Cookie',
-      `aneun_guest=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=31536000${publicOrigin ? '; Secure' : ''}`,
+      `aneun_guest=${token ?? ''}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${token ? 31536000 : 0}${publicOrigin ? '; Secure' : ''}`,
     );
   const server = http.createServer(async (req, res) => {
     const send = (status, value) => {
@@ -154,7 +154,15 @@ export async function createApp({
             '연결된 기록이 바뀌었어요. 새로 확인한 뒤 저장해주세요.',
             409,
           );
-        const { value, headers } = dispatchApi({ game, id, method: req.method, path, body });
+        const { value, headers = {}, session } = dispatchApi({
+          game,
+          id,
+          token: cookie,
+          method: req.method,
+          path,
+          body,
+        });
+        if (session !== undefined) setGuestCookie(res, session);
         for (const [name, value] of Object.entries(headers)) res.setHeader(name, value);
         return send(200, value);
       }
