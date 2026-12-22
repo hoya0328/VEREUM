@@ -252,6 +252,9 @@ nav.tabbar svg { width: 21px; height: 21px; fill: none; stroke: currentColor; st
 
 /* 연속 기록, 내일 안내, 묶음 완성, 터지는 효과 */
 .streak { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; font-weight: 700; color: var(--ink); }
+.mend { display: grid; gap: 2px; width: 100%; margin-top: 10px; padding: 12px 14px; border-radius: 14px; background: var(--surface-1); text-align: left; min-height: var(--tap); }
+.mend b { font-size: 14px; color: var(--ink); }
+.mend span { font-size: 13px; color: var(--ink-3); }
 .streak i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent, #e8b04a); box-shadow: 0 0 10px var(--accent, #e8b04a); }
 .tomorrow { margin-top: 12px; font-size: 14px; color: #d6d4cf; line-height: 1.5; }
 .complete { margin-top: 10px; border-radius: 18px; padding: 16px; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 40%, #000), var(--surface-1)); display: grid; gap: 4px; }

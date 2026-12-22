@@ -11,6 +11,7 @@ export function dispatchApi({ game, id, method, path, body = {} }) {
   else if (req.method === 'POST' && path === '/api/edition/daily') value = game.editionDaily(id);
   else if (req.method === 'POST' && path === '/api/edition/rounds')
     value = game.editionRound(id, body.regionId ?? null);
+  else if (req.method === 'POST' && path === '/api/edition/mend') value = game.editionMend(id);
   else if (req.method === 'POST' && path === '/api/edition/favorites')
     value = game.editionFavorites(id, body.categories);
   else if (req.method === 'POST' && path === '/api/edition/recall')

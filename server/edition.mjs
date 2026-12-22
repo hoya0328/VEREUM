@@ -13,6 +13,7 @@ export const EDITION_RULES = Object.freeze({
   setSize: 6,
   recallAfterDays: 7,
   recentCards: 6,
+  mendReviewCards: 3, // 끊긴 연속 기록을 되살릴 때 복습할 카드 수(한 달에 한 번)
   solvedRateMinPlayers: 10, // 이보다 적게 풀린 문제는 비율을 숨겨요(몇 명만으로 단정하지 않게)
 });
 export const isEditionMode = (mode) => typeof mode === 'string' && mode.startsWith('edition-');
@@ -42,6 +43,9 @@ export function installEdition(game) {
     round_id TEXT NOT NULL REFERENCES edition_rounds(id), idx INTEGER NOT NULL, card_id TEXT NOT NULL,
     encounter_id TEXT, PRIMARY KEY(round_id,idx)
   ); CREATE INDEX IF NOT EXISTS edition_rounds_by_player ON edition_rounds(player_id,day);
+  CREATE TABLE IF NOT EXISTS edition_mends(
+    player_id TEXT NOT NULL REFERENCES players(id), day TEXT NOT NULL, made_on TEXT NOT NULL, PRIMARY KEY(player_id,day)
+  );
   CREATE TABLE IF NOT EXISTS edition_prefs(
     player_id TEXT PRIMARY KEY REFERENCES players(id), categories TEXT NOT NULL, updated_at INTEGER NOT NULL
   );
@@ -401,27 +405,50 @@ export function editionHome(game, id) {
 
 // 한국 날짜 기준으로 하루 이상 문제를 끝낸 날이 며칠 이어졌는지 세요. 오늘 아직 안 했어도
 // 어제까지의 기록은 안 끊겨요. 벌칙은 없고 숫자만 있어요.
-// 주(월~일)마다 하루는 빠져도 기록이 이어져요(쉬는 날). 쉬는 날은 날수에 더하지 않아요.
+// 주(월~일)마다 하루는 빠져도 기록이 이어져요(쉬는 날). 쉬는 날과 되살린 날은 날수에 더하지 않아요.
+// 되살리기: 어제가 끊겼으면 카드 몇 장을 복습하고 어제를 이어 붙여요. 한 달에 한 번, 포인트는 없어요.
 export function streakOf(game, id, day) {
   const days = new Set(
     game.all(`SELECT DISTINCT day FROM explore_encounters WHERE player_id=? AND phase IN (${TERMINAL_SQL}) AND day<=?`, id, day).map((r) => r.day),
   );
-  // end에서 거꾸로 세요. 빠진 날은 그 주에 처음이고 바로 앞날을 했으면 쉬는 날로 넘겨요.
-  const back = (end) => {
+  const mended = new Set(game.all('SELECT day FROM edition_mends WHERE player_id=?', id).map((r) => r.day));
+  const yesterday = dayString(dayNumber(day) - 1);
+  // end에서 거꾸로 세요. 빠진 날은 그 주에 처음이고 바로 앞날이 이어져 있으면 쉬는 날로 넘겨요.
+  const back = (end, extra = null) => {
     let n = 0;
     const rested = new Set();
+    const covered = (s) => days.has(s) || mended.has(s) || s === extra;
     for (let d = dayNumber(end); ; d -= 1) {
       const s = dayString(d);
       if (days.has(s)) n++;
-      else if (!rested.has(weekMonday(s)) && days.has(dayString(d - 1))) rested.add(weekMonday(s));
+      else if (mended.has(s) || s === extra) continue;
+      else if (!rested.has(weekMonday(s)) && covered(dayString(d - 1))) rested.add(weekMonday(s));
       else break;
     }
     return { n, rested };
   };
-  const now = back(days.has(day) ? day : dayString(dayNumber(day) - 1));
+  const end = days.has(day) ? day : yesterday;
+  const now = back(end);
   let best = now.n;
   for (const d of days) if (!days.has(dayString(dayNumber(d) + 1))) best = Math.max(best, back(d).n);
-  return { current: now.n, best, todayDone: days.has(day), restUsed: now.rested.has(weekMonday(day)) };
+  const usedThisMonth = game.one('SELECT 1 FROM edition_mends WHERE player_id=? AND substr(made_on,1,7)=? LIMIT 1', id, day.slice(0, 7));
+  const restore = days.has(yesterday) || mended.has(yesterday) || usedThisMonth ? 0 : back(end, yesterday).n;
+  const canMend = restore > now.n && pools(game, id).owned.size >= EDITION_RULES.mendReviewCards;
+  return {
+    current: now.n,
+    best,
+    todayDone: days.has(day),
+    restUsed: now.rested.has(weekMonday(day)),
+    mend: canMend ? { restores: restore, cards: EDITION_RULES.mendReviewCards } : null,
+  };
+}
+
+export function mendStreak(game, id) {
+  game.player(id);
+  const day = serviceDay(game.now());
+  if (!streakOf(game, id, day).mend) fail('CANNOT_MEND', '지금은 되살릴 기록이 없어요.');
+  game.run('INSERT INTO edition_mends(player_id,day,made_on) VALUES(?,?,?)', id, dayString(dayNumber(day) - 1), day);
+  return { streak: streakOf(game, id, day) };
 }
 
 // ---- 모음(주인에게만 보여요. 못 얻은 카드의 이름은 절대 안 보내요) ------------------------

@@ -129,7 +129,7 @@ export function today(home, { hour = 12, recallOpen = false, welcome = false } =
   const srTitle = daily.state === 'new' || daily.state === 'open' ? '' : '<h1 class="sr">오늘의 한 장</h1>';
 
   return `<div class="scroll home"><div class="head"><span class="logo">VEREUM</span><small>${dateLabel(home.day)}</small></div>${srTitle}
-    ${welcomeBox}<div class="cols"><div class="col-a"><p class="greet">${greeting(hour)}. 오늘의 이야기예요.</p>${streakText ? `<p class="streak" role="status"><i></i>${esc(streakText)}</p>` : ''}${weekStrip(week)}${todayTop(home, resume)}</div><div class="col-b">${shelfRail}${stories}${recallBlock}${reviewBlock}${collect}${weeklyBanner}</div></div></div>${nav('today')}`;
+    ${welcomeBox}<div class="cols"><div class="col-a"><p class="greet">${greeting(hour)}. 오늘의 이야기예요.</p>${streakText ? `<p class="streak" role="status"><i></i>${esc(streakText)}</p>` : ''}${streak?.mend ? `<button type="button" class="mend" data-action="mend-start"><b>어제 기록이 끊겼어요</b><span>카드 ${streak.mend.cards}장을 복습하면 ${streak.mend.restores}일 기록을 되살려요. 한 달에 한 번이에요.</span></button>` : ''}${weekStrip(week)}${todayTop(home, resume)}</div><div class="col-b">${shelfRail}${stories}${recallBlock}${reviewBlock}${collect}${weeklyBanner}</div></div></div>${nav('today')}`;
 }
 
 // ---- 처음 온 사람: 시작 화면 → 튜토리얼 3장 → 첫 문제 ---------------------------------------
@@ -329,9 +329,10 @@ export function review({ card, step, total, revealed }) {
       : '<button type="button" class="primary" data-action="review-reveal">정답 보기</button>'}</div>`;
 }
 
-export function reviewEnd({ total, again }) {
+export function reviewEnd({ total, again, mended = null }) {
   return `<div class="scroll">${logoHead}
     <h1 class="headline">${total}장을 다시 읽었어요</h1>
+    ${mended ? `<p class="streak" role="status"><i></i>연속 기록을 되살렸어요. ${mended}일째예요.</p>` : ''}
     <p class="lede">${again ? `다시 볼 말이 ${again}개 남았어요. 다음 복습에서 먼저 나와요.` : '모두 기억하고 있었어요.'}</p>
     </div><div class="dock"><button type="button" class="primary" data-action="go" data-to="today">오늘 화면으로</button><button type="button" class="ghost" data-action="review-start">한 번 더 복습하기</button></div>`;
 }

@@ -273,15 +273,16 @@ function againSet() {
   }
 }
 
-async function startReview() {
+async function startReview({ mend = false } = {}) {
   await loadShelf();
   const mine = S.shelf.cards.filter((c) => c.owned).map((c) => c.id);
   if (!mine.length) return showToday();
   const again = againSet();
   mine.sort(() => Math.random() - 0.5);
   // "다시 볼래요"로 표시한 카드를 먼저, 그다음 나머지를 합쳐서 한 번에 8장까지.
-  const queue = [...mine.filter((id) => again.has(id)), ...mine.filter((id) => !again.has(id))].slice(0, 8);
-  S.review = { queue, i: 0, revealed: false, card: null, again: 0 };
+  const size = mend ? S.home.streak.mend.cards : 8;
+  const queue = [...mine.filter((id) => again.has(id)), ...mine.filter((id) => !again.has(id))].slice(0, size);
+  S.review = { queue, i: 0, revealed: false, card: null, again: 0, mend };
   return showReview();
 }
 
@@ -289,7 +290,10 @@ async function showReview() {
   const r = S.review;
   if (r.i >= r.queue.length) {
     S.screen = 'review-end';
-    return paint(view.reviewEnd({ total: r.queue.length, again: r.again }));
+    // 기록 되살리기는 복습을 끝까지 마쳤을 때만 서버에 알려요(서버가 한 달 1번을 지켜요).
+    const mended = r.mend ? (await api('/edition/mend', {})).streak.current : null;
+    if (r.mend) (r.mend = false), await loadHome();
+    return paint(view.reviewEnd({ total: r.queue.length, again: r.again, mended }));
   }
   if (!r.revealed) r.card = await api(`/explore/cards/${encodeURIComponent(r.queue[r.i])}`);
   S.screen = 'review';
@@ -394,7 +398,8 @@ const ACTIONS = Object.assign(Object.create(null), {
     S.canInstall = false;
     return showMe();
   },
-  'review-start': startReview,
+  'review-start': () => startReview(),
+  'mend-start': () => startReview({ mend: true }),
   'review-end': showToday,
   'review-reveal'() {
     S.review.revealed = true;

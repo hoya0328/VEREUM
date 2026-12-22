@@ -196,23 +196,23 @@ test('edition: streak counts consecutive finished days, survives an unplayed tod
   const { game, id, advance: ms } = setup(t);
   const advance = (n) => ms(n * 86_400_000);
   const play = () => missFully(game, id, game.editionDaily(id).encounter);
-  assert.deepEqual(game.editionHome(id).streak, { current: 0, best: 0, todayDone: false, restUsed: false });
+  assert.deepEqual(game.editionHome(id).streak, { current: 0, best: 0, todayDone: false, restUsed: false, mend: null });
   play();
-  assert.deepEqual(game.editionHome(id).streak, { current: 1, best: 1, todayDone: true, restUsed: false });
+  assert.deepEqual(game.editionHome(id).streak, { current: 1, best: 1, todayDone: true, restUsed: false, mend: null });
   advance(1);
-  assert.deepEqual(game.editionHome(id).streak, { current: 1, best: 1, todayDone: false, restUsed: false }, 'today unplayed keeps yesterday\'s run');
+  assert.deepEqual(game.editionHome(id).streak, { current: 1, best: 1, todayDone: false, restUsed: false, mend: null }, 'today unplayed keeps yesterday\'s run');
   play();
   advance(1);
   play();
   assert.equal(game.editionHome(id).streak.current, 3); // Wed-Fri
   advance(2); // Sunday; Saturday was skipped
-  assert.deepEqual(game.editionHome(id).streak, { current: 3, best: 3, todayDone: false, restUsed: true }, 'one missed day a week is a rest day');
+  assert.deepEqual(game.editionHome(id).streak, { current: 3, best: 3, todayDone: false, restUsed: true, mend: null }, 'one missed day a week is a rest day');
   play();
-  assert.deepEqual(game.editionHome(id).streak, { current: 4, best: 4, todayDone: true, restUsed: true });
+  assert.deepEqual(game.editionHome(id).streak, { current: 4, best: 4, todayDone: true, restUsed: true, mend: null });
   advance(3); // Wednesday; Monday and Tuesday both missed
-  assert.deepEqual(game.editionHome(id).streak, { current: 0, best: 4, todayDone: false, restUsed: false });
+  assert.deepEqual(game.editionHome(id).streak, { current: 0, best: 4, todayDone: false, restUsed: false, mend: null });
   play();
-  assert.deepEqual(game.editionHome(id).streak, { current: 1, best: 4, todayDone: true, restUsed: false });
+  assert.deepEqual(game.editionHome(id).streak, { current: 1, best: 4, todayDone: true, restUsed: false, mend: null });
 });
 
 test('edition: a 30-day player who wins everything never errors keeps every earned card on the shelf and a 30-day streak', (t) => {
@@ -333,4 +333,23 @@ test('edition: solved rate counts each player first meeting, and stays hidden un
   }
   meet(game.identify('a'.repeat(64)), 'won', '[0,1]', 1); // won with the hint: not first-try
   assert.equal(solvedRate(game, card), 36, '4 of 11 first meetings were first-try wins');
+});
+
+test('edition: a broken streak can be mended once a month after reviewing cards, without counting the mended day', (t) => {
+  const { game, id, advance: ms } = setup(t); // starts on a Wednesday
+  const advance = (n) => ms(n * 86_400_000);
+  finishDaily(game, id);
+  const round = game.editionRound(id, null).round;
+  for (let next = game.editionNext(id, round.id); next.encounter; next = game.editionNext(id, round.id)) win(game, id, next.encounter);
+  advance(1);
+  finishDaily(game, id); // Thursday
+  assert.throws(() => game.editionMend(id), (e) => e.code === 'CANNOT_MEND', 'nothing to mend while the run is alive');
+  advance(3); // Sunday: Friday and Saturday were missed
+  const broken = game.editionHome(id).streak;
+  assert.equal(broken.current, 0);
+  assert.deepEqual(broken.mend, { restores: 2, cards: EDITION_RULES.mendReviewCards }, 'Saturday mended, Friday becomes the rest day');
+  assert.deepEqual(game.editionMend(id).streak, { current: 2, best: 2, todayDone: false, restUsed: true, mend: null });
+  assert.throws(() => game.editionMend(id), (e) => e.code === 'CANNOT_MEND');
+  finishDaily(game, id);
+  assert.equal(game.editionHome(id).streak.current, 3, 'the mended day itself is not counted');
 });
