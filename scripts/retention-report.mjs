@@ -4,17 +4,16 @@ import { DatabaseSync } from 'node:sqlite';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { serviceDay } from '../server/content.mjs';
-
-const dayNo = (d) => Date.parse(`${d}T00:00:00Z`) / 86_400_000;
+import { dayNumber } from '../server/edition.mjs';
 
 // rows: [{ player, day }] 끝까지 푼 문제가 있는 날. today: 'YYYY-MM-DD'.
 export function retentionReport(rows, today) {
   const byPlayer = new Map();
   for (const { player, day } of rows) {
     if (!byPlayer.has(player)) byPlayer.set(player, new Set());
-    byPlayer.get(player).add(dayNo(day));
+    byPlayer.get(player).add(dayNumber(day));
   }
-  const now = dayNo(today);
+  const now = dayNumber(today);
   const back = (n) => {
     let eligible = 0, returned = 0;
     for (const days of byPlayer.values()) {

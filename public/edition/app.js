@@ -17,7 +17,7 @@ const DAY = 86_400_000;
 const TERMINAL = ['won', 'lost', 'revealed']; // 문제가 끝난 상태들
 
 // 지금 화면이 알고 있는 것들. 서버가 진짜 주인이라 새로 받으면 덮어써요.
-const S = { home: null, screen: 'today', encounter: null, round: null, shelf: null, filter: 'all', detail: null, week: null, weekId: null, recallOpen: false, busy: false, introFav: [] };
+const S = { home: null, screen: 'today', encounter: null, round: null, shelf: null, filter: 'all', detail: null, week: null, weekId: null, recallOpen: false, busy: false, introStep: 0, introFav: [] };
 const request = createApiClient({ getRecordScope: () => S.home?.recordScope });
 // 카드에 범주(category)가 있으면 화면은 지역 대신 범주로 묶어요.
 const regroup = (x) => {
@@ -29,6 +29,7 @@ const regroup = (x) => {
   return x;
 };
 const api = async (...args) => regroup(await request(...args));
+const toggled = (list, item) => (list.includes(item) ? list.filter((x) => x !== item) : [...list, item]);
 
 document.body.insertAdjacentHTML('afterbegin', frameSprite());
 applyReadingSize(loadReadingSize());
@@ -291,9 +292,14 @@ async function showReview() {
   if (r.i >= r.queue.length) {
     S.screen = 'review-end';
     // 기록 되살리기는 복습을 끝까지 마쳤을 때만 서버에 알려요(서버가 한 달 1번을 지켜요).
-    const mended = r.mend ? (await api('/edition/mend', {})).streak.current : null;
-    if (r.mend) (r.mend = false), await loadHome();
-    return paint(view.reviewEnd({ total: r.queue.length, again: r.again, mended }));
+    // 실패해도(이미 되살림·날짜 바뀜) 복습은 끝난 것으로 보여 줘요. 다시 시도하면 같은 오류만 반복돼요.
+    let mended = null, mendFailed = false;
+    if (r.mend) {
+      r.mend = false;
+      mended = await api('/edition/mend', {}).then((x) => x.streak.current, () => ((mendFailed = true), null));
+      await loadHome();
+    }
+    return paint(view.reviewEnd({ total: r.queue.length, again: r.again, mended, mendFailed }));
   }
   if (!r.revealed) r.card = await api(`/explore/cards/${encodeURIComponent(r.queue[r.i])}`);
   S.screen = 'review';
@@ -348,12 +354,11 @@ const ACTIONS = Object.assign(Object.create(null), {
     return GO[to]();
   },
   // 시작 화면(0)과 튜토리얼(1~3). 서버 기록은 건드리지 않아요.
-  intro: (el) => paint(Number(el.dataset.step) ? view.intro(Number(el.dataset.step), S.introFav) : view.start()),
+  intro: (el) => ((S.introStep = Number(el.dataset.step)), paint(S.introStep ? view.intro(S.introStep, S.introFav) : view.start())),
   // 튜토리얼 마지막 장의 관심 분야는 시작할 때 한 번에 저장해요.
   'intro-fav'(el) {
-    const c = el.dataset.category;
-    S.introFav = S.introFav.includes(c) ? S.introFav.filter((x) => x !== c) : [...S.introFav, c];
-    paint(view.intro(Number(root.querySelector('.dots')?.querySelectorAll('i').length), S.introFav), { keep: true });
+    S.introFav = toggled(S.introFav, el.dataset.category);
+    paint(view.intro(S.introStep, S.introFav), { keep: true });
   },
   async begin() {
     store.set('vereum-edition-seen', '1');
@@ -388,10 +393,7 @@ const ACTIONS = Object.assign(Object.create(null), {
   theme: (el) => (setTheme(el.dataset.themeId), showMe()),
   // 관심 분야: 누를 때마다 켜고 끄고, 서버가 저장한 값으로 다시 그려요.
   async favorite(el) {
-    const now = new Set(S.home.favorites ?? []);
-    if (now.has(el.dataset.category)) now.delete(el.dataset.category);
-    else now.add(el.dataset.category);
-    await api('/edition/favorites', { categories: [...now] });
+    await api('/edition/favorites', { categories: toggled(S.home.favorites ?? [], el.dataset.category) });
     await loadHome();
     return showMe({ keep: true });
   },
