@@ -3,7 +3,7 @@
 import { CATEGORIES, TIERS, escapeHtml as esc, cardBack, cardFront, emptySlot, cardNumber, ownArt } from './edition-card.js';
 import { accountPanel } from './account-screens.js';
 
-export const REGION_ORDER = ['economics', 'finance', 'investment', 'civil-law', 'psychology'];
+export const REGION_ORDER = ['economics', 'finance', 'investment', 'civil-law', 'psychology', 'korean-history', 'world-history', 'world-geography', 'astronomy', 'biology'];
 const DAYS = ['월', '화', '수', '목', '금', '토', '일']; // 한 주 막대는 월요일부터
 const WEEKDAY = ['일', '월', '화', '수', '목', '금', '토']; // Date.getUTCDay() 순서
 const DAY = 86_400_000;
@@ -25,7 +25,7 @@ export const splitPrompt = (prompt) => {
 
 const tag = (regionId, difficulty) => `<span class="tag" data-region="${regionId}"><i></i>${CATEGORIES[regionId]} ${TIERS[difficulty].name}</span>`;
 const bar = (value, max) => `<progress value="${value}" max="${max}" aria-label="${value}/${max}">${value}/${max}</progress>`;
-// 모은 칸은 그 카드 그림을, 빈 칸은 점선만 보여줘요(아직 안 모은 카드 이름은 숨겨요).
+// 모은 칸은 그 카드 그림을, 빈 칸은 VEREUM 표시만 보여줘요(아직 안 모은 카드 이름은 숨겨요).
 const boxes = (cards) => `<div class="boxes">${cards.map((card) => (card ? `<i class="on">${card.id && ownArt(card) ? `<img src="${ownArt(card)}" alt="${esc(card.title ?? '')}">` : ''}</i>` : '<i></i>')).join('')}</div>`;
 const logoHead = '<div class="head"><span class="logo">VEREUM</span></div>';
 
@@ -160,7 +160,7 @@ export function start() {
   return `<div class="scroll splash"><div class="fan" aria-hidden="true">${['finance', 'economics', 'psychology'].map((r) => cardFront(SAMPLE[r])).join('')}</div>
     <span class="logo big">VEREUM</span>
     <h1 class="headline">하루에 한 장,<br>새로 알게 된 말을 카드로 모아요.</h1>
-    <p class="lede">경제학, 금융, 투자, 민법, 심리학. 1분짜리 이야기 하나면 오늘의 카드가 생겨요.</p></div>
+    <p class="lede">경제학, 금융, 투자, 민법, 심리학, 한국사, 세계사, 세계지리, 천문학, 생명과학. 1분짜리 이야기 하나면 오늘의 카드가 생겨요.</p></div>
     <div class="dock"><button type="button" class="primary" data-action="intro" data-step="1">시작하기</button>
     <button type="button" class="ghost" data-action="go" data-to="login">이미 계정이 있어요</button>
     <p class="fine">가입 없이 시작하고, 나중에 가입해도 카드가 이어져요.</p></div>`;

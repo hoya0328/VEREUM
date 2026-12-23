@@ -91,8 +91,9 @@ progress::-moz-progress-bar { background: var(--accent, var(--ink)); }
 .recall b { font-size: 20px; }
 .recall span { margin-left: auto; font-size: 13px; color: var(--ink-3); border: 1px solid var(--control); border-radius: 99px; padding: 8px 13px; white-space: nowrap; }
 .boxes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; width: 100%; }
-.boxes i { aspect-ratio: 5 / 7; border-radius: 6px; border: 1px dashed var(--control); }
-.boxes i.on { border: 0; background: var(--accent); overflow: hidden; }
+.boxes i { aspect-ratio: 5 / 7; border-radius: 6px; border: 1px solid var(--control); display: grid; place-content: center; background: linear-gradient(160deg, var(--surface-2), var(--surface-1) 60%); }
+.boxes i:not(.on)::before { width: 22px; }
+.boxes i.on { display: block; border: 0; background: var(--accent); overflow: hidden; }
 .boxes i.on img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .setbtn p { margin-top: 10px; font-size: 13px; color: var(--ink-3); }
 /* 주간판 배너와 복습 버튼은 같은 큰 카드 모양이에요 */

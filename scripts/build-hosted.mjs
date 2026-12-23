@@ -161,7 +161,8 @@ const bundle = await build({
             (_, quote, name) => {
               const file = resolve(dirname(path), name);
               if (!privateContent.has(file)) throw new Error('Unapproved bundled content');
-              return JSON.stringify(readFileSync(file, 'utf8'));
+              // 무료 Worker 용량(압축 3MB) 안에 들도록 들여쓰기를 빼고 묶어요.
+              return JSON.stringify(JSON.stringify(JSON.parse(readFileSync(file, 'utf8'))));
             },
           );
           if (/readFileSync\s*\(/.test(code)) throw new Error('Unbundled private catalog read');

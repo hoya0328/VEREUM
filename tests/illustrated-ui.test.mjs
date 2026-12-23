@@ -8,7 +8,7 @@ import { illustratedCardIds } from '../public/illustrated-cards.js';
 import { collectible } from '../public/exploration-ui.js';
 import { createApp } from '../server.mjs';
 
-test('활성1608개 카드는 기존 ID의 서로 다른 WebP 원화를 사용하고 이전 카드는 보존한다', async () => {
+test('활성3108개 카드는 기존 ID의 서로 다른 WebP 원화를 사용하고 이전 카드는 보존한다', async () => {
   const hashes = new Set();
   for (const card of defaultExplorationCatalog.active) {
     const image = cardImage(card);
@@ -19,7 +19,7 @@ test('활성1608개 카드는 기존 ID의 서로 다른 WebP 원화를 사용�
     assert(bytes.length > 1024);
     hashes.add(createHash('sha256').update(bytes).digest('hex'));
   }
-  assert.equal(hashes.size, 1608, 'each concept has an individual illustration');
+  assert.equal(hashes.size, 3108, 'each concept has an individual illustration');
   assert.equal(cardImage({ id: 'exchange-bronze' }), '/assets/cards/exchange-bronze.svg');
   for (const id of ['../secret', 'https://example.com/art', '<script>', '', null])
     assert.equal(cardImage({ id }), null);

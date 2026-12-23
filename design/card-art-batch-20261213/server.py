@@ -50,6 +50,11 @@ def manifest():
         'psychology': ('psychology-20261216.json', 'psychology-20261216-b2.json', 'psychology-20261216-b3.json', 'psychology-20261216-b4.json', 'psychology-20261216-b5.json', 'psychology-20261216-b6.json',
                        'psychology-20261216-r1.json'),
         'harbor-batch': ('harbor-20261215-r1.json',),
+        'korean-history': ('korean-history-20261223.json', 'korean-history-20261223-b2.json', 'korean-history-20261223-b3.json', 'korean-history-20261223-b4.json', 'korean-history-20261223-b5.json', 'korean-history-20261223-b6.json'),
+        'world-history': ('world-history-20261223.json', 'world-history-20261223-b2.json', 'world-history-20261223-b3.json', 'world-history-20261223-b4.json', 'world-history-20261223-b5.json', 'world-history-20261223-b6.json'),
+        'world-geography': ('world-geography-20261223.json', 'world-geography-20261223-b2.json', 'world-geography-20261223-b3.json', 'world-geography-20261223-b4.json', 'world-geography-20261223-b5.json', 'world-geography-20261223-b6.json'),
+        'astronomy': ('astronomy-20261223.json', 'astronomy-20261223-b2.json', 'astronomy-20261223-b3.json', 'astronomy-20261223-b4.json', 'astronomy-20261223-b5.json', 'astronomy-20261223-b6.json'),
+        'biology': ('biology-20261223.json', 'biology-20261223-b2.json', 'biology-20261223-b3.json', 'biology-20261223-b4.json', 'biology-20261223-b5.json', 'biology-20261223-b6.json'),
     }
     for category, names in category_drafts.items():
         for name in names:
@@ -60,8 +65,8 @@ def manifest():
                     cards.append(dict(title=row[0], tier=tier, main=main, badge=badge, color=color,
                                       file='v1-harbor-' + hashlib.sha256(key.encode()).hexdigest()[:12]))
     assert not specs, f'specs without a draft: {list(specs)}'
-    assert len(cards) == 1996 and len({c['file'] for c in cards}) == 1996
-    assert len({(c['main'], c['badge']) for c in cards}) == 1996, 'two cards share the same picture'
+    assert len({c['file'] for c in cards}) == len(cards)
+    assert len({(c['main'], c['badge']) for c in cards}) == len(cards), 'two cards share the same picture'
     return cards
 
 
@@ -69,7 +74,9 @@ CARDS = manifest()
 # 범주 카드 뒷면(2026-12-22): 물건 하나만, 배지 없음. ?backs로 열면 이것만 그려요.
 BACKS = [dict(file=f'back-{k}', title=f'{k} 뒷면', main=m, badge=None, color=c) for k, m, c in (
     ('economics', 'barsUp', 'green'), ('finance', 'bank', 'blue'), ('investment', 'lineUp', 'amber'),
-    ('civil-law', 'scale', 'violet'), ('psychology', 'brain', 'pink'))]
+    ('civil-law', 'scale', 'violet'), ('psychology', 'brain', 'pink'), ('korean-history', 'hanok', 'orange'),
+    ('world-history', 'colosseum', 'cyan'), ('world-geography', 'globe', 'lime'), ('astronomy', 'telescope', 'steel'),
+    ('biology', 'dblhelix', 'purple'))]
 ACTIVE = [dict(title=q['title'], tier=q['difficulty'], id=q['id'])
           for q in load('content/reviewed/discovery.json')['questions'] if q['regionId'] == 'harbor']
 

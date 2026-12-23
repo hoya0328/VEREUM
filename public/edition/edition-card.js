@@ -1,13 +1,18 @@
 // 카드 모양 HTML을 만드는 순수 함수들이에요(인라인 style 없음, 보안 정책에 안전). 모든 화면과 테스트가 같이 써요.
 import { ART } from './art-ids.js';
 
-// 새 화면의 범주 5개(server/edition-categories.mjs와 같은 id). 아래 넷은 예전에 모은 카드를 보여 줄 때만 써요.
+// 새 화면의 범주 10개(server/edition-categories.mjs와 같은 id). 아래 넷은 예전에 모은 카드를 보여 줄 때만 써요.
 export const CATEGORIES = Object.freeze({
   economics: '경제학',
   finance: '금융',
   investment: '투자',
   'civil-law': '민법',
   psychology: '심리학',
+  'korean-history': '한국사',
+  'world-history': '세계사',
+  'world-geography': '세계지리',
+  astronomy: '천문학',
+  biology: '생명과학',
   harbor: '생활경제',
   civic: '사회·미디어',
   science: '우주·항공',
@@ -21,7 +26,7 @@ export const TIERS = Object.freeze({
 export const escapeHtml = (value) =>
   String(value ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-// 이름 길이에 따라 글자 크기를 골라요. 108문제 중 이름은 최대 9글자예요.
+// 이름 길이에 따라 글자 크기를 골라요. 가장 긴 이름은 16글자이고 두 줄로 나와요.
 export const termClass = (title) => (title.length <= 3 ? 't3' : title.length <= 5 ? 't5' : 't7');
 export const cardNumber = (n) => `No.${String(n).padStart(3, '0')}`;
 const variant = (seed) => `v${[...String(seed)].reduce((a, c) => a + c.charCodeAt(0), 0) % 6}`;
@@ -70,5 +75,6 @@ export function cardFront(card, { extra = '', attrs = '' } = {}) {
   return `<${tag} class="ecard front ${art ? 'art' : variant(card.id)} ${extra}" data-region="${card.regionId}" data-tier="${card.difficulty}" ${attrs}><img src="${art ?? `/assets/edition/${card.regionId}.webp`}" alt=""><span class="no">${cardNumber(card.number)}</span><span class="term ${termClass(card.title)}">${escapeHtml(card.title)}</span><span class="cap">${caption}</span>${frame(card.difficulty)}</${end}>`;
 }
 
+// 아직 못 얻은 자리: 등급 테두리가 옅은 빈 카드예요. 이름·번호는 넣지 않아요.
 export const emptySlot = (card) =>
-  `<div class="eslot">${TIERS[card.difficulty].name}<br>비어 있어요</div>`;
+  `<div class="eslot blank">${frame(card.difficulty)}<span class="mark" aria-hidden="true">VEREUM</span><span class="cap">${TIERS[card.difficulty].name}<span class="sr"> 비어 있어요</span></span></div>`;
