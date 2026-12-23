@@ -180,6 +180,31 @@ const reviewedBatches = [
     300,
     readFileSync(new URL('../content/reviewed/psychology.json', import.meta.url), 'utf8'),
   ],
+  [
+    'korean-history.json',
+    300,
+    readFileSync(new URL('../content/reviewed/korean-history.json', import.meta.url), 'utf8'),
+  ],
+  [
+    'world-history.json',
+    300,
+    readFileSync(new URL('../content/reviewed/world-history.json', import.meta.url), 'utf8'),
+  ],
+  [
+    'world-geography.json',
+    300,
+    readFileSync(new URL('../content/reviewed/world-geography.json', import.meta.url), 'utf8'),
+  ],
+  [
+    'astronomy.json',
+    300,
+    readFileSync(new URL('../content/reviewed/astronomy.json', import.meta.url), 'utf8'),
+  ],
+  [
+    'biology.json',
+    300,
+    readFileSync(new URL('../content/reviewed/biology.json', import.meta.url), 'utf8'),
+  ],
 ];
 
 export const defaultExplorationCatalog = reviewedBatches.reduce(

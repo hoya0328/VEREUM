@@ -6,6 +6,11 @@ export const EDITION_CATEGORIES = Object.freeze([
   { id: 'investment', topic: '투자' },
   { id: 'civil-law', topic: '민법' },
   { id: 'psychology', topic: '심리학' },
+  { id: 'korean-history', topic: '한국사' },
+  { id: 'world-history', topic: '세계사' },
+  { id: 'world-geography', topic: '세계지리' },
+  { id: 'astronomy', topic: '천문학' },
+  { id: 'biology', topic: '생명과학' },
 ]);
 const BY_TOPIC = new Map(EDITION_CATEGORIES.map((c) => [c.topic, c.id]));
 export const categoryOf = (question) => BY_TOPIC.get(question?.topic) ?? null;

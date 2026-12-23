@@ -154,14 +154,14 @@ if (localEditorial) {
   );
   const bank = JSON.parse(await readFile('content/reviewed/bank.json', 'utf8'));
   assert.deepEqual(bank.questions, questions, 'Bank must match the editorial source exactly');
-  assert.equal(defaultExplorationCatalog.active.length, 1608);
+  assert.equal(defaultExplorationCatalog.active.length, 3108);
   // 614 + 너무 쉬워 교체한 브론즈 32장(2026-12-15).
   assert.equal(defaultExplorationCatalog.archived.length, 1031); // 646 + 생활경제 270 + 너무 쉬운 브론즈 교체 115(심리학 47·금융 25·민법 22·투자 13·경제학 8, 2026-12-22)
   // 출제에서 뺀 생활경제 270장의 이름도 오답 보기로 남아 있어 함께 검사해요(2026-12-22).
   const harborBatch = new Set(JSON.parse(await readFile('content/reviewed/harbor-batch.json', 'utf8')).questions.map((q) => q.id));
   const retiredHarbor = defaultExplorationCatalog.archived.filter((q) => harborBatch.has(q.id));
   assert.equal(retiredHarbor.length, 270);
-  assert.equal(checkCatalogChoiceFairness([...defaultExplorationCatalog.active, ...retiredHarbor]).nameQuestions, 1878);
+  assert.equal(checkCatalogChoiceFairness([...defaultExplorationCatalog.active, ...retiredHarbor]).nameQuestions, 3378);
   const discovery = JSON.parse(await readFile('content/reviewed/discovery.json', 'utf8'));
   const rebuiltDiscovery = await buildDiscoveryBank(new URL('../', import.meta.url), questions);
   assert.deepEqual(discovery, rebuiltDiscovery.bank, 'Rebuild discovery content after editing source');

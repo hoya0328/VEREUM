@@ -31,7 +31,7 @@ const PAIRS = Object.freeze([
 
 const MAX_RELATED = 4;
 const autoLinks = new WeakMap();
-// 범주 카드(1500장)는 손으로 짝을 짓지 않고 문항에서 이어요: 같은 범주에서 오답 보기로 나온 다른 카드(헷갈리기 쉬운 말)와
+// 범주 카드(3000장)는 손으로 짝을 짓지 않고 문항에서 이어요: 같은 범주에서 오답 보기로 나온 다른 카드(헷갈리기 쉬운 말)와
 // 같은 출처 단원을 쓴 카드. 새 내용을 만들지 않고, 가진 카드만 보여 주는 규칙은 그대로예요.
 function linksOf(catalog) {
   if (autoLinks.has(catalog)) return autoLinks.get(catalog);

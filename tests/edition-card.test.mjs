@@ -7,6 +7,7 @@ import {
   termClass,
   cardBack,
   cardFront,
+  emptySlot,
   ownArt,
   frame,
   frameSprite,
@@ -15,9 +16,9 @@ import {
 import { defaultExplorationCatalog } from '../server/exploration-catalog.mjs';
 import { cardMetadata } from '../server/exploration-bank.mjs';
 
-test('edition cards: all 1608 active cards render with no inline style and a valid frame', () => {
+test('edition cards: all 3108 active cards render with no inline style and a valid frame', () => {
   const cards = defaultExplorationCatalog.active.map(cardMetadata);
-  assert.equal(cards.length, 1608);
+  assert.equal(cards.length, 3108);
   for (const c of cards) {
     const html = cardFront(c);
     assert(!/style\s*=/.test(html), `${c.title}: inline style is blocked by CSP`);
@@ -40,11 +41,12 @@ test('edition cards: tier frames differ and the back never reveals a title or nu
 test('edition cards: per-question art belongs to an active card, exists, and never shows on the back', async () => {
   const cards = defaultExplorationCatalog.active.map(cardMetadata);
   const withArt = cards.filter((c) => ownArt(c));
-  assert.equal(withArt.length, 1608);
+  assert.equal(withArt.length, 3108);
   for (const c of withArt) {
     assert((await readFile(`public${ownArt(c)}`)).length < 60_000, `${c.title}: art over 60KB`);
     assert(cardFront(c).includes(ownArt(c)));
     assert(!cardBack(c).includes(c.id));
+    assert(![c.id, escapeHtml(c.title), 'No.'].some((secret) => emptySlot(c).includes(secret)), 'an empty slot shows only the tier');
   }
 });
 

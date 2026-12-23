@@ -8,7 +8,7 @@ import { explorationCards } from '../server/exploration-bank.mjs';
 import { illustrateCard } from './card-illustration.mjs';
 
 // 회차 순서대로 읽어요. 앞 회차 카드의 번호가 바뀌지 않게 새 회차는 맨 뒤에 붙여요.
-// key는 카드 id 해시에 들어가므로 한 번 정하면 바꾸지 않아요. before는 번호와 오답 뜻을 이어받을 앞 분야예요.
+// key는 카드 id 해시에 들어가므로 한 번 정하면 바꾸지 않아요. 목록에서 앞에 있는 분야의 번호와 오답 뜻을 이어받으니 새 분야는 맨 아래에 더해요.
 export const CATEGORIES = [
   {
     key: 'economics',
@@ -23,24 +23,28 @@ export const CATEGORIES = [
       'economics-20261215-r1.json',
       'economics-20261215-r2.json',
     ],
-    before: [],
   },
-  { key: 'finance', version: '2026-12-22.finance8', drafts: ['finance-20261215.json', 'finance-20261215-b2.json', 'finance-20261215-b3.json', 'finance-20261215-b4.json', 'finance-20261215-b5.json', 'finance-20261215-b6.json', 'finance-20261215-r1.json', 'finance-20261215-r2.json'], before: ['economics'] },
-  { key: 'investment', version: '2026-12-22.investment8', drafts: ['investment-20261215.json', 'investment-20261215-b2.json', 'investment-20261215-r1.json', 'investment-20261215-b3.json', 'investment-20261215-b4.json', 'investment-20261215-b5.json', 'investment-20261215-b6.json', 'investment-20261215-r2.json'], before: ['economics', 'finance'] },
-  { key: 'civil-law', version: '2026-12-22.civil-law7', drafts: ['civil-law-20261216.json', 'civil-law-20261216-b2.json', 'civil-law-20261216-b3.json', 'civil-law-20261216-b4.json', 'civil-law-20261216-b5.json', 'civil-law-20261216-b6.json', 'civil-law-20261216-r2.json'], before: ['economics', 'finance', 'investment'] },
-  { key: 'psychology', version: '2026-12-22.psychology7', drafts: ['psychology-20261216.json', 'psychology-20261216-b2.json', 'psychology-20261216-b3.json', 'psychology-20261216-b4.json', 'psychology-20261216-b5.json', 'psychology-20261216-b6.json', 'psychology-20261216-r1.json'], before: ['economics', 'finance', 'investment', 'civil-law'] },
+  { key: 'finance', version: '2026-12-22.finance8', drafts: ['finance-20261215.json', 'finance-20261215-b2.json', 'finance-20261215-b3.json', 'finance-20261215-b4.json', 'finance-20261215-b5.json', 'finance-20261215-b6.json', 'finance-20261215-r1.json', 'finance-20261215-r2.json'] },
+  { key: 'investment', version: '2026-12-22.investment8', drafts: ['investment-20261215.json', 'investment-20261215-b2.json', 'investment-20261215-r1.json', 'investment-20261215-b3.json', 'investment-20261215-b4.json', 'investment-20261215-b5.json', 'investment-20261215-b6.json', 'investment-20261215-r2.json'] },
+  { key: 'civil-law', version: '2026-12-22.civil-law7', drafts: ['civil-law-20261216.json', 'civil-law-20261216-b2.json', 'civil-law-20261216-b3.json', 'civil-law-20261216-b4.json', 'civil-law-20261216-b5.json', 'civil-law-20261216-b6.json', 'civil-law-20261216-r2.json'] },
+  { key: 'psychology', version: '2026-12-22.psychology7', drafts: ['psychology-20261216.json', 'psychology-20261216-b2.json', 'psychology-20261216-b3.json', 'psychology-20261216-b4.json', 'psychology-20261216-b5.json', 'psychology-20261216-b6.json', 'psychology-20261216-r1.json'] },
+  { key: 'korean-history', version: '2026-12-23.korean-history1', drafts: ['korean-history-20261223.json', 'korean-history-20261223-b2.json', 'korean-history-20261223-b3.json', 'korean-history-20261223-b4.json', 'korean-history-20261223-b5.json', 'korean-history-20261223-b6.json'] },
+  { key: 'world-history', version: '2026-12-23.world-history1', drafts: ['world-history-20261223.json', 'world-history-20261223-b2.json', 'world-history-20261223-b3.json', 'world-history-20261223-b4.json', 'world-history-20261223-b5.json', 'world-history-20261223-b6.json'] },
+  { key: 'world-geography', version: '2026-12-23.world-geography1', drafts: ['world-geography-20261223.json', 'world-geography-20261223-b2.json', 'world-geography-20261223-b3.json', 'world-geography-20261223-b4.json', 'world-geography-20261223-b5.json', 'world-geography-20261223-b6.json'] },
+  { key: 'astronomy', version: '2026-12-23.astronomy1', drafts: ['astronomy-20261223.json', 'astronomy-20261223-b2.json', 'astronomy-20261223-b3.json', 'astronomy-20261223-b4.json', 'astronomy-20261223-b5.json', 'astronomy-20261223-b6.json'] },
+  { key: 'biology', version: '2026-12-23.biology1', drafts: ['biology-20261223.json', 'biology-20261223-b2.json', 'biology-20261223-b3.json', 'biology-20261223-b4.json', 'biology-20261223-b5.json', 'biology-20261223-b6.json'] },
 ];
 const readJson = async (path, root) => JSON.parse(await readFile(new URL(path, root), 'utf8'));
 const hash = (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
 export const compileEconomics = async (root) => {
   const results = [];
-  for (const category of CATEGORIES)
-    if (category.drafts.length) results.push(await compileCategory(root, category));
+  for (const [i, category] of CATEGORIES.entries())
+    results.push(await compileCategory(root, category, CATEGORIES.slice(0, i).map((c) => c.key)));
   return results;
 };
 
-async function compileCategory(root, { key, version: VERSION, drafts: DRAFTS, before }) {
+async function compileCategory(root, { key, version: VERSION, drafts: DRAFTS }, before) {
   const read = async (name) => (await readJson(`content/reviewed/${name}.json`, root)).questions;
   const [bank, discovery, history, harbor, ...earlier] = await Promise.all(
     ['bank', 'discovery', 'history', 'harbor-batch', ...before].map(read),
@@ -81,14 +85,14 @@ async function compileCategory(root, { key, version: VERSION, drafts: DRAFTS, be
               label: new URL(url).hostname,
               url,
               locator: title,
-              checkedAt: '2026-12-15',
+              checkedAt: draft.checkedAt ?? '2026-12-15',
               claim: oneLine,
               access: 'body-read',
             },
           ],
           prototypeEnabled: true,
           published: false,
-          review: { ...sample.review, reviewedAt: '2026-12-15' },
+          review: { ...sample.review, reviewedAt: draft.checkedAt ?? '2026-12-15' },
           art: { ...sample.art, id, brief: title + ' 카드' },
         });
       }

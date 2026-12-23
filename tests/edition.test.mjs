@@ -32,7 +32,7 @@ test('edition: no avatar needed, daily is stable and matches the preview headlin
   assert.equal(home.daily.state, 'new');
   const opened = game.editionDaily(id).encounter;
   assert.equal(opened.mode, 'edition-daily');
-  assert(categoryOf(JSON.parse(game.encounter(id, opened.id).question_json)), 'the daily card comes from one of the five categories');
+  assert(categoryOf(JSON.parse(game.encounter(id, opened.id).question_json)), 'the daily card comes from one of the ten categories');
   assert(opened.prompt.startsWith(home.daily.headline.slice(0, 10)), 'preview line is the real first sentence');
   assert.equal(game.editionDaily(id).encounter.id, opened.id, 'same encounter on repeat');
   assert.equal(game.editionHome(id).daily.state, 'open');
@@ -108,7 +108,7 @@ test('edition: round peeks leak no title, answer, number or card id', (t) => {
   assert(round.peek.line.length > 0 && !('title' in round.peek) && !('cardId' in round.peek));
   const shelf = game.editionShelf(id);
   assert(shelf.cards.filter((c) => !c.owned).every((c) => !('title' in c)));
-  assert.equal(shelf.cards.length, 1500, 'only the five categories are shown');
+  assert.equal(shelf.cards.length, 3000, 'only the ten categories are shown');
   assert(shelf.cards.every((c) => EDITION_CATEGORIES.some((k) => k.id === c.regionId)));
 });
 

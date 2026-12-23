@@ -6,7 +6,7 @@
   --ink: #f2f0eb; --ink-2: #cbc8c2; --ink-3: #9d9b95; --ink-off: #6b6d73;
   --line: #27292e; --control: #6b6d73; --focus: #f2f0eb;
   --c-harbor: #35c46a; --c-civic: #f0609a; --c-science: #9a6bff; --c-history: #f2762e;
-  --c-economics: #35c46a; --c-finance: #4a8dff; --c-investment: #f2b02e; --c-civil-law: #9a6bff; --c-psychology: #f0609a;
+  --c-economics: #35c46a; --c-finance: #4a8dff; --c-investment: #f2b02e; --c-civil-law: #9a6bff; --c-psychology: #f0609a; --c-korean-history: #f2762e; --c-world-history: #1fb6c9; --c-world-geography: #9ccc2c; --c-astronomy: #93a9e6; --c-biology: #d06be8;
   --danger: #ff8a7a;
   --font-sans: 'Pretendard', 'Malgun Gothic', system-ui, sans-serif;
   --font-mark: 'Vereum Editorial', Georgia, serif;
@@ -26,6 +26,11 @@
 [data-region='investment'] { --accent: var(--c-investment); }
 [data-region='civil-law'] { --accent: var(--c-civil-law); }
 [data-region='psychology'] { --accent: var(--c-psychology); }
+[data-region='korean-history'] { --accent: var(--c-korean-history); }
+[data-region='world-history'] { --accent: var(--c-world-history); }
+[data-region='world-geography'] { --accent: var(--c-world-geography); }
+[data-region='astronomy'] { --accent: var(--c-astronomy); }
+[data-region='biology'] { --accent: var(--c-biology); }
 
 /* 밝은 화면 모드. 어두운 패널(표지, 분야 타일, 완성 안내)은 어두운 글자색을 다시 지정해서 글자가 읽히게 해요. */
 html[data-theme='light'] {
@@ -34,7 +39,7 @@ html[data-theme='light'] {
   --ink: #14151a; --ink-2: #33343a; --ink-3: #5a5b61; --ink-off: #8b8c91;
   --line: #dcd8cf; --control: #8b8c91; --focus: #14151a;
   --c-harbor: #17883f; --c-civic: #c42a72; --c-science: #6d3fd8; --c-history: #c2540f;
-  --c-economics: #17883f; --c-finance: #1f5fcc; --c-investment: #9a6400; --c-civil-law: #6d3fd8; --c-psychology: #c42a72;
+  --c-economics: #17883f; --c-finance: #1f5fcc; --c-investment: #9a6400; --c-civil-law: #6d3fd8; --c-psychology: #c42a72; --c-korean-history: #c2540f; --c-world-history: #0b7180; --c-world-geography: #4f7000; --c-astronomy: #45588f; --c-biology: #9328ad;
   --danger: #b3261e;
   color-scheme: light;
 }
@@ -54,3 +59,8 @@ html[data-theme='light'] [data-region='finance']:is(.top, .sector), html[data-th
 html[data-theme='light'] [data-region='investment']:is(.top, .sector), html[data-theme='light'] [data-region='investment'] :is(.complete, .stage2) { --accent: #f2b02e; }
 html[data-theme='light'] [data-region='civil-law']:is(.top, .sector), html[data-theme='light'] [data-region='civil-law'] :is(.complete, .stage2) { --accent: #9a6bff; }
 html[data-theme='light'] [data-region='psychology']:is(.top, .sector), html[data-theme='light'] [data-region='psychology'] :is(.complete, .stage2) { --accent: #f0609a; }
+html[data-theme='light'] [data-region='korean-history']:is(.top, .sector), html[data-theme='light'] [data-region='korean-history'] :is(.complete, .stage2) { --accent: #f2762e; }
+html[data-theme='light'] [data-region='world-history']:is(.top, .sector), html[data-theme='light'] [data-region='world-history'] :is(.complete, .stage2) { --accent: #1fb6c9; }
+html[data-theme='light'] [data-region='world-geography']:is(.top, .sector), html[data-theme='light'] [data-region='world-geography'] :is(.complete, .stage2) { --accent: #9ccc2c; }
+html[data-theme='light'] [data-region='astronomy']:is(.top, .sector), html[data-theme='light'] [data-region='astronomy'] :is(.complete, .stage2) { --accent: #93a9e6; }
+html[data-theme='light'] [data-region='biology']:is(.top, .sector), html[data-theme='light'] [data-region='biology'] :is(.complete, .stage2) { --accent: #d06be8; }

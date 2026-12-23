@@ -1994,3 +1994,1503 @@ MSCI 지수|globe|pie|blue
 립스틱 효과|gift|coin|rose
 긱 이코노미|truck|phone|cyan
 제로섬 게임|seesaw|dice|purple
+고인돌|dolmen|people|olive
+빗살무늬토기|pot|flame|brown
+비파형 동검|sword|hourglass|teal
+칠지도|branchsword|gift|steel
+백제 금동대향로|burner|cloud|amber
+화랑도|people|sword|orange
+골품제|stairs|hanok|violet
+진대법|sack|renew|green
+8조법|stele|scale|brown
+살수대첩|river|sword|blue
+안시성 전투|fort|boulder|red
+황산벌 전투|swords|flag|rose
+광개토대왕릉비|stele|crown|steel
+삼국사기|book|fort|indigo
+삼국유사|openbook|moon|purple
+청해진|junk|anchor|cyan
+세속오계|scroll|sword|coral
+호우명 그릇|bowl|crown|teal
+임신서기석|stele|pair|lime
+진흥왕 순수비|mountain|stele|sky
+무구정광대다라니경|pagoda|scroll|amber
+녹읍|hanok|sack|orange
+관료전|sprout|hanok|lime
+독서삼품과|book|podium|blue
+상수리 제도|person|hanok|magenta
+정사암 회의|boulder|stamp|steel
+책화|mountain|signpost|olive
+서옥제|hanok|heart|pink
+기벌포 전투|junk|sword|indigo
+김흠돌의 난|crown|sword|red
+6두품|stairs|lock|violet
+호족|fort|flag|brown
+화백회의|crowd|hands|yellow
+나제동맹|hands|fort|mint
+22담로|fort|crown|rose
+신라촌락문서|scroll|sprout|cyan
+9서당|flag|sword|magenta
+5소경|hanok|star|purple
+보덕국|hanok|crown|teal
+상대등|person|goldcrown|amber
+집사부|hanok|scroll|indigo
+사출도|signpost|hanok|olive
+시무 10여 조|scroll|brush|sky
+굴식돌방무덤|mound|openbook|green
+돌무지덧널무덤|goldcrown|boulder|yellow
+원종·애노의 난|flame|sack|red
+소도|tree|bell|green
+이두|brush|swap|coral
+영고|drum|moon|orange
+취리산 회맹|hands|mountain|steel
+팔만대장경|woodblock|shield|amber
+직지심체요절|openbook|stamp|sky
+상감청자|celadon|swan|teal
+벽란도|junk|globe|blue
+강동 6주|fort|hands|green
+귀주대첩|swords|river|red
+위화도 회군|river|back|sky
+무신정변|crown|swords|rose
+만적의 난|chain|crowd|coral
+삼별초|shield|junk|indigo
+별무반|flag|swords|orange
+화통도감|cannon|flame|red
+연등회|lantern|people|rose
+팔관회|drum|globe|purple
+몽골풍|jokduri|swap|magenta
+훈요 10조|scroll|crown|yellow
+노비안검법|chain|scissors|green
+음서|crown|family|purple
+전시과|sprout|tree|green
+권문세족|person|mountain|violet
+신진 사대부|person|brush|blue
+도병마사|crowd|shield|steel
+교정도감|hanok|swords|red
+정동행성|hanok|junk|indigo
+쌍성총관부|fort|chain|cyan
+전민변정도감|hanok|scale|lime
+이자겸의 난|hanok|flame|coral
+묘청의 난|signpost|fort|orange
+망이·망소이의 난|crowd|flame|orange
+향·소·부곡|hanok|wall|steel
+동명왕편|scroll|star|sky
+제왕운기|book|mountain|green
+시무 28조|scroll|check|cyan
+국자감|hanok|openbook|blue
+식목도감|scroll|scale|purple
+중방|crowd|swords|coral
+초조대장경|woodblock|flame|coral
+교장총록|shelf|magnifier|indigo
+상정고금예문|book|stamp|purple
+향약구급방|book|medical|green
+건원중보|holecoin|hammer|steel
+은병|celadon|coins|steel
+사심관|person|signpost|green
+역분전|gift|sprout|yellow
+공음전|family|sprout|yellow
+돈오점수|bulb|stairs|yellow
+정혜쌍수|seesaw|brain|teal
+주심포 양식|bracket|hanok|orange
+경천사지 십층석탑|pagoda|crown|steel
+수월관음도|moon|river|yellow
+측우기|raingauge|cloud|blue
+앙부일구|sundial|clock|amber
+자격루|waterclock|bell|teal
+집현전|hanok|brush|indigo
+성균관|hanok|book|violet
+서원|hanok|mountain|green
+계유정난|crown|hammer|red
+사육신|brush|crown|steel
+거북선|turtleship|flame|green
+한산도대첩|turtleship|wing|sky
+명량대첩|junk|swords|cyan
+행주대첩|fort|cannon|orange
+난중일기|openbook|anchor|blue
+징비록|brush|flame|brown
+동의보감|book|sprout|lime
+몽유도원도|mountain|cloud|pink
+신문고|drum|megaphone|red
+농사직설|openbook|sprout|green
+칠정산|planet|book|violet
+용비어천가|scroll|drum|amber
+악학궤범|drum|openbook|purple
+성학십도|scroll|podium|indigo
+과전법|scroll|tree|olive
+직전법|sprout|stamp|teal
+무오사화|scroll|flame|red
+기묘사화|sprout|flame|coral
+을사사화|crown|flame|rose
+현량과|person|envelope|sky
+사헌부|scale|hanok|steel
+홍문관|shelf|hanok|mint
+비변사|hanok|shield|blue
+훈련도감|target|sword|orange
+비격진천뢰|bomb|flame|steel
+판옥선|junk|shield|brown
+경재소|hanok|signpost|olive
+사가독서|openbook|lantern|mint
+소격서|star|hanok|violet
+방납|sack|coins|brown
+전분 6등법|sprout|barsUp|lime
+연분 9등법|sprout|cloud|cyan
+제승방략|crowd|flag|orange
+원상제|crown|people|amber
+계미자|stamp|hammer|sky
+갑인자|stamp|pen|purple
+혼일강리역대국도지도|globe|brush|blue
+천상열차분야지도|constellation|stele|indigo
+총통등록|book|cannon|rose
+국조오례의|openbook|drum|magenta
+삼포왜란|anchor|flame|red
+을묘왜변|junk|flame|coral
+병자호란|fort|flame|red
+정묘호란|swords|hands|orange
+인조반정|sword|crown|rose
+홍경래의 난|fort|people|coral
+규장각|hanok|shelf|indigo
+상평통보|holecoin|coins|amber
+거중기|pulleyframe|rock|orange
+수원 화성|fort|hanok|sky
+남한산성|fort|mountain|green
+목민심서|book|scale|teal
+열하일기|openbook|planet|violet
+대동여지도|woodblock|mountain|blue
+홍길동전|scarecrow|moon|purple
+춘향전|heart|mapae|pink
+판소리|foldfan|drum|magenta
+민화|foldscreen|tree|lime
+세도정치|crown|house|steel
+예송|hourglass|people|violet
+경신환국|swap|crown|sky
+이인좌의 난|flag|flame|red
+임술 농민 봉기|crowd|sack|brown
+신유박해|cross|chain|rose
+장용영|shield|crown|blue
+신해통공|store|chain|green
+영정법|sprout|lock|olive
+공명첩|envelope|coins|amber
+이앙법|sprout|drop|cyan
+백두산정계비|stele|mountain|steel
+나선정벌|river|target|cyan
+택리지|house|signpost|lime
+북학의|openbook|gear|orange
+자산어보|fish|openbook|blue
+발해고|book|flag|purple
+인왕제색도|mountain|brush|steel
+초계문신제|person|book|indigo
+결작|sprout|plus|teal
+호락논쟁|scale|brain|violet
+광작|sprout|barsPeak|lime
+도고|boxes|barsUp|coral
+경강상인|junk|sack|brown
+공인|bag|hanok|mint
+어영청|swords|hanok|rose
+총융청|wall|swords|olive
+의산문답|globe|star|sky
+동사강목|scroll|pagoda|blue
+연려실기술|shelf|book|amber
+해동역사|shelf|globe|mint
+반계수록|book|tree|green
+곤여만국전도|foldscreen|globe|teal
+황사영 백서|envelope|junk|purple
+병인양요|steamship|book|blue
+신미양요|cannon|flag|red
+척화비|stele|stop|steel
+강화도 조약|doc|anchor|sky
+임오군란|bowl|sword|orange
+갑신정변|envelope|bomb|violet
+동학 농민 운동|sprout|swords|green
+갑오개혁|scissors|chain|teal
+을미사변|sword|hanok|red
+아관파천|house|crown|cyan
+대한제국|crown|flag|amber
+독립협회|wall|megaphone|coral
+독립신문|news|wall|sky
+을사늑약|seal|chain|steel
+국채 보상 운동|hands|bills|amber
+제중원|medical|hanok|mint
+운요호 사건|steamship|cannon|steel
+제너럴셔먼호 사건|steamship|flame|orange
+당백전|holecoin|barsUp|brown
+집강소|hanok|sprout|lime
+만민공동회|crowd|megaphone|coral
+헤이그 특사|envelope|globe|indigo
+신민회|people|lock|purple
+육영공원|globe|pen|blue
+원산학사|book|anchor|cyan
+한성순보|news|calendar|olive
+별기군|shield|swords|green
+단발령|scissors|person|rose
+대한매일신보|news|shield|red
+황성신문|news|brush|brown
+홍범 14조|clipboard|crown|violet
+광무개혁|gear|crown|amber
+통리기무아문|hanok|gear|teal
+군국기무처|podium|check|indigo
+교전소|scale|puzzle|olive
+지계아문|doc|mountain|lime
+전환국|factory|coin|amber
+기기창|factory|cannon|steel
+황국협회|sack|cross|brown
+조선책략|book|swap|blue
+영선사|junk|wrench|orange
+조사시찰단|magnifier|steamship|sky
+보빙사|steamship|flag|purple
+제물포 조약|seal|coins|coral
+거문도 사건|anchor|mountain|cyan
+오페르트 도굴 사건|mound|hammer|olive
+화폐 정리 사업|holecoin|swap|green
+시일야방성대곡|news|drop|steel
+헌의 6조|scroll|megaphone|mint
+대한국 국제|clipboard|flag|amber
+3·1 운동|flag|crowd|red
+대한민국 임시정부|house|megaphone|blue
+청산리 대첩|mountain|swords|green
+봉오동 전투|tree|cannon|olive
+한국광복군|shield|flag|cyan
+조선총독부|bank|swords|steel
+창씨개명|stamp|person|rose
+6·25 전쟁|cannon|split|brown
+인천 상륙 작전|ship|target|sky
+4·19 혁명|crowd|bulb|amber
+5·16 군사 정변|truck|podium|olive
+10월 유신|podium|lock|purple
+5·18 민주화 운동|people|lantern|coral
+새마을 운동|house|sprout|lime
+경부고속도로|cars|signpost|teal
+서울 올림픽|torch|trophy|amber
+신간회|puzzle|hands|indigo
+물산 장려 운동|bag|flag|orange
+광주 학생 항일 운동|book|megaphone|red
+6·10 만세 운동|crown|crowd|violet
+한인 애국단|bomb|clock|steel
+토지 조사 사업|magnifier|mountain|brown
+산미 증식 계획|sack|ship|amber
+브나로드 운동|openbook|tree|green
+조선어 학회 사건|book|lock|blue
+반민족 행위 처벌법|scale|chain|indigo
+농지 개혁|sprout|doc|lime
+신흥 무관 학교|book|swords|mint
+부마 민주 항쟁|crowd|wave|cyan
+7·4 남북 공동 성명|phone|hands|sky
+3·15 부정 선거|ballotbox|swap|rose
+흥남 철수 작전|ship|crowd|teal
+근우회|people|chain|pink
+권업회|news|sprout|mint
+대한국민의회|podium|globe|blue
+대한 광복회|store|envelope|coral
+조선 의용대|megaphone|swords|orange
+서로 군정서|tent|flag|olive
+북로 군정서|tent|swords|purple
+대한 독립 군단|chain|swords|steel
+국민대표 회의|podium|split|violet
+대동단결 선언|doc|puzzle|magenta
+국가 총동원법|bowl|gear|brown
+조선사 편수회|docs|scissors|olive
+진단 학회|book|people|teal
+조선 건국 준비 위원회|house|hammer|amber
+모스크바 3국 외상 회의|globe|clipboard|indigo
+미소 공동 위원회|flag|scale|cyan
+사사오입 개헌|percent|doc|rose
+발췌 개헌|puzzle|doc|coral
+피라미드|pyramid|star|amber
+콜로세움|colosseum|sword|orange
+파르테논 신전|bank|star|sky
+만리장성|wall|mountain|green
+병마용|crowd|helmet|brown
+투탕카멘|sarcophagus|crown|amber
+진시황|crown|wall|red
+공자|scroll|heart|teal
+소크라테스|trophy|bubbles|violet
+알렉산드로스 대왕|sword|globe|blue
+클레오파트라|crown|snake|purple
+카이사르|helmet|crown|rose
+함무라비 법전|stele|hammer|steel
+미라|sarcophagus|hourglass|olive
+트로이 전쟁|trojanhorse|swords|orange
+스파르타|helmet|shield|red
+폼페이|volcano|house|coral
+쐐기 문자|claytablet|pen|brown
+상형 문자|stele|question|lime
+갑골문|plastron|question|olive
+길가메시 서사시|claytablet|crown|indigo
+베다|scroll|bell|amber
+지구라트|ziggurat|moon|orange
+모헨조다로|bathhouse|drop|cyan
+페르시아 전쟁|helmet|galley|blue
+펠로폰네소스 전쟁|helmet|split|violet
+포에니 전쟁|elephant|anchor|teal
+한니발|elephant|mountain|steel
+스파르타쿠스|chain|sword|rose
+아우구스투스|podium|star|amber
+아소카왕|stele|heart|mint
+람세스 2세|sarcophagus|swords|red
+제자백가|bubbles|scroll|green
+카스트 제도|stairs|crown|purple
+카데시 전투|cart|swords|orange
+악티움 해전|galley|crown|cyan
+살라미스 해전|galley|swords|blue
+하트셉수트|crown|tree|lime
+아케나톤|bulb|crown|amber
+사르곤|sword|claytablet|indigo
+그라쿠스 형제|people|sprout|green
+12표법|claytablet|scale|steel
+베히스툰 비문|rock|pen|brown
+법가|book|hammer|red
+델로스 동맹|coins|shield|sky
+헬로트|sprout|chain|olive
+사트라프|person|globe|violet
+조로아스터교|flame|scale|coral
+페니키아 문자|claytablet|galley|purple
+괴베클리 테페|dolmen|snail|teal
+칭기즈 칸|yurt|sword|blue
+마르코 폴로|camel|book|orange
+콘스탄티누스 대제|crown|church|purple
+네로|flame|crown|red
+무함마드|moon|openbook|green
+마추픽추|mountain|ziggurat|lime
+앙코르 와트|pagoda|mountain|amber
+자금성|hanok|lock|red
+아야 소피아|domemosque|moon|sky
+마야 문명|ziggurat|calendar|green
+잉카 제국|mountain|quipu|orange
+아스테카 제국|ziggurat|wave|teal
+사무라이|kabuto|sword|indigo
+바이킹|galley|shield|steel
+검투사|helmet|sword|brown
+십자군 전쟁|shield|church|red
+흑사병|mask|galley|olive
+유스티니아누스|book|church|violet
+메흐메트 2세|cannon|domemosque|coral
+카롤루스 대제|crown|openbook|blue
+살라딘|sword|moon|green
+쿠빌라이 칸|yurt|crown|amber
+정화|galley|star|cyan
+만사 무사|coins|camel|amber
+이븐 바투타|camel|globe|teal
+티무르|sword|star|rose
+콘스탄티노폴리스|wall|church|purple
+팀북투|camel|openbook|brown
+그레이트 짐바브웨|tower|rock|olive
+보로부두르|ziggurat|bell|steel
+나스카 지상화|rock|swan|coral
+대운하|river|galley|blue
+마그나 카르타|seal|shield|red
+겐지 이야기|foldfan|heart|pink
+테오도라|crown|diamond|violet
+제노비아|crown|camel|orange
+이븐 시나|openbook|medical|teal
+순디아타 케이타|drum|crown|amber
+디오클레티아누스|crown|split|steel
+밀라노 칙령|scroll|church|mint
+니케아 공의회|people|church|indigo
+만지케르트 전투|swords|moon|brown
+맘루크|chain|crown|lime
+예니체리|cannon|helmet|red
+템플 기사단|shield|coin|coral
+킵차크 칸국|yurt|coins|orange
+스리위자야|galley|pagoda|mint
+악숨 왕국|stele|coin|amber
+키푸|quipu|clipboard|brown
+치남파|sprout|galley|green
+콜럼버스|galley|globe|orange
+마젤란|globe|galley|blue
+마르틴 루터|church|hammer|brown
+헨리 8세|crown|chain|red
+엘리자베스 1세|crown|galley|rose
+루이 14세|crown|star|amber
+뉴턴|tree|magnet|green
+도요토미 히데요시|kabuto|foldfan|coral
+타지마할|domemosque|heart|mint
+베르사유 궁전|bank|mask|amber
+오스만 제국|domemosque|sword|red
+무굴 제국|elephant|crown|purple
+청나라|pagoda|sword|indigo
+종교 개혁|church|split|violet
+계몽사상|bulb|openbook|amber
+커피하우스|coffeecup|bubbles|brown
+노예 무역|galley|chain|steel
+장 칼뱅|church|clock|indigo
+바스쿠 다 가마|galley|sack|teal
+피사로|sword|coins|amber
+술레이만 1세|domemosque|crown|green
+악바르|elephant|bubbles|orange
+강희제|crown|book|cyan
+오다 노부나가|kabuto|cannon|steel
+볼테르|pen|bubbles|pink
+루소|scroll|crowd|lime
+동인도 회사|galley|coins|sky
+예수회|church|globe|violet
+위그노|church|people|rose
+30년 전쟁|swords|split|coral
+7년 전쟁|swords|globe|blue
+콜럼버스의 교환|galley|basket|green
+면벌부|scroll|coins|red
+이스파한|domemosque|tree|cyan
+토르데시야스 조약|globe|split|teal
+베스트팔렌 조약|scroll|swords|sky
+낭트 칙령|scroll|hands|lime
+레판토 해전|galley|cannon|indigo
+은징가|crown|shield|orange
+말린체|bubbles|swap|pink
+라스카사스|openbook|heart|coral
+아바스 1세|crown|cannon|mint
+아우랑제브|sword|elephant|olive
+송가이 제국|camel|coins|amber
+사파비 왕조|crown|moon|violet
+다호메이 왕국|shield|chain|brown
+엔코미엔다|person|hammer|olive
+중간 항로|galley|person|steel
+아스트롤라베|astrolabe|star|amber
+푸에블로 반란|flame|people|red
+나폴레옹|cannon|podium|blue
+마리 앙투아네트|crown|guillotine|rose
+로베스피에르|guillotine|scroll|coral
+조지 워싱턴|sword|flag|sky
+에디슨|bulb|wrench|amber
+카를 마르크스|book|factory|red
+다윈|swan|magnifier|green
+프랑스 혁명|flag|guillotine|indigo
+산업 혁명|factory|train|steel
+메이지 유신|pagoda|train|rose
+워털루 전투|cannon|swords|olive
+아편 전쟁|steamship|box|teal
+미국 독립 선언|scroll|torch|sky
+공산당 선언|openbook|hammer|red
+단두대|guillotine|gear|steel
+증기 기관|train|cloud|brown
+바스티유 감옥|wall|flame|orange
+시몬 볼리바르|sword|mountain|amber
+비스마르크|helmet|puzzle|steel
+가리발디|sword|puzzle|red
+로크|book|key|teal
+몽테스키외|openbook|scale|violet
+투생 루베르튀르|chain|torch|indigo
+프리드리히 대왕|crown|drum|blue
+매슈 페리|steamship|envelope|steel
+빈 회의|crowd|pie|purple
+아이티 혁명|chain|flame|red
+태평천국 운동|swords|openbook|yellow
+크림 전쟁|cannon|medical|teal
+공포 정치|guillotine|people|red
+먼로주의|globe|stop|green
+프랑스 인권 선언|scroll|bulb|blue
+공장법|factory|clock|mint
+전신|telegraph|bolt|cyan
+메테르니히|puzzle|crown|violet
+올랭프 드 구주|pen|scale|pink
+미겔 이달고|bell|people|olive
+호세 데 산마르틴|mountain|cannon|sky
+페드루 1세|crown|steamship|green
+마치니|pen|puzzle|lime
+홉스|book|sword|indigo
+상퀼로트|crowd|torch|coral
+크리올|people|globe|orange
+공안 위원회|clipboard|guillotine|brown
+살롱|coffeecup|openbook|rose
+난징 조약|scroll|steamship|cyan
+인지세법|stamp|news|coral
+1848년 혁명|flame|crowd|amber
+공상적 사회주의|house|gear|mint
+사회 진화론|stairs|person|olive
+간디|bowl|hands|mint
+히틀러|megaphone|bomb|steel
+레닌|megaphone|train|red
+스탈린|factory|megaphone|coral
+빅토리아 여왕|crown|train|violet
+마오쩌둥|book|crowd|red
+무솔리니|megaphone|colosseum|olive
+마리 퀴리|medical|star|green
+러시아 혁명|crown|torch|red
+제1차 세계 대전|tank|globe|olive
+러일 전쟁|steamship|bomb|indigo
+제국주의|globe|crown|amber
+베르사유 조약|scroll|bill|purple
+우드로 윌슨|doc|globe|sky
+스페인 독감|thermometer|globe|cyan
+참호전|tank|chain|brown
+수에즈 운하|river|steamship|sky
+국제 연맹|globe|hands|blue
+게르니카|bomb|bulb|steel
+레오폴드 2세|crown|scissors|brown
+세실 로즈|diamond|train|cyan
+쑨원|bank|sprout|blue
+장제스|flag|steamship|indigo
+아타튀르크|flag|openbook|red
+프랑코|sword|megaphone|brown
+트로츠키|flag|hammer|coral
+사라예보 사건|car|bomb|steel
+의화단 운동|torch|swords|yellow
+대장정|mountain|crowd|coral
+스페인 내전|split|cannon|orange
+베를린 회의|globe|scissors|coral
+밸푸어 선언|envelope|house|teal
+메넬리크 2세|crown|mountain|green
+릴리우오칼라니|crown|balloon|pink
+에밀리오 아기날도|flag|pen|sky
+마흐디 운동|moon|flame|amber
+파쇼다 사건|flag|river|teal
+슐리펜 계획|clipboard|tank|steel
+치머만 전보|telegraph|lock|violet
+사이크스-피코 협정|split|moon|orange
+브레스트-리토프스크 조약|scroll|split|coral
+신경제 정책|store|basket|green
+켈로그-브리앙 조약|scroll|bomb|mint
+암리차르 학살|wall|people|red
+로잔 조약|scroll|moon|teal
+할렘 르네상스|drum|pen|purple
+뮌헨 협정|scroll|umbrella|steel
+뉘른베르크법|doc|people|steel
+5·4 운동|megaphone|crowd|coral
+수정의 밤|store|flame|indigo
+처칠|megaphone|plane|blue
+만델라|lock|sprout|green
+체 게바라|star|book|red
+고르바초프|hammer|key|sky
+케네디|podium|rocket|blue
+제2차 세계 대전|tank|plane|steel
+베트남 전쟁|plane|tree|olive
+냉전|iceberg|bomb|cyan
+진주만 공격|plane|anchor|coral
+노르망디 상륙 작전|anchor|tank|teal
+홀로코스트|lantern|wall|steel
+9·11 테러|lantern|apartment|steel
+베를린 장벽|wall|hammer|orange
+국제 연합|globe|medical|sky
+스푸트니크 1호|satellite|signpost|indigo
+체르노빌 원전 사고|factory|cloud|yellow
+프랭클린 루스벨트|hands|megaphone|blue
+카스트로|flag|tank|red
+호찌민|tree|flag|green
+네루|book|elephant|orange
+티토|puzzle|star|coral
+나세르|pyramid|river|amber
+덩샤오핑|store|train|red
+호메이니|domemosque|megaphone|green
+쿠바 미사일 위기|rocket|phone|coral
+스탈린그라드 전투|apartment|cannon|steel
+문화 대혁명|openbook|flame|red
+톈안먼 사건|tank|person|steel
+아파르트헤이트|wall|bus|brown
+유럽 연합|star|coins|blue
+얄타 회담|pie|globe|teal
+뉘른베르크 재판|scale|docs|violet
+은크루마|star|crowd|yellow
+조모 케냐타|sprout|key|green
+레흐 바웬사|anchor|crowd|red
+레이철 카슨|swan|book|mint
+아옌데|bank|bomb|coral
+바르바로사 작전|tank|cloud|steel
+미드웨이 해전|plane|ship|indigo
+독소 불가침 조약|hands|swords|steel
+포츠담 선언|scroll|envelope|orange
+트루먼 독트린|shield|envelope|blue
+반둥 회의|crowd|globe|lime
+마우마우 봉기|torch|tree|brown
+대약진 운동|flame|wrench|orange
+크메르 루주|lantern|chain|red
+프라하의 봄|sprout|tank|pink
+페레스트로이카|gear|hammer|sky
+르완다 학살|lantern|crowd|coral
+제4차 중동 전쟁|drop|tank|amber
+에베레스트산|snowpeak|flag|sky
+사하라 사막|dune|camel|amber
+아마존강|river|tree|green
+나일강|river|pyramid|yellow
+그랜드 캐니언|canyon|river|coral
+나이아가라 폭포|waterfall|umbrella|blue
+히말라야산맥|mountain|iceberg|indigo
+알프스산맥|mountain|church|blue
+안데스산맥|mountain|wing|violet
+태평양|globe|fish|teal
+남극 대륙|penguin|iceberg|sky
+사해|lake|down|cyan
+후지산|snowpeak|foldfan|rose
+그레이트배리어리프|coral|fish|coral
+갈라파고스 제도|turtle|palmisle|green
+킬리만자로산|snowpeak|elephant|orange
+하와이 제도|palmisle|volcano|pink
+바이칼호|lake|iceberg|sky
+카스피해|fish|eggs|teal
+고비 사막|dune|eggs|orange
+아타카마 사막|cactus|star|violet
+빅토리아 폭포|waterfall|cloud|cyan
+앙헬 폭포|waterfall|plane|green
+로키산맥|mountain|train|teal
+우랄산맥|mountain|factory|steel
+메콩강|river|fish|lime
+갠지스강|river|stairs|orange
+다뉴브강|river|bridge|blue
+그린란드|iceberg|house|cyan
+마다가스카르|baobab|palmisle|lime
+마리아나 해구|trench|fish|indigo
+불의 고리|volcano|globe|red
+울루루|monolith|tree|orange
+지브롤터 해협|strait|boulder|blue
+티티카카호|lake|anchor|teal
+타클라마칸 사막|dune|tent|yellow
+나미브 사막|dune|anchor|coral
+파타고니아|iceberg|mountain|blue
+대서양 중앙 해령|mountain|fish|blue
+동아프리카 지구대|canyon|lake|green
+카르스트 지형|cave|drop|violet
+피오르|fjord|ship|blue
+말라카 해협|strait|ship|teal
+호르무즈 해협|strait|drop|amber
+아랄해|steamship|dune|brown
+차드호|lake|sprout|lime
+데칸고원|stairs|volcano|coral
+티베트고원|mountain|yurt|pink
+세렝게티|tree|elephant|olive
+판타나우|river|swan|mint
+도쿄|skytower|train|red
+베이징|wall|pagoda|red
+상하이|skytower|boxes|violet
+홍콩|apartment|junk|magenta
+싱가포르|apartment|fish|coral
+방콕|stupa|junk|yellow
+하노이|turtle|lantern|green
+시드니|operahouse|anchor|sky
+몽골|yurt|camel|orange
+베트남|motorbike|bowl|lime
+태국|elephant|stupa|purple
+인도네시아|volcano|palmisle|red
+필리핀|bus|palmisle|amber
+뉴질랜드|kiwi|snowpeak|green
+호주|koala|tree|steel
+타이완|stacktower|coffeecup|teal
+네팔|nepalflag|pagoda|rose
+오사카|pagoda|kabuto|amber
+교토|torii|pagoda|red
+홋카이도|snowpeak|drop|sky
+오키나와|coral|turtle|cyan
+마카오|dice|church|purple
+호찌민시|motorbike|apartment|coral
+쿠알라룸푸르|twintower|bridge|steel
+자카르타|apartment|drop|blue
+발리섬|palmisle|umbrella|magenta
+뭄바이|arch|ship|amber
+뉴델리|arch|bank|brown
+부탄|pagoda|heart|yellow
+스리랑카|teapot|sprout|green
+몰디브|palmisle|house|cyan
+캄보디아|angkor|lake|amber
+라오스|stupa|lantern|orange
+미얀마|stupa|diamond|mint
+방글라데시|shirt|factory|magenta
+파키스탄|soccerball|factory|green
+카슈미르|lake|house|violet
+캔버라|bank|koala|blue
+카자흐스탄|rocket|yurt|sky
+우즈베키스탄|domemosque|camel|cyan
+브루나이|domemosque|drop|yellow
+동티모르|flag|palmisle|red
+파푸아뉴기니|mask|bubbles|orange
+피지|palmisle|trophy|mint
+투발루|laptop|palmisle|blue
+나우루|rock|palmisle|steel
+팔라우|shark|jellyfish|cyan
+누산타라|tree|apartment|green
+보르네오섬|tree|palmisle|lime
+태즈메이니아|tasdevil|boulder|steel
+파리|eiffel|pyramid|rose
+런던|bigben|bus|red
+로마|colosseum|coin|amber
+베네치아|gondola|mask|violet
+바르셀로나|gaudi|umbrella|orange
+아테네|torch|bank|teal
+이스탄불|domemosque|bridge|coral
+모스크바|oniondome|star|red
+프랑스|baguette|winebottle|amber
+영국|teapot|crown|blue
+독일|beermug|car|yellow
+이탈리아|pisa|pizza|green
+스페인|guitar|foldfan|red
+스위스|snowpeak|clock|blue
+네덜란드|windmill|tulip|orange
+그리스|amphora|house|blue
+러시아|matryoshka|train|magenta
+베를린|gate|wall|steel
+암스테르담|bicycle|house|sky
+빈|violin|crown|orange
+프라하|clock|bridge|violet
+부다페스트|bridge|thermometer|teal
+리스본|tram|anchor|yellow
+스웨덴|medal|boxes|blue
+노르웨이|fjord|fish|cyan
+핀란드|reindeer|lake|mint
+덴마크|legobrick|turbine|red
+아이슬란드|volcano|iceberg|sky
+포르투갈|winebottle|soccerball|green
+아일랜드|harp|beermug|green
+폴란드|piano|planet|indigo
+벨기에|waffle|coffeecup|amber
+우크라이나|sunflower|sack|yellow
+스코틀랜드|nessie|castle|teal
+에스토니아|laptop|ballotbox|blue
+리투아니아|basketball|people|orange
+라트비아|note|people|rose
+룩셈부르크|bus|bridge|cyan
+리히텐슈타인|tooth|crown|violet
+안도라|skis|bag|sky
+모나코|racecar|dice|red
+몰타|castle|dolmen|coral
+크로아티아|necktie|soccerball|blue
+보스니아 헤르체고비나|mostar|lantern|steel
+알바니아|bunker|flag|olive
+슬로베니아|cave|train|lime
+몰도바|grapes|cave|purple
+키프로스|seashell|wall|pink
+페로 제도|sheep|fish|mint
+산마리노|castle|mountain|steel
+이집트|pyramid|ship|amber
+카이로|minaret|pyramid|orange
+튀르키예|hotair|rock|coral
+두바이|burj|palmisle|cyan
+이란|rug|teapot|red
+이라크|ziggurat|barrel|brown
+이스라엘|faucet|sprout|blue
+예루살렘|domemosque|wall|yellow
+사우디아라비아|barrel|dune|green
+메카|kaaba|people|amber
+카타르|soccerball|dhow|purple
+모로코|tagine|arch|teal
+케냐|medal|giraffe|lime
+탄자니아|giraffe|snowpeak|sky
+에티오피아|coffeebean|calendar|brown
+나이지리아|clapper|crowd|green
+남아프리카공화국|ballotbox|hands|mint
+케이프타운|tablemount|penguin|sky
+바그다드|domemosque|openbook|indigo
+나이로비|giraffe|apartment|orange
+카사블랑카|minaret|clapper|blue
+라고스|bus|anchor|yellow
+아랍에미리트|rocket|dune|red
+시리아|arch|lantern|coral
+레바논|cedar|anchor|green
+요르단|petra|camel|rose
+쿠웨이트|watertower|coin|cyan
+아프가니스탄|kite|openbook|blue
+튀니지|olivebranch|amphora|olive
+알제리|dune|flame|amber
+리비아|faucet|dune|teal
+가나|cocoapod|chocolate|brown
+르완다|lantern|mountain|steel
+우간다|banana|lake|yellow
+팔레스타인|olivebranch|lantern|steel
+예멘|dragontree|coffeecup|red
+오만|censer|dhow|teal
+잔지바르|clove|note|brown
+조지아|amphora|grapes|purple
+아르메니아|chess|church|rose
+아제르바이잔|flametower|barrel|orange
+콩고민주공화국|battery|phone|steel
+보츠와나|diamond|elephant|sky
+나미비아|dune|steamship|red
+레소토|conehat|snowpeak|blue
+지부티|ship|shield|teal
+소말리아|dhow|camel|amber
+남수단|ballotbox|river|green
+세네갈|lake|car|pink
+코트디부아르|cocoapod|church|orange
+미국|flag|cowboyhat|blue
+캐나다|maple|lake|red
+멕시코|taco|cactus|orange
+브라질|soccerball|coffeebean|green
+아르헨티나|accordion|soccerball|sky
+칠레|moai|winebottle|purple
+페루|llama|mountain|amber
+쿠바|car|palmisle|teal
+콜롬비아|coffeecup|blossom|yellow
+자메이카|record|medal|lime
+뉴욕|liberty|apartment|mint
+워싱턴 D.C.|capitol|blossom|pink
+로스앤젤레스|clapper|star|orange
+샌프란시스코|bridge|tram|red
+라스베이거스|slotmachine|dice|magenta
+리우데자네이루|christ|mask|cyan
+시카고|pizza|basketball|red
+토론토|cntower|lake|blue
+밴쿠버|iceskate|snowpeak|cyan
+몬트리올|medal|signpost|violet
+멕시코시티|pyramid|apartment|brown
+상파울루|helicopter|apartment|lime
+부에노스아이레스|accordion|openbook|rose
+볼리비아|cablecar|battery|mint
+에콰도르|turtle|banana|green
+파나마|ship|gate|blue
+베네수엘라|barrel|waterfall|amber
+우루과이|trophy|turbine|sky
+코스타리카|toucan|tree|green
+텍사스|cowboyhat|star|brown
+플로리다|castle|rocket|orange
+실리콘밸리|chip|house|steel
+브라질리아|crowncathedral|plane|sky
+쿠스코|incawall|church|amber
+메데인|cablecar|blossom|rose
+뉴올리언스|sax|mask|purple
+디트로이트|car|record|indigo
+누나부트|igloo|plane|cyan
+파라과이|dam|bulb|blue
+과테말라|mayapyr|coffeebean|green
+온두라스|banana|mayapyr|yellow
+니카라과|volcano|lake|coral
+엘살바도르|coin|volcano|amber
+아이티|chain|palmisle|red
+도미니카공화국|baseball|note|red
+푸에르토리코|mic|guitar|teal
+가이아나|waterfall|coins|teal
+수리남|tree|domemosque|lime
+트리니다드 토바고|steelpan|note|coral
+바베이도스|sugarcane|crown|pink
+적도|beltglobe|rocket|orange
+시차|clock|plane|violet
+열대 우림|frog|tree|green
+태풍|typhoon|umbrella|blue
+오로라|aurora|star|mint
+백야|midsun|clock|amber
+빙하|glacier|drop|sky
+오아시스|oasis|camel|yellow
+갯벌|crab|seashell|coral
+쓰나미|bigwave|megaphone|indigo
+저출산|stroller|openbook|pink
+고령화|cane|train|purple
+파나마 운하|canal|globe|teal
+바티칸 시국|mitre|key|rose
+토네이도|tornado|house|steel
+간헐천|geyser|thermometer|cyan
+날짜 변경선|calendar|globe|indigo
+등고선|contourhill|flag|green
+축척|ruler|mapfold|amber
+계절풍|cloud|wind|blue
+사바나|acacia|giraffe|orange
+툰드라|reindeer|iceberg|sky
+사막화|deadtree|dune|brown
+지중해성 기후|olivebranch|grapes|olive
+해류|duck|bigwave|yellow
+삼각주|deltafan|sprout|lime
+메가시티|skyline|crowd|magenta
+인구 피라미드|popchart|people|teal
+플랜테이션|cotton|sack|mint
+위성 도시|train|skyline|violet
+비무장 지대|fence|cranebird|red
+유목|yurt|sheep|lime
+본초 자오선|telescope|clock|indigo
+메르카토르 도법|mapfold|globe|coral
+타이가|pine|snowpeak|green
+제트 기류|plane|wind|cyan
+영구 동토층|mammoth|iceberg|steel
+맹그로브|mangrove|fish|lime
+선상지|fanmount|drop|brown
+리아스 해안|riacoast|turtleship|teal
+주상 절리|basaltcol|bigwave|purple
+배타적 경제 수역|fish|flag|blue
+월경지|puzzle|mapfold|magenta
+남중국해|palmisle|flag|red
+북극 항로|ship|iceberg|sky
+희토류|magnet|chip|rose
+녹색 혁명|wheat|medal|green
+인구 변천 모형|stairs|crowd|orange
+기후 난민|suitcase|bigwave|indigo
+푄 현상|mountain|wind|coral
+태양|sunball|flame|amber
+달|cratermoon|flag|steel
+지구|earthball|drop|blue
+수성|hotrock|thermometer|brown
+금성|cloudball|thermometer|yellow
+화성|capball|rover|red
+목성|stripeball|moon|orange
+토성|floatplanet|drop|amber
+천왕성|tiltplanet|telescope|cyan
+해왕성|windball|pen|blue
+명왕성|heartball|down|brown
+일식|eclipse|clock|indigo
+월식|moonrow|earthball|red
+조석|bigwave|moon|teal
+흑점|spotsun|magnifier|orange
+토성의 고리|icering|telescope|sky
+유성우|meteors|calendar|violet
+대적점|typhoon|stripeball|red
+이오|volcball|flame|yellow
+유로파|crackball|fish|sky
+가니메데|fieldball|magnet|teal
+타이탄|drone|drop|orange
+엔켈라두스|plumeball|drop|mint
+트리톤|icedmelon|back|pink
+카론|twinballs|pair|coral
+세레스|saltball|wheat|olive
+코로나|coronasun|thermometer|violet
+태양풍|windsun|shield|green
+올림포스산|shieldvolc|mountain|red
+핼리 혜성|comet|calendar|cyan
+소행성대|rockbelt|rocket|brown
+카이퍼대|arrokoth|planet|coral
+달의 바다|rabbitmoon|anchor|indigo
+달의 뒷면|lander|moon|purple
+오르트 구름|dotshell|comet|sky
+라그랑주점|webmirror|anchor|amber
+조석 고정|lockpair|lock|blue
+로슈 한계|breakball|warn|orange
+황도광|lightcone|telescope|violet
+태양 플레어|flaresun|bolt|red
+코로나 질량 방출|cmebubble|bulb|magenta
+포보스|potatorock|hourglass|coral
+칼리스토|pockball|clock|brown
+미란다|patchball|stairs|steel
+하우메아|eggring|renew|mint
+에리스|faraway|scale|indigo
+오우무아무아|driftrock|question|brown
+매리너 계곡|scarball|ruler|red
+거대 충돌 가설|impact|moon|orange
+후기 대폭격|bombard|question|purple
+북극성|polestar|signpost|blue
+시리우스|brilliant|crown|sky
+베텔게우스|dimgiant|down|red
+리겔|fourstar|thermometer|indigo
+직녀성|spinstar|bridge|violet
+안타레스|scorpion|heart|rose
+알파 센타우리|threesuns|house|amber
+프록시마 센타우리|flarestar|magnifier|coral
+초신성|explode|bomb|orange
+적색 거성|gulp|up|red
+백색 왜성|ember|scale|teal
+중성자별|spoonstar|pyramid|cyan
+쌍성|binary|swap|purple
+성단|starpile|people|sky
+플레이아데스성단|nebradisc|star|teal
+오리온 대성운|nursery|sprout|pink
+초거성|onionstar|stopwatch|blue
+펄서|beamstar|clock|lime
+갈색 왜성|duskball|cross|brown
+적색 왜성|tinystar|battery|coral
+변광성|pulserow|calendar|yellow
+주계열성|steadystar|hourglass|amber
+원시별|babystar|stroller|orange
+행성상 성운|twinlobe|question|mint
+핵융합|fuse|bolt|yellow
+게성운|filament|crab|teal
+창조의 기둥|pillars|shirt|olive
+고리 성운|halo|harp|green
+구상 성단|denseball|hourglass|violet
+산개 성단|looseball|split|cyan
+겉보기 등급|eyestar|star|blue
+절대 등급|samepole|scale|steel
+사건의 지평선|abyss|stop|purple
+연주 시차|parallax|ruler|lime
+찬드라세카르 한계|overload|ship|indigo
+강착 원반|lensdisc|bolt|orange
+호킹 복사|leakhole|hourglass|violet
+스파게티화|noodle|bowl|yellow
+궁수자리 A*|donut|target|amber
+백조자리 X-1|feeding|swan|blue
+감마선 폭발|twinjet|satellite|magenta
+마그네타|magnetar|card|pink
+킬로노바|collide|coins|amber
+중력파|ripple|ruler|sky
+Ia형 초신성|spikeball|bulb|cyan
+볼프-레이에별|pinwheel|wind|mint
+세페이드 변광성|breathe|updown|yellow
+헤르츠스프룽-러셀도|hrchart|thermometer|indigo
+별의 핵합성|forge|tooth|green
+파섹|starspan|rocket|steel
+우리은하|milkyway|house|blue
+안드로메다은하|tiltgal|person|indigo
+대마젤란 은하|cloudgal|ship|teal
+빅뱅|bigbang|clock|orange
+암흑 물질|ghost|scale|purple
+암흑 에너지|pushout|rocket|violet
+광년|lightyear|calendar|yellow
+나선 은하|spiralgal|wind|sky
+타원 은하|ellipgal|eggs|amber
+은하단|galcluster|people|coral
+퀘이사|quasar|bulb|cyan
+웜홀|wormhole|swap|magenta
+다중 우주|multiverse|question|mint
+솜브레로 은하|sombrero|telescope|brown
+소용돌이 은하|whirlpool|pair|blue
+수레바퀴 은하|cartwheel|bicycle|pink
+초대질량 블랙홀|gravwell|scale|steel
+우주 배경 복사|babymap|dish|coral
+허블 상수|twoneedles|updown|orange
+국부 은하군|localgroup|family|green
+관측 가능한 우주|skyshell|magnifier|sky
+불규칙 은하|oddgal|puzzle|lime
+막대 나선 은하|barspiral|ruler|cyan
+왜소 은하|dwarfgal|sprout|olive
+은하 헤일로|halogal|umbrella|violet
+급팽창 이론|inflate|balloon|rose
+허블 울트라 딥 필드|deepfield|satellite|blue
+처녀자리 은하단|virgocluster|wheat|purple
+빅 크런치|crunch|back|red
+열적 죽음|deadcandle|thermometer|steel
+올베르스의 역설|nightwindow|question|indigo
+M87|jetgal|target|orange
+은하 충돌|galcrash|swap|magenta
+우주 그물|cosmicweb|net|teal
+빅 립|ripped|scissors|red
+재이온화|clearing|bulb|cyan
+우주 암흑 시대|darkseed|clock|indigo
+거대 인력체|attractor|magnet|purple
+라니아케아 초은하단|flowleaf|palmisle|lime
+슬론 장성|galwall|wall|brown
+목동자리 공동|bigvoid|sheep|steel
+아인슈타인 고리|einring|magnifier|amber
+총알 은하단|bulletclash|bolt|pink
+페르미 거품|fermibub|satellite|violet
+빅뱅 핵합성|firstnuclei|stopwatch|orange
+허블-르메트르 법칙|recede|ruler|green
+섀플리-커티스 대논쟁|debate|megaphone|amber
+세이퍼트 은하|seyfert|sunball|rose
+빠른 전파 폭발|radiospike|dish|red
+우주 상수|lambda|renew|blue
+큰곰자리|cuma|bear|blue
+북두칠성|cdip|dipper|indigo
+카시오페이아자리|ccas|crown|violet
+오리온자리|cori|sword|sky
+전갈자리|csco|hook|red
+사자자리|cleo|lionface|amber
+쌍둥이자리|cgem|pair|teal
+황소자리|ctau|bullface|orange
+백조자리|ccyg|swan|cyan
+페가수스자리|cpeg|winghorse|purple
+남십자자리|ccru|flag|green
+여름의 대삼각형|sumtri|foldfan|coral
+황도 십이궁|zodwheel|calendar|yellow
+망원경|telescope|moon|brown
+천문대|obsdome|mountain|blue
+빛공해|skyglow|bulb|amber
+블루문|bluemoon|calendar|blue
+안드로메다자리|cand|chain|indigo
+거문고자리|lyre|note|pink
+큰개자리|ccma|dogface|sky
+페르세우스자리|cper|shield|magenta
+용자리|cdra|dragonhead|lime
+물병자리|caqr|amphora|teal
+반사 망원경|reflector|satellite|purple
+굴절 망원경|refractor|magnifier|brown
+메시에 목록|catalogboard|comet|cyan
+천구|skysphere|globe|sky
+황도|ecltrack|sunball|orange
+지구조|ashmoon|earthball|steel
+슈퍼문|supermoon|ruler|amber
+달무리|moonhalo|umbrella|indigo
+항성일|starclock|minus|violet
+별의 일주 운동|startrails|renew|blue
+천정|zenithpost|person|coral
+세차 운동|spintop|renew|magenta
+시상|shimmer|telescope|teal
+적응 광학|flexmirror|wrench|cyan
+분광학|spectro|magnifier|pink
+전파 간섭계|dishrow|plus|green
+적위|declgauge|updown|lime
+춘분점|eqcross|fish|mint
+역행 운동|loopback|car|red
+뱀주인자리|coph|snake|olive
+신판 일반 목록|ngcbook|tags|brown
+아날렘마|fig8sun|sundial|yellow
+보틀 등급|nineboxes|lantern|purple
+대일조|counterglow|back|steel
+엄폐|occulted|foldscreen|rose
+고유 운동|mover|snail|coral
+박명|duskhorizon|moon|orange
+아폴로 11호|eagle|moon|blue
+소유스|soyuz|renew|green
+유리 가가린|vostok|medal|red
+라이카|spacedog|rocket|amber
+보이저 1호|voyager|signpost|violet
+허블 우주 망원경|hubble|wrench|indigo
+제임스 웹 우주 망원경|webbscope|gift|yellow
+우주복|suit|drop|sky
+큐리오시티|marsrover|note|orange
+누리호|nuri|globe|blue
+다누리|danuri|clapper|teal
+우주 왕복선|shuttle|renew|steel
+닐 암스트롱|bootprint|moon|brown
+골든 레코드|goldrec|bubbles|amber
+우주 유영|tetherman|earthball|cyan
+발렌티나 테레시코바|gull|vostok|pink
+뉴허라이즌스|heartpluto|rocket|coral
+카시니-하위헌스|ringdive|satellite|amber
+파이어니어 10호|plaquecard|stripeball|brown
+바이킹 1호|viking|magnifier|red
+퍼서비어런스|sampletube|marsrover|purple
+인저뉴어티|marscopter|plane|orange
+갈릴레오 탐사선|galileoprobe|eggring|lime
+주노|junocraft|legobrick|magenta
+챌린저호|oring|lantern|steel
+아폴로 13호|airfilter|moon|teal
+새턴 V|saturnv|ruler|sky
+로제타|duckcomet|stele|cyan
+하야부사 2|ryugu|bomb|violet
+케플러 우주 망원경|dipstar|swan|mint
+창어 4호|farlander|sprout|green
+아르테미스 계획|orion8|family|blue
+중력 도움|slingpath|train|coral
+호만 전이 궤도|hohmann|calendar|indigo
+탈출 속도|escape|gauge|rose
+비추력|enginebell|stopwatch|orange
+이온 엔진|ionjet|doc|cyan
+태양 돛|kitesail|sunball|yellow
+파커 태양 탐사선|parkerprobe|sunball|red
+다트|dartsmash|clock|pink
+오시리스-렉스|bennugrab|cactus|olive
+베네라 7호|venera|thermometer|amber
+루나 9호|luna9|envelope|steel
+심우주 통신망|bigdish|voyager|sky
+방사성 동위원소 열전 발전기|rtg|heart|lime
+케슬러 증후군|debrisring|clapper|purple
+가이아|gaiahat|starspan|teal
+유클리드 우주 망원경|euclidscope|spiralgal|violet
+찬드라 엑스선 관측선|chandra|medical|magenta
+우주 조약|treaty|hands|mint
+갈릴레오 갈릴레이|fourmoons|telescope|amber
+니콜라우스 코페르니쿠스|suncenter|crowncathedral|orange
+요하네스 케플러|ellipsefoci|pen|teal
+아이작 뉴턴|fallapple|holecoin|red
+칼 세이건|palebluedot|mic|blue
+스티븐 호킹|hawkhole|bubbles|violet
+알베르트 아인슈타인|benttrampoline|clock|sky
+에드윈 허블|hubbleplot|basketball|indigo
+첨성대|cheom|crown|green
+지동설|earthrun|check|cyan
+천동설|earthcenter|cross|purple
+스톤헨지|henge|sunball|lime
+장영실|dripbell|hammer|brown
+그레고리력|leapcal|church|mint
+율리우스력|laurelbust|calendar|coral
+에드먼드 핼리|cometloop|renew|steel
+티코 브라헤|quadrant|reindeer|orange
+프톨레마이오스|oldmap|constellation|brown
+에라토스테네스|shadowwell|earthball|amber
+윌리엄 허셜|bigtube|violin|blue
+캐롤라인 허셜|sweeper|coins|pink
+조르주 르메트르|cosmicegg|church|yellow
+헨리에타 레빗|plateglass|ruler|magenta
+베라 루빈|flatcurve|ghost|violet
+조슬린 벨 버넬|scruff|gift|rose
+아레시보 천문대|arecibo|hook|green
+사건지평선망원경|dishearth|donut|orange
+프록시마 센타우리 b|nearworld|signpost|coral
+와우 신호|wowprint|question|cyan
+클라이드 톰보|blinkplates|wheat|teal
+혼천의|armillary|bill|lime
+해왕성의 발견|penplanet|envelope|indigo
+아리스타르코스|sizecompare|scale|orange
+히파르코스|starledger|spintop|mint
+세실리아 페인|hydrostar|medal|purple
+아서 에딩턴|bentlight|palmisle|steel
+찬드라세카르|shipstar|scale|blue
+프리드리히 베셀|splitlens|swan|sky
+안티키테라 기계|antikythera|anchor|teal
+알마게스트|codexstar|domemosque|brown
+라이고|ligoarms|bell|violet
+트라피스트-1|sevenworlds|beermug|red
+51 페가수스 b|closegiant|winghorse|amber
+드레이크 방정식|sevendice|bubbles|lime
+페르미 역설|emptytable|question|rose
+메톤 주기|moonwheel19|renew|yellow
+사로스 주기|sarosrow|calendar|magenta
+퉁구스카 사건|flattrees|bomb|olive
+네브라 하늘 원반|nebradisc|swords|green
+카르다쇼프 척도|threetiers|bolt|pink
+미토콘드리아|mito|bolt|orange
+세포막|bilayer|gate|teal
+세포핵|nucball|lock|violet
+염기 서열|baserow|magnifier|blue
+엽록체|chloro|sprout|green
+줄기세포|stemcell|renew|pink
+젖산|milkjug|stopwatch|sky
+단백질|foldchain|eggs|amber
+세포 분열|celldivide|scissors|lime
+리보솜|ribo|factory|indigo
+세포벽|corkcells|winebottle|brown
+아미노산|beadstring|rock|mint
+염색체|chromx|brush|magenta
+포도당|hexsugar|grapes|purple
+지방산|fattail|drop|yellow
+세포질|jellycell|swap|cyan
+콜라겐|ropetri|bowl|coral
+골지체|golgi|envelope|olive
+소포체|foldnet|airfilter|blue
+리소좀|lyso|renew|red
+ATP|atp3|coin|yellow
+삼투|osmou|drop|sky
+세포 자멸사|popcell|maple|orange
+감수 분열|meiosis4|family|rose
+RNA|rnastrand|medical|teal
+해당 과정|tensteps|scissors|amber
+액포|bigvac|lemon|lime
+세포 골격|cytonet|tent|steel
+케라틴|hairlock|rhino|brown
+헤모글로빈|hemo4|fish|red
+녹말|starchgrain|baguette|yellow
+인지질|lipid1|eggs|mint
+세포 소기관|organcell|gear|purple
+세포 호흡|cellstove|bear|coral
+텔로미어|telocap|fuse|violet
+세포 내 공생설|swallowcell|hands|green
+샤페론|foldbarrel|umbrella|indigo
+프리온|prionrow|sheep|magenta
+유비퀴틴|ubichain|tag|cyan
+시트르산 회로|krebswheel|orangefruit|orange
+모터 단백질|walker|suitcase|pink
+이온 통로|porechan|bolt|blue
+캘빈 회로|calvinring|sugarcane|green
+자가포식|selfeat|bowl|rose
+스플라이싱|spliceloop|scissors|purple
+텔로머레이스|endbuilder|wrench|steel
+능동 수송|uphillpump|battery|olive
+신호 전달|relaycell|bell|coral
+루비스코|bigsixteen|snail|lime
+헤이플릭 한계|cellflask|hourglass|teal
+대립유전자|genepair|drop|blue
+돌연변이|oddbead|grapes|violet
+진화|whalehip|medical|teal
+적자생존|coatrabbits|book|brown
+우성|peapod|mask|green
+멘델의 유전 법칙|peasquare|church|lime
+혈액형|bloodtypes|heart|red
+호박 화석|amberbug|bolt|amber
+게놈|genebook|magnifier|indigo
+쌍둥이|twinkids|stamp|pink
+멸종|dodo|hourglass|steel
+찰스 다윈|beardbust|ship|olive
+공룡|sauropod|eggs|green
+네안데르탈인|stonespear|cave|orange
+시조새|archslab|sauropod|brown
+매머드|tuskhead|iceberg|sky
+성염색체|xychrom|turtle|magenta
+유전자형|lettertiles|lock|purple
+표현형|hydrangea|sprout|blue
+이중 나선|dblhelix|medal|cyan
+색각 이상|dotplate|brush|coral
+혈우병|clotnet|crown|red
+갈라파고스핀치|finchbeaks|cactus|yellow
+공통 조상|splitpaths|people|orange
+성 선택|peacockfan|heart|teal
+흔적 기관|tailbone|kiwi|rose
+수렴 진화|twoswim|cactus|sky
+살아 있는 화석|lobefish|hourglass|indigo
+삼엽충|trilob|mountain|brown
+계통수|phylobars|pen|mint
+유전 암호|tripletcode|key|violet
+중간 유전|threesnaps|brush|pink
+다운 증후군|threerods|hands|yellow
+루시|lucywalk|record|amber
+유전적 부동|marblejar|dice|cyan
+후성유전|switchtags|tags|purple
+병목 현상|narrowneck|lionface|orange
+적응 방산|fishfan|palmisle|blue
+캄브리아기 폭발|opabin|seashell|coral
+하디-바인베르크 평형|pqsquare|scale|steel
+이기적 유전자|genepilot|book|magenta
+붉은 여왕 가설|treadqueen|stopwatch|red
+미토콘드리아 이브|motherline|mito|rose
+전이 인자|specklecorn|swap|yellow
+혹스 유전자|leghead|puzzle|olive
+상동 기관|limbbones|wing|mint
+단속 평형|jumpgraph|clock|violet
+수평 유전자 이동|bacbridge|envelope|lime
+겸상 적혈구 빈혈증|sicklecell|drop|red
+틱타알릭|tikta|iceberg|teal
+심장|pumpheart|clock|red
+간|liverlobe|factory|brown
+콩팥|kidneytwo|drop|rose
+허파|lungpair|balloon|pink
+적혈구|redcells|mountain|red
+백혈구|whitecell|shield|violet
+혈소판|plateplug|hammer|amber
+피부|skinblock|umbrella|coral
+위|stomachbag|bowl|orange
+작은창자|coilgut|ruler|pink
+근육|bicep|train|magenta
+뼈|longbone|bunker|steel
+수정체|eyelens|openbook|cyan
+달팽이관|snailear|bell|teal
+인슐린|syringevial|coin|blue
+큰창자|framegut|hourglass|olive
+방광|waterballoon|stopwatch|yellow
+췌장|pancleaf|gauge|amber
+가로막|domemuscle|harp|violet
+허파꽈리|airgrapes|windball|sky
+림프절|nodebean|airfilter|mint
+멜라닌|sunshade|umbrella|brown
+아드레날린|boltvial|heart|yellow
+반고리관|threeloops|spintop|indigo
+쓸개즙|bilesac|faucet|lime
+땀샘|sweatcoil|foldfan|blue
+연골|kneecap|shark|teal
+장내 미생물|gutbugs|scale|green
+갑상샘|neckbutterfly|seashell|purple
+염증|hotspot|thermometer|orange
+알레르기|peanutwarn|shield|amber
+모세 혈관|capmesh|frog|red
+성장 호르몬|growruler|moon|lime
+홍채|irisring|lock|cyan
+부신|hatgland|bolt|yellow
+네프론|nephtube|camel|rose
+혈액뇌장벽|brainwall|gate|blue
+가슴샘|thymusbow|book|coral
+축삭|longaxon|phone|indigo
+말이집|sausagewrap|train|steel
+T세포|tcellhit|shield|green
+대식세포|bigeater|brush|purple
+사이토카인|signalcells|typhoon|magenta
+원추세포|threecones|brush|violet
+미주 신경|wandernerve|frog|teal
+옥시토신|hugmother|heart|pink
+척수|spinecord|hammer|olive
+자가 면역 질환|selfattack|shield|orange
+갈색 지방|babyheat|thermometer|brown
+에리스로포이에틴|marrowtap|bicycle|red
+대왕고래|bluewhale|elephant|blue
+박쥐|batwing|moon|indigo
+문어|octohead|key|coral
+꿀벌|beebody|sunflower|yellow
+카멜레온|chamele|brush|lime
+펭귄|pengu|iceberg|sky
+치타|cheetrun|stopwatch|amber
+오리너구리|platyp|scissors|brown
+나비|bflywing|tulip|violet
+개미|antwalk|bridge|red
+악어|crocjaw|drop|green
+고슴도치|hedgeball|sprout|orange
+상어|sharkfin|bolt|steel
+기린|girafneck|tree|amber
+코끼리|elefull|tree|violet
+해파리|jellybell|bulb|pink
+캥거루|roohop|bag|orange
+물곰|waterbear|rocket|teal
+탈바꿈|chrysal|clock|lime
+겨울잠|bearsleep|moon|indigo
+의태|leafbug|mask|green
+반향정위|echorings|bell|purple
+아홀로틀|axolot|heart|pink
+철새|geeseV|signpost|sky
+되새김질|cowchew|bowl|brown
+외골격|crabshell|shield|coral
+산호|coralfan|thermometer|rose
+벌거숭이두더지쥐|molerat|crown|magenta
+전기뱀장어|shockeel|battery|yellow
+앨버트로스|albaglide|anchor|cyan
+투구게|hshoecrab|drop|blue
+심해아귀|anglerlamp|hook|indigo
+유대류|pouchjoey|globe|amber
+나무늘보|slothhang|hourglass|olive
+실러캔스|lobecoel|ship|blue
+귀소 본능|pigeonnote|house|steel
+진사회성|queenhive|crown|amber
+처녀 생식|soloegg|eggs|green
+갯가재|mantispunch|hammer|teal
+색소 세포|dotskin|brush|coral
+홍해파리|backjelly|clock|red
+옆줄|linefish|gauge|cyan
+페로몬|mothplume|magnet|purple
+이타주의 행동|shareblood|gift|red
+탁란|nestodd|mask|mint
+극피동물|fivestar|drop|orange
+자포동물|anemone|hook|magenta
+경고색|poisonfrog|warn|yellow
+북극제비갈매기|ternglobe|iceberg|sky
+볼바키아|mosqbact|shield|violet
+뿌리|rootspread|anchor|brown
+꽃가루|pollenball|magnifier|yellow
+이끼|mosscush|drop|green
+버섯|shroom|ruler|coral
+곰팡이|breadmold|medical|teal
+결핵균|tbrods|hourglass|red
+코로나바이러스|spikevirus|crown|violet
+선인장|saguaro|drop|lime
+해바라기|sunhead|clock|yellow
+대나무|bamboocane|stopwatch|green
+파리지옥|flytrapjaw|bell|magenta
+은행나무|ginkgofan|clock|amber
+씨앗|seedling|hourglass|orange
+나이테|treerings|calendar|brown
+효모|yeastbud|beermug|amber
+유산균|yogurtjar|barrel|sky
+엽록소|chlorleaf|bulb|green
+기공|stomagate|lock|mint
+물관|xylemtube|up|blue
+양치식물|fernfrond|mountain|lime
+겉씨식물|pineconeb|violin|olive
+속씨식물|applehalf|question|rose
+지의류|lichenrock|gauge|olive
+라플레시아|rafflow|scale|red
+남세균|beadchain|globe|teal
+대장균|ecolirod|factory|coral
+굴광성|bendplant|house|lime
+포자|puffball|kite|purple
+규조류|diatombox|bomb|cyan
+체관|phloemsap|down|magenta
+고사리|brackencurl|bowl|olive
+겨우살이|mistleball|heart|mint
+균근|mycoweb|swap|brown
+뿌리혹박테리아|noduleroot|gift|rose
+옥신|oatblock|up|amber
+광주기성|nightclock|bulb|indigo
+에틸렌|ripebanana|wave|yellow
+피토크롬|redswitch|sprout|red
+박테리오파지|phagelander|target|indigo
+고세균|threedomain|globe|purple
+극한 생물|hotspringb|thermometer|cyan
+생물막|toothfilm|shield|blue
+점균류|slimenet|train|yellow
+증산 작용|treemist|cloud|sky
+C4 식물|cornear|trophy|lime
+바이로이드|rnaring|scissors|orange
+동충하초|larvafungus|coin|brown
+질소 고정|nitrogenfix|factory|violet
+플라스미드|ringdna|envelope|teal
+형성층|graftjoin|gear|green
+최상위 포식자|wolfhead|crown|blue
+생산자|suncrop|factory|green
+천적|ladybug|shield|red
+황소개구리|bullfrog|megaphone|olive
+멸종 위기종|moonbear|warn|amber
+페니실린|penvial|shield|teal
+유전자 가위|genecut|scissors|violet
+복제 양 돌리|twinsheep|swap|pink
+현미경|scopeobj|drop|blue
+광견병 백신|dogshot|medical|orange
+플랑크톤|driftlife|anchor|cyan
+종자 은행|seedvault|lock|sky
+PCR|dnadouble|thermometer|magenta
+유전자 변형 생물|genetomato|gear|red
+루이 파스퇴르|swanflask|medal|amber
+제인 구달|chimpface|pen|brown
+공생|clownhome|heart|orange
+기생|doddervine|funnel|yellow
+분해자|rotlog|hourglass|brown
+핵심종|archstar|key|coral
+먹이 그물|foodweb|puzzle|mint
+침묵의 봄|mutebird|openbook|indigo
+천이|succession|stairs|lime
+칼 린네|namedflower|book|rose
+로절린드 프랭클린|photo51|clipboard|steel
+그레고어 멘델|openpeas|dice|green
+알렉산더 플레밍|mouldplate|magnifier|teal
+슈퍼 박테리아|tankgerm|stop|purple
+인간 게놈 프로젝트|genomebook|globe|blue
+영양 단계|shelfchain|up|olive
+적조|bloomtide|warn|red
+백화 현상|palecoral|thermometer|coral
+생태적 지위|birdtree|puzzle|green
+경쟁 배타 원리|onewins|seesaw|sky
+환경 수용력|brimisle|gauge|orange
+중간 교란 가설|tumblestone|bolt|cyan
+편리공생|egretcow|umbrella|lime
+생물량 피라미드|massstack|scale|amber
+린 마굴리스|cellguest|globe|violet
+바버라 매클린톡|jumpcorn|medal|yellow
+앨프리드 월리스|wallaceline|envelope|teal
+헬라 세포|endlesscells|rocket|magenta
+초파리|fruitfly|banana|red
+예쁜꼬마선충|threadworm|magnifier|mint
+녹색 형광 단백질|glowbarrel|jellyfish|green
+밀러-유리 실험|sparkflask|bolt|indigo
+가장자리 효과|forestedge|split|olive
+이명법|twonames|stamp|purple
+생물 지리구|realmglobe|flag|blue
+심해 열수구|smokevent|volcano|orange
