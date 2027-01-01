@@ -1,5 +1,5 @@
-// 경제학 원고(content/drafts/economics-*.json)를 content/reviewed/economics.json으로 만들어요.
-// 분야 개편 전이라 지금은 생활경제 섬(harbor)에 넣고, topic으로 '경제학'을 표시해요.
+// 새 화면 분야마다 원고(content/drafts/<분야>-*.json)를 content/reviewed/<분야>.json으로 만들어요.
+// 기존 id·기록을 지키려고 섬(regionId)은 모두 harbor로 두고, 분야는 topic으로 구분해요(server/edition-categories.mjs).
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';

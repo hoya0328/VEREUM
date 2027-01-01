@@ -304,7 +304,6 @@ export const explorationCards = originals.map((q, index) => {
     source: c.source,
   };
 });
-export const explorationById = new Map(explorationCards.map((q) => [q.id, q]));
 export const cardMetadata = (q) => ({
   id: q.id,
   conceptId: q.conceptId,

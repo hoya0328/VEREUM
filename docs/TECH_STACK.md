@@ -14,7 +14,7 @@ Node24.22.2의 기본 HTTP/SQLite/test runner/crypto/zlib와 브라우저 ES 모
 
 > **현재 v0.3.1:** 완료/해설확인 분리, History 복원, 보기 위 힌트·의상 미리보기 대화상자, 일관된 라이프 안내와 첫 캐릭터 고정을 실제 구현했다. 기존 학습/보상 수치·schema3·기록은 유지한다. 회원가입은 없다. [현재 계약](PROTOTYPE_V03.md)·[보안 미해결2건](SECURITY_REVIEW_20261030.md)이 아래 과거 설명보다 우선한다.
 
-기존 Node24/HTTP/SQLite/ES 모듈 구조와 public/ 정적 경계를 유지한다. server/exploration.mjs가 Game을 확장하고 기존 v1/v2 기록을 삭제하지 않은 채 explore\_\* 테이블을 추가한다. 새 27문항은 server/exploration-bank.mjs, 새 UI는 public/exploration-ui.js·exploration.css·card-art.js, 제어기는 app.js다. 기존 question-bank.mjs는 이전 기록 호환용이다.
+기존 Node24/HTTP/SQLite/ES 모듈 구조와 public/ 정적 경계를 유지한다. server/exploration.mjs가 Game을 확장하고 기존 v1/v2 기록을 삭제하지 않은 채 explore\_\* 테이블을 추가한다. 새 27문항은 server/exploration-bank.mjs, 새 UI는 public/exploration-ui.js·exploration.css, 제어기는 app.js다. 기존 question-bank.mjs는 이전 기록 호환용이다.
 
 날짜·대기 시각·라이프·답·고유 카드/포인트는 서버 소유. 테스트 시계/추첨기 주입, HTTP/이행 검사 포함. 기존 패키지/자산을 유지하고 의존성·키·외부 서비스 추가 없음. [현재 계약](PROTOTYPE_V03.md) 우선.
 
