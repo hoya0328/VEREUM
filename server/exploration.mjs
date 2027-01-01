@@ -99,7 +99,7 @@ export class ExplorationGame extends Game {
     const existing = super.identify(token, { create: false }) ?? accountSession(this, token);
     if (existing) return existing;
     return (
-      acceptRecoveryClaim(this, token) ?? (options.create === false ? null : super.identify(token))
+      acceptRecoveryClaim(this, token) ?? (options.create === false ? null : super.identify(token, options))
     );
   }
   lives(id) {
@@ -568,6 +568,7 @@ export class ExplorationGame extends Game {
       JSON.stringify(reward),
       e.id,
     );
+    this.onFinish?.(e.card_id, phase === 'won' && answers.length === 1);
     return this.presentEncounter(this.encounter(id, e.id));
   }
   answerEncounter(id, eid, sequence, choice) {

@@ -2,9 +2,6 @@
   "name": "vereum-private-hosting",
   "private": true,
   "type": "module",
-  "dependencies": {
-    "sql.js": "1.17.0"
-  },
   "devDependencies": {
     "esbuild": "0.28.2",
     "wrangler": "4.177.0"

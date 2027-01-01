@@ -63,7 +63,8 @@ if (output !== root) {
   for (const name of [
     'worker.mjs',
     'sqlite-adapter.mjs',
-    'snapshot-store.mjs',
+    'directory.mjs',
+    'player-record.mjs',
     'package.json',
     'package-lock.json',
     'ownership.mjs',
@@ -120,8 +121,6 @@ mkdirSync(join(dist, 'server'), { recursive: true });
 cpSync(join(output, 'public'), join(dist, 'client'), { recursive: true });
 mkdirSync(join(dist, '.openai'), { recursive: true });
 cpSync(join(output, '.openai/hosting.json'), join(dist, '.openai/hosting.json'));
-const sqlRoot = join(root, 'deployment/sites/node_modules/sql.js');
-const sqlFile = join(sqlRoot, 'dist/sql-asm.js');
 const projectFiles = new Set(files(join(output, 'server')));
 const privateContent = new Set(files(join(output, 'content/reviewed')));
 const bundle = await build({
@@ -135,6 +134,7 @@ const bundle = await build({
   legalComments: 'inline',
   metafile: true,
   external: [
+    'cloudflare:workers',
     ...new Set(
       builtinModules.flatMap((name) => [name, name.startsWith('node:') ? name : 'node:' + name]),
     ),
@@ -146,13 +146,6 @@ const bundle = await build({
         builder.onResolve({ filter: /^node:sqlite$/ }, () => ({
           path: join(output, 'deployment/sites/sqlite-adapter.mjs'),
         }));
-        builder.onResolve({ filter: /^sql\.js\/dist\/sql-asm\.js$/ }, () => ({ path: sqlFile }));
-        builder.onLoad({ filter: /sql-asm\.js$/ }, ({ path }) => ({
-          contents:
-            'var process=undefined;var __filename="vereum-hosted-sqlite.js";\n' +
-            readFileSync(path, 'utf8').replaceAll('globalThis.process', 'undefined'),
-          loader: 'js',
-        }));
         builder.onLoad({ filter: /exploration-catalog\.mjs$/ }, ({ path }) => {
           if (!projectFiles.has(path)) throw new Error('Unexpected catalog source');
           let code = readFileSync(path, 'utf8');
@@ -161,7 +154,7 @@ const bundle = await build({
             (_, quote, name) => {
               const file = resolve(dirname(path), name);
               if (!privateContent.has(file)) throw new Error('Unapproved bundled content');
-              // 무료 Worker 용량(압축 3MB) 안에 들도록 들여쓰기를 빼고 묶어요.
+              // 무료 Worker 용량(압축 전 64MiB, 2026-12-22 문서) 안에 넉넉히 들도록 들여쓰기를 빼고 묶어요.
               return JSON.stringify(JSON.stringify(JSON.parse(readFileSync(file, 'utf8'))));
             },
           );
@@ -198,6 +191,9 @@ writeFileSync(
           migrations_dir: '../../drizzle',
         },
       ],
+      // 사람마다 하나씩 생기는 기록 저장소(무료 요금제에 포함된 SQLite 방식).
+      durable_objects: { bindings: [{ name: 'PLAYERS', class_name: 'PlayerRecord' }] },
+      migrations: [{ tag: 'v1', new_sqlite_classes: ['PlayerRecord'] }],
       vars: { VEREUM_LOCAL_PREVIEW: '1' },
     },
     null,
@@ -224,6 +220,6 @@ console.log(
     sourceCommit,
     assets: assetPaths.length,
     workerBytes: statSync(join(dist, 'server/index.js')).size,
-    storage: 'D1 optimistic snapshots / 1500000-byte private pilot limit',
+    storage: 'one SQLite Durable Object per player + D1 directory',
   }),
 );

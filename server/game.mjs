@@ -67,18 +67,21 @@ export class Game {
   run(sql, ...args) { return this.db.prepare(sql).run(...args); }
   transaction(fn) {
     if (this.inTransaction) return fn();
-    this.db.exec('BEGIN IMMEDIATE');
+    const hosted = this.db.transactionSync; // 호스팅 저장소는 BEGIN 대신 자기 거래 함수를 써요.
+    if (!hosted) this.db.exec('BEGIN IMMEDIATE');
     this.inTransaction = true;
-    try { const value = fn(); this.db.exec('COMMIT'); return value; }
-    catch (error) { this.db.exec('ROLLBACK'); throw error; }
+    try {
+      if (hosted) return this.db.transactionSync(fn);
+      const value = fn(); this.db.exec('COMMIT'); return value;
+    }
+    catch (error) { if (!hosted) this.db.exec('ROLLBACK'); throw error; }
     finally { this.inTransaction = false; }
   }
-  identify(token, { create = true } = {}) {
+  identify(token, { create = true, id = randomUUID() } = {}) {
     const hash = createHash('sha256').update(token).digest('hex');
     const player = this.one('SELECT id FROM players WHERE token_hash=?', hash);
     if (player) return player.id;
     if (!create) return null;
-    const id = randomUUID();
     this.run('INSERT INTO players(id,token_hash,created_at) VALUES(?,?,?)', id, hash, this.now());
     return id;
   }
