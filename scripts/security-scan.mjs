@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { readFile, lstat, readdir } from 'node:fs/promises';
 import { extname, basename, join } from 'node:path';
 
@@ -8,7 +9,7 @@ const git = (...args) =>
   execFileSync('git', args, { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
 const names = git('ls-files', '--cached', '--others', '--exclude-standard', '-z')
   .split('\0')
-  .filter(Boolean);
+  .filter((name) => name && existsSync(name)); // a deletion that is not committed yet is still listed; history is scanned below
 const textFile = (name) =>
   [
     '.md',

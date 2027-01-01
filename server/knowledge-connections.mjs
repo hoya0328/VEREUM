@@ -3,7 +3,7 @@ import { categoryOf } from './edition-categories.mjs';
 
 // These pairs are editorial reading suggestions, not new factual explanations.
 // Keep membership private: missing neighbors must not identify an open question.
-const PAIRS = Object.freeze([
+export const PAIRS = Object.freeze([
   ['v1-harbor-bada97d0c3f1', 'v1-harbor-818c094690a1'], // 단위가격 / 슈링크플레이션
   ['v1-harbor-0c07e7b5e876', 'v1-harbor-d328542e5ff3'], // 자동갱신 / 디폴트 효과
   ['v1-harbor-5f6dd12989be', 'v1-harbor-922e33334410'], // 기회비용 / 매몰비용

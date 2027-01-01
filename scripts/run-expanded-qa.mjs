@@ -15,6 +15,8 @@ import { loadContentDrafts } from './content-library.mjs';
 
 const draftFixture = process.argv.includes('--draft-fixture');
 const discovery = process.argv.includes('--discovery');
+// --only=QA01,QA02: 나눠서 동시에 돌릴 때 이 유형만 실행해요. 없으면 열 가지 모두.
+const only = process.argv.find((arg) => arg.startsWith('--only='))?.slice(7).split(',');
 assert(!(draftFixture && discovery));
 let catalog = discovery ? defaultExplorationCatalog : reviewedExplorationCatalog;
 if (draftFixture) {
@@ -32,7 +34,7 @@ if (draftFixture) {
     explorationCards,
   );
 }
-const total = discovery ? 3108 : 900;
+const total = discovery ? catalog.active.length : 900;
 const activeRegions = [...new Set(catalog.active.map((question) => question.regionId))];
 const gradeCount = (regionId, difficulty) =>
   catalog.active.filter((question) => question.regionId === regionId && question.difficulty === difficulty).length;
@@ -51,7 +53,9 @@ const patterns = [
 ];
 const results = [],
   started = performance.now();
+assert((only ?? []).every((id) => patterns.some(([profile]) => profile === id)), 'Unknown --only profile');
 for (const [index, [profile, name, pattern]] of patterns.entries()) {
+  if (only && !only.includes(profile)) continue;
   let time = Date.parse('2026-11-04T03:00:00Z'),
     dayAdvances = 0,
     submissions = 0,
@@ -232,12 +236,12 @@ const report = {
   productionDatabaseOpened: false,
   bankMode: draftFixture ? 'unreviewed-draft-test-fixture' : 'local-prototype-editorial',
   sourceSha256,
-  uniqueQuestionProfilePairs: total * patterns.length,
+  uniqueQuestionProfilePairs: total * results.length,
   elapsedMs: Math.round(performance.now() - started),
   results,
 };
 const folder = draftFixture ? '.tmp/expanded-qa-draft' : discovery ? '.tmp/expanded-qa-discovery' : '.tmp/expanded-qa-editorial';
-const output = `${folder}/${report.uniqueQuestionProfilePairs}-engine-cases.json`;
+const output = `${folder}/${report.uniqueQuestionProfilePairs}${only ? '-' + only.join('-') : ''}-engine-cases.json`;
 await mkdir(folder, { recursive: true });
 await writeFile(output, JSON.stringify(report, null, 2) + '\n');
 console.log(

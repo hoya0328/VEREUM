@@ -58,11 +58,14 @@ def manifest():
     }
     for category, names in category_drafts.items():
         for name in names:
-            for tier, rows in load('content/drafts/' + name)['rows'].items():
-                for row in rows:
+            draft = load('content/drafts/' + name)
+            for tier, rows in draft['rows'].items():
+                for row in filter(None, rows):
+                    if row[0] not in specs:  # 숨긴 옛 묶음에서 데려온 카드는 그림이 이미 있어요
+                        continue
                     main, badge, color = specs.pop(row[0])
                     key = json.dumps([category, row[0]], ensure_ascii=False, separators=(',', ':'))
-                    cards.append(dict(title=row[0], tier=tier, main=main, badge=badge, color=color,
+                    cards.append(dict(title=row[0], tier=draft.get('tiers', {}).get(row[0], tier), main=main, badge=badge, color=color,
                                       file='v1-harbor-' + hashlib.sha256(key.encode()).hexdigest()[:12]))
     assert not specs, f'specs without a draft: {list(specs)}'
     assert len({c['file'] for c in cards}) == len(cards)
