@@ -1,28 +1,34 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createApp } from '../server.mjs';
 import { DAY } from '../server/content.mjs';
 import { defaultExplorationCatalog, reviewedExplorationCatalog } from '../server/exploration-catalog.mjs';
+import { EDITION_CATEGORIES, categoryOf } from '../server/edition-categories.mjs';
 import { illustrateCard } from '../scripts/card-illustration.mjs';
 
-test('3108개 발견의 보기는 같은 섬과 난도의 실제 이름이며 기존108개와 경제학300개, 금융300개, 투자300개, 민법300개, 심리학300개, 한국사300개, 세계사300개, 세계지리300개, 천문학300개, 생명과학300개를 함께 제공한다', async () => {
+test('모든 발견의 보기는 같은 섬과 난도의 실제 이름이며 처음 108개와 새 화면 분야마다 등급별 100개를 함께 제공한다', async () => {
   const catalog = defaultExplorationCatalog;
   const before = reviewedExplorationCatalog;
-  assert.equal(catalog.active.length, 3108);
-  // 614 + 너무 쉬워 교체한 브론즈 32장(2026-12-15) + 출제에서 뺀 생활경제 270장과 너무 쉬워 교체한 브론즈 115장(심리학 47·금융 25·민법 22·투자 13·경제학 8, 2026-12-22). 뺀 카드도 옛 기록을 위해 보관해요.
-  assert.equal(catalog.archived.length, 1031);
+  const count = (id, grade) => catalog.active.filter((q) => categoryOf(q) === id && q.difficulty === grade).length;
+  for (const { id } of EDITION_CATEGORIES)
+    for (const grade of ['bronze', 'silver', 'gold']) assert.equal(count(id, grade), 100, `${id} ${grade}`);
+  // 처음 108개는 숨긴 채로 남거나, 같은 id로 새 분야에 들어가요(2026-12-27).
+  const first = ['discovery', 'history'].flatMap((name) => JSON.parse(readFileSync(`content/reviewed/${name}.json`, 'utf8')).questions);
+  assert.equal(first.length, 108);
+  assert(first.every((q) => catalog.activeIds.has(q.id)));
   assert(before.active.every((q) => catalog.byId.has(q.id)));
   for (const region of ['harbor', 'civic', 'science']) {
     for (const grade of ['bronze', 'silver', 'gold']) {
       const group = catalog.active.filter((q) => q.regionId === region && q.difficulty === grade);
-      // 처음 108개 중 항구 10장 + 열 범주 100씩(생활경제 270은 2026-12-22 출제에서 뺌)
-      assert.equal(group.length, region === 'harbor' ? 1010 : 10);
       // 오답 보기는 같은 섬·등급의 실제 카드 이름이에요. 출제에서 뺀 생활경제 카드 이름(보증금 등)도 검수된 말이라 보기로 남겨요.
       const retired = catalog.archived.filter((q) => q.regionId === region && q.difficulty === grade);
       const titles = new Set([...group, ...retired].map((q) => q.title));
+      // 숨긴 옛 문항은 보기로 쓴 카드가 새 분야로 옮겨 갈 수 있어 실제 카드 이름인지만 봐요(2026-12-27).
+      const allTitles = new Set([...catalog.active, ...catalog.archived].map((q) => q.title));
       for (const q of group) {
-        assert(q.choices.every((choice) => titles.has(choice)));
+        assert(q.choices.every((choice) => (categoryOf(q) ? titles : allTitles).has(choice)), q.title);
         assert.equal(q.choices[q.correct], q.title);
         if (region === 'science')
           assert(['우주·별', '항공'].includes(q.discoveryTheme) &&

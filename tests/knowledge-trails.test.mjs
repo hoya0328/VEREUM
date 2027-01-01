@@ -152,11 +152,11 @@ test('여정 추천은 다음 미수집 난도를 제안하고 미수집ID·문�
   for (const id of ['v1-harbor-bada97d0c3f1', 'v1-harbor-0c07e7b5e876', 'v1-harbor-6e87c5a64cc0'])
     collect(game, owner, id);
   const trail = knowledgeTrails(game, owner)[0];
-  assert.deepEqual(trail.next, { regionId: 'harbor', difficulty: 'silver' });
+  assert.deepEqual(trail.next, { regionId: 'harbor', difficulty: 'bronze' }); // 기회비용은 경제학 브론즈예요(2026-12-27)
   assert.equal(trail.completed, 3);
   const ctx = context(game, owner);
   const html = renderTrailDetail(ctx, trail.id);
-  assert(html.includes('data-action="trail-map" data-region="harbor" data-difficulty="silver"'));
+  assert(html.includes('data-action="trail-map" data-region="harbor" data-difficulty="bronze"'));
   assert(html.includes('문제는 난도 안에서 랜덤으로 만나요.'));
   assert(html.includes('바로 나오는 것은 아니에요.'));
   assert(!html.includes('v1-harbor-922e33334410'));

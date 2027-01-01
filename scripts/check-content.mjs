@@ -3,6 +3,7 @@ import { readFile, writeFile, access } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { loadContentDrafts, readyForPublication, readyForPrototype } from './content-library.mjs';
 import { defaultExplorationCatalog, reviewedExplorationCatalog } from '../server/exploration-catalog.mjs';
+import { EDITION_CATEGORIES, categoryOf } from '../server/edition-categories.mjs';
 import { checkCatalogChoiceFairness } from './catalog-choice-fairness.mjs';
 import { buildDiscoveryBank } from './compile-discovery.mjs';
 import { buildHistoryBank } from './compile-history.mjs';
@@ -154,14 +155,16 @@ if (localEditorial) {
   );
   const bank = JSON.parse(await readFile('content/reviewed/bank.json', 'utf8'));
   assert.deepEqual(bank.questions, questions, 'Bank must match the editorial source exactly');
-  assert.equal(defaultExplorationCatalog.active.length, 3108);
-  // 614 + 너무 쉬워 교체한 브론즈 32장(2026-12-15).
-  assert.equal(defaultExplorationCatalog.archived.length, 1031); // 646 + 생활경제 270 + 너무 쉬운 브론즈 교체 115(심리학 47·금융 25·민법 22·투자 13·경제학 8, 2026-12-22)
-  // 출제에서 뺀 생활경제 270장의 이름도 오답 보기로 남아 있어 함께 검사해요(2026-12-22).
+  // 새 화면 분야는 언제나 등급마다 100장이에요. 교체한 카드는 보관하지 않고 지워요(2026-12-27 창업자 결정).
+  const active = defaultExplorationCatalog.active;
+  for (const { id } of EDITION_CATEGORIES)
+    for (const grade of ['bronze', 'silver', 'gold'])
+      assert.equal(active.filter((q) => categoryOf(q) === id && q.difficulty === grade).length, 100, `${id} ${grade}`);
+  // 출제에서 뺀 생활경제 카드의 이름도 오답 보기로 남아 있어 함께 검사해요(2026-12-22). 분야로 데려온 카드는 위에서 세요.
   const harborBatch = new Set(JSON.parse(await readFile('content/reviewed/harbor-batch.json', 'utf8')).questions.map((q) => q.id));
   const retiredHarbor = defaultExplorationCatalog.archived.filter((q) => harborBatch.has(q.id));
-  assert.equal(retiredHarbor.length, 270);
-  assert.equal(checkCatalogChoiceFairness([...defaultExplorationCatalog.active, ...retiredHarbor]).nameQuestions, 3378);
+  assert.equal(retiredHarbor.length + active.filter((q) => harborBatch.has(q.id)).length, 270);
+  assert.equal(checkCatalogChoiceFairness([...active, ...retiredHarbor], (q) => categoryOf(q)).nameQuestions, active.length + retiredHarbor.length);
   const discovery = JSON.parse(await readFile('content/reviewed/discovery.json', 'utf8'));
   const rebuiltDiscovery = await buildDiscoveryBank(new URL('../', import.meta.url), questions);
   assert.deepEqual(discovery, rebuiltDiscovery.bank, 'Rebuild discovery content after editing source');

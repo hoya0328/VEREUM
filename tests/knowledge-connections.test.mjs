@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ExplorationGame } from '../server/exploration.mjs';
-import { knowledgeConnections } from '../server/knowledge-connections.mjs';
+import { PAIRS, knowledgeConnections } from '../server/knowledge-connections.mjs';
 import { categoryOf } from '../server/edition-categories.mjs';
 import { renderConnections } from '../public/knowledge-connections.js';
 
@@ -50,11 +50,9 @@ function context(game, owner) {
   };
 }
 
-test('편집한23쌍은 현재108개에서 양방향·같은 분야로 연결하고 기존 정의만 재사용한다', (t) => {
+test('편집한 23쌍은 처음 108개에서 양방향·같은 섬으로 연결하고 기존 정의만 재사용한다', (t) => {
   const { game, owner, seedOwned } = fixture(t);
   for (const card of game.explorationCatalog.active) seedOwned(owner, card.id);
-  const pairs = new Set();
-  const endpoints = new Set();
   for (const source of game.explorationCatalog.active) {
     const result = knowledgeConnections(game, owner, source.id);
     assert.equal(result.sourceId, source.id);
@@ -72,20 +70,23 @@ test('편집한23쌍은 현재108개에서 양방향·같은 분야로 연결하
         'title',
       ]);
       if (categoryOf(source)) {
-        // 범주 카드는 오답 보기·같은 출처로 자동 연결돼요: 같은 범주, 최대 4장.
-        assert.equal(categoryOf(target), categoryOf(source));
-        continue;
+        // 범주 카드는 오답 보기·같은 출처로 자동 연결돼요: 같은 범주, 최대 4장. 손으로 이은 짝만 숨긴 옛 카드일 수 있어요.
+        assert([categoryOf(source), null].includes(categoryOf(target)));
       }
-      assert(
-        knowledgeConnections(game, owner, related.id).related.some((card) => card.id === source.id),
-      );
-      pairs.add([source.id, related.id].sort().join('/'));
-      endpoints.add(source.id);
     }
     assert(result.related.length <= 4);
   }
-  assert.equal(pairs.size, 23);
-  assert.equal(endpoints.size, 46);
+  assert.equal(PAIRS.length, 23);
+  assert.equal(new Set(PAIRS.flat()).size, 46);
+  // 한 장만 새 분야로 옮겨 간 짝(2027-01-01: 유성–운석, 항성–외계행성)은 섬이 달라져 잇지 않아요.
+  const region = (id) => game.explorationCatalog.byId.get(id).regionId;
+  assert(PAIRS.filter(([a, b]) => region(a) !== region(b)).length <= 2);
+  for (const [a, b] of [...PAIRS, ...PAIRS.map(([a, b]) => [b, a])])
+    assert.equal(
+      knowledgeConnections(game, owner, a).related.some((card) => card.id === b),
+      region(a) === region(b),
+      a + '/' + b,
+    );
 });
 
 test('이웃을 아직 소유하지 않거나 다른 게스트만 보유하면 후보 식별자·이름·개수를 반환하지 않는다', (t) => {

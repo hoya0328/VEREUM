@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 
 const normalizeTitle = (text) => text.normalize('NFKC').toLowerCase().replace(/[\s\p{P}]/gu, '');
 
-export function checkCatalogChoiceFairness(questions) {
+// sameGroup: 보기의 섬과 등급까지 맞아야 하는 문항인지 정해요. 숨긴 옛 문항은 보기 카드가 새 분야로 옮겨 갈 수 있어 빼요.
+export function checkCatalogChoiceFairness(questions, sameGroup = () => true) {
   const titles = new Map(questions.map((q) => [normalizeTitle(q.title), q]));
   assert.equal(titles.size, questions.length, 'Public titles must be distinct after normalization');
   let nameQuestions = 0;
@@ -27,7 +28,7 @@ export function checkCatalogChoiceFairness(questions) {
     );
     assert(
       matches.every(
-        (card) => card.regionId === question.regionId && card.difficulty === question.difficulty,
+        (card) => !sameGroup(question) || (card.regionId === question.regionId && card.difficulty === question.difficulty),
       ),
       `All catalog options must share the question's island and difficulty: ${question.id}`,
     );

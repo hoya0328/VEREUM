@@ -355,12 +355,8 @@
 인센티브|target|gift|coral
 효용|heart|check|pink
 생산요소|factory|tree|brown
-화폐|bill|swap|green
 중앙은행|bank|crown|indigo
 보이지 않는 손|ghost|tag|violet
-환율|globe|swap|cyan
-호황|lineUp|flame|orange
-자유무역|ship|check|blue
 보호무역|wall|stop|steel
 시장실패|scale|cross|red
 수요 법칙|lineDown|tag|sky
@@ -370,8 +366,6 @@
 열등재|porridge|down|brown
 소비자잉여|ticket|gift|magenta
 생산자잉여|store|plus|green
-가격상한제|roof|tag|coral
-가격하한제|anchor|coin|blue
 완전경쟁시장|crowd|scale|teal
 독점적 경쟁|store|diamond|purple
 생산가능곡선|seesaw|gear|indigo
@@ -401,7 +395,6 @@ GDP 디플레이터|gauge|factory|orange
 명목GDP|barsUp|tag|orange
 실질GDP|barsUp|scale|teal
 1인당 GDP|person|barsUp|sky
-보조금|gift|bank|lime
 암시장|mask|tag|black
 재정적자|bank|minus|red
 국가채무|sack|chain|brown
@@ -447,11 +440,7 @@ J커브 효과|hook|barsUp|cyan
 마셜-러너 조건|seesaw|percent|magenta
 맬서스 트랩|porridge|crowd|brown
 넛지|signpost|hands|mint
-물물교환|swap|bag|amber
-가계|house|wallet|coral
-기업|factory|person|blue
 정부지출|bank|cart|indigo
-경제성장|tree|up|green
 사유재산권|key|house|brown
 계획경제|clipboard|factory|red
 혼합경제|store|bank|teal
@@ -461,8 +450,6 @@ J커브 효과|hook|barsUp|cyan
 누진세|stairs|coins|orange
 간접세|receipt|tag|lime
 직접세|envelope|percent|steel
-다국적기업|globe|factory|blue
-세계화|planet|swap|teal
 경제활동참가율|crowd|check|sky
 실망실업자|person|down|steel
 노동생산성|stopwatch|gear|green
@@ -497,17 +484,12 @@ J커브 효과|hook|barsUp|cyan
 트리핀 딜레마|globe|warn|cyan
 루이스 전환점|signpost|people|brown
 창조적 파괴|hammer|star|orange
-노동|hammer|person|orange
 자본재|factory|gear|steel
-수요곡선|lineDown|cart|sky
-공급곡선|lineUp|boxes|green
 공기업|bank|factory|teal
-규제완화|lock|up|mint
 기업가정신|rocket|person|coral
 경기순환|wave|renew|blue
 부가가치세|receipt|plus|lime
 법인세|factory|receipt|indigo
-소득세|wallet|receipt|amber
 탄소세|cloud|receipt|olive
 재분배|pie|hands|pink
 기축통화|bill|crown|green
@@ -516,14 +498,11 @@ J커브 효과|hook|barsUp|cyan
 행동경제학|brain|coin|violet
 통화정책|bank|percent|indigo
 긴축재정|wallet|lock|red
-독립재|cart|split|sky
 생산함수|gear|lineUp|teal
-장기평균비용|lineDown|factory|olive
 경기종합지수|gauge|barsUp|cyan
 해외직접투자|plane|factory|blue
 관세동맹|shield|globe|purple
 조세부담률|receipt|percent|steel
-재정승수|bank|renew|lime
 빈곤의 덫|hole|coin|brown
 인구배당|people|up|green
 중진국 함정|stairs|stop|orange
@@ -540,30 +519,17 @@ J커브 효과|hook|barsUp|cyan
 팃포탯|pair|swap|orange
 선별|funnel|people|blue
 부채 디플레이션|sack|down|red
-균형재정승수|scale|renew|mint
 콘드라티예프 파동|wave|bulb|yellow
 노동가치설|diamond|hammer|brown
 한계혁명|star|plus|purple
 환경쿠즈네츠 곡선|tree|barsDown|green
 오버슈팅|rocket|swap|cyan
 특별인출권|basket|coins|magenta
-임금|coins|person|green
-실업|person|stop|steel
-재화|box|hands|orange
-서비스|hands|heart|pink
-토지|tree|house|olive
-경쟁|flag|people|red
-무역적자|ship|minus|red
-무역흑자|ship|plus|green
-경제주체|people|house|sky
 기본소득|wallet|people|mint
-실업급여|shield|person|blue
 복지국가|house|heart|teal
 공정무역|sprout|seal|brown
 공유경제|key|people|cyan
-스타트업|rocket|bulb|violet
 크라우드펀딩|people|coins|amber
-공공요금|bulb|receipt|yellow
 수요의 교차탄력성|tags|swap|coral
 정보의 비대칭|seesaw|bulb|purple
 한계생산|eggs|plus|orange
@@ -576,7 +542,6 @@ J커브 효과|hook|barsUp|cyan
 수요독점|crown|cart|magenta
 조업중단점|factory|stop|red
 화폐수요|wallet|hands|lime
-기능적 소득분배|pie|crowd|amber
 무임승차자 문제|bulb|person|cyan
 수직적 통합|stairs|factory|blue
 수평적 통합|factory|chain|teal
@@ -591,27 +556,18 @@ IS-LM 모형|lineUp|lineDown|indigo
 이자율 평형조건|scale|percent|blue
 발라사-새뮤얼슨 효과|globe|tag|coral
 스톨퍼-새뮤얼슨 정리|tag|people|green
-립진스키 정리|factory|barsUp|steel
 레온티에프 역설|seesaw|question|purple
 네덜란드 병|flame|factory|orange
 민스키 모멘트|house|down|red
 티부 가설|house|swap|mint
 바그너 법칙|bank|barsUp|indigo
-시장|store|people|orange
-가격|tag|coin|amber
-광고|megaphone|heart|coral
-브랜드|tag|star|purple
 협동조합|hands|house|green
-도시화|tower|people|blue
-인구고령화|person|hourglass|steel
 대공황|barsDown|crowd|brown
 석유파동|drop|flame|orange
 외환위기|bill|warn|red
 뉴딜 정책|bridge|hammer|teal
 마셜 플랜|ship|gift|sky
 지역화폐|bill|house|mint
-암호화폐|laptop|coin|violet
-파업|crowd|stop|red
 아웃소싱|boxes|truck|indigo
 명목환율|bill|updown|green
 평균가변비용|receipt|scale|olive
@@ -646,22 +602,12 @@ GDP 갭|gap|barsUp|cyan
 중력모형|planet|ship|indigo
 신무역이론|cars|globe|magenta
 실물경기변동이론|gear|wave|teal
-앳킨슨 지수|scale|crowd|violet
-금융|coins|hands|green
-시중은행|bank|people|blue
 저축은행|piggy|bank|teal
-증권회사|lineUp|tower|indigo
-보험회사|umbrella|bank|sky
 예금자보호제도|safe|shield|green
 금융감독원|magnifier|bank|steel
-수표|doc|pen|amber
-계좌이체|phone|swap|cyan
-인터넷은행|phone|bank|violet
 핀테크|phone|gear|mint
-간편결제|phone|check|lime
 국채|scroll|bank|olive
 회사채|scroll|factory|brown
-생명보험|umbrella|heart|pink
 손해보험|umbrella|flame|orange
 금융실명제|card|person|purple
 직접금융|factory|hands|amber
@@ -697,23 +643,10 @@ BIS 자기자본비율|bank|gauge|blue
 신용스프레드|gap|percent|pink
 수익률 곡선|lineUp|clock|violet
 이자보상배율|coins|gauge|green
-통장|book|bank|blue
-현금|bills|hands|green
-금리|percent|coins|amber
-예금금리|percent|piggy|teal
-대출금리|percent|hands|orange
-금리인상|percent|up|red
-금리인하|percent|minus|sky
-주택담보대출|house|key|indigo
-전세자금대출|apartment|key|cyan
 연금저축|piggy|calendar|violet
-현금자동입출금기|store|bills|steel
-공동인증서|seal|laptop|mint
-일회용 비밀번호|lock|phone|lime
 대포통장|book|mask|coral
 파산|hammer|factory|brown
 선불충전금|wallet|phone|pink
-모바일뱅킹|phone|coins|purple
 어음|doc|clock|olive
 금융위원회|bank|scroll|indigo
 예금보험공사|shield|piggy|blue
@@ -747,28 +680,13 @@ BIS 자기자본비율|bank|gauge|blue
 한계기업|factory|snail|brown
 마이크로크레딧|sprout|coin|orange
 재보험|umbrella|people|pink
-은행|bank|coins|blue
-지폐|bills|star|green
-동전|coin|cart|amber
-잔액|wallet|magnifier|teal
-입금|piggy|plus|lime
-출금|piggy|minus|orange
-계좌번호|card|pen|indigo
-예금주|person|card|cyan
-이체한도|swap|stop|red
-대출한도|hands|stop|brown
-보험계약자|pen|umbrella|violet
 피보험자|person|umbrella|sky
-금융상품|shelf|coins|mint
 파밍|hook|laptop|coral
 휴면예금|piggy|moon|purple
-가계대출|family|hands|olive
-연회비|card|calendar|pink
 지급결제|check|bank|steel
 대부업|store|percent|red
 서민금융|people|umbrella|green
 금융소비자보호법|scroll|person|blue
-신용회복위원회|sprout|scale|mint
 법정관리|scale|factory|steel
 보금자리론|house|anchor|teal
 개인종합자산관리계좌|basket|shield|indigo
@@ -798,33 +716,14 @@ P2P 대출|people|swap|cyan
 금융정보분석원|magnifier|bill|teal
 신용경색|faucet|stop|purple
 청약통장|apartment|book|blue
-이자소득|percent|wallet|green
 비과세|receipt|stop|mint
-교통카드|bus|card|cyan
-상품권|gift|tag|pink
-카드포인트|card|star|amber
-캐시백|card|renew|lime
-연체이자|calendar|warn|red
-신용정보|doc|person|indigo
-비대면 계좌개설|phone|person|teal
-가족카드|family|card|orange
-해외결제|plane|card|sky
-종잣돈|sprout|sack|olive
-자유적금|piggy|balloon|violet
 저축률|pie|piggy|purple
-보험설계사|umbrella|pen|coral
-외화예금|globe|piggy|steel
-총부채상환비율|scale|house|brown
 금리인하요구권|percent|megaphone|green
 위법계약해지권|scissors|doc|red
-예금담보대출|piggy|lock|teal
 보험계약대출|umbrella|hands|sky
-중금리대출|percent|scale|amber
-신용보증기금|factory|seal|blue
 전세보증보험|apartment|shield|mint
 깡통전세|apartment|warn|orange
 기업어음|factory|doc|olive
-펀드 환매|basket|renew|violet
 기준가격|tag|calendar|indigo
 운용보수|gear|percent|brown
 특수채|scroll|bolt|cyan
@@ -847,24 +746,9 @@ P2P 대출|people|swap|cyan
 쌍둥이 위기|pair|flame|red
 금융 전염|globe|bubbles|purple
 금융 가속기|rocket|lineDown|lime
-원금보장|safe|check|green
-분실신고|card|phone|red
-저금통|piggy|bell|pink
-용돈기입장|openbook|coin|amber
-계좌해지|book|scissors|steel
-결제 알림|phone|bell|cyan
-신용카드 한도|card|gauge|orange
-소액결제|phone|receipt|lime
 금융 문해력|brain|coins|violet
-자동차보험|car|umbrella|blue
-여행자보험|plane|umbrella|sky
-보험금 청구|receipt|umbrella|teal
-수수료 면제|receipt|check|mint
-국민연금|people|calendar|indigo
-청구할인|receipt|scissors|magenta
 실손보험|medical|umbrella|coral
 손해율|umbrella|pie|brown
-보험사기|mask|umbrella|red
 언더라이팅|clipboard|person|olive
 면책기간|calendar|stop|orange
 변액보험|umbrella|lineUp|purple
@@ -876,8 +760,6 @@ P2P 대출|people|swap|cyan
 발행어음|tower|doc|violet
 할부항변권|calendar|shield|pink
 대출 청약철회권|doc|renew|lime
-선결제|card|stopwatch|green
-예금보험료|shield|coins|steel
 한국예탁결제원|safe|swap|blue
 납입면제|medical|shield|mint
 블랙-숄즈 모형|ticket|gear|indigo
@@ -890,56 +772,31 @@ P2P 대출|people|swap|cyan
 위험가중자산|scale|boxes|olive
 자본보전완충자본|shield|wall|amber
 시스템적 중요 은행|bank|net|purple
-총손실흡수능력|bank|drop|cyan
 담보부익일물금리|moon|percent|sky
 실시간총액결제|bolt|bank|lime
 결제완결성|lock|check|green
 차등보험료율|stairs|shield|coral
 머튼 모형|factory|ticket|steel
 기대신용손실|magnifier|sack|pink
-마이너스통장|book|minus|red
-무통장입금|coins|bank|green
-원리금|sack|plus|amber
-화재보험|house|umbrella|orange
-암보험|medical|bill|pink
-펫보험|heart|umbrella|teal
-상해보험|cross|umbrella|coral
-운전자보험|car|shield|indigo
-해외송금|globe|plane|sky
-거래내역|scroll|clock|steel
-영업점|store|key|blue
-고용보험|wrench|umbrella|lime
-우체국예금|envelope|safe|red
 환율우대|plane|tag|violet
-계좌 비밀번호|lock|book|purple
-단체보험|crowd|umbrella|cyan
 브릿지론|bridge|coins|orange
 금융리스|medical|key|teal
-새마을금고|house|safe|green
-신용협동조합|hands|coins|amber
 공시이율|megaphone|percent|sky
 예정이율|percent|calendar|violet
 보험계약 부활|umbrella|renew|lime
-특판예금|safe|star|pink
 프로젝트 파이낸싱|apartment|coins|amber
 신디케이트론|bank|chain|indigo
 팩토링|receipt|coins|teal
-할부금융|car|calendar|cyan
 여신전문금융회사|card|tower|purple
 보증보험|doc|shield|steel
 순이자마진|bank|pie|green
-교차판매|cart|card|magenta
 볼록성|lineUp|bill|indigo
 자산부채관리|seesaw|calendar|teal
 총수익스와프|swap|lineUp|violet
-신용연계증권|doc|chain|orange
 헤어컷|scissors|safe|red
-신용가치조정|swap|warn|amber
-내부등급법|bank|clipboard|blue
 운영리스크|gear|warn|coral
 기대부족분|down|pie|magenta
 감마|gauge|bolt|lime
-변동성 스마일|ticket|wave|pink
 이항옵션모형|tree|ticket|green
 아메리칸 옵션|ticket|clock|sky
 금융안정위원회|globe|shield|indigo
@@ -947,21 +804,12 @@ P2P 대출|people|swap|cyan
 다이아몬드-딥비그 모형|crowd|bank|red
 경기순응성|wave|bank|purple
 만기불일치|hourglass|scale|cyan
-주가|tag|lineUp|green
-증권계좌|wallet|barsUp|blue
 코스피|barsUp|flag|indigo
 코스닥|barsUp|rocket|violet
 우량주|crown|barsUp|amber
 시가총액|scale|tower|teal
 상한가|up|stop|red
-하한가|down|stop|blue
-매수|cart|lineUp|green
-매도|hands|tag|orange
-장기투자|tree|clock|lime
-원금손실|down|sack|coral
-수익률|up|percent|mint
 호가|megaphone|tag|pink
-거래량|barsPeak|swap|cyan
 증권거래소|barsUp|bank|steel
 테마주|balloon|tags|magenta
 주가수익비율|tag|coins|violet
@@ -974,7 +822,6 @@ P2P 대출|people|swap|cyan
 블록딜|boxes|swap|indigo
 서킷브레이커|bolt|stop|red
 사이드카|gauge|clock|amber
-공모주 청약|ticket|bell|lime
 리츠|coins|apartment|blue
 성장주|sprout|rocket|green
 가치주|diamond|magnifier|purple
@@ -997,23 +844,13 @@ P2P 대출|people|swap|cyan
 가중평균자본비용|scale|pie|steel
 모딜리아니-밀러 정리|pie|split|indigo
 처분효과|brain|scissors|pink
-소수점 투자|coin|pie|sky
-해외주식|globe|barsUp|blue
 손절매|scissors|down|red
-시가|clock|tag|amber
 종가|moon|tag|indigo
 예수금|clock|wallet|teal
-개미 투자자|person|phone|lime
-외국인 투자자|plane|barsUp|violet
-차트|barsUp|magnifier|green
 평가손익|scale|lineUp|cyan
 증권거래세|receipt|stamp|steel
-투자 성향|clipboard|heart|pink
-대형주|crown|tower|indigo
-소형주|coin|sprout|lime
 주주총회|podium|people|purple
 의결권|hands|check|teal
-매매수수료|swap|receipt|orange
 보통주|doc|crown|blue
 지정가 주문|target|tag|green
 경기방어주|shield|barsDown|teal
@@ -1056,51 +893,33 @@ P2P 대출|people|swap|cyan
 등기부등본|house|doc|brown
 계약갱신청구권|house|renew|indigo
 한계효용|drop|plus|cyan
-가격탄력성|tag|wave|violet
 최고가격제|tag|roof|red
 최저가격제|tag|stairs|olive
 자유재|cloud|gift|sky
 해지환급금|umbrella|scissors|coral
-만기환급금|umbrella|trophy|green
-지로|bill|stamp|steel
-자동재예치|safe|renew|teal
 명목금리|percent|tag|orange
 파킹통장|car|piggy|sky
-중도인출|safe|hook|amber
 적립식|piggy|stairs|lime
-거치식|sack|hourglass|brown
 이자소득세|percent|scissors|purple
-세후이자|coins|wallet|mint
 신용보증|hands|shield|blue
 금융분쟁조정|scale|bank|indigo
-예금자보호한도|shield|gauge|cyan
-주거래은행|bank|heart|pink
 가상계좌|bank|ticket|violet
 상장|store|bell|magenta
 액면가|doc|seal|steel
 공모주|people|ticket|rose
-거래정지|stop|barsFlat|red
 관리종목|warn|clipboard|amber
 시간외거래|moon|clock|indigo
 목표주가|target|up|green
-모의투자|laptop|coins|sky
-최대주주|crown|pie|amber
 투자경고종목|megaphone|up|orange
 강세장|rocket|up|green
 약세장|snail|barsDown|steel
-증권 애널리스트|magnifier|barsPeak|teal
 우리사주|people|factory|blue
-예약 주문|calendar|clock|violet
-체결|hands|swap|teal
 시세차익|tag|plus|lime
-배당주|tree|coins|green
-동전주|coin|dice|olive
 감자|scissors|pie|coral
 공개매수|megaphone|cart|cyan
 인적분할|split|people|purple
 기업인수목적회사|box|puzzle|steel
 보호예수|lock|calendar|indigo
-유통주식|wave|boxes|sky
 어닝 서프라이즈|gift|barsUp|magenta
 컨센서스|crowd|target|mint
 인버스 ETF|seesaw|down|violet
@@ -1109,7 +928,6 @@ P2P 대출|people|swap|cyan
 기본적 분석|clipboard|scale|brown
 이동평균선|wave|lineUp|teal
 골든크로스|star|lineUp|amber
-거래대금|bills|barsUp|green
 배당소득세|stamp|coins|orange
 주가매출비율|percent|store|blue
 꼬리위험|iceberg|warn|steel
@@ -1129,26 +947,15 @@ P2P 대출|people|swap|cyan
 잔여이익모형|scale|coins|teal
 블랙-리터만 모형|brain|pie|indigo
 저변동성 이상현상|snail|trophy|mint
-단타|stopwatch|swap|orange
 물타기|faucet|down|blue
-집중투자|basket|bolt|red
-익절|scissors|up|green
 신고가|mountain|star|amber
-신저가|barsDown|down|indigo
-정규장|clock|store|teal
-휴장일|store|moon|steel
-금 투자|diamond|safe|yellow
 로보어드바이저|gear|pie|cyan
 작전주|mask|barsUp|red
-비상장주식|lock|tag|brown
 나스닥|laptop|barsUp|violet
 S&P 500|tower|barsUp|blue
 다우존스 산업평균지수|factory|lineUp|indigo
-배당 재투자|sprout|renew|lime
-주식 선물하기|gift|phone|pink
 정리매매|hourglass|tag|coral
 내부자거래|ghost|doc|purple
-배당기준일|calendar|clipboard|amber
 주식담보대출|key|bills|teal
 권리락|ticket|scissors|orange
 오버행|cloud|boxes|steel
@@ -1179,23 +986,13 @@ S&P 500|tower|barsUp|blue
 스튜어드십 코드|shield|doc|blue
 ESG 투자|sprout|shield|green
 코리아 디스카운트|flag|down|red
-등락률|percent|updown|red
-모바일 트레이딩 시스템|phone|barsUp|blue
-홈 트레이딩 시스템|laptop|lineUp|indigo
-관심종목|star|clipboard|yellow
-양봉|barsUp|up|red
-음봉|barsDown|lineDown|blue
-투자의견|megaphone|barsUp|orange
 투자위험등급|thermometer|warn|coral
 황제주|crown|coin|amber
 환차익|swap|globe|green
-전업 투자자|person|laptop|teal
 니케이 225|flag|barsUp|rose
 상하이 종합지수|tower|lineUp|red
 가치투자|diamond|hourglass|teal
-종목 코드|tag|doc|steel
 균등배정|pie|family|mint
-목표 수익률|target|flag|lime
 자산배분|pie|safe|violet
 코스피200|podium|barsUp|sky
 액면병합|boxes|box|brown
@@ -1211,13 +1008,10 @@ ESG 투자|sprout|shield|green
 헤지펀드|shield|rocket|steel
 엔젤투자|hands|sprout|sky
 벤처캐피털|rocket|coins|violet
-비례배정|pie|stairs|blue
 총주주수익률|trophy|percent|amber
 배당귀족|crown|calendar|purple
 몬테카를로 시뮬레이션|dice|lineUp|magenta
 내재가치|diamond|scale|cyan
-이익수익률|percent|bill|teal
-페드 모델|seesaw|scroll|green
 주가이익성장비율|sprout|gauge|lime
 피오트로스키 F-점수|clipboard|check|blue
 알트만 Z-점수|gauge|lineDown|red
@@ -1230,34 +1024,18 @@ ESG 투자|sprout|shield|green
 네 마녀의 날|calendar|bolt|magenta
 윈도 드레싱|store|star|pink
 갭 상승|lineUp|gap|orange
-정정 주문|pen|tag|blue
-호가창|stairs|tags|indigo
 레버리지 ETF|rocket|bolt|red
-주당배당금|coin|percent|green
-분기배당|calendar|coin|teal
 장외시장|hands|store|brown
-따상|balloon|up|pink
 추격매수|runway|lineUp|coral
 패닉셀|ghost|down|purple
-월배당 ETF|calendar|bills|mint
-투자주의종목|warn|bell|yellow
 대장주|flag|crown|red
-수혜주|umbrella|sprout|sky
-현금 비중|pie|bills|lime
-평균 단가|scale|tags|steel
 교환사채|scroll|key|olive
 섹터 ETF|basket|factory|blue
-테마 ETF|basket|bulb|violet
-의무보유확약|lock|clock|indigo
 담보유지비율|gauge|lock|orange
-상장주식수|boxes|doc|cyan
-중간배당|calendar|gift|amber
 주식배당|gift|doc|rose
 변동성 완화장치|thermometer|stop|teal
 연기금|piggy|people|green
 퀀트 투자|gear|barsUp|sky
-과잉반응|megaphone|down|red
-주말 효과|calendar|lineDown|brown
 프리마켓|clock|globe|cyan
 지주회사|tower|chain|steel
 지수 편입|clipboard|plus|lime
@@ -1265,35 +1043,24 @@ ESG 투자|sprout|shield|green
 세타|hourglass|down|indigo
 베가|wave|gauge|violet
 스트래들|updown|ticket|magenta
-스트랭글|split|ticket|pink
 프로텍티브 풋|shield|lineDown|blue
 칼라 전략|chain|updown|teal
 바벨 전략|seesaw|rocket|amber
 시간가중수익률|clock|barsUp|green
 금액가중수익률|coins|clock|orange
-버터플라이 스프레드|mountain|ticket|purple
 팩터 투자|puzzle|check|cyan
 퀄리티 팩터|diamond|check|mint
 합병 차익거래|pair|chain|coral
 롱숏 전략|updown|swap|rose
 글로벌 매크로|globe|lineUp|blue
 면역 전략|shield|bank|sky
-강세 스프레드|stairs|ticket|green
-계약|hands|doc|blue
 청약|megaphone|pen|sky
 승낙|hands|stamp|green
-미성년자|person|lock|yellow
 법정대리인|family|stamp|teal
 손해배상|car|bills|red
-상속|house|family|amber
-유언|scroll|lock|purple
-혼인|heart|stamp|rose
-이혼|heart|split|indigo
-양육비|family|coins|mint
 친권|family|shield|orange
 소유권|key|lock|green
 증여|gift|heart|pink
-매매|swap|bill|cyan
 내용증명|envelope|stamp|steel
 동산|car|box|brown
 착오|magnifier|question|orange
@@ -1314,7 +1081,6 @@ ESG 투자|sprout|shield|green
 해제|scissors|scroll|red
 위자료|heart|bills|pink
 유류분|pie|scroll|purple
-취득시효|hourglass|mountain|green
 유치권|wrench|lock|cyan
 부당이득|phone|back|yellow
 하자담보책임|car|magnifier|coral
@@ -1329,13 +1095,8 @@ ESG 투자|sprout|shield|green
 성년후견|person|shield|violet
 실종선고|ship|question|steel
 임차권등기명령|apartment|stamp|mint
-성년|person|star|blue
-약혼|diamond|heart|pink
 사실혼|house|people|rose
-입양|family|heart|orange
 부양의무|family|house|teal
-상속인|person|house|amber
-차용증|doc|coins|green
 채권자|person|coins|yellow
 대리|person|stamp|indigo
 임대인|key|coin|sky
@@ -1345,7 +1106,6 @@ ESG 투자|sprout|shield|green
 무효|doc|cross|red
 취소|stamp|back|purple
 공유|pie|person|cyan
-부동산|house|mountain|green
 묵시적 갱신|renew|calendar|teal
 소액임차인|apartment|coin|yellow
 공탁|bank|safe|steel
@@ -1382,18 +1142,11 @@ ESG 투자|sprout|shield|green
 위임장|doc|hands|blue
 인감증명서|stamp|doc|red
 등기권리증|doc|house|amber
-고의|warn|car|red
 과실|phone|car|orange
-배우자|heart|person|pink
 친족|family|tree|green
 협의이혼|heart|hands|teal
 재판상 이혼|split|scale|indigo
 후견인|umbrella|person|sky
-유실물|wallet|question|yellow
-상속재산|safe|scroll|amber
-주소|house|flag|cyan
-서명|pen|doc|violet
-채무자|person|bills|mint
 가족관계증명서|family|doc|lime
 상린관계|tree|wall|green
 무주물 선점|fish|hands|sky
@@ -1411,7 +1164,6 @@ ESG 투자|sprout|shield|green
 현상광고|megaphone|gift|pink
 가등기|doc|flag|indigo
 사무관리|faucet|hands|cyan
-사기|mask|car|magenta
 부합|tree|mountain|lime
 가공|tree|hammer|brown
 부진정연대채무|chain|person|violet
@@ -1429,7 +1181,6 @@ ESG 투자|sprout|shield|green
 해제조건|calendar|scissors|olive
 물권적 청구권|mountain|shield|coral
 공동저당|apartment|chain|cyan
-가족|family|star|pink
 성과 본|tree|family|brown
 법률행위|doc|check|blue
 의사표시|megaphone|person|sky
@@ -1439,7 +1190,6 @@ ESG 투자|sprout|shield|green
 변제|bills|check|green
 물권|box|crown|amber
 혼인적령|heart|calendar|rose
-물건|box|bolt|orange
 선의|eggs|question|mint
 상속순위|stairs|family|indigo
 친생자|heart|family|pink
@@ -1454,11 +1204,8 @@ ESG 투자|sprout|shield|green
 제척기간|clock|lock|indigo
 권리남용|hammer|warn|orange
 추인|stamp|check|teal
-종류채권|sack|tags|yellow
-특정물|diamond|tag|sky
 분할채무|split|bills|lime
 불가분채무|car|chain|violet
-선택채권|laptop|question|cyan
 과실책임주의|scale|person|brown
 이행보조자|box|person|coral
 시효이익의 포기|hourglass|hands|olive
@@ -1478,25 +1225,12 @@ ESG 투자|sprout|shield|green
 이행인수|house|bills|steel
 채권의 준점유자|card|mask|magenta
 제한능력자|shield|family|steel
-무효행위의 전환|doc|up|mint
 자연인|person|heart|sky
-태아|heart|star|pink
-매도인|person|tag|orange
-매수인|person|cart|teal
-대금|coins|tag|amber
 차임|key|calendar|violet
-소유자|key|person|indigo
 청구권|megaphone|bills|coral
-의무|person|chain|steel
 기한|calendar|flag|green
-중도금|pie|coins|lime
-잔금|key|coins|yellow
-대여금|coins|back|mint
-계약서|docs|pen|blue
-날인|seal|doc|red
 사단법인|people|flag|purple
 손해배상액의 예정|bills|calendar|orange
-매매 예약|calendar|house|sky
 상속재산분할|family|pie|indigo
 유언집행자|person|scroll|steel
 자필증서 유언|pen|scroll|brown
@@ -1507,93 +1241,53 @@ ESG 투자|sprout|shield|green
 대지권|apartment|mountain|olive
 공유물분할|mountain|split|coral
 위약벌|bills|warn|red
-대리권 남용|person|mask|magenta
 동산질권|diamond|lock|amber
-권리질권|card|lock|indigo
 양도담보|gear|lock|steel
 소유권유보|box|key|teal
-상계적상|bills|scale|green
 부종성|anchor|chain|violet
 근보증|shield|bills|sky
 포괄적 유증|scroll|pie|purple
 구분소유권|apartment|crown|brown
-임차권 양도|key|hands|lime
 차임증감청구권|house|updown|yellow
 법인|tower|person|blue
-경계|wall|flag|brown
 재단법인|safe|tower|amber
 정관|book|tower|teal
 성년의제|heart|up|pink
 사인증여|gift|scroll|magenta
 전유부분|apartment|check|cyan
-계약인수|docs|hands|blue
 가등기담보|house|seal|orange
 특별연고자|people|heart|pink
-당사자|person|pair|sky
-재산|safe|coins|green
-건물|apartment|flag|amber
-합의|bubbles|check|teal
 양육권|family|key|pink
-증인|magnifier|person|indigo
 공증|seal|stamp|violet
-반환|box|back|mint
-소송|hammer|doc|brown
-판결|hammer|check|red
-사망|flame|moon|steel
-서면|pen|check|blue
 혈족|family|drop|rose
 인척|pair|family|magenta
-촌수|family|target|orange
-동거|roof|heart|coral
 단순승인|gift|check|lime
 통상손해|truck|bills|cyan
 특별손해|factory|warn|purple
 가압류|lock|house|yellow
 점유보조자|store|person|olive
-대항요건|envelope|bell|green
 수반성|chain|swap|amber
-혼화|sack|swap|teal
 지연손해금|clock|bills|pink
 변제기|calendar|wallet|indigo
 변제충당|receipt|split|violet
 상속결격|scroll|stop|mint
-존속기간|house|hourglass|brown
-공동상속|family|scroll|red
 자주점유|mountain|crown|steel
 불공정한 법률행위|seesaw|warn|blue
 점유취득시효|mountain|hourglass|rose
 등기부취득시효|book|hourglass|magenta
 물상보증인|shield|house|orange
-제3취득자|house|cart|coral
 물상대위|flame|coins|lime
 이행거절|stop|hands|cyan
-재산분리|safe|split|purple
 실효의 원칙|clock|cross|yellow
 법정추인|coins|check|olive
-교차청약|envelope|swap|sky
-의사실현|key|check|green
 합유|people|store|amber
 총유|mountain|people|teal
-전득자|swap|house|pink
 도달주의|envelope|check|indigo
 공시의 원칙|megaphone|house|violet
 공신의 원칙|magnifier|check|mint
 간접점유|apartment|people|cyan
-기억|brain|box|sky
-감정|heart|bubbles|green
-동기|rocket|flag|amber
-스트레스|thermometer|bolt|teal
-습관|renew|clock|pink
-성격|person|bolt|indigo
-지능|brain|bulb|violet
-학습|openbook|up|mint
-주의|magnifier|target|brown
 지각|magnifier|eggs|red
-수면|moon|cloud|steel
-꿈|cloud|moon|blue
-공감|hands|pair|rose
 자존감|person|trophy|magenta
-불안|cloud|warn|orange
 무의식|iceberg|ghost|coral
 몰입|clock|target|lime
 고전적 조건형성|bell|drop|cyan
@@ -1629,23 +1323,9 @@ ESG 투자|sprout|shield|green
 근접발달영역|stairs|hands|indigo
 대상영속성|gift|question|violet
 사회적 태만|people|snail|mint
-우울|cloud|umbrella|indigo
-분노|flame|bolt|violet
-행복|heart|balloon|mint
-호기심|magnifier|gift|brown
-상상|cloud|rocket|red
-직관|bulb|check|steel
-사춘기|sprout|up|blue
-태도|scale|heart|rose
-설득|megaphone|bubbles|magenta
-칭찬|trophy|star|orange
-모방|pair|person|coral
-외향성|people|megaphone|lime
-내향성|openbook|house|cyan
 트라우마|car|bolt|purple
 회복탄력성|sprout|check|yellow
 마음챙김|wave|sprout|olive
-착시|eggs|check|sky
 관찰학습|magnifier|pair|green
 일반화|tags|check|amber
 변별|bell|scale|teal
@@ -1679,23 +1359,7 @@ ESG 투자|sprout|shield|green
 하향처리|openbook|down|steel
 감각 순응|down|cloud|blue
 욕구위계|stairs|bolt|rose
-질투|heart|flame|blue
-외로움|person|moon|rose
-수치심|mask|person|magenta
-죄책감|scale|check|orange
-첫인상|person|warn|coral
 애착|hands|star|lime
-놀이|puzzle|balloon|cyan
-갈등|split|bolt|purple
-협동|hands|people|yellow
-공격성|bolt|flame|olive
-이타심|drop|gift|sky
-낙관주의|up|sprout|green
-자기통제|lock|star|amber
-미루기|hourglass|calendar|teal
-지루함|clock|cloud|pink
-감사|gift|openbook|indigo
-사회적 지지|hands|bolt|violet
 자기효능감|trophy|person|mint
 통제 소재|dice|person|brown
 집단사고|people|check|red
@@ -1714,7 +1378,6 @@ A유형 성격|stopwatch|flame|purple
 도식|puzzle|book|green
 상호성 규범|gift|renew|amber
 정교화 가능성 모형|signpost|megaphone|teal
-행위자-관찰자 편향|magnifier|star|pink
 자기고양 편향|trophy|shield|indigo
 공정한 세상 가설|scale|star|violet
 접촉 가설|people|puzzle|mint
@@ -1732,20 +1395,8 @@ A유형 성격|stopwatch|flame|purple
 뉴런|bolt|gear|teal
 호르몬|drop|bolt|pink
 최면|clock|moon|indigo
-중독|phone|lock|violet
 공포증|warn|stairs|mint
 환각|ghost|bubbles|brown
-시각|magnifier|bolt|red
-실험|scale|question|steel
-설문조사|clipboard|bolt|blue
-통증|bolt|warn|rose
-미각|lemon|drop|magenta
-낮잠|moon|check|orange
-악몽|ghost|moon|coral
-불면증|moon|star|lime
-심리치료|bubbles|heart|cyan
-놀람|gift|star|purple
-혐오|stop|warn|yellow
 편도체|brain|warn|olive
 해마|brain|down|sky
 전두엽|brain|target|green
@@ -1779,21 +1430,6 @@ A유형 성격|stopwatch|flame|purple
 수요 특성|clipboard|down|brown
 생물심리사회 모델|puzzle|people|red
 사전 동의|clipboard|question|steel
-기분|cloud|wave|teal
-자신감|trophy|heart|pink
-수줍음|person|ghost|indigo
-열등감|stairs|scale|violet
-자기애|crown|heart|mint
-배고픔|porridge|clock|amber
-우정|hands|key|coral
-슬픔|cloud|drop|sky
-청각|bell|wave|lime
-후각|lemon|cloud|rose
-촉각|hands|thermometer|cyan
-망각|book|question|orange
-창의성|bulb|gear|purple
-소속감|people|hands|green
-언어|bubbles|book|yellow
 번아웃|flame|down|blue
 감각기억|stopwatch|bolt|magenta
 재인|magnifier|bulb|red
@@ -1801,9 +1437,7 @@ A유형 성격|stopwatch|flame|purple
 정서지능|heart|bulb|olive
 다중지능|brain|puzzle|brown
 지능지수|gauge|bulb|teal
-옹알이|bubbles|balloon|pink
 빅파이브|pie|star|indigo
-자기개념|person|flag|violet
 정체성 위기|signpost|question|mint
 낯선 상황 실험|house|star|amber
 반동형성|swap|star|coral
@@ -1829,22 +1463,7 @@ A유형 성격|stopwatch|flame|purple
 확산적 사고|bulb|split|amber
 맛 혐오 학습|porridge|warn|coral
 자발적 회복|renew|bell|sky
-노화|hourglass|person|cyan
 애도|flame|heart|orange
-비만|scale|porridge|purple
-운동|stopwatch|heart|green
-명상|person|sprout|yellow
-카페인|porridge|bolt|blue
-알코올|drop|star|magenta
-색맹|magnifier|heart|red
-포만감|porridge|check|steel
-본능|sprout|star|olive
-사랑|heart|key|brown
-시차증|plane|clock|teal
-몽유병|moon|person|pink
-성실성|calendar|key|indigo
-기억술|openbook|key|violet
-리더십|flag|star|mint
 수면 무호흡증|moon|stop|amber
 거식증|scale|flag|coral
 자폐 스펙트럼 장애|puzzle|person|sky
@@ -1861,22 +1480,16 @@ A유형 성격|stopwatch|flame|purple
 소뇌|brain|flag|steel
 시상하부|thermometer|brain|olive
 망막|magnifier|key|brown
-후성유전학|chain|key|teal
 유전율|percent|people|pink
-반응 범위|sprout|updown|indigo
-유전자-환경 상관|chain|house|violet
 뇌량|bridge|brain|mint
 베르니케 영역|bubbles|magnifier|amber
 활동 전위|bolt|lineUp|coral
 재흡수|renew|drop|sky
-수초|chain|shield|lime
-망상체|net|bell|rose
 뇌전도|wave|heart|cyan
 기능적 자기공명영상|brain|seal|orange
 맹점|magnifier|gap|purple
 삼원색 이론|pie|heart|green
 대립과정 이론|seesaw|swap|yellow
-장소 이론|bell|stairs|blue
 전정 감각|seesaw|renew|magenta
 고유수용감각|hands|person|red
 자각몽|moon|bulb|indigo
@@ -1939,17 +1552,14 @@ A유형 성격|stopwatch|flame|purple
 트래블카드|plane|wallet|sky
 결제대행|laptop|card|purple
 이상거래탐지시스템|gauge|bell|amber
-생체인증|phone|key|lime
 보험사고|flame|shield|coral
 보험가액|house|tag|brown
 금융상품 비교공시|seesaw|docs|green
-직불카드|card|minus|olive
 착오송금|envelope|question|yellow
 압류방지통장|piggy|shield|rose
 금융소득종합과세|coins|receipt|amber
 여신거래 안심차단|lock|doc|magenta
 채권추심|bell|bills|red
-할부수수료|card|percent|pink
 내계좌한눈에|magnifier|wallet|sky
 이혼숙려기간|hourglass|heart|rose
 피상속인|scroll|house|amber
@@ -1963,9 +1573,7 @@ A유형 성격|stopwatch|flame|purple
 정당방위|shield|bolt|blue
 긴급피난|flame|back|orange
 자력구제|hands|back|indigo
-여행계약|plane|doc|sky
 채무면제|bill|scissors|mint
-경계표|flag|wall|brown
 주위토지통행권|signpost|key|olive
 쌍무계약|swap|pair|cyan
 악의|bulb|magnifier|black
@@ -1994,12 +1602,9 @@ MSCI 지수|globe|pie|blue
 립스틱 효과|gift|coin|rose
 긱 이코노미|truck|phone|cyan
 제로섬 게임|seesaw|dice|purple
-고인돌|dolmen|people|olive
-빗살무늬토기|pot|flame|brown
 비파형 동검|sword|hourglass|teal
 칠지도|branchsword|gift|steel
 백제 금동대향로|burner|cloud|amber
-화랑도|people|sword|orange
 골품제|stairs|hanok|violet
 진대법|sack|renew|green
 8조법|stele|scale|brown
@@ -2011,19 +1616,14 @@ MSCI 지수|globe|pie|blue
 삼국유사|openbook|moon|purple
 청해진|junk|anchor|cyan
 세속오계|scroll|sword|coral
-호우명 그릇|bowl|crown|teal
-임신서기석|stele|pair|lime
 진흥왕 순수비|mountain|stele|sky
 무구정광대다라니경|pagoda|scroll|amber
 녹읍|hanok|sack|orange
-관료전|sprout|hanok|lime
 독서삼품과|book|podium|blue
 상수리 제도|person|hanok|magenta
-정사암 회의|boulder|stamp|steel
 책화|mountain|signpost|olive
 서옥제|hanok|heart|pink
 기벌포 전투|junk|sword|indigo
-김흠돌의 난|crown|sword|red
 6두품|stairs|lock|violet
 호족|fort|flag|brown
 화백회의|crowd|hands|yellow
@@ -2043,8 +1643,6 @@ MSCI 지수|globe|pie|blue
 소도|tree|bell|green
 이두|brush|swap|coral
 영고|drum|moon|orange
-취리산 회맹|hands|mountain|steel
-팔만대장경|woodblock|shield|amber
 직지심체요절|openbook|stamp|sky
 상감청자|celadon|swan|teal
 벽란도|junk|globe|blue
@@ -2056,7 +1654,6 @@ MSCI 지수|globe|pie|blue
 삼별초|shield|junk|indigo
 별무반|flag|swords|orange
 화통도감|cannon|flame|red
-연등회|lantern|people|rose
 팔관회|drum|globe|purple
 몽골풍|jokduri|swap|magenta
 훈요 10조|scroll|crown|yellow
@@ -2074,27 +1671,21 @@ MSCI 지수|globe|pie|blue
 묘청의 난|signpost|fort|orange
 망이·망소이의 난|crowd|flame|orange
 향·소·부곡|hanok|wall|steel
-동명왕편|scroll|star|sky
 제왕운기|book|mountain|green
 시무 28조|scroll|check|cyan
-국자감|hanok|openbook|blue
-식목도감|scroll|scale|purple
 중방|crowd|swords|coral
 초조대장경|woodblock|flame|coral
-교장총록|shelf|magnifier|indigo
 상정고금예문|book|stamp|purple
 향약구급방|book|medical|green
 건원중보|holecoin|hammer|steel
 은병|celadon|coins|steel
 사심관|person|signpost|green
-역분전|gift|sprout|yellow
 공음전|family|sprout|yellow
 돈오점수|bulb|stairs|yellow
 정혜쌍수|seesaw|brain|teal
 주심포 양식|bracket|hanok|orange
 경천사지 십층석탑|pagoda|crown|steel
 수월관음도|moon|river|yellow
-측우기|raingauge|cloud|blue
 앙부일구|sundial|clock|amber
 자격루|waterclock|bell|teal
 집현전|hanok|brush|indigo
@@ -2102,45 +1693,36 @@ MSCI 지수|globe|pie|blue
 서원|hanok|mountain|green
 계유정난|crown|hammer|red
 사육신|brush|crown|steel
-거북선|turtleship|flame|green
 한산도대첩|turtleship|wing|sky
-명량대첩|junk|swords|cyan
 행주대첩|fort|cannon|orange
-난중일기|openbook|anchor|blue
 징비록|brush|flame|brown
 동의보감|book|sprout|lime
 몽유도원도|mountain|cloud|pink
-신문고|drum|megaphone|red
 농사직설|openbook|sprout|green
 칠정산|planet|book|violet
 용비어천가|scroll|drum|amber
 악학궤범|drum|openbook|purple
 성학십도|scroll|podium|indigo
 과전법|scroll|tree|olive
-직전법|sprout|stamp|teal
 무오사화|scroll|flame|red
 기묘사화|sprout|flame|coral
 을사사화|crown|flame|rose
-현량과|person|envelope|sky
 사헌부|scale|hanok|steel
 홍문관|shelf|hanok|mint
 비변사|hanok|shield|blue
 훈련도감|target|sword|orange
 비격진천뢰|bomb|flame|steel
 판옥선|junk|shield|brown
-경재소|hanok|signpost|olive
 사가독서|openbook|lantern|mint
 소격서|star|hanok|violet
 방납|sack|coins|brown
 전분 6등법|sprout|barsUp|lime
 연분 9등법|sprout|cloud|cyan
 제승방략|crowd|flag|orange
-원상제|crown|people|amber
 계미자|stamp|hammer|sky
 갑인자|stamp|pen|purple
 혼일강리역대국도지도|globe|brush|blue
 천상열차분야지도|constellation|stele|indigo
-총통등록|book|cannon|rose
 국조오례의|openbook|drum|magenta
 삼포왜란|anchor|flame|red
 을묘왜변|junk|flame|coral
@@ -2150,25 +1732,15 @@ MSCI 지수|globe|pie|blue
 홍경래의 난|fort|people|coral
 규장각|hanok|shelf|indigo
 상평통보|holecoin|coins|amber
-거중기|pulleyframe|rock|orange
-수원 화성|fort|hanok|sky
 남한산성|fort|mountain|green
 목민심서|book|scale|teal
 열하일기|openbook|planet|violet
-대동여지도|woodblock|mountain|blue
-홍길동전|scarecrow|moon|purple
-춘향전|heart|mapae|pink
-판소리|foldfan|drum|magenta
-민화|foldscreen|tree|lime
 세도정치|crown|house|steel
 예송|hourglass|people|violet
 경신환국|swap|crown|sky
-이인좌의 난|flag|flame|red
 임술 농민 봉기|crowd|sack|brown
 신유박해|cross|chain|rose
-장용영|shield|crown|blue
 신해통공|store|chain|green
-영정법|sprout|lock|olive
 공명첩|envelope|coins|amber
 이앙법|sprout|drop|cyan
 백두산정계비|stele|mountain|steel
@@ -2186,11 +1758,9 @@ MSCI 지수|globe|pie|blue
 경강상인|junk|sack|brown
 공인|bag|hanok|mint
 어영청|swords|hanok|rose
-총융청|wall|swords|olive
 의산문답|globe|star|sky
 동사강목|scroll|pagoda|blue
 연려실기술|shelf|book|amber
-해동역사|shelf|globe|mint
 반계수록|book|tree|green
 곤여만국전도|foldscreen|globe|teal
 황사영 백서|envelope|junk|purple
@@ -2206,7 +1776,6 @@ MSCI 지수|globe|pie|blue
 아관파천|house|crown|cyan
 대한제국|crown|flag|amber
 독립협회|wall|megaphone|coral
-독립신문|news|wall|sky
 을사늑약|seal|chain|steel
 국채 보상 운동|hands|bills|amber
 제중원|medical|hanok|mint
@@ -2218,17 +1787,14 @@ MSCI 지수|globe|pie|blue
 헤이그 특사|envelope|globe|indigo
 신민회|people|lock|purple
 육영공원|globe|pen|blue
-원산학사|book|anchor|cyan
 한성순보|news|calendar|olive
 별기군|shield|swords|green
 단발령|scissors|person|rose
 대한매일신보|news|shield|red
-황성신문|news|brush|brown
 홍범 14조|clipboard|crown|violet
 광무개혁|gear|crown|amber
 통리기무아문|hanok|gear|teal
 군국기무처|podium|check|indigo
-교전소|scale|puzzle|olive
 지계아문|doc|mountain|lime
 전환국|factory|coin|amber
 기기창|factory|cannon|steel
@@ -2244,22 +1810,15 @@ MSCI 지수|globe|pie|blue
 시일야방성대곡|news|drop|steel
 헌의 6조|scroll|megaphone|mint
 대한국 국제|clipboard|flag|amber
-3·1 운동|flag|crowd|red
 대한민국 임시정부|house|megaphone|blue
 청산리 대첩|mountain|swords|green
 봉오동 전투|tree|cannon|olive
 한국광복군|shield|flag|cyan
-조선총독부|bank|swords|steel
 창씨개명|stamp|person|rose
-6·25 전쟁|cannon|split|brown
-인천 상륙 작전|ship|target|sky
 4·19 혁명|crowd|bulb|amber
 5·16 군사 정변|truck|podium|olive
 10월 유신|podium|lock|purple
 5·18 민주화 운동|people|lantern|coral
-새마을 운동|house|sprout|lime
-경부고속도로|cars|signpost|teal
-서울 올림픽|torch|trophy|amber
 신간회|puzzle|hands|indigo
 물산 장려 운동|bag|flag|orange
 광주 학생 항일 운동|book|megaphone|red
@@ -2274,16 +1833,10 @@ MSCI 지수|globe|pie|blue
 신흥 무관 학교|book|swords|mint
 부마 민주 항쟁|crowd|wave|cyan
 7·4 남북 공동 성명|phone|hands|sky
-3·15 부정 선거|ballotbox|swap|rose
-흥남 철수 작전|ship|crowd|teal
 근우회|people|chain|pink
-권업회|news|sprout|mint
-대한국민의회|podium|globe|blue
 대한 광복회|store|envelope|coral
 조선 의용대|megaphone|swords|orange
-서로 군정서|tent|flag|olive
 북로 군정서|tent|swords|purple
-대한 독립 군단|chain|swords|steel
 국민대표 회의|podium|split|violet
 대동단결 선언|doc|puzzle|magenta
 국가 총동원법|bowl|gear|brown
@@ -2294,20 +1847,14 @@ MSCI 지수|globe|pie|blue
 미소 공동 위원회|flag|scale|cyan
 사사오입 개헌|percent|doc|rose
 발췌 개헌|puzzle|doc|coral
-피라미드|pyramid|star|amber
-콜로세움|colosseum|sword|orange
 파르테논 신전|bank|star|sky
-만리장성|wall|mountain|green
 병마용|crowd|helmet|brown
 투탕카멘|sarcophagus|crown|amber
 진시황|crown|wall|red
-공자|scroll|heart|teal
 소크라테스|trophy|bubbles|violet
 알렉산드로스 대왕|sword|globe|blue
-클레오파트라|crown|snake|purple
 카이사르|helmet|crown|rose
 함무라비 법전|stele|hammer|steel
-미라|sarcophagus|hourglass|olive
 트로이 전쟁|trojanhorse|swords|orange
 스파르타|helmet|shield|red
 폼페이|volcano|house|coral
@@ -2315,7 +1862,6 @@ MSCI 지수|globe|pie|blue
 상형 문자|stele|question|lime
 갑골문|plastron|question|olive
 길가메시 서사시|claytablet|crown|indigo
-베다|scroll|bell|amber
 지구라트|ziggurat|moon|orange
 모헨조다로|bathhouse|drop|cyan
 페르시아 전쟁|helmet|galley|blue
@@ -2328,7 +1874,6 @@ MSCI 지수|globe|pie|blue
 람세스 2세|sarcophagus|swords|red
 제자백가|bubbles|scroll|green
 카스트 제도|stairs|crown|purple
-카데시 전투|cart|swords|orange
 악티움 해전|galley|crown|cyan
 살라미스 해전|galley|swords|blue
 하트셉수트|crown|tree|lime
@@ -2336,7 +1881,6 @@ MSCI 지수|globe|pie|blue
 사르곤|sword|claytablet|indigo
 그라쿠스 형제|people|sprout|green
 12표법|claytablet|scale|steel
-베히스툰 비문|rock|pen|brown
 법가|book|hammer|red
 델로스 동맹|coins|shield|sky
 헬로트|sprout|chain|olive
@@ -2351,14 +1895,10 @@ MSCI 지수|globe|pie|blue
 무함마드|moon|openbook|green
 마추픽추|mountain|ziggurat|lime
 앙코르 와트|pagoda|mountain|amber
-자금성|hanok|lock|red
 아야 소피아|domemosque|moon|sky
 마야 문명|ziggurat|calendar|green
 잉카 제국|mountain|quipu|orange
 아스테카 제국|ziggurat|wave|teal
-사무라이|kabuto|sword|indigo
-바이킹|galley|shield|steel
-검투사|helmet|sword|brown
 십자군 전쟁|shield|church|red
 흑사병|mask|galley|olive
 유스티니아누스|book|church|violet
@@ -2370,7 +1910,6 @@ MSCI 지수|globe|pie|blue
 만사 무사|coins|camel|amber
 이븐 바투타|camel|globe|teal
 티무르|sword|star|rose
-콘스탄티노폴리스|wall|church|purple
 팀북투|camel|openbook|brown
 그레이트 짐바브웨|tower|rock|olive
 보로부두르|ziggurat|bell|steel
@@ -2379,11 +1918,9 @@ MSCI 지수|globe|pie|blue
 마그나 카르타|seal|shield|red
 겐지 이야기|foldfan|heart|pink
 테오도라|crown|diamond|violet
-제노비아|crown|camel|orange
 이븐 시나|openbook|medical|teal
 순디아타 케이타|drum|crown|amber
 디오클레티아누스|crown|split|steel
-밀라노 칙령|scroll|church|mint
 니케아 공의회|people|church|indigo
 만지케르트 전투|swords|moon|brown
 맘루크|chain|crown|lime
@@ -2394,27 +1931,21 @@ MSCI 지수|globe|pie|blue
 악숨 왕국|stele|coin|amber
 키푸|quipu|clipboard|brown
 치남파|sprout|galley|green
-콜럼버스|galley|globe|orange
 마젤란|globe|galley|blue
 마르틴 루터|church|hammer|brown
 헨리 8세|crown|chain|red
 엘리자베스 1세|crown|galley|rose
 루이 14세|crown|star|amber
-뉴턴|tree|magnet|green
 도요토미 히데요시|kabuto|foldfan|coral
-타지마할|domemosque|heart|mint
 베르사유 궁전|bank|mask|amber
 오스만 제국|domemosque|sword|red
 무굴 제국|elephant|crown|purple
 청나라|pagoda|sword|indigo
 종교 개혁|church|split|violet
 계몽사상|bulb|openbook|amber
-커피하우스|coffeecup|bubbles|brown
 노예 무역|galley|chain|steel
 장 칼뱅|church|clock|indigo
 바스쿠 다 가마|galley|sack|teal
-피사로|sword|coins|amber
-술레이만 1세|domemosque|crown|green
 악바르|elephant|bubbles|orange
 강희제|crown|book|cyan
 오다 노부나가|kabuto|cannon|steel
@@ -2427,7 +1958,6 @@ MSCI 지수|globe|pie|blue
 7년 전쟁|swords|globe|blue
 콜럼버스의 교환|galley|basket|green
 면벌부|scroll|coins|red
-이스파한|domemosque|tree|cyan
 토르데시야스 조약|globe|split|teal
 베스트팔렌 조약|scroll|swords|sky
 낭트 칙령|scroll|hands|lime
@@ -2443,14 +1973,10 @@ MSCI 지수|globe|pie|blue
 엔코미엔다|person|hammer|olive
 중간 항로|galley|person|steel
 아스트롤라베|astrolabe|star|amber
-푸에블로 반란|flame|people|red
 나폴레옹|cannon|podium|blue
 마리 앙투아네트|crown|guillotine|rose
 로베스피에르|guillotine|scroll|coral
-조지 워싱턴|sword|flag|sky
-에디슨|bulb|wrench|amber
 카를 마르크스|book|factory|red
-다윈|swan|magnifier|green
 프랑스 혁명|flag|guillotine|indigo
 산업 혁명|factory|train|steel
 메이지 유신|pagoda|train|rose
@@ -2458,31 +1984,24 @@ MSCI 지수|globe|pie|blue
 아편 전쟁|steamship|box|teal
 미국 독립 선언|scroll|torch|sky
 공산당 선언|openbook|hammer|red
-단두대|guillotine|gear|steel
-증기 기관|train|cloud|brown
 바스티유 감옥|wall|flame|orange
 시몬 볼리바르|sword|mountain|amber
 비스마르크|helmet|puzzle|steel
 가리발디|sword|puzzle|red
 로크|book|key|teal
 몽테스키외|openbook|scale|violet
-투생 루베르튀르|chain|torch|indigo
 프리드리히 대왕|crown|drum|blue
 매슈 페리|steamship|envelope|steel
 빈 회의|crowd|pie|purple
 아이티 혁명|chain|flame|red
 태평천국 운동|swords|openbook|yellow
 크림 전쟁|cannon|medical|teal
-공포 정치|guillotine|people|red
 먼로주의|globe|stop|green
 프랑스 인권 선언|scroll|bulb|blue
-공장법|factory|clock|mint
-전신|telegraph|bolt|cyan
 메테르니히|puzzle|crown|violet
 올랭프 드 구주|pen|scale|pink
 미겔 이달고|bell|people|olive
 호세 데 산마르틴|mountain|cannon|sky
-페드루 1세|crown|steamship|green
 마치니|pen|puzzle|lime
 홉스|book|sword|indigo
 상퀼로트|crowd|torch|coral
@@ -2501,7 +2020,6 @@ MSCI 지수|globe|pie|blue
 빅토리아 여왕|crown|train|violet
 마오쩌둥|book|crowd|red
 무솔리니|megaphone|colosseum|olive
-마리 퀴리|medical|star|green
 러시아 혁명|crown|torch|red
 제1차 세계 대전|tank|globe|olive
 러일 전쟁|steamship|bomb|indigo
@@ -2512,13 +2030,10 @@ MSCI 지수|globe|pie|blue
 참호전|tank|chain|brown
 수에즈 운하|river|steamship|sky
 국제 연맹|globe|hands|blue
-게르니카|bomb|bulb|steel
 레오폴드 2세|crown|scissors|brown
-세실 로즈|diamond|train|cyan
 쑨원|bank|sprout|blue
 장제스|flag|steamship|indigo
 아타튀르크|flag|openbook|red
-프랑코|sword|megaphone|brown
 트로츠키|flag|hammer|coral
 사라예보 사건|car|bomb|steel
 의화단 운동|torch|swords|yellow
@@ -2549,22 +2064,16 @@ MSCI 지수|globe|pie|blue
 체 게바라|star|book|red
 고르바초프|hammer|key|sky
 케네디|podium|rocket|blue
-제2차 세계 대전|tank|plane|steel
 베트남 전쟁|plane|tree|olive
 냉전|iceberg|bomb|cyan
 진주만 공격|plane|anchor|coral
 노르망디 상륙 작전|anchor|tank|teal
 홀로코스트|lantern|wall|steel
-9·11 테러|lantern|apartment|steel
 베를린 장벽|wall|hammer|orange
-국제 연합|globe|medical|sky
 스푸트니크 1호|satellite|signpost|indigo
 체르노빌 원전 사고|factory|cloud|yellow
 프랭클린 루스벨트|hands|megaphone|blue
-카스트로|flag|tank|red
 호찌민|tree|flag|green
-네루|book|elephant|orange
-티토|puzzle|star|coral
 나세르|pyramid|river|amber
 덩샤오핑|store|train|red
 호메이니|domemosque|megaphone|green
@@ -2573,13 +2082,10 @@ MSCI 지수|globe|pie|blue
 문화 대혁명|openbook|flame|red
 톈안먼 사건|tank|person|steel
 아파르트헤이트|wall|bus|brown
-유럽 연합|star|coins|blue
 얄타 회담|pie|globe|teal
 뉘른베르크 재판|scale|docs|violet
 은크루마|star|crowd|yellow
-조모 케냐타|sprout|key|green
 레흐 바웬사|anchor|crowd|red
-레이철 카슨|swan|book|mint
 아옌데|bank|bomb|coral
 바르바로사 작전|tank|cloud|steel
 미드웨이 해전|plane|ship|indigo
@@ -2594,7 +2100,6 @@ MSCI 지수|globe|pie|blue
 페레스트로이카|gear|hammer|sky
 르완다 학살|lantern|crowd|coral
 제4차 중동 전쟁|drop|tank|amber
-에베레스트산|snowpeak|flag|sky
 사하라 사막|dune|camel|amber
 아마존강|river|tree|green
 나일강|river|pyramid|yellow
@@ -2603,10 +2108,8 @@ MSCI 지수|globe|pie|blue
 히말라야산맥|mountain|iceberg|indigo
 알프스산맥|mountain|church|blue
 안데스산맥|mountain|wing|violet
-태평양|globe|fish|teal
 남극 대륙|penguin|iceberg|sky
 사해|lake|down|cyan
-후지산|snowpeak|foldfan|rose
 그레이트배리어리프|coral|fish|coral
 갈라파고스 제도|turtle|palmisle|green
 킬리만자로산|snowpeak|elephant|orange
@@ -2644,34 +2147,21 @@ MSCI 지수|globe|pie|blue
 티베트고원|mountain|yurt|pink
 세렝게티|tree|elephant|olive
 판타나우|river|swan|mint
-도쿄|skytower|train|red
-베이징|wall|pagoda|red
 상하이|skytower|boxes|violet
 홍콩|apartment|junk|magenta
 싱가포르|apartment|fish|coral
-방콕|stupa|junk|yellow
-하노이|turtle|lantern|green
-시드니|operahouse|anchor|sky
 몽골|yurt|camel|orange
-베트남|motorbike|bowl|lime
-태국|elephant|stupa|purple
 인도네시아|volcano|palmisle|red
 필리핀|bus|palmisle|amber
 뉴질랜드|kiwi|snowpeak|green
-호주|koala|tree|steel
 타이완|stacktower|coffeecup|teal
 네팔|nepalflag|pagoda|rose
-오사카|pagoda|kabuto|amber
-교토|torii|pagoda|red
 홋카이도|snowpeak|drop|sky
 오키나와|coral|turtle|cyan
 마카오|dice|church|purple
 호찌민시|motorbike|apartment|coral
-쿠알라룸푸르|twintower|bridge|steel
 자카르타|apartment|drop|blue
 발리섬|palmisle|umbrella|magenta
-뭄바이|arch|ship|amber
-뉴델리|arch|bank|brown
 부탄|pagoda|heart|yellow
 스리랑카|teapot|sprout|green
 몰디브|palmisle|house|cyan
@@ -2679,72 +2169,35 @@ MSCI 지수|globe|pie|blue
 라오스|stupa|lantern|orange
 미얀마|stupa|diamond|mint
 방글라데시|shirt|factory|magenta
-파키스탄|soccerball|factory|green
 카슈미르|lake|house|violet
-캔버라|bank|koala|blue
 카자흐스탄|rocket|yurt|sky
 우즈베키스탄|domemosque|camel|cyan
-브루나이|domemosque|drop|yellow
 동티모르|flag|palmisle|red
 파푸아뉴기니|mask|bubbles|orange
-피지|palmisle|trophy|mint
 투발루|laptop|palmisle|blue
 나우루|rock|palmisle|steel
-팔라우|shark|jellyfish|cyan
 누산타라|tree|apartment|green
 보르네오섬|tree|palmisle|lime
 태즈메이니아|tasdevil|boulder|steel
-파리|eiffel|pyramid|rose
-런던|bigben|bus|red
-로마|colosseum|coin|amber
 베네치아|gondola|mask|violet
-바르셀로나|gaudi|umbrella|orange
 아테네|torch|bank|teal
 이스탄불|domemosque|bridge|coral
 모스크바|oniondome|star|red
-프랑스|baguette|winebottle|amber
-영국|teapot|crown|blue
-독일|beermug|car|yellow
-이탈리아|pisa|pizza|green
-스페인|guitar|foldfan|red
 스위스|snowpeak|clock|blue
 네덜란드|windmill|tulip|orange
-그리스|amphora|house|blue
-러시아|matryoshka|train|magenta
-베를린|gate|wall|steel
-암스테르담|bicycle|house|sky
-빈|violin|crown|orange
-프라하|clock|bridge|violet
-부다페스트|bridge|thermometer|teal
-리스본|tram|anchor|yellow
 스웨덴|medal|boxes|blue
 노르웨이|fjord|fish|cyan
 핀란드|reindeer|lake|mint
-덴마크|legobrick|turbine|red
 아이슬란드|volcano|iceberg|sky
-포르투갈|winebottle|soccerball|green
 아일랜드|harp|beermug|green
-폴란드|piano|planet|indigo
-벨기에|waffle|coffeecup|amber
 우크라이나|sunflower|sack|yellow
 스코틀랜드|nessie|castle|teal
 에스토니아|laptop|ballotbox|blue
 리투아니아|basketball|people|orange
-라트비아|note|people|rose
-룩셈부르크|bus|bridge|cyan
 리히텐슈타인|tooth|crown|violet
-안도라|skis|bag|sky
-모나코|racecar|dice|red
-몰타|castle|dolmen|coral
-크로아티아|necktie|soccerball|blue
 보스니아 헤르체고비나|mostar|lantern|steel
-알바니아|bunker|flag|olive
-슬로베니아|cave|train|lime
-몰도바|grapes|cave|purple
 키프로스|seashell|wall|pink
 페로 제도|sheep|fish|mint
-산마리노|castle|mountain|steel
-이집트|pyramid|ship|amber
 카이로|minaret|pyramid|orange
 튀르키예|hotair|rock|coral
 두바이|burj|palmisle|cyan
@@ -2763,8 +2216,6 @@ MSCI 지수|globe|pie|blue
 남아프리카공화국|ballotbox|hands|mint
 케이프타운|tablemount|penguin|sky
 바그다드|domemosque|openbook|indigo
-나이로비|giraffe|apartment|orange
-카사블랑카|minaret|clapper|blue
 라고스|bus|anchor|yellow
 아랍에미리트|rocket|dune|red
 시리아|arch|lantern|coral
@@ -2781,80 +2232,45 @@ MSCI 지수|globe|pie|blue
 팔레스타인|olivebranch|lantern|steel
 예멘|dragontree|coffeecup|red
 오만|censer|dhow|teal
-잔지바르|clove|note|brown
 조지아|amphora|grapes|purple
 아르메니아|chess|church|rose
 아제르바이잔|flametower|barrel|orange
 콩고민주공화국|battery|phone|steel
 보츠와나|diamond|elephant|sky
-나미비아|dune|steamship|red
 레소토|conehat|snowpeak|blue
 지부티|ship|shield|teal
 소말리아|dhow|camel|amber
 남수단|ballotbox|river|green
-세네갈|lake|car|pink
-코트디부아르|cocoapod|church|orange
-미국|flag|cowboyhat|blue
-캐나다|maple|lake|red
 멕시코|taco|cactus|orange
-브라질|soccerball|coffeebean|green
 아르헨티나|accordion|soccerball|sky
 칠레|moai|winebottle|purple
 페루|llama|mountain|amber
 쿠바|car|palmisle|teal
 콜롬비아|coffeecup|blossom|yellow
-자메이카|record|medal|lime
-뉴욕|liberty|apartment|mint
-워싱턴 D.C.|capitol|blossom|pink
-로스앤젤레스|clapper|star|orange
 샌프란시스코|bridge|tram|red
-라스베이거스|slotmachine|dice|magenta
 리우데자네이루|christ|mask|cyan
-시카고|pizza|basketball|red
-토론토|cntower|lake|blue
-밴쿠버|iceskate|snowpeak|cyan
-몬트리올|medal|signpost|violet
 멕시코시티|pyramid|apartment|brown
 상파울루|helicopter|apartment|lime
-부에노스아이레스|accordion|openbook|rose
 볼리비아|cablecar|battery|mint
 에콰도르|turtle|banana|green
-파나마|ship|gate|blue
 베네수엘라|barrel|waterfall|amber
 우루과이|trophy|turbine|sky
 코스타리카|toucan|tree|green
-텍사스|cowboyhat|star|brown
-플로리다|castle|rocket|orange
 실리콘밸리|chip|house|steel
 브라질리아|crowncathedral|plane|sky
-쿠스코|incawall|church|amber
-메데인|cablecar|blossom|rose
 뉴올리언스|sax|mask|purple
-디트로이트|car|record|indigo
 누나부트|igloo|plane|cyan
-파라과이|dam|bulb|blue
-과테말라|mayapyr|coffeebean|green
-온두라스|banana|mayapyr|yellow
-니카라과|volcano|lake|coral
 엘살바도르|coin|volcano|amber
 아이티|chain|palmisle|red
-도미니카공화국|baseball|note|red
-푸에르토리코|mic|guitar|teal
 가이아나|waterfall|coins|teal
-수리남|tree|domemosque|lime
-트리니다드 토바고|steelpan|note|coral
-바베이도스|sugarcane|crown|pink
 적도|beltglobe|rocket|orange
-시차|clock|plane|violet
 열대 우림|frog|tree|green
-태풍|typhoon|umbrella|blue
 오로라|aurora|star|mint
 백야|midsun|clock|amber
 빙하|glacier|drop|sky
 오아시스|oasis|camel|yellow
 갯벌|crab|seashell|coral
 쓰나미|bigwave|megaphone|indigo
-저출산|stroller|openbook|pink
 고령화|cane|train|purple
 파나마 운하|canal|globe|teal
 바티칸 시국|mitre|key|rose
@@ -2862,7 +2278,6 @@ MSCI 지수|globe|pie|blue
 간헐천|geyser|thermometer|cyan
 날짜 변경선|calendar|globe|indigo
 등고선|contourhill|flag|green
-축척|ruler|mapfold|amber
 계절풍|cloud|wind|blue
 사바나|acacia|giraffe|orange
 툰드라|reindeer|iceberg|sky
@@ -2874,7 +2289,6 @@ MSCI 지수|globe|pie|blue
 인구 피라미드|popchart|people|teal
 플랜테이션|cotton|sack|mint
 위성 도시|train|skyline|violet
-비무장 지대|fence|cranebird|red
 유목|yurt|sheep|lime
 본초 자오선|telescope|clock|indigo
 메르카토르 도법|mapfold|globe|coral
@@ -2894,9 +2308,6 @@ MSCI 지수|globe|pie|blue
 인구 변천 모형|stairs|crowd|orange
 기후 난민|suitcase|bigwave|indigo
 푄 현상|mountain|wind|coral
-태양|sunball|flame|amber
-달|cratermoon|flag|steel
-지구|earthball|drop|blue
 수성|hotrock|thermometer|brown
 금성|cloudball|thermometer|yellow
 화성|capball|rover|red
@@ -2918,7 +2329,6 @@ MSCI 지수|globe|pie|blue
 타이탄|drone|drop|orange
 엔켈라두스|plumeball|drop|mint
 트리톤|icedmelon|back|pink
-카론|twinballs|pair|coral
 세레스|saltball|wheat|olive
 코로나|coronasun|thermometer|violet
 태양풍|windsun|shield|green
@@ -2936,21 +2346,14 @@ MSCI 지수|globe|pie|blue
 태양 플레어|flaresun|bolt|red
 코로나 질량 방출|cmebubble|bulb|magenta
 포보스|potatorock|hourglass|coral
-칼리스토|pockball|clock|brown
-미란다|patchball|stairs|steel
-하우메아|eggring|renew|mint
 에리스|faraway|scale|indigo
 오우무아무아|driftrock|question|brown
-매리너 계곡|scarball|ruler|red
 거대 충돌 가설|impact|moon|orange
 후기 대폭격|bombard|question|purple
 북극성|polestar|signpost|blue
 시리우스|brilliant|crown|sky
 베텔게우스|dimgiant|down|red
-리겔|fourstar|thermometer|indigo
 직녀성|spinstar|bridge|violet
-안타레스|scorpion|heart|rose
-알파 센타우리|threesuns|house|amber
 프록시마 센타우리|flarestar|magnifier|coral
 초신성|explode|bomb|orange
 적색 거성|gulp|up|red
@@ -2971,7 +2374,6 @@ MSCI 지수|globe|pie|blue
 핵융합|fuse|bolt|yellow
 게성운|filament|crab|teal
 창조의 기둥|pillars|shirt|olive
-고리 성운|halo|harp|green
 구상 성단|denseball|hourglass|violet
 산개 성단|looseball|split|cyan
 겉보기 등급|eyestar|star|blue
@@ -3007,9 +2409,6 @@ Ia형 초신성|spikeball|bulb|cyan
 퀘이사|quasar|bulb|cyan
 웜홀|wormhole|swap|magenta
 다중 우주|multiverse|question|mint
-솜브레로 은하|sombrero|telescope|brown
-소용돌이 은하|whirlpool|pair|blue
-수레바퀴 은하|cartwheel|bicycle|pink
 초대질량 블랙홀|gravwell|scale|steel
 우주 배경 복사|babymap|dish|coral
 허블 상수|twoneedles|updown|orange
@@ -3025,7 +2424,6 @@ Ia형 초신성|spikeball|bulb|cyan
 빅 크런치|crunch|back|red
 열적 죽음|deadcandle|thermometer|steel
 올베르스의 역설|nightwindow|question|indigo
-M87|jetgal|target|orange
 은하 충돌|galcrash|swap|magenta
 우주 그물|cosmicweb|net|teal
 빅 립|ripped|scissors|red
@@ -3033,40 +2431,23 @@ M87|jetgal|target|orange
 우주 암흑 시대|darkseed|clock|indigo
 거대 인력체|attractor|magnet|purple
 라니아케아 초은하단|flowleaf|palmisle|lime
-슬론 장성|galwall|wall|brown
-목동자리 공동|bigvoid|sheep|steel
 아인슈타인 고리|einring|magnifier|amber
 총알 은하단|bulletclash|bolt|pink
-페르미 거품|fermibub|satellite|violet
 빅뱅 핵합성|firstnuclei|stopwatch|orange
 허블-르메트르 법칙|recede|ruler|green
 섀플리-커티스 대논쟁|debate|megaphone|amber
 세이퍼트 은하|seyfert|sunball|rose
 빠른 전파 폭발|radiospike|dish|red
 우주 상수|lambda|renew|blue
-큰곰자리|cuma|bear|blue
 북두칠성|cdip|dipper|indigo
 카시오페이아자리|ccas|crown|violet
 오리온자리|cori|sword|sky
 전갈자리|csco|hook|red
-사자자리|cleo|lionface|amber
-쌍둥이자리|cgem|pair|teal
-황소자리|ctau|bullface|orange
-백조자리|ccyg|swan|cyan
-페가수스자리|cpeg|winghorse|purple
 남십자자리|ccru|flag|green
 여름의 대삼각형|sumtri|foldfan|coral
 황도 십이궁|zodwheel|calendar|yellow
-망원경|telescope|moon|brown
-천문대|obsdome|mountain|blue
 빛공해|skyglow|bulb|amber
 블루문|bluemoon|calendar|blue
-안드로메다자리|cand|chain|indigo
-거문고자리|lyre|note|pink
-큰개자리|ccma|dogface|sky
-페르세우스자리|cper|shield|magenta
-용자리|cdra|dragonhead|lime
-물병자리|caqr|amphora|teal
 반사 망원경|reflector|satellite|purple
 굴절 망원경|refractor|magnifier|brown
 메시에 목록|catalogboard|comet|cyan
@@ -3086,11 +2467,8 @@ M87|jetgal|target|orange
 적위|declgauge|updown|lime
 춘분점|eqcross|fish|mint
 역행 운동|loopback|car|red
-뱀주인자리|coph|snake|olive
-신판 일반 목록|ngcbook|tags|brown
 아날렘마|fig8sun|sundial|yellow
 보틀 등급|nineboxes|lantern|purple
-대일조|counterglow|back|steel
 엄폐|occulted|foldscreen|rose
 고유 운동|mover|snail|coral
 박명|duskhorizon|moon|orange
@@ -3101,7 +2479,6 @@ M87|jetgal|target|orange
 보이저 1호|voyager|signpost|violet
 허블 우주 망원경|hubble|wrench|indigo
 제임스 웹 우주 망원경|webbscope|gift|yellow
-우주복|suit|drop|sky
 큐리오시티|marsrover|note|orange
 누리호|nuri|globe|blue
 다누리|danuri|clapper|teal
@@ -3112,19 +2489,13 @@ M87|jetgal|target|orange
 발렌티나 테레시코바|gull|vostok|pink
 뉴허라이즌스|heartpluto|rocket|coral
 카시니-하위헌스|ringdive|satellite|amber
-파이어니어 10호|plaquecard|stripeball|brown
-바이킹 1호|viking|magnifier|red
 퍼서비어런스|sampletube|marsrover|purple
-인저뉴어티|marscopter|plane|orange
-갈릴레오 탐사선|galileoprobe|eggring|lime
 주노|junocraft|legobrick|magenta
 챌린저호|oring|lantern|steel
 아폴로 13호|airfilter|moon|teal
-새턴 V|saturnv|ruler|sky
 로제타|duckcomet|stele|cyan
 하야부사 2|ryugu|bomb|violet
 케플러 우주 망원경|dipstar|swan|mint
-창어 4호|farlander|sprout|green
 아르테미스 계획|orion8|family|blue
 중력 도움|slingpath|train|coral
 호만 전이 궤도|hohmann|calendar|indigo
@@ -3134,15 +2505,11 @@ M87|jetgal|target|orange
 태양 돛|kitesail|sunball|yellow
 파커 태양 탐사선|parkerprobe|sunball|red
 다트|dartsmash|clock|pink
-오시리스-렉스|bennugrab|cactus|olive
-베네라 7호|venera|thermometer|amber
-루나 9호|luna9|envelope|steel
 심우주 통신망|bigdish|voyager|sky
 방사성 동위원소 열전 발전기|rtg|heart|lime
 케슬러 증후군|debrisring|clapper|purple
 가이아|gaiahat|starspan|teal
 유클리드 우주 망원경|euclidscope|spiralgal|violet
-찬드라 엑스선 관측선|chandra|medical|magenta
 우주 조약|treaty|hands|mint
 갈릴레오 갈릴레이|fourmoons|telescope|amber
 니콜라우스 코페르니쿠스|suncenter|crowncathedral|orange
@@ -3164,23 +2531,18 @@ M87|jetgal|target|orange
 프톨레마이오스|oldmap|constellation|brown
 에라토스테네스|shadowwell|earthball|amber
 윌리엄 허셜|bigtube|violin|blue
-캐롤라인 허셜|sweeper|coins|pink
 조르주 르메트르|cosmicegg|church|yellow
 헨리에타 레빗|plateglass|ruler|magenta
 베라 루빈|flatcurve|ghost|violet
 조슬린 벨 버넬|scruff|gift|rose
 아레시보 천문대|arecibo|hook|green
 사건지평선망원경|dishearth|donut|orange
-프록시마 센타우리 b|nearworld|signpost|coral
 와우 신호|wowprint|question|cyan
-클라이드 톰보|blinkplates|wheat|teal
 혼천의|armillary|bill|lime
-해왕성의 발견|penplanet|envelope|indigo
 아리스타르코스|sizecompare|scale|orange
 히파르코스|starledger|spintop|mint
 세실리아 페인|hydrostar|medal|purple
 아서 에딩턴|bentlight|palmisle|steel
-찬드라세카르|shipstar|scale|blue
 프리드리히 베셀|splitlens|swan|sky
 안티키테라 기계|antikythera|anchor|teal
 알마게스트|codexstar|domemosque|brown
@@ -3192,7 +2554,6 @@ M87|jetgal|target|orange
 메톤 주기|moonwheel19|renew|yellow
 사로스 주기|sarosrow|calendar|magenta
 퉁구스카 사건|flattrees|bomb|olive
-네브라 하늘 원반|nebradisc|swords|green
 카르다쇼프 척도|threetiers|bolt|pink
 미토콘드리아|mito|bolt|orange
 세포막|bilayer|gate|teal
@@ -3226,7 +2587,6 @@ RNA|rnastrand|medical|teal
 헤모글로빈|hemo4|fish|red
 녹말|starchgrain|baguette|yellow
 인지질|lipid1|eggs|mint
-세포 소기관|organcell|gear|purple
 세포 호흡|cellstove|bear|coral
 텔로미어|telocap|fuse|violet
 세포 내 공생설|swallowcell|hands|green
@@ -3249,17 +2609,12 @@ RNA|rnastrand|medical|teal
 진화|whalehip|medical|teal
 적자생존|coatrabbits|book|brown
 우성|peapod|mask|green
-멘델의 유전 법칙|peasquare|church|lime
 혈액형|bloodtypes|heart|red
-호박 화석|amberbug|bolt|amber
 게놈|genebook|magnifier|indigo
-쌍둥이|twinkids|stamp|pink
 멸종|dodo|hourglass|steel
 찰스 다윈|beardbust|ship|olive
-공룡|sauropod|eggs|green
 네안데르탈인|stonespear|cave|orange
 시조새|archslab|sauropod|brown
-매머드|tuskhead|iceberg|sky
 성염색체|xychrom|turtle|magenta
 유전자형|lettertiles|lock|purple
 표현형|hydrangea|sprout|blue
@@ -3294,23 +2649,12 @@ RNA|rnastrand|medical|teal
 수평 유전자 이동|bacbridge|envelope|lime
 겸상 적혈구 빈혈증|sicklecell|drop|red
 틱타알릭|tikta|iceberg|teal
-심장|pumpheart|clock|red
-간|liverlobe|factory|brown
-콩팥|kidneytwo|drop|rose
-허파|lungpair|balloon|pink
 적혈구|redcells|mountain|red
 백혈구|whitecell|shield|violet
 혈소판|plateplug|hammer|amber
-피부|skinblock|umbrella|coral
-위|stomachbag|bowl|orange
-작은창자|coilgut|ruler|pink
-근육|bicep|train|magenta
-뼈|longbone|bunker|steel
 수정체|eyelens|openbook|cyan
 달팽이관|snailear|bell|teal
 인슐린|syringevial|coin|blue
-큰창자|framegut|hourglass|olive
-방광|waterballoon|stopwatch|yellow
 췌장|pancleaf|gauge|amber
 가로막|domemuscle|harp|violet
 허파꽈리|airgrapes|windball|sky
@@ -3319,7 +2663,6 @@ RNA|rnastrand|medical|teal
 아드레날린|boltvial|heart|yellow
 반고리관|threeloops|spintop|indigo
 쓸개즙|bilesac|faucet|lime
-땀샘|sweatcoil|foldfan|blue
 연골|kneecap|shark|teal
 장내 미생물|gutbugs|scale|green
 갑상샘|neckbutterfly|seashell|purple
@@ -3344,70 +2687,22 @@ T세포|tcellhit|shield|green
 자가 면역 질환|selfattack|shield|orange
 갈색 지방|babyheat|thermometer|brown
 에리스로포이에틴|marrowtap|bicycle|red
-대왕고래|bluewhale|elephant|blue
-박쥐|batwing|moon|indigo
-문어|octohead|key|coral
-꿀벌|beebody|sunflower|yellow
-카멜레온|chamele|brush|lime
-펭귄|pengu|iceberg|sky
-치타|cheetrun|stopwatch|amber
-오리너구리|platyp|scissors|brown
-나비|bflywing|tulip|violet
-개미|antwalk|bridge|red
-악어|crocjaw|drop|green
-고슴도치|hedgeball|sprout|orange
-상어|sharkfin|bolt|steel
-기린|girafneck|tree|amber
-코끼리|elefull|tree|violet
-해파리|jellybell|bulb|pink
-캥거루|roohop|bag|orange
 물곰|waterbear|rocket|teal
 탈바꿈|chrysal|clock|lime
-겨울잠|bearsleep|moon|indigo
 의태|leafbug|mask|green
 반향정위|echorings|bell|purple
-아홀로틀|axolot|heart|pink
-철새|geeseV|signpost|sky
-되새김질|cowchew|bowl|brown
 외골격|crabshell|shield|coral
-산호|coralfan|thermometer|rose
-벌거숭이두더지쥐|molerat|crown|magenta
-전기뱀장어|shockeel|battery|yellow
-앨버트로스|albaglide|anchor|cyan
-투구게|hshoecrab|drop|blue
-심해아귀|anglerlamp|hook|indigo
 유대류|pouchjoey|globe|amber
-나무늘보|slothhang|hourglass|olive
-실러캔스|lobecoel|ship|blue
-귀소 본능|pigeonnote|house|steel
 진사회성|queenhive|crown|amber
 처녀 생식|soloegg|eggs|green
-갯가재|mantispunch|hammer|teal
-색소 세포|dotskin|brush|coral
-홍해파리|backjelly|clock|red
-옆줄|linefish|gauge|cyan
 페로몬|mothplume|magnet|purple
-이타주의 행동|shareblood|gift|red
 탁란|nestodd|mask|mint
 극피동물|fivestar|drop|orange
 자포동물|anemone|hook|magenta
 경고색|poisonfrog|warn|yellow
-북극제비갈매기|ternglobe|iceberg|sky
 볼바키아|mosqbact|shield|violet
-뿌리|rootspread|anchor|brown
-꽃가루|pollenball|magnifier|yellow
-이끼|mosscush|drop|green
-버섯|shroom|ruler|coral
-곰팡이|breadmold|medical|teal
 결핵균|tbrods|hourglass|red
 코로나바이러스|spikevirus|crown|violet
-선인장|saguaro|drop|lime
-해바라기|sunhead|clock|yellow
-대나무|bamboocane|stopwatch|green
-파리지옥|flytrapjaw|bell|magenta
-은행나무|ginkgofan|clock|amber
-씨앗|seedling|hourglass|orange
-나이테|treerings|calendar|brown
 효모|yeastbud|beermug|amber
 유산균|yogurtjar|barrel|sky
 엽록소|chlorleaf|bulb|green
@@ -3417,15 +2712,12 @@ T세포|tcellhit|shield|green
 겉씨식물|pineconeb|violin|olive
 속씨식물|applehalf|question|rose
 지의류|lichenrock|gauge|olive
-라플레시아|rafflow|scale|red
 남세균|beadchain|globe|teal
 대장균|ecolirod|factory|coral
 굴광성|bendplant|house|lime
 포자|puffball|kite|purple
 규조류|diatombox|bomb|cyan
 체관|phloemsap|down|magenta
-고사리|brackencurl|bowl|olive
-겨우살이|mistleball|heart|mint
 균근|mycoweb|swap|brown
 뿌리혹박테리아|noduleroot|gift|rose
 옥신|oatblock|up|amber
@@ -3440,19 +2732,16 @@ T세포|tcellhit|shield|green
 증산 작용|treemist|cloud|sky
 C4 식물|cornear|trophy|lime
 바이로이드|rnaring|scissors|orange
-동충하초|larvafungus|coin|brown
 질소 고정|nitrogenfix|factory|violet
 플라스미드|ringdna|envelope|teal
 형성층|graftjoin|gear|green
 최상위 포식자|wolfhead|crown|blue
 생산자|suncrop|factory|green
 천적|ladybug|shield|red
-황소개구리|bullfrog|megaphone|olive
 멸종 위기종|moonbear|warn|amber
 페니실린|penvial|shield|teal
 유전자 가위|genecut|scissors|violet
 복제 양 돌리|twinsheep|swap|pink
-현미경|scopeobj|drop|blue
 광견병 백신|dogshot|medical|orange
 플랑크톤|driftlife|anchor|cyan
 종자 은행|seedvault|lock|sky
@@ -3494,3 +2783,422 @@ PCR|dnadouble|thermometer|magenta
 이명법|twonames|stamp|purple
 생물 지리구|realmglobe|flag|blue
 심해 열수구|smokevent|volcano|orange
+현재가치|hourglass|bill|teal
+신용장|envelope|ship|blue
+주가연계증권|lineUp|chain|magenta
+지급여력비율|umbrella|gauge|steel
+대수의 법칙|dice|crowd|violet
+후순위채권|stairs|scroll|orange
+물가연동국채|scroll|thermometer|coral
+순현재가치|hourglass|plus|green
+내부수익률|sprout|target|amber
+피보험이익|umbrella|key|teal
+보험자대위|umbrella|swap|indigo
+수지상등의 원칙|scale|umbrella|sky
+선도계약|pair|calendar|olive
+신용할당|faucet|people|red
+관계형 금융|hands|clock|coral
+주택저당증권|house|docs|purple
+배드뱅크|bank|hole|brown
+펀드런|basket|bolt|red
+탈중앙화금융|net|coin|cyan
+토큰증권|coin|scroll|violet
+키코|bomb|bill|orange
+기대가설|lineUp|brain|pink
+재무약정|clipboard|chain|steel
+벌처펀드|hook|scroll|brown
+신용보강|shield|plus|lime
+안전자산|coins|umbrella|yellow
+유니콘 기업|winghorse|diamond|violet
+비트코인|coin|globe|orange
+뉴욕증권거래소|liberty|barsUp|blue
+대체거래소|store|clock|teal
+흑자도산|faucet|warn|coral
+봉차트|barsDip|updown|red
+분식회계|mask|receipt|steel
+정크본드|sack|doc|brown
+경제적 해자|castle|shield|blue
+순환출자|chain|apartment|indigo
+감사의견|clipboard|stamp|green
+감가상각|gear|down|steel
+국부펀드|globe|safe|indigo
+우회상장|bridge|barsUp|orange
+주식예탁증서|plane|cards|sky
+괴리율|ruler|tag|pink
+경영권 프리미엄|medal|tag|yellow
+핫머니|torch|coins|red
+투자은행|bank|bell|steel
+숏 스퀴즈|bear|barsUp|red
+5% 룰|megaphone|pie|orange
+잉여현금흐름|waterfall|coin|cyan
+듀폰 분석|puzzle|magnifier|purple
+영업권|tag|star|yellow
+양도제한조건부주식|calendar|diamond|green
+집중투표제|ballotbox|target|blue
+사업보고서|openbook|barsUp|indigo
+캐시카우|milkjug|coins|lime
+턴어라운드|loopback|up|green
+도박사의 오류|slotmachine|question|magenta
+소유권이전등기|house|pen|cyan
+명예훼손|megaphone|shirt|red
+권리금|store|key|orange
+차용증|pen|bill|brown
+강제집행|hammer|safe|steel
+추정|question|scale|sky
+중도금|calendar|bill|teal
+중개보수|apartment|key|lime
+전월세신고제|house|clipboard|indigo
+전월세상한제|house|ruler|coral
+초상권|phone|person|pink
+소액사건심판|coins|hammer|green
+기명날인|stamp|clipboard|violet
+피고|debate|person|purple
+일조권|sunball|apartment|yellow
+유실물 습득|wallet|magnifier|mint
+호주제|family|crown|olive
+동성동본 금혼|pair|stop|magenta
+상속권 상실 선고|hammer|family|purple
+지급명령|envelope|hammer|blue
+제조물 책임|battery|flame|red
+징벌적 손해배상|hammer|coins|orange
+강행규정|wall|doc|steel
+관습법|scroll|mound|brown
+유책배우자|heart|ripped|pink
+가처분|lock|clock|indigo
+증명책임|magnifier|bubbles|teal
+초일불산입|calendar|minus|lime
+불완전이행|truck|crackball|orange
+분묘기지권|mound|tree|olive
+형성권|megaphone|swap|violet
+채권자평등의 원칙|scale|stacktower|cyan
+특별수익|gift|house|mint
+상당인과관계|chain|question|blue
+일실이익|hourglass|person|coral
+물권법정주의|gate|scroll|green
+방어기제|shield|brain|teal
+세로토닌|brain|wave|yellow
+양가감정|heart|split|magenta
+가스라이팅|lantern|mask|yellow
+스톡홀름 증후군|lock|heart|red
+사이코패시|mask|iceberg|steel
+나르시시즘|heart|crown|pink
+마시멜로 실험|gift|hourglass|pink
+스탠퍼드 감옥 실험|lock|people|steel
+기억의 궁전|castle|brain|violet
+실어증|bubbles|cross|red
+알츠하이머병|brain|hourglass|brown
+정신분석|iceberg|magnifier|indigo
+페르소나|mask|crown|purple
+오이디푸스 콤플렉스|crown|warn|red
+리비도|flame|brain|orange
+로르샤흐 검사|bflywing|pen|indigo
+주요우울장애|heart|cloud|blue
+내집단 편향|shirt|people|blue
+계획 오류|calendar|snail|orange
+소유 효과|coffeecup|tag|brown
+집단 무의식|iceberg|people|indigo
+초자아|bell|brain|yellow
+환각지|hands|ghost|sky
+스트룹 효과|lettertiles|brush|red
+휴리스틱|signpost|bulb|orange
+신뢰도|ruler|renew|blue
+타당도|target|check|green
+조작적 정의|ruler|doc|teal
+재현성 위기|book|renew|red
+메타분석|docs|funnel|indigo
+전망 이론|scale|dice|violet
+이중 과정 이론|racecar|turtle|orange
+사회적 정체성 이론|flag|people|blue
+허위 합의 효과|crowd|mask|magenta
+착각적 상관|moon|chain|purple
+결합 오류|puzzle|warn|pink
+기저율 무시|pie|question|olive
+자아고갈|battery|down|red
+주먹도끼|rock|hands|brown
+반구대 암각화|bluewhale|rock|blue
+무령왕릉|mound|lock|orange
+해동성국|fort|star|indigo
+4군 6진|fort|snowpeak|blue
+하멜 표류기|junk|openbook|teal
+삼정의 문란|sack|ripped|brown
+경술국치|treaty|chain|steel
+동양 척식 주식회사|bank|wheat|green
+의열단|bomb|people|red
+정전 협정|treaty|fence|green
+제주 4·3 사건|blossom|mountain|red
+12·12 군사 반란|helmet|moon|steel
+6월 민주 항쟁|megaphone|ballotbox|yellow
+백강 전투|junk|swords|red
+대가야|harp|mound|purple
+처인성 전투|fort|target|orange
+세한도|pine|house|steel
+통감부|capitol|chain|steel
+형평 운동|scale|hands|orange
+삼균주의|scale|openbook|purple
+치안 유지법|chain|clipboard|indigo
+2·8 독립 선언|megaphone|openbook|coral
+고려인 강제 이주|train|suitcase|brown
+동양평화론|pen|lock|teal
+남북 기본 합의서|hands|treaty|sky
+간도 협약|oldmap|swap|green
+의정부 서사제|crown|clipboard|violet
+시헌력|calendar|sunball|yellow
+성호사설|shelf|pen|teal
+만권당|shelf|lantern|orange
+정효공주 무덤|pagoda|mound|pink
+덩이쇠|forge|coins|steel
+조선 태형령|hammer|doc|red
+자유시 참변|swords|snowpeak|steel
+정방|tags|hanok|purple
+13도 창의군|swords|people|brown
+조선 혁명 선언|pen|flame|red
+좌우 합작 운동|hands|puzzle|violet
+진보당 사건|ballotbox|scale|coral
+로제타석|stele|magnifier|steel
+헬레니즘|lyre|globe|sky
+춘추 전국 시대|swords|puzzle|green
+실크로드|camel|scroll|orange
+비잔티움 제국|galley|flame|purple
+백년 전쟁|swords|crown|blue
+에도 막부|kabuto|key|indigo
+르네상스|bank|pen|coral
+명예혁명|crown|scale|teal
+보스턴 차 사건|teapot|wave|brown
+남북 전쟁|flag|split|steel
+청일 전쟁|steamship|swords|coral
+마틴 루서 킹|bus|megaphone|violet
+북대서양 조약 기구|shield|star|blue
+봉건제|castle|hands|olive
+게르만족의 대이동|cart|shield|brown
+세포이 항쟁|elephant|flame|coral
+난징 대학살|lantern|book|steel
+아랍의 봄|phone|crowd|green
+바이마르 공화국|bills|cart|olive
+카노사의 굴욕|mitre|crown|violet
+측천무후|crown|pagoda|pink
+인도·파키스탄 분할|train|split|orange
+러다이트 운동|factory|hammer|brown
+표트르 대제|hammer|galley|indigo
+드레퓌스 사건|news|lock|steel
+매카시즘|magnifier|person|red
+레콩키스타|castle|key|yellow
+한자 동맹|galley|barrel|teal
+크롬웰|helmet|scroll|olive
+도편 추방제|amphora|pen|orange
+시아파|moon|crowd|purple
+구텐베르크|grapes|book|violet
+마키아벨리|lionface|crown|red
+눈물의 길|cart|tree|brown
+지혜의 집|domemosque|book|teal
+바빌론 유수|chain|ziggurat|orange
+탈라스 전투|camel|swords|orange
+산킨코타이|kabuto|people|green
+아비뇽 유수|mitre|river|blue
+안사의 난|pagoda|flame|red
+포토시 은광|mountain|coins|steel
+왕안석의 변법|wheat|coins|olive
+양무운동|cannon|gear|teal
+아르메니아 학살|lantern|stele|brown
+성상 파괴 운동|hammer|church|purple
+인클로저 운동|fence|sheep|green
+판 구조론|globe|puzzle|orange
+엘니뇨|wave|thermometer|red
+분지|bowl|mountain|green
+열섬 현상|skyline|thermometer|red
+황허강|river|wall|yellow
+스콜|umbrella|palmisle|blue
+이촌 향도|suitcase|train|orange
+도시화|skyline|wheat|violet
+카리브해|palmisle|steelpan|cyan
+지중해|ship|olivebranch|blue
+오대호|lake|ship|blue
+시베리아|train|snowpeak|sky
+라인강|river|castle|green
+발칸반도|mapfold|puzzle|red
+이스터섬|moai|palmisle|teal
+세계 유산|shield|angkor|amber
+멕시코 만류|bigwave|globe|cyan
+그린벨트|skyline|tree|green
+라마단|moon|bowl|indigo
+할랄|stamp|bowl|green
+홍해|strait|camel|coral
+북극해|iceberg|satellite|sky
+희망봉|rock|ship|teal
+미시시피강|river|boxes|brown
+알래스카|bear|snowpeak|sky
+이구아수 폭포|waterfall|toucan|green
+크레바스|glacier|warn|sky
+온실 효과|globe|thermometer|red
+편서풍|wind|globe|cyan
+대륙붕|fish|stairs|teal
+싱크홀|canyon|house|brown
+경도|globe|clock|indigo
+간척|wall|wheat|lime
+합계 출산율|stroller|gauge|pink
+대륙 이동설|puzzle|fernfrond|violet
+열점|palmisle|flame|red
+칼데라|lake|volcano|teal
+범람원|river|wheat|lime
+석호|lake|wave|cyan
+해안 사구|dune|bigwave|yellow
+무역풍|wind|galley|blue
+쿠로시오 해류|bigwave|fish|indigo
+사헬 지대|acacia|dune|orange
+베링 해협|strait|mammoth|sky
+보스포루스 해협|strait|bridge|teal
+흑해|anchor|amphora|indigo
+인더스강|river|cotton|amber
+콩고강|river|drum|green
+카파도키아|hotair|cave|coral
+진도|house|wave|red
+환초|palmisle|coral|cyan
+스텝|yurt|wind|lime
+분수계|mountain|river|teal
+아세안|hands|palmisle|orange
+솅겐 조약|fence|train|blue
+싼샤댐|dam|ship|teal
+이동식 화전 농업|tree|flame|olive
+도심 공동화|apartment|moon|indigo
+대척점|globe|swap|violet
+수목 한계선|pine|mountain|green
+열대 수렴대|cloud|globe|cyan
+코리올리 효과|whirlpool|globe|teal
+비그늘|mountain|umbrella|steel
+쾨펜의 기후 구분|thermometer|mapfold|coral
+용승|fish|up|cyan
+열염 순환|whirlpool|thermometer|blue
+라테라이트|boulder|angkor|red
+체르노젬|wheat|sack|brown
+카나트|cave|faucet|amber
+중심지 이론|store|mapfold|yellow
+종주 도시|skyline|crown|purple
+고립국 이론|cart|wheat|lime
+블루 바나나|banana|factory|blue
+러스트 벨트|factory|wrench|brown
+빙퇴석|glacier|boulder|steel
+권곡|mountain|bowl|sky
+우각호|river|scissors|teal
+하안 단구|stairs|river|green
+육계도|palmisle|bridge|yellow
+시 스택|rock|bigwave|steel
+와디|canyon|tent|amber
+토양 액상화|house|whirlpool|brown
+변환 단층|fence|swap|orange
+하트랜드 이론|globe|heart|red
+가상수|wheat|drop|cyan
+이목|sheep|mountain|lime
+지오이드|globe|ruler|violet
+링구아 프랑카|megaphone|globe|orange
+바르한|dune|moon|yellow
+그레이트아티지언 분지|faucet|sheep|coral
+스프롤 현상|car|house|steel
+자전축 기울기|tiltplanet|sunball|orange
+광속|lightyear|stopwatch|yellow
+소행성|potatorock|magnifier|brown
+만유인력|fallapple|moon|green
+무중량 상태|tetherman|drop|sky
+우주 쓰레기|satellite|ripped|steel
+충돌구|cratermoon|impact|steel
+24절기|sundial|calendar|orange
+윤달|calendar|moon|indigo
+면적 속도 일정 법칙|ellipsefoci|pie|orange
+조화 법칙|ellipsefoci|scale|blue
+도플러 효과|wave|car|red
+일반 상대성이론|gravwell|clock|purple
+광구|onionstar|sunball|yellow
+홍염|flaresun|flame|pink
+신성|binary|flame|magenta
+분자 구름|cloudball|babystar|violet
+원시 행성계 원반|babystar|planet|orange
+정지 궤도|earthball|satellite|cyan
+푸코의 진자|earthball|renew|brown
+사리|wave|moon|teal
+보현산 천문대|obsdome|bill|green
+행성 통과|sunball|planet|red
+우리별 1호|satellite|star|yellow
+슈바르츠실트 반지름|gravwell|ruler|indigo
+활동은하핵|spiralgal|twinjet|violet
+시선 속도법|star|spectro|teal
+은하 회전 곡선|spiralgal|flatcurve|blue
+우주론 원리|deepfield|scale|cyan
+바리온 음향 진동|echorings|galcluster|coral
+양성자-양성자 연쇄 반응|sunball|chain|orange
+태양 중성미자 문제|barrel|sunball|yellow
+분광형|starpile|spectro|pink
+전자 축퇴압|shield|sunball|steel
+균시차|sundial|stopwatch|lime
+객성|scroll|star|red
+간의|declgauge|armillary|brown
+회합 주기|stopwatch|planet|red
+광합성|chloro|sunball|green
+효소|lock|key|lime
+항체|shield|spikeball|violet
+항생제|sampletube|shield|teal
+유전자|dblhelix|tag|indigo
+생물 다양성|tree|ladybug|green
+발효|barrel|grapes|yellow
+물질대사|flame|gear|orange
+항상성|thermometer|scale|blue
+콜레스테롤|eggs|heart|yellow
+태반|stroller|heart|pink
+인대|kneecap|chain|coral
+인플루엔자|spikeball|snowpeak|sky
+말라리아|mosqbact|redcells|red
+천연두|cowchew|syringevial|teal
+무조건 반사|hammer|kneecap|orange
+부영양화|bloomtide|fish|green
+바이러스|spikeball|magnifier|purple
+시험관 아기|cellflask|stroller|sky
+집단 면역|crowd|umbrella|teal
+기초감염재생산수|spikeball|people|orange
+음성 되먹임|thermometer|renew|cyan
+전사|dblhelix|pen|blue
+번역|ribo|beadchain|orange
+글루카곤|liverlobe|up|red
+글리코젠|hexsugar|battery|orange
+융모|rug|drop|coral
+항원|flag|spikeball|magenta
+B세포|whitecell|catalogboard|indigo
+선천 면역|shield|stopwatch|sky
+제한 효소|scissors|dblhelix|red
+전기영동|baserow|battery|violet
+생물 농축|fish|stacktower|purple
+인위 선택|jumpcorn|hands|lime
+종분화|strait|split|orange
+창시자 효과|cart|dice|brown
+무성 생식|banana|sprout|lime
+반성 유전|xychrom|family|blue
+내온동물|swan|thermometer|red
+심전도|heart|pulserow|red
+헬리코박터 파일로리|stomachbag|sampletube|orange
+코흐의 공리|mouldplate|clipboard|teal
+탄소 순환|tree|renew|green
+키메라|lionface|puzzle|purple
+DNA 지문|dblhelix|magnifier|indigo
+유전자 치료|dblhelix|medical|mint
+오페론|redswitch|milkjug|red
+전사 인자|key|dblhelix|violet
+전자 전달계|waterfall|battery|yellow
+반보존적 복제|dnadouble|swap|teal
+오카자키 절편|rnastrand|split|orange
+RNA 간섭|rnastrand|scissors|red
+세포 주기 확인점|fence|celldivide|orange
+종양 억제 유전자|stop|dblhelix|red
+교차|xychrom|swap|purple
+혈연 선택|family|hands|green
+생식적 격리|fence|heart|coral
+로지스틱 성장|lineUp|sheep|blue
+광호흡|chloro|down|orange
+지베렐린|grapes|up|green
+중복 수정|blossom|pair|pink
+세대 교번|fernfrond|renew|teal
+낭배 형성|waterballoon|pushout|coral
+알로스테릭 조절|lock|wrench|steel
+주조직적합성 복합체|flag|puzzle|indigo
+보체|beadchain|target|orange
+헨레 고리|nephtube|down|blue
+보어 효과|hemo4|down|red
+역전사 효소|rnastrand|renew|magenta
+항원 대변이|spikeball|swap|orange
+섬 생물지리학|palmisle|ladybug|green
+단일클론 항체|target|syringevial|blue
