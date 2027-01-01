@@ -63,3 +63,44 @@ test('edition retention endpoints: no session, other origin, other player and ba
   const opened = await (await post('/api/edition/daily', {}, { cookie: a })).json();
   assert.ok(!('solvedRate' in opened.encounter) && !('tomorrow' in opened.encounter), 'no aggregate while the question is open');
 });
+
+// 2027-01-01 보안 검사: 3문제 묶음의 주인 확인과, 재검수로 지운 카드가 기록에 남은 사람의 화면.
+test('edition rounds belong to one player, and records of a deleted card never break a screen', async (t) => {
+  const errors = [];
+  const { server, game } = await createApp({ database: ':memory:', logger: { error: (error) => errors.push(error) } });
+  await new Promise((done) => server.listen(0, '127.0.0.1', done));
+  t.after(() => new Promise((done) => { server.close(done); server.closeAllConnections(); }));
+  const base = 'http://127.0.0.1:' + server.address().port;
+  const call = (cookie, method, path, body = {}) =>
+    fetch(base + path, { method, headers: { ...(cookie ? { cookie } : {}), ...(method === 'POST' ? { 'content-type': 'application/json', origin: base } : {}) }, body: method === 'POST' ? JSON.stringify(body) : undefined });
+  const guest = async () => (await fetch(base + '/api/edition/home')).headers.get('set-cookie').split(';')[0];
+  const a = await guest(), b = await guest();
+  const idA = game.identify(a.split('=')[1], { create: false });
+  await call(a, 'POST', '/api/edition/daily');
+  const daily = game.one('SELECT id FROM explore_encounters WHERE player_id=?', idA).id;
+  // 첫 보기를 골라요. 틀렸으면 정답을 봐서 오늘의 한 장을 끝내요.
+  assert.equal((await call(a, 'POST', `/api/explore/encounters/${daily}/answer`, { sequence: 0, choice: 0 })).status, 200);
+  if (game.encounter(idA, daily).phase === 'hint')
+    assert.equal((await call(a, 'POST', `/api/explore/encounters/${daily}/reveal`)).status, 200);
+  assert.equal((await call(a, 'POST', '/api/edition/rounds')).status, 200);
+  const round = `/api/edition/rounds/${game.one('SELECT id FROM edition_rounds WHERE player_id=?', idA).id}`;
+  assert.equal((await call(a, 'POST', round + '/next')).status, 200);
+  const stored = () => JSON.stringify(['edition_rounds', 'explore_encounters'].map((table) => game.all(`SELECT * FROM ${table} WHERE player_id=?`, idA)));
+  const before = stored();
+  for (const cookie of [null, b])
+    for (const [method, path] of [['GET', round], ['POST', round + '/next']])
+      assert.equal((await call(cookie, method, path)).status, 404, `${method} ${cookie ? 'other player' : 'no session'}`);
+  assert.equal(stored(), before, 'refused requests change nothing');
+  assert.equal((await call(a, 'GET', round)).status, 200);
+
+  // 지운 카드를 모았고, 또 다른 지운 카드는 풀던 중이에요.
+  const open = game.one("SELECT id,card_id FROM explore_encounters WHERE player_id=? AND phase='question'", idA);
+  assert(open, 'an open question exists');
+  for (const table of ['explore_encounters', 'edition_round_items'])
+    game.run(`UPDATE ${table} SET card_id='v1-harbor-0000deadbeef' WHERE card_id=?`, open.card_id);
+  game.run("INSERT INTO explore_cards(player_id,card_id,acquired_at,assisted) VALUES(?,'v1-harbor-1111deadbeef',1,0)", idA);
+  for (const path of ['/api/edition/home', '/api/edition/shelf', '/api/explore/state', '/api/explore/notebook', '/api/export', round])
+    assert.equal((await call(a, 'GET', path)).status, 200, path);
+  assert((await call(a, 'POST', round + '/next')).status < 500);
+  assert.deepEqual(errors, []);
+});

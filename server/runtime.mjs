@@ -1,5 +1,3 @@
-export const MIN_NODE = '24.22.1';
-
 export function requireSupportedNode(version = process.versions.node) {
   const [major, minor, patch] = version.split('.').map(Number);
   if (!/^\d+\.\d+\.\d+$/.test(version) || major !== 24 || minor < 22 || minor === 22 && patch < 1) {
