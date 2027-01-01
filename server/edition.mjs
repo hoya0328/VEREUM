@@ -105,14 +105,16 @@ function lowestTier(cards) {
 
 // 이 문제를 처음 만났을 때 첫 답으로 맞힌 사람의 비율(%). 사람마다 첫 만남 하나만 세요.
 // card_id 색인(explore_encounters_by_card_player)으로 그 카드의 줄만 읽어요.
+export const rateOf = ({ n, ok }) => (n >= EDITION_RULES.solvedRateMinPlayers ? Math.round((100 * ok) / n) : null);
 export function solvedRate(game, cardId) {
+  if (game.sharedRate) return game.sharedRate(cardId); // 호스팅: 사람마다 저장소가 달라서 모두의 합계는 밖에서 가져와요.
   const row = game.one(
     `SELECT COUNT(*) AS n, SUM(phase='won' AND answers_json NOT LIKE '%,%') AS ok FROM explore_encounters e
      WHERE card_id=? AND phase IN (${TERMINAL_SQL}) AND created_at=(SELECT MIN(created_at) FROM explore_encounters x
        WHERE x.player_id=e.player_id AND x.card_id=e.card_id AND x.phase IN (${TERMINAL_SQL}))`,
     cardId,
   );
-  return row.n >= EDITION_RULES.solvedRateMinPlayers ? Math.round((100 * row.ok) / row.n) : null;
+  return rateOf(row);
 }
 
 // 방금 얻은 카드로 그 범주의 모은 수가 목표(10·50·100·300)에 닿았으면 { category, count }.

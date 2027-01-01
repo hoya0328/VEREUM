@@ -3,6 +3,8 @@ import { GameError } from './game.mjs';
 
 const LIFETIME = 180 * 86400000;
 const digest = (value) => createHash('sha256').update(value).digest('hex');
+const cleanKey = (value) => (typeof value === 'string' ? value.replace(/\s+/gu, '') : '');
+export const recoveryKeyDigest = (value) => digest(cleanKey(value));
 export function installRecordRecovery(game) {
   game.db.exec(`CREATE TABLE IF NOT EXISTS record_recovery_keys(
     player_id TEXT PRIMARY KEY REFERENCES players(id),
@@ -60,7 +62,7 @@ export function recoverRecords(game, body) {
       '이 기기의 연결 기록이 바뀐다는 안내를 먼저 확인해주세요.',
       400,
     );
-  const key = typeof body.key === 'string' ? body.key.replace(/\s+/gu, '') : '';
+  const key = cleanKey(body.key);
   const bad = () =>
     new GameError(
       'INVALID_RECOVERY',

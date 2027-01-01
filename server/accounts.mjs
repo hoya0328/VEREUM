@@ -64,6 +64,7 @@ function spend(game, key, max, windowMs) {
   if (game.one('SELECT count FROM account_attempts WHERE key=?', key).count > max)
     fail('TOO_MANY_ATTEMPTS', '시도가 많아요. 잠시 뒤에 다시 해 주세요.', 429);
 }
+export const emailDigest = (value) => digest(readEmail(value));
 const emailKey = (email) => 'email:' + digest(email);
 function spendFor(game, email) {
   spend(game, 'all', 60, 60_000);
@@ -108,10 +109,15 @@ export function accountStatus(game, playerId) {
   return { account: row ? { email: row.email, createdAt: row.created_at } : null };
 }
 
+export const visitorFacts = (game, playerId) => ({
+  signedIn: Boolean(accountOf(game, playerId)),
+  cards: game.one('SELECT COUNT(*) AS n FROM explore_cards WHERE player_id=?', playerId).n,
+});
 // 이 기기에 손님으로 모은 카드가 있으면, 다른 계정으로 바꾸기 전에 꼭 물어봐요.
 function confirmLeavingGuest(game, playerId, targetId, body) {
-  if (playerId === targetId || body.leaveGuest === true || accountOf(game, playerId)) return;
-  const { n } = game.one('SELECT COUNT(*) AS n FROM explore_cards WHERE player_id=?', playerId);
+  if (playerId === targetId || body.leaveGuest === true) return;
+  const { signedIn, cards: n } = game.visitor ?? visitorFacts(game, playerId); // 호스팅: 손님 기록은 다른 저장소에 있어요.
+  if (signedIn) return;
   if (n)
     fail(
       'GUEST_RECORDS',
@@ -130,7 +136,7 @@ export function signUp(game, playerId, body) {
   spendFor(game, email);
   const recoveryCode = newRecoveryCode(), passwordHash = hashKey(key);
   return game.transaction(() => {
-    if (game.one('SELECT 1 FROM accounts WHERE email=?', email))
+    if (game.emailTaken || game.one('SELECT 1 FROM accounts WHERE email=?', email))
       fail('EMAIL_TAKEN', '이미 가입한 이메일이에요. 로그인해 주세요.', 409);
     game.run(
       'INSERT INTO accounts(player_id,email,password_hash,recovery_hash,consented_at,created_at) VALUES(?,?,?,?,?,?)',

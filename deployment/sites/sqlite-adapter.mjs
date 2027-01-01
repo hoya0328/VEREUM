@@ -1,83 +1,45 @@
-import initSqlJs from 'sql.js/dist/sql-asm.js';
+// 사람마다 하나인 Durable Object의 SQLite를 node:sqlite와 같은 모양으로 써요. 로컬 서버는 Node의 SQLite를 그대로 써요.
+const LOCAL_ONLY = /PRAGMA (foreign_keys|journal_mode|busy_timeout)=\w+;?/g; // 외래키 확인은 처음부터 켜져 있어요.
 
-// A hosting-only SQLite runtime. The local server keeps Node's native SQLite.
-let SQL, ready;
-export async function initializeSqlite() {
-  ready ??= initSqlJs().then((module) => {
-    SQL = module;
-    return module;
-  });
-  return ready;
-}
-
-function bindValues(values) {
-  return values.map((value) => {
-    if (typeof value === 'bigint') {
-      const number = Number(value);
-      if (!Number.isSafeInteger(number)) throw new RangeError('Unsafe SQLite integer');
-      return number;
-    }
-    if (value === null || typeof value === 'string' || typeof value === 'number') return value;
-    if (value instanceof Uint8Array) return value;
-    throw new TypeError('Unsupported SQLite value');
-  });
+function bindable(value) {
+  if (value === null || typeof value === 'string' || typeof value === 'number') return value;
+  throw new TypeError('Unsupported SQLite value');
 }
 
 export class DatabaseSync {
-  constructor(source = ':memory:') {
-    if (!SQL) throw new Error('Initialize hosted SQLite before opening a snapshot');
-    if (source !== ':memory:' && !(source instanceof Uint8Array))
-      throw new TypeError('Hosted SQLite accepts memory snapshots only');
-    this.database = new SQL.Database(source instanceof Uint8Array ? source : undefined);
-    this.initialSchema = this.prepare('PRAGMA schema_version').get().schema_version;
-    this.initialVersion = this.prepare('PRAGMA user_version').get().user_version;
+  constructor(storage) {
+    this.storage = storage;
+    this.sql = storage.sql;
+    this.sql.exec('CREATE TABLE IF NOT EXISTS hosted_meta(key TEXT PRIMARY KEY, value TEXT NOT NULL)');
   }
-  exec(sql) {
-    this.database.exec(sql);
+  meta(key) {
+    return this.sql.exec('SELECT value FROM hosted_meta WHERE key=?', key).toArray()[0]?.value;
+  }
+  setMeta(key, value) {
+    if (this.meta(key) !== value)
+      this.sql.exec('INSERT OR REPLACE INTO hosted_meta(key,value) VALUES(?,?)', key, value);
+  }
+  exec(text) {
+    const sql = text.replace(LOCAL_ONLY, '').trim();
+    const version = /^PRAGMA user_version=(\d+)$/.exec(sql)?.[1]; // 이 저장소는 user_version을 지원하지 않아요.
+    if (version) this.setMeta('user_version', version);
+    else if (sql) this.sql.exec(sql);
   }
   prepare(sql) {
-    const read = (values, many) => {
-      const statement = this.database.prepare(sql);
-      try {
-        statement.bind(bindValues(values));
-        const rows = [];
-        while (statement.step()) {
-          const row = statement.getAsObject();
-          if (!many) return row;
-          rows.push(row);
-        }
-        return many ? rows : undefined;
-      } finally {
-        statement.free();
-      }
-    };
+    if (sql === 'PRAGMA user_version')
+      return { get: () => ({ user_version: Number(this.meta('user_version') ?? 0) }) };
+    const all = (...values) => this.sql.exec(sql, ...values.map(bindable)).toArray();
     return {
-      get: (...values) => read(values, false),
-      all: (...values) => read(values, true),
+      all,
+      get: (...values) => all(...values)[0],
       run: (...values) => {
-        this.database.run(sql, bindValues(values));
-        const changes = this.database.getRowsModified();
-        const [
-          {
-            values: [[lastInsertRowid]],
-          },
-        ] = this.database.exec('SELECT last_insert_rowid()');
-        return { changes, lastInsertRowid };
+        all(...values);
+        return this.sql.exec('SELECT changes() AS changes, last_insert_rowid() AS lastInsertRowid').one();
       },
     };
   }
-  snapshot() {
-    return this.database.export();
+  transactionSync(fn) {
+    return this.storage.transactionSync(fn);
   }
-  hasChanges() {
-    return (
-      this.prepare('SELECT total_changes() AS count').get().count > 0 ||
-      this.prepare('PRAGMA schema_version').get().schema_version !== this.initialSchema ||
-      this.prepare('PRAGMA user_version').get().user_version !== this.initialVersion
-    );
-  }
-  close() {
-    this.database?.close();
-    this.database = null;
-  }
+  close() {}
 }

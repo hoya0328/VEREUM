@@ -14,4 +14,4 @@ Character, card and island artwork in `design/` and `public/assets/` was produce
 
 ## Fonts and third-party components
 
-Font and icon licenses are kept unmodified with the files they cover: [Pretendard](design/licenses/pretendard-OFL.txt) (SIL OFL 1.1), [NeoDunggeunmo](design/licenses/neodgm-OFL.txt) (SIL OFL 1.1), [Cormorant Garamond](licenses/CormorantGaramond-OFL.txt) (SIL OFL 1.1), [Lucide](design/licenses/lucide-ISC.txt) (ISC) and [sql.js](public/licenses/sql-js-MIT.txt) (MIT). The repository's source-code restriction does not override these licenses. See also [public/licenses.html](public/licenses.html).
+Font and icon licenses are kept unmodified with the files they cover: [Pretendard](design/licenses/pretendard-OFL.txt) (SIL OFL 1.1), [NeoDunggeunmo](design/licenses/neodgm-OFL.txt) (SIL OFL 1.1), [Cormorant Garamond](licenses/CormorantGaramond-OFL.txt) (SIL OFL 1.1) and [Lucide](design/licenses/lucide-ISC.txt) (ISC). The repository's source-code restriction does not override these licenses. See also [public/licenses.html](public/licenses.html).
